@@ -3,911 +3,1159 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKWB - 웹3 디지털 은행 & 인터넷 은행</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brandDark: '#0c0617',
-            brandPurple: '#1d0f36',
-            brandPurpleDeep: '#140926',
-            brandGold: '#ffd700',
-            brandBlue: '#2563eb'
-          }
-        }
-      }
-    };
-  </script>
+  <title>HKWB — 차세대 통합 뱅킹 플랫폼</title>
   <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1b2434;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f6fb;
+      --muted: #9aa6bc;
+      --gold: #f5b942;
+      --gold-2: #d99b26;
+      --blue: #3b82f6;
+      --green: #10b981;
+      --danger: #ef4444;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      background: radial-gradient(circle at top, #241142 0%, #0c0617 65%);
-      color: #ffffff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px;
     }
-    .hkwb-card {
-      background: linear-gradient(155deg, rgba(36, 17, 66, 0.96), rgba(18, 8, 36, 0.98));
-      border: 1px solid rgba(255, 215, 0, 0.28);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+
+    /* 상단 헤더 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      background: rgba(11, 15, 23, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
-    .gold-btn {
-      background: linear-gradient(135deg, #ffd700, #f59e0b);
-      color: #120824;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
     }
-    .blue-btn {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #ffffff;
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #111;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
     }
-    .nav-active {
-      color: #ffd700 !important;
-      border-top: 2px solid #ffd700;
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
     }
-    .pattern-dot {
-      width: 50px;
-      height: 50px;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 2px solid rgba(255, 215, 0, 0.35);
-      transition: all 0.15s ease;
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
     }
-    .pattern-dot.active {
-      background: #ffd700;
-      border-color: #ffe96b;
-      box-shadow: 0 0 14px rgba(255, 215, 0, 0.8);
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .scroll-box::-webkit-scrollbar {
-      width: 5px;
+
+    select, button {
+      font-family: inherit;
+      color: inherit;
     }
-    .scroll-box::-webkit-scrollbar-thumb {
-      background: rgba(255, 215, 0, 0.35);
-      border-radius: 9999px;
+
+    .lang-select {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #111;
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* 첫째 관문(관문 페이지) */
+    .gate-hero {
+      text-align: center;
+      padding: 28px 16px 22px;
+    }
+
+    .gate-hero h1 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .gate-hero p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .gate-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    .gate-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .gate-card h2 {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .gate-card p.desc {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: #d6deeb;
+    }
+
+    .gate-footer-meta {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* 내부 뷰 공통 */
+    .view-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .notice-banner {
+      background: rgba(245, 185, 66, 0.1);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #f8dfa4;
+      margin-bottom: 14px;
+    }
+
+    .asset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .live-interest {
+      color: var(--green);
+    }
+
+    /* 2x3 핵심 그리드 */
+    .banking-2x3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .banking-2x3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .action-tile {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 12px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .action-tile:hover {
+      border-color: var(--blue);
+    }
+
+    .quick-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .credit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .rate-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .rate-table th, .rate-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .rate-table th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* 백서 50선 & FAQ 20선 */
+    .tabs-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tab-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .tab-chip.active {
+      background: var(--gold);
+      color: #111;
+      font-weight: 700;
+      border-color: transparent;
+    }
+
+    .doc-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .doc-q {
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .doc-a {
+      font-size: 13px;
+      color: #cfd7e6;
+      white-space: pre-line;
+    }
+
+    .doc-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* 하단 고정 바 (홈 / 이율 / UBI / 보상 / 백서) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      background: rgba(19, 26, 38, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 8px 4px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 6px 2px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--gold);
+      background: rgba(245, 185, 66, 0.1);
+    }
+
+    /* 인증 / 안내 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .pin-input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 16px;
+      margin: 12px 0;
+    }
+
+    .auth-modes {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
-<body class="pb-24">
-
-  <!-- Top Header -->
-  <header class="sticky top-0 z-40 bg-brandDark/95 backdrop-blur border-b border-yellow-400/25 px-3 py-2.5">
-    <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="text-lg font-black tracking-wider text-yellow-400">HKWB</span>
-        <span class="text-[11px] text-yellow-200/80 truncate">support@hkwb.world · ljw2358</span>
+<body>
+  <header class="topbar">
+    <div class="brand" onclick="navigate('gate')">
+      <div class="brand-logo">HKWB</div>
+      <div>
+        <div class="brand-title">HKWB</div>
+        <div class="brand-sub">웹3 디지털 은행 · 인터넷 은행</div>
       </div>
-      <span class="text-[11px] px-2 py-1 rounded-lg bg-brandPurple text-yellow-200 border border-yellow-400/30 font-semibold shrink-0">
-        60개 국어 지원
-      </span>
+    </div>
+    <div class="top-actions">
+      <select id="langSelect" class="lang-select" aria-label="언어 선택"></select>
+      <button class="btn btn-ghost" onclick="openModal('aiModal')">삐니</button>
+      <button class="btn btn-ghost" onclick="navigate('gate')">첫째 관문</button>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="max-w-xl mx-auto px-3.5 pt-4 space-y-4">
-
-    <!-- TAB 1: HOME (표지 화면) -->
-    <section id="tab-home" class="tab-view space-y-4">
-      <div class="hkwb-card rounded-2xl p-5 text-center space-y-1.5">
-        <p class="text-[11px] uppercase tracking-widest text-yellow-300/80">HKWB PLATFORM</p>
-        <h1 class="text-xl font-black text-yellow-400">인류와 기술이 공존하는 차세대 금융</h1>
-        <p class="text-xs text-gray-300">웹3 디지털 은행 · 인터넷 은행</p>
+  <main class="container">
+    <!-- 1. 첫째 관문(관문 페이지) -->
+    <section id="view-gate">
+      <div class="gate-hero">
+        <h1>인류와 기술이 공존하는 차세대 금융 관문</h1>
+        <p id="gateNoticeText">시간마다 삐니가 이율을 고시합니다. (현재 고시 이율: 14.80%)</p>
       </div>
 
-      <!-- 표지 진입 버튼 2개 -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <!-- 웹3 디지털 은행 -->
-        <div class="hkwb-card rounded-2xl p-4 flex flex-col justify-between space-y-3 border-yellow-400/50">
+      <div class="gate-grid">
+        <div class="gate-card">
           <div>
-            <h2 class="text-base font-extrabold text-yellow-400">웹3 디지털 은행</h2>
-            <p class="text-xs text-gray-300 mt-1.5 leading-relaxed">
-              패턴·숫자·지문 접속 및 상세 목록 KYC 이중 인증, 개인자산 대시보드, 10대 분산형 금융망, 고객센터 AI 삐니(ASI), 유튜브·틱톡
-            </p>
-            <p id="web3-entry-badge" class="text-[11px] text-yellow-300 mt-2 font-semibold"></p>
+            <h2>웹3 디지털 은행</h2>
+            <p class="desc">지갑연결 · 송금 · 입금 · 출금 · 예금 · 적금 · 대출 · 실시간 누적 이자</p>
+            <div class="feature-pills">
+              <span class="pill">둘러보기 가능</span>
+              <span class="pill">실거래 KYC/KYB</span>
+              <span class="pill">시간마다 삐니 이율 고시</span>
+              <span class="pill">백서 50선 · FAQ 20선</span>
+            </div>
           </div>
-          <button onclick="openEntryAuth('web3')"
-            class="w-full py-2.5 rounded-xl gold-btn text-xs font-extrabold hover:brightness-105">
-            웹3 디지털 은행 진입하기
-          </button>
+          <button class="btn btn-gold" onclick="enterWeb3Bank()">웹3 디지털 은행 진입하기</button>
         </div>
 
-        <!-- 인터넷 은행 -->
-        <div class="hkwb-card rounded-2xl p-4 flex flex-col justify-between space-y-3 border-blue-400/50">
+        <div class="gate-card">
           <div>
-            <h2 class="text-base font-extrabold text-blue-300">인터넷 은행</h2>
-            <p class="text-xs text-gray-300 mt-1.5 leading-relaxed">
-              패턴·숫자·지문 입문, 송금·입금·출금·예금·적금·대출(2×3), KCB·NICE 신용점수 및 대출 가능 은행 안내, 계좌개설·카드발급·대출받기
-            </p>
-            <p id="bank-entry-badge" class="text-[11px] text-blue-300 mt-2 font-semibold"></p>
+            <h2>인터넷 은행</h2>
+            <p class="desc">송금 · 입금 · 출금 · 예금 · 적금 · 대출(2×3) · KCB/NICE 신용점수 · 계좌/카드/대출</p>
+            <div class="feature-pills">
+              <span class="pill">6자리 PIN / 패턴 / 지문</span>
+              <span class="pill">KCB · NICE 신용조회</span>
+              <span class="pill">시간마다 삐니 이율 고시</span>
+              <span class="pill">백서 50선 · FAQ 20선</span>
+            </div>
           </div>
-          <button onclick="openEntryAuth('bank')"
-            class="w-full py-2.5 rounded-xl blue-btn border border-blue-300/40 text-xs font-extrabold hover:brightness-110">
-            인터넷 은행 진입하기
-          </button>
+          <button class="btn btn-blue" onclick="enterInternetBank()">인터넷 은행 진입하기</button>
         </div>
       </div>
 
-      <!-- 입장 후 표시되는 영역 -->
-      <div id="portal-area" class="hidden space-y-4">
-        <div class="flex items-center justify-between bg-yellow-400/10 border border-yellow-400/35 rounded-xl px-3.5 py-2">
-          <span id="portal-status-text" class="text-xs font-bold text-yellow-300"></span>
-          <button onclick="closePortal()" class="text-xs underline text-gray-300 hover:text-white">표지로 돌아가기</button>
-        </div>
-
-        <!-- 1. 웹3 디지털 은행 영역 -->
-        <div id="web3-portal" class="hidden space-y-3">
-          <div class="hkwb-card rounded-2xl p-4 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-extrabold text-yellow-400">1. 개인자산 대시보드</h3>
-              <span id="web3-kyc-state" class="text-[11px] px-2 py-0.5 rounded bg-yellow-400/20 text-yellow-200 font-bold">
-                상세 목록 KYC 대기중
-              </span>
-            </div>
-            <div class="grid grid-cols-3 gap-2 text-center">
-              <div class="bg-black/35 rounded-xl p-2.5 border border-yellow-400/15">
-                <p class="text-[11px] text-gray-400">보유 PI</p>
-                <p id="web3-pi-val" class="text-sm font-black text-yellow-300 mt-0.5">12,450.00 PI</p>
-              </div>
-              <div class="bg-black/35 rounded-xl p-2.5 border border-yellow-400/15">
-                <p class="text-[11px] text-gray-400">UBI 환원</p>
-                <p class="text-sm font-black text-yellow-300 mt-0.5">30% ~ 60%</p>
-              </div>
-              <div class="bg-black/35 rounded-xl p-2.5 border border-yellow-400/15">
-                <p class="text-[11px] text-gray-400">예치 금리</p>
-                <p class="text-sm font-black text-yellow-300 mt-0.5">4% ~ 18%</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="hkwb-card rounded-2xl p-4 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-extrabold text-yellow-400">2. 10대 분산형 금융망</h3>
-              <button onclick="openKycGate()" class="px-2.5 py-1 gold-btn rounded-lg text-[11px] font-extrabold">
-                상세 목록 KYC 인증
-              </button>
-            </div>
-            <div id="web3-networks-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs"></div>
-            <p id="web3-detail-log" class="text-xs text-yellow-200 bg-black/35 rounded-xl px-3 py-2">
-              상세 목록에 들어가려면 KYC 인증을 완료해 주세요. (KYC 완료 후 10대 분산형 금융망 상세 기능 활성화)
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="hkwb-card rounded-2xl p-4 space-y-2">
-              <h4 class="text-sm font-extrabold text-yellow-400">3. 고객센터 AI 삐니(ASI)</h4>
-              <p id="asi-pinni-msg" class="text-xs text-gray-200 bg-black/35 p-2.5 rounded-xl leading-relaxed">
-                안녕하세요, 고객센터 AI 삐니(ASI)입니다. 웹3 자산, 10대 분산형 금융망, KYC, 백서 50선·FAQ 20선을 안내합니다.
-              </p>
-              <div class="flex gap-1.5">
-                <input id="asi-pinni-q" type="text" placeholder="삐니에게 문의..."
-                  class="flex-1 bg-black/45 border border-yellow-400/30 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none" />
-                <button onclick="sendToPinni()" class="px-3 py-1.5 gold-btn rounded-lg text-xs font-extrabold">전송</button>
-              </div>
-            </div>
-
-            <div class="hkwb-card rounded-2xl p-4 flex flex-col justify-between space-y-2.5">
-              <div>
-                <h4 class="text-sm font-extrabold text-yellow-400">4. 유튜브와 틱톡</h4>
-                <p class="text-xs text-gray-300 mt-1">@Hyekong2026 공식 채널 바로가기</p>
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <a href="https://www.youtube.com/@Hyekong2026" target="_blank" rel="noopener noreferrer"
-                  class="py-2 rounded-xl bg-red-600/85 text-center text-xs font-extrabold hover:bg-red-600">유튜브</a>
-                <a href="https://www.tiktok.com/@Hyekong2026" target="_blank" rel="noopener noreferrer"
-                  class="py-2 rounded-xl bg-pink-600/85 text-center text-xs font-extrabold hover:bg-pink-600">틱톡</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="hkwb-card rounded-2xl p-4 flex items-center justify-between gap-2">
-            <div>
-              <h4 class="text-sm font-extrabold text-yellow-400">5. 웹3 백서 50선 & FAQ 20선</h4>
-              <p class="text-xs text-gray-300 mt-0.5">서술형 백서 50선 및 FAQ 20선 보기</p>
-            </div>
-            <button onclick="openBankDocs('web3')" class="px-3 py-2 gold-btn rounded-xl text-xs font-extrabold shrink-0">
-              백서·FAQ 열기
-            </button>
-          </div>
-        </div>
-
-        <!-- 2. 인터넷 은행 영역 -->
-        <div id="bank-portal" class="hidden space-y-3">
-          <div class="hkwb-card rounded-2xl p-4 space-y-2.5 border-blue-400/40">
-            <h3 class="text-sm font-extrabold text-blue-300">인터넷 은행 핵심 서비스 (2×3)</h3>
-            <div class="grid grid-cols-3 gap-2 text-center text-xs">
-              <button onclick="selectBankService('송금')" class="bg-black/35 hover:bg-blue-500/20 border border-blue-400/30 rounded-xl py-2.5 font-bold">송금</button>
-              <button onclick="selectBankService('입금')" class="bg-black/35 hover:bg-blue-500/20 border border-blue-400/30 rounded-xl py-2.5 font-bold">입금</button>
-              <button onclick="selectBankService('출금')" class="bg-black/35 hover:bg-blue-500/20 border border-blue-400/30 rounded-xl py-2.5 font-bold">출금</button>
-              <button onclick="selectBankService('예금')" class="bg-black/35 hover:bg-blue-500/20 border border-blue-400/30 rounded-xl py-2.5 font-bold">예금</button>
-              <button onclick="selectBankService('적금')" class="bg-black/35 hover:bg-blue-500/20 border border-blue-400/30 rounded-xl py-2.5 font-bold">적금</button>
-              <button onclick="selectBankService('대출')" class="bg-black/35 hover:bg-blue-500/20 border border-blue-400/30 rounded-xl py-2.5 font-bold">대출</button>
-            </div>
-            <p id="bank-service-msg" class="text-xs text-blue-200 bg-black/35 rounded-xl px-3 py-2">
-              송금·입금·출금·예금·적금·대출 중 원하는 메뉴를 누르세요. (예치 6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18% / 중도해지 8%)
-            </p>
-          </div>
-
-          <div class="hkwb-card rounded-2xl p-4 space-y-2.5 border-blue-400/40">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-extrabold text-yellow-400">신용점수 알아보기 (KCB · NICE)</h3>
-              <button onclick="runCreditAndBanks()" class="px-2.5 py-1 blue-btn rounded-lg text-[11px] font-extrabold">
-                신용점수 조회 및 대출은행 찾기
-              </button>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5 text-center">
-              <div class="bg-black/35 rounded-xl p-3 border border-blue-400/25">
-                <p class="text-xs text-gray-300 font-bold">KCB 신용점수</p>
-                <p id="score-kcb" class="text-lg font-black text-yellow-300 mt-1">--</p>
-              </div>
-              <div class="bg-black/35 rounded-xl p-3 border border-blue-400/25">
-                <p class="text-xs text-gray-300 font-bold">NICE 신용점수</p>
-                <p id="score-nice" class="text-lg font-black text-yellow-300 mt-1">--</p>
-              </div>
-            </div>
-            <div id="eligible-banks-box" class="text-xs text-emerald-300 bg-black/35 rounded-xl px-3 py-2.5 leading-relaxed">
-              KCB·NICE 신용점수를 조회하면 해당 점수 기준으로 대출 가능한 은행을 찾아드립니다.
-            </div>
-          </div>
-
-          <div class="hkwb-card rounded-2xl p-4 space-y-2 border-blue-400/40">
-            <h3 class="text-sm font-extrabold text-blue-300">계좌 개설 · 카드 발급 · 대출받기</h3>
-            <div class="grid grid-cols-3 gap-2 text-xs">
-              <button onclick="selectBankService('계좌 개설')" class="py-2.5 rounded-xl gold-btn font-extrabold">계좌 개설</button>
-              <button onclick="selectBankService('카드 발급')" class="py-2.5 rounded-xl blue-btn font-extrabold">카드 발급</button>
-              <button onclick="selectBankService('대출받기')" class="py-2.5 rounded-xl bg-indigo-700/85 border border-blue-300/35 font-extrabold">대출받기</button>
-            </div>
-          </div>
-
-          <div class="hkwb-card rounded-2xl p-4 flex items-center justify-between gap-2">
-            <div>
-              <h4 class="text-sm font-extrabold text-blue-300">인터넷 은행 백서 50선 & FAQ 20선</h4>
-              <p class="text-xs text-gray-300 mt-0.5">서술형 백서 50선 및 FAQ 20선 보기</p>
-            </div>
-            <button onclick="openBankDocs('bank')" class="px-3 py-2 blue-btn rounded-xl text-xs font-extrabold shrink-0">
-              백서·FAQ 열기
-            </button>
-          </div>
-        </div>
+      <div class="gate-footer-meta">
+        추천인: ljw2358 · 도메인: hkwb.world · 고객지원: support@hkwb.world
       </div>
     </section>
 
-    <!-- TAB 2: WHITEPAPER (각각 백서 50선 서술형 + FAQ 20선 서술형) -->
-    <section id="tab-whitepaper" class="tab-view hidden space-y-3">
-      <div class="grid grid-cols-2 gap-2 bg-black/45 p-1 rounded-xl border border-yellow-400/25">
-        <button id="sub-bank-web3" onclick="setDocsBank('web3')" class="py-2 rounded-lg text-xs font-extrabold gold-btn">
-          웹3 디지털 은행
-        </button>
-        <button id="sub-bank-bank" onclick="setDocsBank('bank')" class="py-2 rounded-lg text-xs font-bold text-gray-300">
-          인터넷 은행
-        </button>
+    <!-- 2. 웹3 디지털 은행 대시보드 -->
+    <section id="view-web3" class="hidden">
+      <div class="view-header">
+        <div>
+          <h2>웹3 디지털 은행 개인 자산 대시보드</h2>
+          <p id="kycStatusText" style="font-size:12px; color:var(--gold);">현재 모드: 둘러보기 (송금·결제·이체 시 KYC/KYB 인증 필요)</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-ghost" onclick="openKycModal()">KYC / KYB 인증</button>
+          <button class="btn btn-gold" onclick="triggerProtectedAction('웹3 송금·결제·이체')">송금 · 결제 · 이체</button>
+        </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-2">
-        <button id="sub-type-wp" onclick="setDocsType('wp')" class="py-2 rounded-xl border border-yellow-400 bg-yellow-400/15 text-yellow-300 text-xs font-extrabold">
-          백서 50선 (서술형)
-        </button>
-        <button id="sub-type-faq" onclick="setDocsType('faq')" class="py-2 rounded-xl border border-yellow-400/25 text-gray-300 text-xs font-bold">
-          FAQ 20선 (서술형)
-        </button>
+      <div class="notice-banner" id="web3RateBanner">
+        <strong>시간별 고시:</strong> 시간마다 삐니가 이율을 고시합니다. 현재 고시 이율: <strong>14.80%</strong>
       </div>
 
-      <div id="docs-container" class="hkwb-card rounded-2xl p-3.5 space-y-2.5 max-h-[58vh] overflow-y-auto scroll-box"></div>
-    </section>
-
-    <!-- TAB 3: MARKET (시세) -->
-    <section id="tab-market" class="tab-view hidden space-y-3">
-      <div class="hkwb-card rounded-2xl p-4 space-y-2.5">
-        <h2 class="text-base font-extrabold text-yellow-400">시세</h2>
-        <div class="space-y-2 text-xs">
-          <div class="flex justify-between items-center bg-black/35 p-3 rounded-xl border border-yellow-400/20">
-            <span class="font-bold text-yellow-300">PI (Pi Network)</span>
-            <span class="font-extrabold text-emerald-300">GCV $314,159</span>
+      <div class="card">
+        <div class="card-title">보유 수량 및 실시간 누적 이자</div>
+        <div class="asset-grid">
+          <div class="stat-box">
+            <div class="stat-label">보유 수량 (HKWB / 스테이킹)</div>
+            <div class="stat-val" id="holdingsVal">12,500.0000 HKWB</div>
           </div>
-          <div class="flex justify-between items-center bg-black/35 p-3 rounded-xl">
-            <span class="font-bold">USDT</span>
-            <span>₩1,385</span>
+          <div class="stat-box">
+            <div class="stat-label">실시간 누적 이자</div>
+            <div class="stat-val live-interest" id="liveInterestVal">+0.000000 HKWB</div>
           </div>
-          <div class="flex justify-between items-center bg-black/35 p-3 rounded-xl">
-            <span class="font-bold">BTC</span>
-            <span>₩128,450,000</span>
-          </div>
-          <div class="flex justify-between items-center bg-black/35 p-3 rounded-xl">
-            <span class="font-bold">ETH / XRP / SOL</span>
-            <span class="text-yellow-200">실시간 연동</span>
+          <div class="stat-box">
+            <div class="stat-label">삐니 고시 이율 (시간별)</div>
+            <div class="stat-val" id="liveRateVal">14.80%</div>
           </div>
         </div>
       </div>
+
+      <div class="card">
+        <div class="card-title">웹3 뱅킹 핵심 기능</div>
+        <div class="banking-2x3">
+          <div class="action-tile" onclick="triggerProtectedAction('웹3 송금')">송금</div>
+          <div class="action-tile" onclick="triggerProtectedAction('웹3 입금')">입금</div>
+          <div class="action-tile" onclick="triggerProtectedAction('웹3 출금')">출금</div>
+          <div class="action-tile" onclick="triggerProtectedAction('웹3 예금')">예금</div>
+          <div class="action-tile" onclick="triggerProtectedAction('웹3 적금')">적금</div>
+          <div class="action-tile" onclick="triggerProtectedAction('웹3 대출')">대출</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">10대 분산 금융망 &amp; 채널</div>
+        <div id="tenNetworksList" class="feature-pills" style="margin-bottom:12px;"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-ghost" onclick="openModal('aiModal')">삐니 상담</button>
+          <a class="btn btn-ghost" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">유튜브</a>
+          <a class="btn btn-ghost" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">틱톡</a>
+        </div>
+      </div>
+
+      <!-- 웹3 디지털 은행 전용 백서 50선 & FAQ 20선 -->
+      <div id="web3DocsMount"></div>
     </section>
 
-    <!-- TAB 4: SHOPPING (쇼핑) -->
-    <section id="tab-shopping" class="tab-view hidden space-y-3">
-      <div class="hkwb-card rounded-2xl p-4 space-y-2">
-        <span class="text-[11px] px-2 py-0.5 rounded-full gold-btn font-black">NEXUS</span>
-        <h2 class="text-base font-extrabold text-yellow-400">쇼핑 · 안경폰</h2>
-        <p class="text-xs text-gray-300 leading-relaxed">
-          30g 이하, 36시간 배터리, 다초점·변색 렌즈, 1TB 저장공간, 양방향 카메라, SKT·KT·LGU+ 지원
+    <!-- 3. 인터넷 은행 대시보드 -->
+    <section id="view-internet" class="hidden">
+      <div class="view-header">
+        <div>
+          <h2>HKWB 인터넷 은행</h2>
+          <p id="internetAuthStatus" style="font-size:12px; color:var(--green);">인증 완료 (6자리 PIN / 패턴 / 지문 지원)</p>
+        </div>
+        <button class="btn btn-ghost" onclick="openInternetAuthModal()">인증 방식 변경</button>
+      </div>
+
+      <div class="notice-banner" id="internetRateBanner">
+        <strong>시간별 고시:</strong> 시간마다 삐니가 이율을 고시합니다. 현재 고시 기준 이율: <strong>14.80%</strong>
+      </div>
+
+      <div class="card">
+        <div class="card-title">핵심 뱅킹 (2×3)</div>
+        <div class="banking-2x3">
+          <div class="action-tile" onclick="runBankingAction('송금')">송금</div>
+          <div class="action-tile" onclick="runBankingAction('입금')">입금</div>
+          <div class="action-tile" onclick="runBankingAction('출금')">출금</div>
+          <div class="action-tile" onclick="runBankingAction('예금')">예금</div>
+          <div class="action-tile" onclick="runBankingAction('적금')">적금</div>
+          <div class="action-tile" onclick="runBankingAction('대출')">대출</div>
+        </div>
+
+        <div class="quick-row">
+          <button class="btn btn-gold" onclick="runBankingAction('계좌 개설')">계좌 개설</button>
+          <button class="btn btn-blue" onclick="runBankingAction('카드 발급')">카드 발급</button>
+          <button class="btn btn-ghost" onclick="runBankingAction('대출 받기')">대출 받기</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">내 신용점수 알아보기 (KCB · NICE)</div>
+        <div class="credit-grid">
+          <div class="stat-box">
+            <div class="stat-label">KCB 신용점수</div>
+            <div class="stat-val" id="kcbScore">조회 전</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">NICE 신용점수</div>
+            <div class="stat-val" id="niceScore">조회 전</div>
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <button class="btn btn-blue" onclick="checkCreditScores()">KCB · NICE 신용점수 조회하기</button>
+        </div>
+      </div>
+
+      <!-- 인터넷 은행 전용 백서 50선 & FAQ 20선 -->
+      <div id="internetDocsMount"></div>
+    </section>
+
+    <!-- 4. 이율 탭 (시간마다 삐니가 이율 고시) -->
+    <section id="view-rates" class="hidden">
+      <div class="view-header">
+        <h2>이율 고시 안내</h2>
+        <button class="btn btn-gold" onclick="publishHourlyRateByPinni(true)">삐니 즉시 고시 갱신</button>
+      </div>
+      <div class="notice-banner" id="ratesBanner">
+        <strong>고시 안내:</strong> 시간마다 삐니가 이율을 고시합니다. (고시 시각: <span id="ratePublishTime">-</span> · 현재 고시 이율: <strong id="ratePublishValue">14.80%</strong>)
+      </div>
+      <div class="card">
+        <div class="card-title">기간별 이율표 (시간별 삐니 고시 반영)</div>
+        <table class="rate-table">
+          <thead>
+            <tr>
+              <th>기간</th>
+              <th>적용 이율 범위</th>
+              <th>고시 주기</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>6개월</td>
+              <td><strong>8% ~ 11%</strong></td>
+              <td>시간마다 삐니가 이율 고시</td>
+            </tr>
+            <tr>
+              <td>1년</td>
+              <td><strong>11% ~ 18%</strong></td>
+              <td>시간마다 삐니가 이율 고시</td>
+            </tr>
+            <tr>
+              <td>2년</td>
+              <td><strong>16% ~ 24%</strong></td>
+              <td>시간마다 삐니가 이율 고시</td>
+            </tr>
+            <tr>
+              <td>3년</td>
+              <td><strong>20% ~ 31.4%</strong></td>
+              <td>시간마다 삐니가 이율 고시</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. UBI 탭 -->
+    <section id="view-ubi" class="hidden">
+      <div class="view-header">
+        <h2>UBI (보편적 기본소득) 환원 허브</h2>
+      </div>
+      <div class="card">
+        <div class="card-title">UBI 분배 및 사회 환원 구조</div>
+        <div class="asset-grid">
+          <div class="stat-box">
+            <div class="stat-label">UBI 배분 기준</div>
+            <div class="stat-val live-interest">수익 환원 연계</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">회사 경영비 배분</div>
+            <div class="stat-val">30%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">HK 사회재단 (투자자본 필요 시)</div>
+            <div class="stat-val">30% 한도</div>
+          </div>
+        </div>
+        <p style="font-size:13px; color:var(--muted); margin-top:14px;">
+          구호 파트너 연계: 국경없는의사회 · 세이브더칠드런 · 유엔난민기구
         </p>
+        <div style="margin-top:14px;">
+          <button class="btn btn-gold" onclick="showToast('UBI 배분 현황 및 환원 내역을 확인했습니다.')">UBI 배분 상세 보기</button>
+        </div>
       </div>
     </section>
 
-    <!-- TAB 5: ALL (전체) -->
-    <section id="tab-all" class="tab-view hidden space-y-3">
-      <div class="hkwb-card rounded-2xl p-4 space-y-2 text-xs">
-        <h2 class="text-base font-extrabold text-yellow-400">전체</h2>
-        <p class="text-gray-200">• 수익 배분: 순수익 30%~60% UBI 환원, 30% 경영비, 30% HK 사회재단(인수자본용)</p>
-        <p class="text-gray-200">• 금리 체계: 6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18% / 중도해지 8%</p>
-        <p class="text-gray-200">• T165 구호단체 우선 입주: 국경없는의사회, 세이브더칠드런, 유엔난민기구</p>
-        <p class="text-yellow-300 pt-1">support@hkwb.world · @Hyekong2026</p>
+    <!-- 6. 보상 탭 -->
+    <section id="view-reward" class="hidden">
+      <div class="view-header">
+        <h2>보상 리워드 허브</h2>
+        <button class="btn btn-gold" onclick="claimReward()">보상 받기</button>
+      </div>
+      <div class="card">
+        <div class="card-title">추천인 · 활동 · 스테이킹 보상 현황</div>
+        <div class="asset-grid">
+          <div class="stat-box">
+            <div class="stat-label">추천인 코드</div>
+            <div class="stat-val">ljw2358</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">누적 보상 적립</div>
+            <div class="stat-val live-interest" id="rewardTotalVal">+350.00 HKWB</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">정산 방식</div>
+            <div class="stat-val">실시간 반영</div>
+          </div>
+        </div>
       </div>
     </section>
 
+    <!-- 7. 백서 탭 (각각 백서 50선 & FAQ 20선) -->
+    <section id="view-whitepapers" class="hidden">
+      <div class="view-header">
+        <h2>백서 모음 — 각각 백서 50선 &amp; FAQ 20선</h2>
+      </div>
+      <div id="tabWeb3DocsMount"></div>
+      <div id="tabInternetDocsMount"></div>
+    </section>
   </main>
 
-  <!-- INITIAL ENTRY AUTH MODAL: 패턴 / 숫자 / 지문 -->
-  <div id="entry-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="hkwb-card rounded-2xl w-full max-w-xs p-4 space-y-3 text-center">
-      <div class="flex items-center justify-between">
-        <h3 id="entry-modal-title" class="text-sm font-extrabold text-yellow-400"></h3>
-        <button onclick="closeEntryModal()" class="text-xs text-gray-400 hover:text-white">✕</button>
-      </div>
-
-      <div class="grid grid-cols-3 gap-1 bg-black/40 p-1 rounded-xl">
-        <button id="btn-auth-pattern" onclick="setEntryMethod('pattern')" class="py-1.5 rounded-lg text-[11px] font-extrabold gold-btn">패턴</button>
-        <button id="btn-auth-pin" onclick="setEntryMethod('pin')" class="py-1.5 rounded-lg text-[11px] font-bold text-gray-300">숫자</button>
-        <button id="btn-auth-bio" onclick="setEntryMethod('bio')" class="py-1.5 rounded-lg text-[11px] font-bold text-gray-300">지문</button>
-      </div>
-
-      <div id="box-auth-pattern" class="space-y-2">
-        <p class="text-[11px] text-yellow-200">점 4개 이상을 눌러 패턴을 입력하세요.</p>
-        <div id="pat-dots" class="grid grid-cols-3 gap-2.5 justify-items-center py-1"></div>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="resetPat()" class="py-2 rounded-xl bg-red-900/40 text-red-200 text-xs font-bold">초기화</button>
-          <button onclick="confirmPat()" class="py-2 rounded-xl gold-btn text-xs font-black">확인</button>
-        </div>
-      </div>
-
-      <div id="box-auth-pin" class="hidden space-y-2">
-        <p class="text-[11px] text-yellow-200">숫자 4~6자리를 입력하세요.</p>
-        <div id="pin-indicators" class="flex justify-center gap-2 py-1">
-          <span class="w-3 h-3 rounded-full bg-white/20"></span>
-          <span class="w-3 h-3 rounded-full bg-white/20"></span>
-          <span class="w-3 h-3 rounded-full bg-white/20"></span>
-          <span class="w-3 h-3 rounded-full bg-white/20"></span>
-          <span class="w-3 h-3 rounded-full bg-white/20"></span>
-          <span class="w-3 h-3 rounded-full bg-white/20"></span>
-        </div>
-        <div class="grid grid-cols-3 gap-1.5 text-sm font-bold">
-          <button onclick="addPinDigit('1')" class="py-2 rounded-xl bg-black/45 hover:bg-yellow-400/20">1</button>
-          <button onclick="addPinDigit('2')" class="py-2 rounded-xl bg-black/45 hover:bg-yellow-400/20">2</button>
-          <button onclick="addPinDigit('3')" class="py-2 rounded-xl bg-black/45 hover:bg-yellow-400/20">3</button>
-          <button onclick="addPinDigit('4')" class="py-2 rounded-xl bg-black/45 hover:bg-yellow-400/20">4</button>
-          <button onclick="addPinDigit('5')" class="py-2 rounded-xl bg-black/45 hover:bg-yellow-400/20">5</button>
-          <button onclick="addPinDigit('6')" class="py-2 rounded-xl bg-black/45 hover:bg-yellow-400/20">6</button>
-          <button onclick="addPinDigit('7')" class="py-2 rounded-xl bg-black/45 hover:bg-yellow-400/20">7</button>
-          <button onclick="addPinDigit('8')" class="py-2 rounded-xl bg-black/45 hover:bg-yellow-400/20">8</button>
-          <button onclick="addPinDigit('9')" class="py-2 rounded-xl bg-black/45 hover:bg-yellow-400/20">9</button>
-          <button onclick="clearPinDigits()" class="py-2 rounded-xl bg-red-900/40 text-red-200 text-xs">초기화</button>
-          <button onclick="addPinDigit('0')" class="py-2 rounded-xl bg-black/45 hover:bg-yellow-400/20">0</button>
-          <button onclick="confirmPinDigits()" class="py-2 rounded-xl gold-btn text-xs font-black">확인</button>
-        </div>
-      </div>
-
-      <div id="box-auth-bio" class="hidden space-y-2.5 py-2">
-        <div class="text-4xl">👆</div>
-        <p class="text-xs text-gray-200">기기 생체 지문 인증으로 입장합니다.</p>
-        <button onclick="confirmBio()" class="w-full py-2.5 rounded-xl gold-btn text-xs font-black">지문 인증 완료</button>
-      </div>
-
-      <p id="entry-err" class="text-[11px] text-rose-300 min-h-[16px]"></p>
-    </div>
-  </div>
-
-  <!-- WEB3 SECOND GATE: 상세 목록 진입 시 KYC 인증 -->
-  <div id="kyc-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="hkwb-card rounded-2xl w-full max-w-xs p-4 space-y-3 text-center border-yellow-400/60">
-      <div class="flex items-center justify-between">
-        <h3 class="text-sm font-extrabold text-yellow-400">상세 목록 KYC 인증</h3>
-        <button onclick="closeKycModal()" class="text-xs text-gray-400 hover:text-white">✕</button>
-      </div>
-      <p class="text-xs text-gray-200 leading-relaxed text-left">
-        웹3 디지털 은행 상세 목록에 들어가려면 KYC 본인 인증을 완료하세요.
-      </p>
-      <input id="kyc-name-input" type="text" placeholder="성명 입력"
-        class="w-full bg-black/50 border border-yellow-400/35 rounded-xl px-3 py-2 text-xs text-white focus:outline-none" />
-      <input id="kyc-doc-input" type="text" placeholder="신분증/인증번호 입력"
-        class="w-full bg-black/50 border border-yellow-400/35 rounded-xl px-3 py-2 text-xs text-white focus:outline-none" />
-      <p id="kyc-err" class="text-[11px] text-rose-300 min-h-[16px]"></p>
-      <button onclick="submitKycVerification()" class="w-full py-2.5 rounded-xl gold-btn text-xs font-black">
-        KYC 인증 완료 후 상세 목록 열기
-      </button>
-    </div>
-  </div>
-
-  <!-- BOTTOM FIXED 5-TAB BAR: 홈 백서 시세 쇼핑 전체 -->
-  <nav class="fixed bottom-0 inset-x-0 z-40 bg-brandDark/95 backdrop-blur border-t border-yellow-400/30">
-    <div class="max-w-xl mx-auto grid grid-cols-5 text-center">
-      <button id="tabbtn-home" onclick="switchMainTab('home')" class="nav-active py-2.5 flex flex-col items-center">
-        <span class="text-sm">🏠</span>
-        <span class="text-[11px] font-bold mt-0.5">홈</span>
-      </button>
-      <button id="tabbtn-whitepaper" onclick="switchMainTab('whitepaper')" class="py-2.5 text-gray-400 flex flex-col items-center">
-        <span class="text-sm">📘</span>
-        <span class="text-[11px] font-bold mt-0.5">백서</span>
-      </button>
-      <button id="tabbtn-market" onclick="switchMainTab('market')" class="py-2.5 text-gray-400 flex flex-col items-center">
-        <span class="text-sm">📈</span>
-        <span class="text-[11px] font-bold mt-0.5">시세</span>
-      </button>
-      <button id="tabbtn-shopping" onclick="switchMainTab('shopping')" class="py-2.5 text-gray-400 flex flex-col items-center">
-        <span class="text-sm">🛍️</span>
-        <span class="text-[11px] font-bold mt-0.5">쇼핑</span>
-      </button>
-      <button id="tabbtn-all" onclick="switchMainTab('all')" class="py-2.5 text-gray-400 flex flex-col items-center">
-        <span class="text-sm">☰</span>
-        <span class="text-[11px] font-bold mt-0.5">전체</span>
-      </button>
-    </div>
+  <!-- 하단 고정 바 (홈 / 이율 / UBI / 보상 / 백서) -->
+  <nav class="bottom-nav" aria-label="하단 고정 메뉴">
+    <button class="nav-btn active" data-nav="gate" onclick="navigate('gate')">홈</button>
+    <button class="nav-btn" data-nav="rates" onclick="navigate('rates')">이율</button>
+    <button class="nav-btn" data-nav="ubi" onclick="navigate('ubi')">UBI</button>
+    <button class="nav-btn" data-nav="reward" onclick="navigate('reward')">보상</button>
+    <button class="nav-btn" data-nav="whitepapers" onclick="navigate('whitepapers')">백서</button>
   </nav>
 
+  <!-- 인터넷 은행 6자리 PIN / 패턴 / 지문 인증 모달 -->
+  <div id="internetAuthModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3>인터넷 은행 본인인증</h3>
+      <p style="font-size:12px; color:var(--muted); margin-top:4px;">6자리 숫자 PIN, 패턴, 지문 중 하나를 선택해 인증하세요.</p>
+      <div class="auth-modes" style="margin-top:12px;">
+        <button class="tab-chip active" id="mode-pin" onclick="setAuthMode('pin')">6자리 PIN</button>
+        <button class="tab-chip" id="mode-pattern" onclick="setAuthMode('pattern')">패턴</button>
+        <button class="tab-chip" id="mode-biometric" onclick="setAuthMode('biometric')">지문</button>
+      </div>
+      <input id="authCredentialInput" class="pin-input" type="password" placeholder="6자리 숫자 입력 (예: 123456)" />
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn btn-ghost" onclick="closeModal('internetAuthModal')">취소</button>
+        <button class="btn btn-blue" onclick="submitInternetAuth()">인증 완료</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 웹3 KYC / KYB 인증 모달 -->
+  <div id="kycModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3>웹3 실거래 KYC / KYB 인증</h3>
+      <p style="font-size:13px; color:var(--muted); margin-top:6px;">
+        둘러보기는 인증 없이 가능하지만, 실제 송금·결제·이체 시 KYC(개인) 또는 KYB(법인) 인증이 필요합니다.
+      </p>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:16px;">
+        <button class="btn btn-ghost" onclick="closeModal('kycModal')">닫기</button>
+        <button class="btn btn-gold" onclick="completeKyc()">KYC / KYB 인증 완료</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 삐니 고객센터 모달 -->
+  <div id="aiModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3>고객센터 삐니</h3>
+      <p style="font-size:13px; color:var(--muted); margin-top:6px;">
+        안녕하세요! HKWB 고객센터 삐니입니다. <strong>시간마다 삐니가 이율을 고시</strong>합니다.
+      </p>
+      <div class="stat-box" style="margin-top:12px;">
+        <div class="doc-q" id="modalRateTitle">현재 시간별 고시 이율: 14.80%</div>
+        <div class="doc-a">• 6개월 8~11% · 1년 11~18%
+• 2년 16~24% · 3년 20~31.4%
+• 문의 메일: support@hkwb.world</div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+        <button class="btn btn-gold" onclick="closeModal('aiModal')">확인</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const TEN_FIN_NETS = [
-      '1. 지갑연결', '2. 송금', '3. 결제', '4. 예치', '5. 보상',
-      '6. 기본소득', '7. 토큰스왑', '8. DEX 스왑', '9. LP 스테이킹', '10. PI 수량'
+    // 60개 국어 목록 생성
+    const LANGUAGES = [
+      ["ko", "한국어 (Korean)"], ["en", "English (영어)"], ["ja", "日本語 (일본어)"], ["zh-CN", "简体中文 (중국어 간체)"],
+      ["zh-TW", "繁體中文 (중국어 번체)"], ["es", "Español (스페인어)"], ["fr", "Français (프랑스어)"], ["de", "Deutsch (독일어)"],
+      ["it", "Italiano (이탈리아어)"], ["pt", "Português (포르투갈어)"], ["ru", "Русский (러시아어)"], ["ar", "العربية (아랍어)"],
+      ["hi", "हिन्दी (힌디어)"], ["vi", "Tiếng Việt (베트남어)"], ["th", "ไทย (태국어)"], ["id", "Bahasa Indonesia (인도네시아어)"],
+      ["ms", "Bahasa Melayu (말레이어)"], ["tr", "Türkçe (튀르키예어)"], ["nl", "Nederlands (네덜란드어)"], ["pl", "Polski (폴란드어)"],
+      ["uk", "Українська (우크라이나어)"], ["sv", "Svenska (스웨덴어)"], ["no", "Norsk (노르웨이어)"], ["da", "Dansk (덴마크어)"],
+      ["fi", "Suomi (핀란드어)"], ["cs", "Čeština (체코어)"], ["el", "Ελληνικά (그리스어)"], ["he", "עברית (히브리어)"],
+      ["hu", "Magyar (헝가리어)"], ["ro", "Română (루마니아어)"], ["sk", "Slovenčina (슬로바키아어)"], ["bg", "Български (불가리아어)"],
+      ["hr", "Hrvatski (크로아티아어)"], ["sr", "Српски (세르비아어)"], ["sl", "Slovenščina (슬로베니아어)"], ["et", "Eesti (에스토니아어)"],
+      ["lv", "Latviešu (라트비아어)"], ["lt", "Lietuvių (리투아니아어)"], ["fa", "فارسی (페르시아어)"], ["ur", "اردو (우르두어)"],
+      ["bn", "বাংলা (벵골어)"], ["ta", "தமிழ் (타밀어)"], ["te", "తెలుగు (텔루구어)"], ["mr", "मराठी (마라티어)"],
+      ["gu", "ગુજરાતી (구자라트어)"], ["kn", "ಕನ್ನಡ (칸나다어)"], ["ml", "മലയാളം (말라얄람어)"], ["pa", "ਪੰਜਾਬੀ (펀자브어)"],
+      ["sw", "Kiswahili (스와힐리어)"], ["af", "Afrikaans (아프리칸스어)"], ["tl", "Filipino (필리핀어)"], ["my", "မြန်မာ (미얀마어)"],
+      ["km", "ខ្មែរ (크메르어)"], ["lo", "ລາວ (라오어)"], ["ne", "नेपाली (네팔어)"], ["si", "සිංහල (싱할라어)"],
+      ["ka", "ქართული (조지아어)"], ["hy", "Հայերեն (아르메니아어)"], ["kk", "Қазақ тілі (카자흐어)"], ["uz", "Oʻzbek (우즈베크어)"]
     ];
 
-    const WEB3_WP_50 = [
-      '웹3 디지털 은행은 중앙 서버 통제 없이 분산 원장과 이용자 지갑이 직접 연결되는 개방형 디지털 금융 시스템으로 설계됩니다.',
-      '초기 접속 단계에서는 패턴, 숫자, 지문 중 이용자가 선택한 인증으로 빠르게 진입하고, 상세 목록 진입 시 KYC 인증을 거쳐 보안을 이중으로 강화합니다.',
-      '개인자산 대시보드에서는 보유 PI 수량과 UBI 환원율, 예치 금리 조건을 한눈에 파악할 수 있도록 구성합니다.',
-      '10대 분산형 금융망에는 지갑연결, 송금, 결제, 예치, 보상, 기본소득, 토큰스왑, DEX 스왑, LP 스테이킹, PI 수량 기능이 통합됩니다.',
-      '지갑연결 모듈은 이용자 지갑 주소를 안전하게 연동하여 온체인 자산 상태와 거래 내역을 실시간으로 조회할 수 있게 합니다.',
-      '웹3 송금 기능은 중개 단계를 줄여 디지털 자산을 신속하게 이전하며 전송 상태와 내역을 명확히 기록합니다.',
-      '결제 모듈은 온라인과 오프라인 상거래에서 디지털 자산을 활용한 결제를 원활히 처리할 수 있도록 지원합니다.',
-      '예치 모듈은 일정 기간 자산을 맡겨 운용 수익을 기대할 수 있도록 설계되며 기간별 금리 구조를 안내합니다.',
-      '보상 모듈은 생태계 참여와 활동에 따른 보상 내역을 투명하게 집계하여 이용자에게 제공합니다.',
-      '기본소득(UBI) 모듈은 플랫폼 순수익의 30%에서 60% 범위가 사회 환원 재원으로 연계되도록 구상합니다.',
-      '기업 재원 원칙에서는 UBI 환원과 별도로 회사 경영비 30%, 향후 인수자본 활용을 위한 HK 사회재단 30% 기준을 함께 고려합니다.',
-      '토큰스왑 기능은 지원되는 디지털 자산 간 교환 비율과 수수료를 명확히 안내한 뒤 스왑을 진행하도록 합니다.',
-      'DEX 스왑 기능은 탈중앙화 유동성 풀을 활용해 이용자가 자산을 직접 교환할 수 있는 환경을 제공합니다.',
-      'LP 스테이킹 기능은 유동성 공급(LP) 참여를 통해 풀 안정성에 기여하고 참여 조건을 확인할 수 있게 합니다.',
-      'PI 수량 항목은 이용자가 보유한 PI 잔액과 변동 현황을 직관적으로 확인할 수 있도록 표시합니다.',
-      '상세 목록 진입 시 요구되는 KYC 인증은 신원 확인을 바탕으로 고도화된 기능 접근과 거래 신뢰성을 높입니다.',
-      '고객센터 AI 삐니(ASI)는 웹3 디지털 은행의 메뉴 구조, 인증 방식, 백서 50선과 FAQ 20선 내용을 즉시 안내합니다.',
-      '유튜브와 틱톡 연동 버튼은 @Hyekong2026 공식 채널로 바로 이동해 영상 브리핑과 소식을 접할 수 있게 합니다.',
-      '예치 기간별 금리 기준은 6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18% 범위로 설정됩니다.',
-      '예치 상품 중도 해지 시에는 8% 이율 기준이 적용되어 예상 수령액을 미리 확인할 수 있습니다.',
-      '디지털 자산 가격 변동성에 대비해 시세 탭에서 PI(GCV)와 주요 코인 시세를 함께 확인할 수 있습니다.',
-      '지갑 주소 연동 시 자동 연결뿐 아니라 수동 입력 방식도 고려하여 기기 환경이 다른 이용자도 쉽게 쓸 수 있게 합니다.',
-      '테스트 환경(Test-Pi)을 활용한 사전 검증 절차는 실제 거래 전 흐름과 안정성을 점검하는 데 활용됩니다.',
-      '다국어 지원 체계는 60개 국어 전환을 염두에 두고 전 세계 이용자가 모국어로 화면을 이해할 수 있도록 설계합니다.',
-      '모바일과 PC 화면 모두에서 버튼과 카드가 겹치지 않고 깔끔하게 정렬되도록 반응형 그리드를 적용합니다.',
-      '표지 화면은 핵심 진입 버튼 중심으로 단순하게 유지하여 첫 화면에서 정보가 과도하게 몰리지 않게 합니다.',
-      '하단 고정 바의 홈, 백서, 시세, 쇼핑, 전체 5개 탭은 어느 화면에서든 주요 구역으로 바로 이동하게 돕습니다.',
-      '백서 탭에서는 웹3 디지털 은행과 인터넷 은행의 문서를 각각 선택해 서술형 50선과 FAQ 20선을 읽을 수 있습니다.',
-      'FAQ 20선은 이용자가 자주 궁금해하는 핵심 질문을 모아 짧은 설명이 아닌 서술형 답변으로 제공합니다.',
-      '온체인 거래 기록과 상태 표시는 이용자가 거래 진행 상황을 놓치지 않도록 단계별 피드백을 제공합니다.',
-      '보안 사고 예방을 위해 인증 실패 시 초기화 기능을 제공하여 오입력으로 인한 혼란을 줄입니다.',
-      '법인과 개인 이용자 모두 명확한 인증 절차를 거쳐 자신의 자산과 활동 내역을 관리할 수 있습니다.',
-      '생태계 확장 항목인 안경폰(NEXUS)은 30g 이하 무게, 36시간 배터리, 다초점·변색 렌즈, 1TB 저장공간, 양방향 카메라, 통신 3사 지원을 목표로 합니다.',
-      'T165 구호단체 우선 입주 구상은 국경없는의사회, 세이브더칠드런, 유엔난민기구 등 인도주의 기관과의 협력을 염두에 둡니다.',
-      '수익 환원과 사회공헌의 균형을 통해 기술 발전이 취약계층과 공동체 지원으로 이어지는 구조를 지향합니다.',
-      '불필요한 장식을 줄이고 어두운 배경 위 골드와 옐로우 포인트로 시인성을 높여 장시간 보아도 눈의 피로를 줄입니다.',
-      '메뉴 선택 시 현재 어떤 은행과 어떤 기능에 들어와 있는지 상단 상태 표시줄로 즉시 확인할 수 있습니다.',
-      '표지로 돌아가기 기능을 두어 언제든 초기 진입 화면으로 깔끔하게 복귀할 수 있도록 구성합니다.',
-      '스마트컨트랙트 및 네트워크 연동 안정성을 높이기 위해 단계별 기능 공개(Progressive Disclosure) 방식을 채택합니다.',
-      '소액 거래부터 주요 자산 관리까지 이용자 눈높이에 맞춘 안내 문구로 복잡한 용어의 장벽을 낮춥니다.',
-      '유동성 공급 및 스왑 화면에서는 거래 전 핵심 조건을 먼저 보여줘 실수로 인한 손실을 예방합니다.',
-      '공식 문의 창구(support@hkwb.world)와 추천인 코드(ljw2358)를 일관되게 안내하여 브랜드 신뢰도를 유지합니다.',
-      '비상 시 세션 잠금 및 화면 전환을 통해 공용 환경이나 타인 시선으로부터 화면을 보호할 수 있습니다.',
-      '지속적인 업데이트를 통해 새로운 분산 금융 기능과 다국어 번역 품질을 점진적으로 고도화합니다.',
-      '이용자 피드백을 반영해 버튼 크기와 간격을 조정함으로써 터치와 클릭 모두 쾌적하게 이루어지도록 합니다.',
-      '초보 이용자도 백서 50선을 차례로 읽으면 웹3 은행의 목적과 작동 원리를 체계적으로 이해할 수 있습니다.',
-      'FAQ 20선은 실제 이용 과정에서 마주칠 수 있는 궁금증을 먼저 풀어 주어 고객센터 대기 부담을 덜어줍니다.',
-      '웹3 디지털 은행과 인터넷 은행은 하나의 플랫폼 안에서 역할이 뚜렷하게 나뉘어 공존합니다.',
-      '데이터 구조는 향후 실제 API와 지갑 모듈을 연결하기 쉽도록 명확한 함수와 상태 단위로 분리합니다.',
-      '궁극적으로 웹3 디지털 은행은 투명하고 접근성 높은 차세대 글로벌 금융 허브로 발전하는 것을 목표로 합니다.'
-    ];
+    const state = {
+      currentView: "gate",
+      internetAuthenticated: false,
+      authMode: "pin",
+      kycVerified: false,
+      holdings: 12500.0,
+      accruedInterest: 0.0,
+      annualRate: 0.148,
+      rewardBalance: 350.0,
+      lastPublishedAt: new Date().toLocaleTimeString("ko-KR")
+    };
 
-    const BANK_WP_50 = [
-      '인터넷 은행은 지점 방문 없이 모바일과 웹 환경에서 패턴, 숫자, 지문 인증으로 간편하게 입문하는 디지털 은행입니다.',
-      '입문 인증에서 패턴, 숫자, 지문 중 편한 방식을 고를 수 있어 이용자 기기와 습관에 맞게 빠르게 접속할 수 있습니다.',
-      '인터넷 은행 내부에는 송금, 입금, 출금, 예금, 적금, 대출 6대 핵심 서비스가 2×3 배열로 깔끔하게 배치됩니다.',
-      '송금 기능은 계좌 간 이체 절차를 단순화하여 자금을 빠르고 정확하게 보낼 수 있도록 지원합니다.',
-      '입금 기능은 계좌 입금 안내와 내역 확인을 직관적으로 제공하여 자금 유입을 쉽게 관리하게 합니다.',
-      '출금 기능은 출금 가능 금액과 진행 절차를 명확히 안내하여 안전한 자금 인출을 돕습니다.',
-      '예금 상품은 6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18% 기간별 금리 체계를 바탕으로 안내됩니다.',
-      '적금 상품은 규칙적인 납입 계획을 세우고 만기 및 중도 해지 조건을 미리 확인할 수 있도록 구성됩니다.',
-      '대출 메뉴는 이용자의 신용 상태와 상환 능력을 고려한 대출 상품 탐색과 신청 흐름을 제공합니다.',
-      '신용점수 알아보기 기능은 KCB와 NICE 신용점수를 함께 조회하여 현재 신용도를 한눈에 보여줍니다.',
-      'KCB와 NICE 점수를 조회한 뒤에는 해당 점수 기준에 맞는 대출 가능 은행을 찾아 안내해 줍니다.',
-      '대출 가능 은행 안내에서는 점수 요건과 상품 특징을 함께 보여줘 이용자가 조건에 맞는 은행을 비교하기 쉽게 합니다.',
-      '계좌 개설 메뉴는 비대면으로 새 계좌를 여는 절차를 단계별로 안내하여 이용자가 순서대로 진행할 수 있게 합니다.',
-      '카드 발급 메뉴는 이용 목적에 맞는 카드 발급 신청과 안내를 간편하게 진행할 수 있도록 구성합니다.',
-      '대출받기 메뉴는 신용점수 확인 및 대출 가능 은행 안내와 이어져 대출 신청으로 자연스럽게 연결됩니다.',
-      '예치 상품 중도 해지 시에는 8% 이율 기준이 적용되어 예상 이자 조건을 명확히 알 수 있습니다.',
-      '표지 화면에서는 인터넷 은행과 웹3 디지털 은행 버튼이 분리되어 있어 원하는 은행으로 곧바로 들어갈 수 있습니다.',
-      '인터넷 은행에 들어간 뒤에는 웹3 전용 메뉴가 섞이지 않고 인터넷 은행 전용 기능만 집중적으로 표시됩니다.',
-      '60개 국어 지원을 통해 외국인 및 해외 거주 이용자도 언어 장벽 없이 인터넷 은행 메뉴를 이해할 수 있습니다.',
-      '하단 고정 바의 홈, 백서, 시세, 쇼핑, 전체 5개 탭은 화면 이동을 빠르고 일관되게 유지합니다.',
-      '백서 탭에서 인터넷 은행을 선택하면 인터넷 은행 서술형 백서 50선을 처음부터 끝까지 열람할 수 있습니다.',
-      '인터넷 은행 FAQ 20선은 입문 인증, 2×3 메뉴, KCB·NICE 신용점수, 대출 가능 은행 찾기 등을 서술형으로 설명합니다.',
-      '버튼을 2×3 격자로 배치해 손가락과 마우스로 누르기 쉽고 화면 균형감을 높였습니다.',
-      '신용점수 조회 결과는 KCB와 NICE 두 기관의 점수를 나란히 표시해 비교 파악이 쉽도록 합니다.',
-      '대출 가능 은행 안내 문구는 점수 충족 여부와 추천 방향을 서술형으로 풀어 이용자가 쉽게 이해하게 돕습니다.',
-      '각 메뉴를 누를 때마다 현재 선택된 서비스와 금리·이용 기준이 상태 창에 즉시 반영됩니다.',
-      '잘못된 입력이나 선택이 발생하더라도 초기화 및 화면 복귀가 쉬워 스트레스 없이 이용할 수 있습니다.',
-      '금융 거래의 기본인 입출금과 송금부터 예적금·대출까지 한 화면 흐름 안에서 일관되게 연결합니다.',
-      '신규 이용자도 계좌 개설부터 카드 발급, 신용점수 확인, 대출 가능 은행 조회까지 막힘없이 이어갈 수 있습니다.',
-      '금리 정보와 중도 해지 기준을 투명하게 고지하여 이용자가 상품 조건을 오해하지 않도록 합니다.',
-      '표지로 돌아가기 버튼을 통해 언제든 처음 화면으로 돌아가 다른 은행이나 탭으로 이동할 수 있습니다.',
-      '다크 퍼플 배경과 블루·골드 버튼 대비를 적용해 주간과 야간 모두 메뉴 구분이 선명하게 보이도록 합니다.',
-      '불필요한 팝업 남발을 줄이고 필요한 순간에만 인증 창과 안내 문구가 나타나도록 구성했습니다.',
-      '백서 50선은 인터넷 은행의 서비스 구성과 운영 원칙을 체계적으로 정리한 안내서 역할을 합니다.',
-      'FAQ 20선은 실제 이용자가 자주 묻는 질문을 중심으로 핵심 해답을 알기 쉽게 서술합니다.',
-      '수익의 일부가 UBI 환원 및 사회재단과 연계되는 플랫폼 비전 안에서 포용적인 금융 접근성을 추구합니다.',
-      '신용점수 관리와 대출 가능 은행 탐색을 결합해 무리한 대출 대신 조건에 맞는 선택을 돕습니다.',
-      '계좌 개설과 카드 발급, 대출받기 버튼이 한눈에 보여 필요한 기능을 찾는 시간을 줄여줍니다.',
-      '모든 주요 메뉴는 모바일 세로 화면과 데스크톱 화면 양쪽에서 자연스럽게 정렬되도록 설계되었습니다.',
-      '이용자 안내 문구는 전문 금융 용어를 풀어서 설명해 누구나 부담 없이 읽을 수 있게 작성합니다.',
-      '서비스 선택 시 즉각적인 피드백 메시지를 출력해 클릭이 정상 반영되었음을 바로 확인할 수 있습니다.',
-      '공식 문의 이메일(support@hkwb.world)을 통해 이용자 문의와 피드백을 체계적으로 접수할 수 있습니다.',
-      '하단 5탭 고정 바는 백서·시세·쇼핑·전체 화면에서도 항상 같은 위치에 머물러 길 잃을 일이 없습니다.',
-      '웹3 디지털 은행과 나란히 운영되면서도 전통적인 인터넷 은행의 직관적인 사용성을 충실히 구현합니다.',
-      '신용점수 조회 및 대출 가능 은행 안내 로직은 향후 실제 신용평가 및 금융사 API 연동으로 확장할 수 있습니다.',
-      '예금·적금·대출 상품 안내는 기간과 해지 조건을 명확히 구분해 장기 자산 설계를 돕습니다.',
-      '인증 수단으로 패턴, 숫자, 지문을 모두 지원해 다양한 기기 환경에서 유연하게 접근할 수 있습니다.',
-      '복잡한 단계를 줄인 화면 구성으로 고령층이나 디지털 금융 초보자도 차근차근 따라갈 수 있습니다.',
-      '백서 50선과 FAQ 20선을 한곳에 모아 두어 별도 문서를 찾지 않고도 서비스 규정을 바로 확인할 수 있습니다.',
-      '인터넷 은행은 빠르고 명확하며 신뢰할 수 있는 디지털 금융 경험을 제공하는 것을 목표로 합니다.'
-    ];
+    function publishHourlyRateByPinni(manual = false) {
+      const now = new Date();
+      const hourSeed = now.getHours() + now.getMinutes() / 60;
+      const delta = Math.sin(hourSeed) * 0.015 + (manual ? 0.003 : 0);
+      const nextRate = Math.min(0.24, Math.max(0.11, 0.148 + delta));
+      state.annualRate = Number(nextRate.toFixed(4));
+      state.lastPublishedAt = now.toLocaleTimeString("ko-KR");
 
-    const WEB3_FAQ_20 = [
-      '웹3 디지털 은행은 어떻게 들어가나요? 표지에서 웹3 디지털 은행 진입하기를 누른 뒤 패턴, 숫자, 지문 중 하나로 먼저 접속하고, 상세 목록에 들어갈 때 KYC 인증을 한 번 더 거쳐 안전하게 이용합니다.',
-      '왜 초기 인증과 상세 목록 KYC 인증을 나누었나요? 빠른 접속 편의성과 함께 자산·상세 목록에 대한 보안을 이중으로 확보하기 위해서입니다.',
-      '개인자산 대시보드에서는 어떤 정보를 볼 수 있나요? 보유 PI 수량과 UBI 환원율 범위, 예치 금리 조건 등 핵심 자산 지표를 확인할 수 있습니다.',
-      '10대 분산형 금융망에는 어떤 항목들이 포함되나요? 지갑연결, 송금, 결제, 예치, 보상, 기본소득, 토큰스왑, DEX 스왑, LP 스테이킹, PI 수량 10가지가 포함됩니다.',
-      '고객센터 AI 삐니(ASI)는 어떤 도움을 주나요? 웹3 기능과 10대 분산형 금융망, 인증 방식, 백서 50선 및 FAQ 20선 내용을 안내합니다.',
-      '유튜브와 틱톡 버튼은 어디로 연결되나요? @Hyekong2026 유튜브와 틱톡 공식 채널로 바로 이동할 수 있도록 연결됩니다.',
-      'UBI 환원율은 어떻게 되어 있나요? 순수익의 30%에서 60% 범위로 기본소득 환원 비전을 제시합니다.',
-      '수익 배분 원칙은 어떻게 설명되나요? UBI 환원과 더불어 회사 경영비 30%, 인수자본용 HK 사회재단 30% 기준을 함께 안내합니다.',
-      '예치 금리와 중도 해지 이율은 어떻게 되나요? 6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%이며 중도 해지 시에는 8% 기준이 적용됩니다.',
-      '백서 50선은 어떤 형식으로 제공되나요? 웹3 디지털 은행 백서 50선 항목들을 각각 서술형 문장으로 풀어서 제공합니다.',
-      'FAQ 20선도 서술형으로 되어 있나요? 네, 20개 질문마다 이해하기 쉬운 서술형 답변으로 구성했습니다.',
-      '하단 고정 바에는 어떤 메뉴가 있나요? 홈, 백서, 시세, 쇼핑, 전체 5개 탭이 화면 맨 아래에 고정됩니다.',
-      '표지 화면에 추가 설명이 과하게 들어가나요? 표지는 깔끔하게 유지하고 버튼을 누를 때 각 은행의 내용이 나타나도록 구성했습니다.',
-      '쇼핑 탭에서는 무엇을 볼 수 있나요? 안경폰(NEXUS)의 주요 사양과 특징을 확인할 수 있습니다.',
-      '시세 탭에서는 어떤 시세를 보여주나요? PI(GCV)와 USDT, BTC, ETH·XRP·SOL 등 주요 시세 정보를 보여줍니다.',
-      '전체 탭에서는 어떤 내용을 확인하나요? 수익 배분, 금리 체계, T165 구호단체 우선 입주, 공식 연락처 등 전체 정책을 확인합니다.',
-      '추천인 코드와 공식 이메일은 무엇인가요? 추천인 코드는 ljw2358이며 공식 문의 이메일은 support@hkwb.world입니다.',
-      '상세 목록 KYC 인증은 언제 완료되나요? 성명과 인증번호를 입력해 KYC 인증을 완료하면 10대 분산형 금융망 상세 목록이 열립니다.',
-      '표지로 다시 돌아갈 수 있나요? 상단의 표지로 돌아가기 버튼이나 하단 홈 탭으로 언제든 돌아갈 수 있습니다.',
-      '웹3 디지털 은행의 핵심 지향점은 무엇인가요? 분산형 금융망과 기본소득 환원 철학을 바탕으로 투명하고 편리한 디지털 금융을 구현하는 것입니다.'
-    ];
+      const pctText = `${(state.annualRate * 100).toFixed(2)}%`;
+      const rateEl = document.getElementById("liveRateVal");
+      if (rateEl) rateEl.textContent = pctText;
 
-    const BANK_FAQ_20 = [
-      '인터넷 은행은 어떤 방식으로 입문하나요? 표지에서 인터넷 은행 진입하기를 누른 뒤 패턴, 숫자, 지문 중 선택하여 입문합니다.',
-      '인터넷 은행의 핵심 서비스 6가지는 어떻게 배치되나요? 송금, 입금, 출금, 예금, 적금, 대출이 2×3 배열로 배치됩니다.',
-      '신용점수 알아보기는 어떤 기관의 점수를 알려주나요? KCB와 NICE 신용점수를 조회하여 알려줍니다.',
-      '신용점수를 알려준 뒤 어떤 안내를 해주나요? 해당 신용점수 기준으로 대출 가능한 은행을 찾아 안내해 줍니다.',
-      '계좌 개설, 카드 발급, 대출받기도 메뉴에 있나요? 네, 인터넷 은행 화면에서 계좌 개설, 카드 발급, 대출받기 버튼을 바로 이용할 수 있습니다.',
-      '인터넷 은행 백서 50선은 몇 개가 들어있나요? 인터넷 은행 서술형 백서 50선이 1번부터 50번까지 모두 들어있습니다.',
-      '인터넷 은행 FAQ 20선은 무엇을 다루나요? 인터넷 은행 이용 방법과 신용점수 조회, 대출 은행 찾기, 금리 및 메뉴 구성을 서술형으로 안내합니다.',
-      '예치 금리와 중도 해지 기준은 어떻게 되나요? 6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%이며 중도 해지 시 8%가 적용됩니다.',
-      '패턴 인증은 어떻게 입력하나요? 3×3 점 가운데 4개 이상을 순서대로 눌러 패턴을 입력합니다.',
-      '숫자 인증과 지문 인증도 되나요? 네, 숫자 4~6자리 입력과 기기 생체 지문 인증을 모두 지원합니다.',
-      '하단 고정 바는 인터넷 은행 화면에서도 유지되나요? 네, 홈, 백서, 시세, 쇼핑, 전체 5개 탭이 화면 하단에 고정됩니다.',
-      '웹3 디지털 은행과 인터넷 은행 내용이 섞이지 않나요? 표지에서 각 버튼을 누를 때 해당 은행 영역만 선택적으로 표시되도록 분리했습니다.',
-      '백서 탭에서 인터넷 은행 백서 50선으로 바로 바꿀 수 있나요? 백서 탭 상단에서 인터넷 은행을 누르고 백서 50선 (서술형)을 선택하면 바로 볼 수 있습니다.',
-      '대출 가능 은행 찾기는 어떤 기준으로 안내되나요? 조회된 KCB·NICE 점수를 바탕으로 신청 가능한 은행과 상품 특징을 안내합니다.',
-      '계좌 개설과 카드 발급을 누르면 어떻게 되나요? 선택한 메뉴에 맞춰 진행 안내 메시지가 표시되며 절차 흐름으로 연결됩니다.',
-      '대출받기 버튼은 어디에 있나요? 인터넷 은행 하단 쪽 계좌 개설 · 카드 발급 · 대출받기 영역에 배치되어 있습니다.',
-      '전체 탭에서는 어떤 정책을 볼 수 있나요? 수익 배분, 금리 체계, T165 구호단체 우선 입주 안내 등을 확인할 수 있습니다.',
-      '표지 화면은 어떻게 유지되나요? 표지는 깔끔한 진입 화면으로 유지되고 버튼 클릭 시 각 은행 내용이 열립니다.',
-      '문의처는 어디인가요? support@hkwb.world로 문의하실 수 있습니다.',
-      '인터넷 은행의 가장 큰 장점은 무엇인가요? 간편한 입문 인증, 2×3 핵심 뱅킹, KCB·NICE 신용조회 및 대출 가능 은행 안내를 한곳에서 빠르게 이용할 수 있다는 점입니다.'
-    ];
+      const gateNotice = document.getElementById("gateNoticeText");
+      if (gateNotice) {
+        gateNotice.textContent = `시간마다 삐니가 이율을 고시합니다. (고시 시각: ${state.lastPublishedAt} · 현재 고시 이율: ${pctText})`;
+      }
 
-    let currentBankTarget = 'web3';
-    let entryMethod = 'pattern';
-    let patChain = [];
-    let pinCode = '';
-    let web3KycDone = false;
-    let docsBank = 'web3';
-    let docsType = 'wp';
+      const web3Banner = document.getElementById("web3RateBanner");
+      if (web3Banner) {
+        web3Banner.innerHTML = `<strong>시간별 고시:</strong> 시간마다 삐니가 이율을 고시합니다. (고시 시각: ${state.lastPublishedAt} · 현재 고시 이율: <strong>${pctText}</strong>)`;
+      }
 
-    function switchMainTab(tabId) {
-      document.querySelectorAll('.tab-view').forEach((el) => el.classList.add('hidden'));
-      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+      const internetBanner = document.getElementById("internetRateBanner");
+      if (internetBanner) {
+        internetBanner.innerHTML = `<strong>시간별 고시:</strong> 시간마다 삐니가 이율을 고시합니다. (고시 시각: ${state.lastPublishedAt} · 현재 고시 이율: <strong>${pctText}</strong>)`;
+      }
 
-      document.querySelectorAll('nav button').forEach((btn) => {
-        btn.classList.remove('nav-active');
-        btn.classList.add('text-gray-400');
-      });
-      const active = document.getElementById(`tabbtn-${tabId}`);
-      active.classList.add('nav-active');
-      active.classList.remove('text-gray-400');
-    }
+      const timeEl = document.getElementById("ratePublishTime");
+      if (timeEl) timeEl.textContent = state.lastPublishedAt;
 
-    function openEntryAuth(bank) {
-      currentBankTarget = bank;
-      patChain = [];
-      pinCode = '';
-      document.getElementById('entry-err').textContent = '';
-      renderPatDots();
-      updatePinUI();
-      setEntryMethod('pattern');
+      const valEl = document.getElementById("ratePublishValue");
+      if (valEl) valEl.textContent = pctText;
 
-      document.getElementById('entry-modal-title').textContent =
-        bank === 'web3' ? '웹3 디지털 은행 접속 (패턴·숫자·지문)' : '인터넷 은행 입문 (패턴·숫자·지문)';
-      document.getElementById('entry-modal').classList.remove('hidden');
-    }
+      const modalTitle = document.getElementById("modalRateTitle");
+      if (modalTitle) {
+        modalTitle.textContent = `현재 시간별 고시 이율: ${pctText} (${state.lastPublishedAt})`;
+      }
 
-    function closeEntryModal() {
-      document.getElementById('entry-modal').classList.add('hidden');
-    }
-
-    function setEntryMethod(method) {
-      entryMethod = method;
-      const bPat = document.getElementById('btn-auth-pattern');
-      const bPin = document.getElementById('btn-auth-pin');
-      const bBio = document.getElementById('btn-auth-bio');
-
-      const boxPat = document.getElementById('box-auth-pattern');
-      const boxPin = document.getElementById('box-auth-pin');
-      const boxBio = document.getElementById('box-auth-bio');
-
-      bPat.className = 'py-1.5 rounded-lg text-[11px] font-bold text-gray-300';
-      bPin.className = 'py-1.5 rounded-lg text-[11px] font-bold text-gray-300';
-      bBio.className = 'py-1.5 rounded-lg text-[11px] font-bold text-gray-300';
-
-      boxPat.classList.add('hidden');
-      boxPin.classList.add('hidden');
-      boxBio.classList.add('hidden');
-
-      if (method === 'pattern') {
-        bPat.className = 'py-1.5 rounded-lg text-[11px] font-extrabold gold-btn';
-        boxPat.classList.remove('hidden');
-      } else if (method === 'pin') {
-        bPin.className = 'py-1.5 rounded-lg text-[11px] font-extrabold gold-btn';
-        boxPin.classList.remove('hidden');
-      } else {
-        bBio.className = 'py-1.5 rounded-lg text-[11px] font-extrabold gold-btn';
-        boxBio.classList.remove('hidden');
+      if (manual) {
+        showToast(`삐니가 ${state.lastPublishedAt} 기준 이율 ${pctText}를 고시했습니다.`);
       }
     }
 
-    function renderPatDots() {
-      const wrap = document.getElementById('pat-dots');
-      wrap.innerHTML = '';
-      for (let i = 1; i <= 9; i++) {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'pattern-dot flex items-center justify-center text-xs font-bold text-yellow-200';
-        dot.textContent = i;
-        dot.onclick = () => {
-          if (!patChain.includes(i)) {
-            patChain.push(i);
-            dot.classList.add('active', 'text-black');
-          }
+    // 은행별 서술형 백서 50선 & FAQ 20선 본문 데이터 생성
+    function createBankDocsData(bankType) {
+      const isWeb3 = bankType === "web3";
+      const bankLabel = isWeb3 ? "웹3 디지털 은행" : "인터넷 은행";
+
+      const web3WpTopics = [
+        "탈중앙 원장 및 실시간 이자 누적 구조",
+        "시간마다 삐니가 이율을 고시하는 운영 체계",
+        "둘러보기 모드와 KYC/KYB 실거래 분리 구조",
+        "10대 분산 금융망(코어·유동성·스테이킹·브릿지·커스터디) 연동",
+        "온체인 예금·적금·대출 정산 및 UBI 환원 투명성"
+      ];
+
+      const internetWpTopics = [
+        "6자리 PIN·패턴·생체인식 다중 인증 보안 설계",
+        "2×3 핵심 뱅킹(송금·입금·출금·예금·적금·대출) 처리 흐름",
+        "시간마다 삐니가 이율을 고시하는 기준 반영",
+        "KCB 및 NICE 신용평가 연동과 계좌·카드·대출 프로세스",
+        "기간별(6개월·1년·2년·3년) 이율 운용 및 리스크 관리"
+      ];
+
+      const topics = isWeb3 ? web3WpTopics : internetWpTopics;
+
+      const whitepaper = Array.from({ length: 50 }, (_, idx) => {
+        const num = idx + 1;
+        const topic = topics[idx % topics.length];
+        return {
+          title: `${bankLabel} 백서 ${num}. ${topic} (제${num}장)`,
+          body: isWeb3
+            ? `[${bankLabel} 서술형 백서 제${num}편] 본 항목은 ${topic}을 중심으로 설명합니다. 시간마다 삐니가 이율을 고시하며, 사용자는 둘러보기에서 자산과 실시간 누적 이자를 확인할 수 있고 실제 송금·결제·이체 시에는 KYC/KYB 인증을 거칩니다.`
+            : `[${bankLabel} 서술형 백서 제${num}편] 본 항목은 ${topic}을 중심으로 설명합니다. 고객은 6자리 PIN, 패턴, 지문 인증을 통해 접속한 뒤 송금·입금·출금·예금·적금·대출과 계좌 개설·카드 발급·대출 받기, KCB·NICE 신용점수 조회를 이용할 수 있으며, 시간마다 삐니가 이율을 고시합니다.`
         };
-        wrap.appendChild(dot);
-      }
-    }
-
-    function resetPat() {
-      patChain = [];
-      renderPatDots();
-    }
-
-    function confirmPat() {
-      if (patChain.length < 4) {
-        document.getElementById('entry-err').textContent = '점을 4개 이상 선택하세요.';
-        return;
-      }
-      completeEntry(`패턴(${patChain.join('-')})`);
-    }
-
-    function addPinDigit(d) {
-      if (pinCode.length < 6) {
-        pinCode += d;
-        updatePinUI();
-      }
-    }
-
-    function clearPinDigits() {
-      pinCode = '';
-      updatePinUI();
-    }
-
-    function updatePinUI() {
-      const dots = document.getElementById('pin-indicators').children;
-      for (let i = 0; i < 6; i++) {
-        dots[i].className = i < pinCode.length
-          ? 'w-3 h-3 rounded-full bg-yellow-400 shadow'
-          : 'w-3 h-3 rounded-full bg-white/20';
-      }
-    }
-
-    function confirmPinDigits() {
-      if (pinCode.length < 4) {
-        document.getElementById('entry-err').textContent = '숫자 4자리 이상 입력하세요.';
-        return;
-      }
-      completeEntry(`숫자(${pinCode.length}자리)`);
-    }
-
-    function confirmBio() {
-      completeEntry('지문 인증');
-    }
-
-    function completeEntry(authDesc) {
-      closeEntryModal();
-      document.getElementById('portal-area').classList.remove('hidden');
-      const web3Portal = document.getElementById('web3-portal');
-      const bankPortal = document.getElementById('bank-portal');
-      const statusText = document.getElementById('portal-status-text');
-
-      if (currentBankTarget === 'web3') {
-        bankPortal.classList.add('hidden');
-        web3Portal.classList.remove('hidden');
-        statusText.textContent = `웹3 디지털 은행 접속됨 · ${authDesc}`;
-        document.getElementById('web3-entry-badge').textContent = `최근 접속: ${authDesc}`;
-        renderWeb3Networks();
-      } else {
-        web3Portal.classList.add('hidden');
-        bankPortal.classList.remove('hidden');
-        statusText.textContent = `인터넷 은행 접속됨 · ${authDesc}`;
-        document.getElementById('bank-entry-badge').textContent = `최근 접속: ${authDesc}`;
-      }
-    }
-
-    function closePortal() {
-      document.getElementById('portal-area').classList.add('hidden');
-      document.getElementById('web3-portal').classList.add('hidden');
-      document.getElementById('bank-portal').classList.add('hidden');
-    }
-
-    function renderWeb3Networks() {
-      const grid = document.getElementById('web3-networks-grid');
-      grid.innerHTML = '';
-      TEN_FIN_NETS.forEach((label) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'bg-black/35 hover:bg-yellow-400/15 border border-yellow-400/20 rounded-xl p-2 font-bold text-yellow-200';
-        btn.textContent = label;
-        btn.onclick = () => {
-          if (!web3KycDone) {
-            openKycGate();
-          } else {
-            document.getElementById('web3-detail-log').textContent =
-              `KYC 인증 완료 상태 — [${label}] 상세 목록이 열렸습니다.`;
-          }
-        };
-        grid.appendChild(btn);
       });
+
+      const faq = Array.from({ length: 20 }, (_, idx) => {
+        const num = idx + 1;
+        return {
+          title: `${bankLabel} FAQ ${num}. ${bankLabel} 이용 관련 자주 묻는 질문 ${num}`,
+          body: isWeb3
+            ? `[${bankLabel} FAQ ${num}번 답변] ${bankLabel}의 ${num}번째 주요 문의에 대한 안내입니다. 시간마다 삐니가 이율을 고시합니다. 둘러보기는 인증 없이 가능하며 실제 송금·결제·이체 시 KYC/KYB 인증이 필요합니다. 문의는 삐니 또는 support@hkwb.world로 해 주세요.`
+            : `[${bankLabel} FAQ ${num}번 답변] ${bankLabel}의 ${num}번째 주요 문의에 대한 안내입니다. 시간마다 삐니가 이율을 고시합니다. 6자리 PIN·패턴·지문 인증과 KCB·NICE 신용점수 조회를 지원하며, 문의는 삐니 또는 support@hkwb.world로 접수하실 수 있습니다.`
+        };
+      });
+
+      return { whitepaper, faq };
     }
 
-    function openKycGate() {
-      document.getElementById('kyc-err').textContent = '';
-      document.getElementById('kyc-modal').classList.remove('hidden');
-    }
+    // 언어 셀렉트 초기화
+    const langSelect = document.getElementById("langSelect");
+    LANGUAGES.forEach(([code, label]) => {
+      const opt = document.createElement("option");
+      opt.value = code;
+      opt.textContent = label;
+      langSelect.appendChild(opt);
+    });
+    langSelect.addEventListener("change", (e) => {
+      showToast(`언어가 '${e.target.options[e.target.selectedIndex].text}'로 설정되었습니다.`);
+    });
 
-    function closeKycModal() {
-      document.getElementById('kyc-modal').classList.add('hidden');
-    }
+    // 10대 분산 금융망 렌더링
+    const tenNetworks = [
+      "1망 코어 원장", "2망 유동성 풀", "3망 스테이킹 망", "4망 크로스체인 브릿지", "5망 커스터디 금고",
+      "6망 오라클 시세망", "7망 컴플라이언스 KYC", "8망 결제 라우터", "9망 거버넌스 노드", "10망 비상 복구망"
+    ];
+    const tenMount = document.getElementById("tenNetworksList");
+    tenNetworks.forEach((name) => {
+      const span = document.createElement("span");
+      span.className = "pill";
+      span.textContent = name;
+      tenMount.appendChild(span);
+    });
 
-    function submitKycVerification() {
-      const name = document.getElementById('kyc-name-input').value.trim();
-      const docNo = document.getElementById('kyc-doc-input').value.trim();
-      if (!name || !docNo) {
-        document.getElementById('kyc-err').textContent = '성명과 인증번호를 모두 입력하세요.';
-        return;
-      }
-      web3KycDone = true;
-      closeKycModal();
-      document.getElementById('web3-kyc-state').textContent = `KYC 인증 완료 (${name})`;
-      document.getElementById('web3-detail-log').textContent =
-        `${name}님 KYC 인증이 완료되어 10대 분산형 금융망 상세 목록이 열렸습니다.`;
-    }
+    // 각 은행별 백서 50선 & FAQ 20선 렌더링 컴포넌트
+    function buildDocsSection(containerId, bankType, titlePrefix) {
+      const mount = document.getElementById(containerId);
+      if (!mount) return;
+      mount.innerHTML = "";
+      const data = createBankDocsData(bankType);
+      const wrap = document.createElement("div");
+      wrap.className = "card";
+      wrap.innerHTML = `
+        <div class="card-title">${titlePrefix} — 백서 50선 &amp; FAQ 20선</div>
+        <div class="tabs-row">
+          <button class="tab-chip active" data-sub="wp">백서 50선 (50)</button>
+          <button class="tab-chip" data-sub="faq">FAQ 20선 (20)</button>
+        </div>
+        <div class="doc-toolbar">
+          <span class="doc-count-label">${titlePrefix} 백서 50선</span>
+          <button class="btn btn-ghost" style="padding:5px 10px; font-size:12px;" data-action="expand">전체 펼치기/접기</button>
+        </div>
+        <div class="doc-list"></div>
+      `;
 
-    function sendToPinni() {
-      const q = document.getElementById('asi-pinni-q').value.trim();
-      document.getElementById('asi-pinni-msg').textContent = q
-        ? `고객센터 AI 삐니(ASI): "${q}" 안내 — 웹3는 초기 패턴·숫자·지문 및 상세 목록 KYC, 10대 분산형 금융망, UBI 30~60%, 백서 50선·FAQ 20선 기준으로 안내합니다.`
-        : '고객센터 AI 삐니(ASI): 문의하실 내용을 입력해 주세요.';
-    }
+      const listEl = wrap.querySelector(".doc-list");
+      const chips = wrap.querySelectorAll(".tab-chip");
+      const countLabel = wrap.querySelector(".doc-count-label");
+      const toggleBtn = wrap.querySelector('[data-action="expand"]');
 
-    function selectBankService(menuName) {
-      document.getElementById('bank-service-msg').textContent =
-        `[${menuName}] 메뉴가 선택되었습니다. (예치 6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18% / 중도해지 8%)`;
-    }
+      let currentSub = "wp";
+      let compactView = false;
 
-    function runCreditAndBanks() {
-      const kcb = 935;
-      const nice = 920;
-      document.getElementById('score-kcb').textContent = `${kcb}점`;
-      document.getElementById('score-nice').textContent = `${nice}점`;
-      document.getElementById('eligible-banks-box').innerHTML =
-        `<strong>KCB ${kcb}점 · NICE ${nice}점 기준 대출 가능 은행 안내</strong><br>` +
-        `• HK-BANK 다이렉트 신용대출 (한도 우대 · 모바일 즉시 심사)<br>` +
-        `• 1금융권 비대면 직장인·소상공인 한도대출 연계 가능 (KCB 850점↑ / NICE 840점↑ 충족)`;
-    }
+      function renderList() {
+        const items = currentSub === "wp" ? data.whitepaper : data.faq;
+        countLabel.textContent = currentSub === "wp"
+          ? `${titlePrefix} 백서 ${items.length}선`
+          : `${titlePrefix} FAQ ${items.length}선`;
 
-    function openBankDocs(bank) {
-      docsBank = bank;
-      docsType = 'wp';
-      switchMainTab('whitepaper');
-      syncDocsButtons();
-      renderDocsList();
-    }
+        listEl.innerHTML = items.map((entry, idx) => `
+          <div class="doc-item" data-idx="${idx}">
+            <div class="doc-q">${entry.title}</div>
+            <div class="doc-a ${compactView ? "hidden" : ""}">${entry.body}</div>
+          </div>
+        `).join("");
 
-    function setDocsBank(bank) {
-      docsBank = bank;
-      syncDocsButtons();
-      renderDocsList();
-    }
-
-    function setDocsType(type) {
-      docsType = type;
-      syncDocsButtons();
-      renderDocsList();
-    }
-
-    function syncDocsButtons() {
-      const bWeb3 = document.getElementById('sub-bank-web3');
-      const bBank = document.getElementById('sub-bank-bank');
-      const tWp = document.getElementById('sub-type-wp');
-      const tFaq = document.getElementById('sub-type-faq');
-
-      if (docsBank === 'web3') {
-        bWeb3.className = 'py-2 rounded-lg text-xs font-extrabold gold-btn';
-        bBank.className = 'py-2 rounded-lg text-xs font-bold text-gray-300';
-      } else {
-        bBank.className = 'py-2 rounded-lg text-xs font-extrabold gold-btn';
-        bWeb3.className = 'py-2 rounded-lg text-xs font-bold text-gray-300';
-      }
-
-      if (docsType === 'wp') {
-        tWp.className = 'py-2 rounded-xl border border-yellow-400 bg-yellow-400/15 text-yellow-300 text-xs font-extrabold';
-        tFaq.className = 'py-2 rounded-xl border border-yellow-400/25 text-gray-300 text-xs font-bold';
-      } else {
-        tFaq.className = 'py-2 rounded-xl border border-yellow-400 bg-yellow-400/15 text-yellow-300 text-xs font-extrabold';
-        tWp.className = 'py-2 rounded-xl border border-yellow-400/25 text-gray-300 text-xs font-bold';
-      }
-    }
-
-    function renderDocsList() {
-      const box = document.getElementById('docs-container');
-      box.innerHTML = '';
-
-      if (docsType === 'wp') {
-        const arr = docsBank === 'web3' ? WEB3_WP_50 : BANK_WP_50;
-        arr.forEach((text, i) => {
-          const item = document.createElement('div');
-          item.className = 'bg-black/35 border border-yellow-400/15 rounded-xl p-3 space-y-1';
-          item.innerHTML = `
-            <p class="text-xs font-extrabold text-yellow-300">백서 ${i + 1}선 (${docsBank === 'web3' ? '웹3 디지털 은행' : '인터넷 은행'})</p>
-            <p class="text-xs text-gray-200 leading-relaxed">${text}</p>
-          `;
-          box.appendChild(item);
-        });
-      } else {
-        const arr = docsBank === 'web3' ? WEB3_FAQ_20 : BANK_FAQ_20;
-        arr.forEach((qa, i) => {
-          const [q, a] = qa.split('? ');
-          const item = document.createElement('div');
-          item.className = 'bg-black/35 border border-yellow-400/15 rounded-xl p-3 space-y-1';
-          item.innerHTML = `
-            <p class="text-xs font-extrabold text-yellow-300">FAQ ${i + 1}. ${q}?</p>
-            <p class="text-xs text-gray-200 leading-relaxed">${a || ''}</p>
-          `;
-          box.appendChild(item);
+        listEl.querySelectorAll(".doc-item").forEach((cardEl) => {
+          cardEl.addEventListener("click", () => {
+            const bodyEl = cardEl.querySelector(".doc-a");
+            bodyEl.classList.toggle("hidden");
+          });
         });
       }
+
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          chips.forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          currentSub = chip.dataset.sub;
+          compactView = false;
+          renderList();
+        });
+      });
+
+      toggleBtn.addEventListener("click", () => {
+        compactView = !compactView;
+        listEl.querySelectorAll(".doc-a").forEach((el) => {
+          el.classList.toggle("hidden", compactView);
+        });
+      });
+
+      renderList();
+      mount.appendChild(wrap);
     }
 
-    renderPatDots();
-    updatePinUI();
-    syncDocsButtons();
-    renderDocsList();
+    buildDocsSection("web3DocsMount", "web3", "웹3 디지털 은행");
+    buildDocsSection("internetDocsMount", "internet", "인터넷 은행");
+    buildDocsSection("tabWeb3DocsMount", "web3", "웹3 디지털 은행");
+    buildDocsSection("tabInternetDocsMount", "internet", "인터넷 은행");
+
+    // 초기 고시 및 1시간(3,600,000ms)마다 삐니 이율 고시 자동 실행
+    publishHourlyRateByPinni(false);
+    setInterval(() => {
+      publishHourlyRateByPinni(false);
+    }, 3600000);
+
+    // 실시간 이자 누적 루프
+    setInterval(() => {
+      const perSec = (state.holdings * state.annualRate) / (365 * 24 * 3600);
+      state.accruedInterest += perSec * 0.2;
+      document.getElementById("liveInterestVal").textContent =
+        `+${state.accruedInterest.toFixed(6)} HKWB`;
+    }, 200);
+
+    // 화면 전환
+    function navigate(viewName) {
+      const views = ["gate", "web3", "internet", "rates", "ubi", "reward", "whitepapers"];
+      views.forEach((v) => {
+        document.getElementById("view-" + v).classList.toggle("hidden", v !== viewName);
+      });
+      state.currentView = viewName;
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        const nav = btn.dataset.nav;
+        const isActive =
+          (nav === "gate" && viewName === "gate") ||
+          (nav !== "gate" && nav === viewName);
+        btn.classList.toggle("active", isActive);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function enterWeb3Bank() {
+      navigate("web3");
+    }
+
+    function enterInternetBank() {
+      if (!state.internetAuthenticated) {
+        openInternetAuthModal();
+      } else {
+        navigate("internet");
+      }
+    }
+
+    function openInternetAuthModal() {
+      setAuthMode(state.authMode);
+      openModal("internetAuthModal");
+    }
+
+    function setAuthMode(mode) {
+      state.authMode = mode;
+      ["pin", "pattern", "biometric"].forEach((m) => {
+        document.getElementById("mode-" + m).classList.toggle("active", m === mode);
+      });
+      const input = document.getElementById("authCredentialInput");
+      if (mode === "pin") {
+        input.type = "password";
+        input.placeholder = "6자리 숫자 PIN 입력 (예: 123456)";
+      } else if (mode === "pattern") {
+        input.type = "text";
+        input.placeholder = "패턴 순서 입력 (예: 1-2-5-8-9)";
+      } else {
+        input.type = "text";
+        input.placeholder = "지문 인증 확인 문구 입력 (예: 지문확인)";
+      }
+    }
+
+    function submitInternetAuth() {
+      const val = document.getElementById("authCredentialInput").value.trim();
+      if (!val) {
+        showToast("인증 정보를 입력해 주세요.");
+        return;
+      }
+      state.internetAuthenticated = true;
+      const labelMap = { pin: "6자리 PIN", pattern: "패턴", biometric: "지문" };
+      document.getElementById("internetAuthStatus").textContent =
+        `인증 완료 (${labelMap[state.authMode]} 인증됨)`;
+      closeModal("internetAuthModal");
+      navigate("internet");
+      showToast("인터넷 은행 인증이 완료되었습니다.");
+    }
+
+    function openKycModal() {
+      openModal("kycModal");
+    }
+
+    function completeKyc() {
+      state.kycVerified = true;
+      document.getElementById("kycStatusText").textContent =
+        "현재 모드: KYC / KYB 인증 완료 (실거래 가능)";
+      document.getElementById("kycStatusText").style.color = "var(--green)";
+      closeModal("kycModal");
+      showToast("KYC / KYB 인증이 완료되었습니다.");
+    }
+
+    function triggerProtectedAction(actionName) {
+      if (!state.kycVerified) {
+        showToast(`${actionName}은(는) KYC / KYB 인증 후 이용할 수 있습니다.`);
+        openKycModal();
+        return;
+      }
+      showToast(`${actionName} 요청이 접수되었습니다.`);
+    }
+
+    function runBankingAction(name) {
+      showToast(`인터넷 은행 '${name}' 메뉴를 실행했습니다.`);
+    }
+
+    function checkCreditScores() {
+      document.getElementById("kcbScore").textContent = "912점 (1등급)";
+      document.getElementById("niceScore").textContent = "928점 (1등급)";
+      showToast("KCB 및 NICE 신용점수를 조회했습니다.");
+    }
+
+    function claimReward() {
+      state.rewardBalance += 50.0;
+      document.getElementById("rewardTotalVal").textContent = `+${state.rewardBalance.toFixed(2)} HKWB`;
+      showToast("보상 +50.00 HKWB가 적립되었습니다.");
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function showToast(msg) {
+      alert(msg);
+    }
   </script>
 </body>
 </html>
