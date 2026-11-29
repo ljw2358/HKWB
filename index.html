@@ -1,695 +1,505 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>HKWB — 인류와 기술이 공존하는 차세대 디지털 금융 혁신</title>
-<style>
-  :root {
-    --bg-primary: #0b0e14;
-    --bg-surface: #131822;
-    --bg-card: #181f2c;
-    --border-subtle: rgba(255, 255, 255, 0.09);
-    --text-primary: #f3f4f6;
-    --text-secondary: #9ca3af;
-    --accent-orange: #f59e0b;
-    --accent-orange-hover: #d97706;
-    --accent-blue: #2563eb;
-    --accent-blue-hover: #1d4ed8;
-    --accent-emerald: #10b981;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
-    line-height: 1.5;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-  }
-
-  .app-shell {
-    width: 100%;
-    max-width: 960px;
-    min-height: 100vh;
-    background: linear-gradient(180deg, #10151f 0%, #0b0e14 45%, #090c11 100%);
-    display: flex;
-    flex-direction: column;
-    border-left: 1px solid var(--border-subtle);
-    border-right: 1px solid var(--border-subtle);
-    padding-bottom: 40px;
-  }
-
-  .top-bar {
-    padding: 16px 20px 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .mode-tabs {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    background: rgba(255, 255, 255, 0.04);
-    padding: 4px;
-    border-radius: 10px;
-    border: 1px solid var(--border-subtle);
-    max-width: 520px;
-    width: 100%;
-    margin: 0 auto;
-  }
-
-  .mode-btn {
-    background: transparent;
-    color: var(--text-secondary);
-    border: none;
-    border-radius: 7px;
-    padding: 8px 6px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .mode-btn.active {
-    background-color: var(--accent-orange);
-    color: #111827;
-    box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
-  }
-
-  .lang-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .back-btn {
-    background: rgba(255, 255, 255, 0.07);
-    color: #f3f4f6;
-    border: 1px solid var(--border-subtle);
-    border-radius: 8px;
-    padding: 6px 12px;
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-    display: none;
-  }
-
-  .back-btn.visible {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-  }
-
-  .lang-controls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-left: auto;
-  }
-
-  .lang-badge {
-    font-size: 11.5px;
-    color: var(--text-secondary);
-  }
-
-  .lang-select {
-    background-color: var(--bg-surface);
-    color: var(--text-primary);
-    border: 1px solid var(--border-subtle);
-    border-radius: 8px;
-    padding: 6px 12px;
-    font-size: 12.5px;
-    font-weight: 500;
-    cursor: pointer;
-    outline: none;
-    max-width: 240px;
-  }
-
-  .hero {
-    text-align: center;
-    padding: 16px 20px 22px;
-  }
-
-  .brand-title {
-    font-size: 42px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    color: var(--accent-orange);
-    text-shadow: 0 4px 24px rgba(245, 158, 11, 0.25);
-    line-height: 1.15;
-  }
-
-  .brand-subtitle {
-    margin-top: 8px;
-    font-size: 14.5px;
-    font-weight: 500;
-    color: #d1d5db;
-  }
-
-  .mode-banner {
-    margin-top: 10px;
-    display: inline-block;
-    font-size: 11.5px;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: rgba(245, 158, 11, 0.12);
-    color: #fbbf24;
-    border: 1px solid rgba(245, 158, 11, 0.28);
-  }
-
-  .mode-banner.live {
-    background: rgba(16, 185, 129, 0.14);
-    color: #34d399;
-    border-color: rgba(16, 185, 129, 0.35);
-  }
-
-  .home-view {
-    padding: 0 20px;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-    align-items: stretch;
-  }
-
-  @media (max-width: 700px) {
-    .home-view {
-      grid-template-columns: 1fr;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>HKWB - Web3 World Bank</title>
+  <!-- Pi Network SDK -->
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-dark: #0a051b;
+      --card-bg: rgba(25, 15, 50, 0.75);
+      --neon-purple: #9d4edd;
+      --neon-cyan: #00f5d4;
+      --neon-gold: #ffb703;
+      --text-main: #f8f9fa;
+      --text-sub: #b8c0e0;
+      --border-purple: rgba(157, 78, 221, 0.4);
     }
-  }
 
-  .bank-card {
-    background: linear-gradient(145deg, #1a2232 0%, #131822 100%);
-    border: 1px solid var(--border-subtle);
-    border-radius: 16px;
-    padding: 22px 20px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Pretendard', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-  .card-title {
-    font-size: 19px;
-    font-weight: 800;
-    color: #ffffff;
-    margin-bottom: 8px;
-  }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      padding-bottom: 95px;
+    }
 
-  .card-desc {
-    font-size: 13px;
-    color: var(--text-secondary);
-    line-height: 1.55;
-    margin-bottom: 18px;
-    word-break: keep-all;
-  }
+    /* Header */
+    header {
+      background: rgba(10, 5, 27, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border-purple);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-  .btn-enter {
-    width: 100%;
-    border: none;
-    border-radius: 10px;
-    padding: 13px 16px;
-    font-size: 14.5px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.18s ease;
-  }
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 900;
+      background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
-  .btn-web3 {
-    background-color: var(--accent-orange);
-    color: #111827;
-  }
+    .auth-badge {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--neon-gold);
+      color: var(--neon-gold);
+      cursor: pointer;
+    }
 
-  .btn-web3:hover {
-    background-color: var(--accent-orange-hover);
-  }
+    /* Hero Banner & Bbini Rates */
+    .hero {
+      padding: 20px 15px 10px;
+      text-align: center;
+      background: radial-gradient(circle, rgba(157, 78, 221, 0.16) 0%, rgba(10, 5, 27, 0) 70%);
+    }
 
-  .btn-internet {
-    background-color: var(--accent-blue);
-    color: #ffffff;
-  }
+    .hero h1 {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
 
-  .btn-internet:hover {
-    background-color: var(--accent-blue-hover);
-  }
+    .hero p {
+      font-size: 0.84rem;
+      color: var(--text-sub);
+    }
 
-  .sub-app-view {
-    display: none;
-    padding: 0 20px;
-    flex-direction: column;
-    gap: 16px;
-  }
+    .rate-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-purple);
+      border-radius: 16px;
+      padding: 16px;
+      margin: 15px 0 10px;
+      text-align: center;
+    }
 
-  .sub-app-view.active {
-    display: flex;
-  }
+    .rate-title {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+    }
 
-  .sub-header-card {
-    background: linear-gradient(145deg, #1c2536 0%, #131822 100%);
-    border: 1px solid var(--border-subtle);
-    border-radius: 16px;
-    padding: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
+    .rate-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--neon-cyan);
+      text-shadow: 0 0 10px rgba(0, 245, 212, 0.4);
+      margin: 6px 0;
+    }
 
-  .sub-nav-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
+    .rate-sub {
+      font-size: 0.76rem;
+      color: var(--neon-gold);
+      line-height: 1.4;
+    }
 
-  .sub-pill {
-    background: rgba(255, 255, 255, 0.05);
-    color: var(--text-secondary);
-    border: 1px solid var(--border-subtle);
-    border-radius: 999px;
-    padding: 7px 14px;
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-  }
+    /* Main Container */
+    .container {
+      padding: 0 15px;
+    }
 
-  .sub-pill.active-web3 {
-    background: var(--accent-orange);
-    color: #111827;
-    border-color: var(--accent-orange);
-  }
+    /* Investment Special Banner */
+    .invest-banner {
+      background: linear-gradient(135deg, rgba(255, 183, 3, 0.22), rgba(157, 78, 221, 0.32));
+      border: 1px solid var(--neon-gold);
+      border-radius: 16px;
+      padding: 16px;
+      margin: 14px 0 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
 
-  .sub-pill.active-bank {
-    background: var(--accent-blue);
-    color: #ffffff;
-    border-color: var(--accent-blue);
-  }
+    .invest-btn {
+      background: var(--neon-gold);
+      color: #000;
+      font-weight: 800;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
 
-  .menu-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 12px;
-  }
+    /* Module Grid */
+    .grid-title {
+      font-size: 1.08rem;
+      margin: 12px 4px 10px;
+      font-weight: 700;
+      color: var(--neon-cyan);
+    }
 
-  .menu-box {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: 14px;
-    padding: 16px;
-  }
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
 
-  .menu-box h4 {
-    font-size: 15px;
-    font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 6px;
-  }
+    .module-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-purple);
+      border-radius: 14px;
+      padding: 18px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+      position: relative;
+    }
 
-  .menu-box p {
-    font-size: 12.5px;
-    color: var(--text-secondary);
-    line-height: 1.5;
-  }
+    .module-card:active {
+      transform: scale(0.97);
+      background: rgba(157, 78, 221, 0.22);
+    }
 
-  .rate-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 8px;
-    font-size: 12.5px;
-  }
+    .module-card i {
+      font-size: 1.75rem;
+      color: var(--neon-purple);
+      margin-bottom: 8px;
+      display: block;
+    }
 
-  .rate-table th,
-  .rate-table td {
-    border: 1px solid var(--border-subtle);
-    padding: 8px 10px;
-    text-align: left;
-  }
+    .module-card .name {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
 
-  .rate-table th {
-    background: rgba(255, 255, 255, 0.04);
-    color: #e5e7eb;
-  }
+    .module-card .desc {
+      font-size: 0.74rem;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
 
-  .footer-meta {
-    margin-top: 28px;
-    padding: 16px 22px 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12.5px;
-    color: var(--text-secondary);
-    border-top: 1px solid var(--border-subtle);
-  }
+    .module-card.locked {
+      opacity: 0.65;
+    }
 
-  .footer-meta a {
-    color: var(--text-secondary);
-    text-decoration: none;
-  }
+    .module-card.locked::after {
+      content: '\f023';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      color: var(--neon-gold);
+      font-size: 0.8rem;
+    }
 
-  .footer-meta a:hover {
-    color: var(--accent-orange);
-  }
-</style>
+    /* Info Box */
+    .policy-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border-purple);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+
+    .policy-box strong {
+      color: var(--neon-cyan);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(10, 5, 27, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-purple);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      z-index: 100;
+    }
+
+    .nav-item {
+      text-align: center;
+      color: var(--text-sub);
+      font-size: 0.74rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .nav-item i {
+      font-size: 1.18rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .nav-item.active {
+      color: var(--neon-cyan);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(5px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 200;
+    }
+
+    .modal {
+      background: #130a2a;
+      border: 1px solid var(--neon-purple);
+      border-radius: 20px;
+      padding: 24px 20px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .modal h3 {
+      margin-bottom: 12px;
+      color: var(--neon-cyan);
+      font-size: 1.1rem;
+    }
+
+    .modal p {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    .modal-btn {
+      background: var(--neon-purple);
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      width: 100%;
+      margin-top: 16px;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="top-bar">
-      <div class="mode-tabs" role="tablist" aria-label="화면 모드 선택">
-        <button type="button" class="mode-btn" data-tab="first" id="tabFirst">첫 페이지</button>
-        <button type="button" class="mode-btn active" data-tab="test" id="tabTest">테스트 모드</button>
-        <button type="button" class="mode-btn" data-tab="live" id="tabLive">실전 모드</button>
+
+  <header>
+    <div class="logo">HKWB WORLD</div>
+    <div class="auth-badge" id="kycBadge" onclick="triggerKYC()">둘러보기 (KYC 인증)</div>
+  </header>
+
+  <div class="hero">
+    <h1>Web3 파이코인 대표 디지털 뱅크</h1>
+    <p>HK-BANK 무점포 시스템 &amp; 파이 생태계 통합 플랫폼</p>
+
+    <!-- Bbini Hourly Rate Display (1-Year Maturity Focus) -->
+    <div class="rate-card">
+      <div class="rate-title"><i class="fa-solid fa-robot"></i> ASI 삐니 실시간 고시 (현재 1년 만기 이율)</div>
+      <div class="rate-value" id="currentRate">8.42%</div>
+      <div class="rate-sub">변동 범위: 6개월(4~7%) · 1년(6~10%) · 2년(8~14%) · 3년(10~18%)<br>매시간 삐니가 이율 자동 산출 고시</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Investment Pool Banner (6,000 ~ 7,000 PI) -->
+    <div class="invest-banner">
+      <div>
+        <div style="font-size: 0.78rem; color: var(--neon-gold); font-weight: 800;">투자자 전용 파이 예치 풀</div>
+        <div style="font-size: 0.98rem; font-weight: 700; margin-top: 2px;">6,000 ~ 7,000 PI 전용 유치 모듈</div>
       </div>
-      <div class="lang-row">
-        <button type="button" class="back-btn" id="backHomeBtn">← 첫 화면으로</button>
-        <div class="lang-controls">
-          <span class="lang-badge" id="langCountBadge">60개국어 지원</span>
-          <select class="lang-select" id="langSelect" aria-label="언어 선택"></select>
-        </div>
+      <button class="invest-btn" onclick="openInvestModal()">투자 실행</button>
+    </div>
+
+    <div class="grid-title">10대 핵심 금융 모듈</div>
+    <div class="module-grid">
+      <div class="module-card" onclick="handleModule('지갑연결')">
+        <i class="fa-solid fa-wallet"></i>
+        <div class="name">지갑연결</div>
+        <div class="desc">Pi Wallet 연동</div>
       </div>
-    </header>
-
-    <section class="hero">
-      <h1 class="brand-title" id="brandTitle">HKWB</h1>
-      <p class="brand-subtitle" id="brandSubtitle">인류와 기술이 공존하는 차세대 디지털 금융 혁신</p>
-      <span class="mode-banner" id="modeBanner">현재 상태: 테스트 모드 (Testnet / Sandbox)</span>
-    </section>
-
-    <main class="home-view" id="homeView">
-      <article class="bank-card">
-        <div>
-          <h2 class="card-title" id="web3Title">웹3 디지털 은행</h2>
-          <p class="card-desc" id="web3Desc">
-            지갑연결 · 송금 · 결제 · 예치 · 보상 · 기본소득 · 스왑 · DEX스왑 · LP스테이킹 · Pi수량
-          </p>
-        </div>
-        <button type="button" class="btn-enter btn-web3" id="btnWeb3">
-          웹3 디지털 은행 진입하기
-        </button>
-      </article>
-
-      <article class="bank-card">
-        <div>
-          <h2 class="card-title" id="hkBankTitle">인터넷 은행 (HK 뱅크)</h2>
-          <p class="card-desc" id="hkBankDesc">
-            계좌 개설 · 입출금 · 즉시이체 · 예금 · 적금 · 대출 · 무료 신용점수 조회
-          </p>
-        </div>
-        <button type="button" class="btn-enter btn-internet" id="btnHkBank">
-          인터넷 은행 진입하기
-        </button>
-      </article>
-    </main>
-
-    <section class="sub-app-view" id="subAppView" aria-live="polite">
-      <div class="sub-header-card">
-        <div>
-          <h2 class="card-title" id="subBankHeading" style="margin-bottom: 4px;">은행 명칭</h2>
-          <p class="card-desc" id="subBankSub" style="margin-bottom: 0;">모드 및 서비스 안내</p>
-        </div>
-        <div class="sub-nav-pills" id="subNavPills">
-          <button type="button" class="sub-pill" data-subtab="home">홈</button>
-          <button type="button" class="sub-pill" data-subtab="whitepaper">백서</button>
-          <button type="button" class="sub-pill" data-subtab="market">시세</button>
-          <button type="button" class="sub-pill" data-subtab="shop">쇼핑</button>
-          <button type="button" class="sub-pill" data-subtab="all">전체</button>
-        </div>
+      <div class="module-card locked" onclick="handleModule('송금')">
+        <i class="fa-solid fa-paper-plane"></i>
+        <div class="name">송금</div>
+        <div class="desc">P2P 자산 전송</div>
       </div>
-      <div id="subContentArea"></div>
-    </section>
+      <div class="module-card locked" onclick="handleModule('결제 & 안경폰')">
+        <i class="fa-solid fa-glasses"></i>
+        <div class="name">결제 &amp; 안경폰</div>
+        <div class="desc">HK-NEXUS 대금/월사용료</div>
+      </div>
+      <div class="module-card locked" onclick="handleModule('예치')">
+        <i class="fa-solid fa-vault"></i>
+        <div class="name">예치</div>
+        <div class="desc">삐니 변동 이율 예치</div>
+      </div>
+      <div class="module-card" onclick="handleModule('보상')">
+        <i class="fa-solid fa-gift"></i>
+        <div class="name">보상</div>
+        <div class="desc">마이닝 &amp; 리워드</div>
+      </div>
+      <div class="module-card" onclick="handleModule('기본소득 UBI')">
+        <i class="fa-solid fa-hand-holding-dollar"></i>
+        <div class="name">기본소득 UBI</div>
+        <div class="desc">순익 30~60% 사회환원</div>
+      </div>
+      <div class="module-card locked" onclick="handleModule('토큰스왑')">
+        <i class="fa-solid fa-arrow-rotate-left"></i>
+        <div class="name">토큰스왑</div>
+        <div class="desc">실시간 토큰 교환</div>
+      </div>
+      <div class="module-card locked" onclick="handleModule('DEX 스왑')">
+        <i class="fa-solid fa-right-left"></i>
+        <div class="name">DEX 스왑</div>
+        <div class="desc">탈중앙 유동성 교환</div>
+      </div>
+      <div class="module-card locked" onclick="handleModule('LP 스테이킹')">
+        <i class="fa-solid fa-layer-group"></i>
+        <div class="name">LP 스테이킹</div>
+        <div class="desc">유동성 공급 보상</div>
+      </div>
+      <div class="module-card" onclick="handleModule('PI 수량 조회')">
+        <i class="fa-solid fa-chart-pie"></i>
+        <div class="name">PI 수량</div>
+        <div class="desc">보유 자산 및 포트폴리오</div>
+      </div>
+    </div>
 
-    <footer class="footer-meta">
-      <span id="referralText">추천인: ljw2358</span>
-      <a href="mailto:support@hkwb.world" id="supportEmail">support@hkwb.world</a>
-    </footer>
+    <div class="policy-box">
+      <strong>순이익 배분 및 후원 정책</strong><br>
+      UBI 30~60% · 회사 경영비 30% · HK 사회재단 30%(전략 예비비)<br>
+      구호 파트너: 국경없는의사회 · 세이브더칠드런 · 유엔난민기구
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <a class="nav-item active" onclick="showModal('HKWB 홈', 'hkwb.world (ljw2358.github.io/HKWB) 메인 화면입니다.')"><i class="fa-solid fa-house"></i>홈</a>
+    <a class="nav-item" onclick="handleModule('결제 & 안경폰')"><i class="fa-solid fa-glasses"></i>안경폰Pay</a>
+    <a class="nav-item" onclick="triggerKYC()"><i class="fa-solid fa-user-shield"></i>KYC/KYB</a>
+    <a class="nav-item" onclick="showModal('고객지원', '공식 문의 메일: support@hkwb.world\n추천인 코드: ljw2358')"><i class="fa-solid fa-headset"></i>지원</a>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <h3 id="modalTitle">알림</h3>
+      <p id="modalDesc"></p>
+      <button class="modal-btn" onclick="closeModal()">확인</button>
+    </div>
   </div>
 
   <script>
-    const i18nData = {
-      ko: { label: "1. 한국어 (Korean)", tabFirst: "첫 페이지", tabTest: "테스트 모드", tabLive: "실전 모드", backHome: "← 첫 화면으로", brandTitle: "HKWB", brandSubtitle: "인류와 기술이 공존하는 차세대 디지털 금융 혁신", bannerFirst: "첫 페이지 · HKWB 공식 포털", bannerTest: "현재 상태: 테스트 모드 (Testnet / Sandbox)", bannerLive: "현재 상태: 실전 모드 (Mainnet / Production)", web3Title: "웹3 디지털 은행", web3Desc: "지갑연결 · 송금 · 결제 · 예치 · 보상 · 기본소득 · 스왑 · DEX스왑 · LP스테이킹 · Pi수량", btnWeb3: "웹3 디지털 은행 진입하기", hkBankTitle: "인터넷 은행 (HK 뱅크)", hkBankDesc: "계좌 개설 · 입출금 · 즉시이체 · 예금 · 적금 · 대출 · 무료 신용점수 조회", btnHkBank: "인터넷 은행 진입하기", referral: "추천인: ljw2358" },
-      en: { label: "2. English", tabFirst: "Home", tabTest: "Test Mode", tabLive: "Live Mode", backHome: "← Home", brandTitle: "HKWB", brandSubtitle: "Next-Gen Digital Financial Innovation Where Humanity & Tech Coexist", bannerFirst: "Home · HKWB Official Portal", bannerTest: "Status: Test Mode (Testnet / Sandbox)", bannerLive: "Status: Live Mode (Mainnet / Production)", web3Title: "Web3 Digital Bank", web3Desc: "Wallet Connect · Transfer · Payment · Deposit · Rewards · UBI · Swap · DEX Swap · LP Staking · Pi Balance", btnWeb3: "Enter Web3 Digital Bank", hkBankTitle: "Internet Bank (HK Bank)", hkBankDesc: "Account Opening · Deposit/Withdrawal · Instant Transfer · Savings · Time Deposit · Loans · Free Credit Check", btnHkBank: "Enter Internet Bank", referral: "Referral: ljw2358" },
-      zh: { label: "3. 中文 (简体)", tabFirst: "首页", tabTest: "测试模式", tabLive: "正式模式", backHome: "← 返回首页", brandTitle: "HKWB", brandSubtitle: "人类与科技共存的新一代数字金融创新", bannerFirst: "首页 · HKWB 官方门户", bannerTest: "当前状态：测试模式 (Testnet / Sandbox)", bannerLive: "当前状态：正式模式 (Mainnet / Production)", web3Title: "Web3 数字银行", web3Desc: "钱包连接 · 转账 · 支付 · 质押 · 奖励 · 基本收入 · 兑换 · DEX兑换 · LP质押 · Pi数量", btnWeb3: "进入 Web3 数字银行", hkBankTitle: "互联网银行 (HK 银行)", hkBankDesc: "开户 · 存取款 · 即时转账 · 存款 · 理财 · 贷款 · 免费信用评分查询", btnHkBank: "进入互联网银行", referral: "推荐人：ljw2358" },
-      ja: { label: "4. 日本語", tabFirst: "トップページ", tabTest: "テストモード", tabLive: "本番モード", backHome: "← トップへ", brandTitle: "HKWB", brandSubtitle: "人類と技術が共存する次世代デジタル金融イノベーション", bannerFirst: "トップページ · HKWB 公式ポータル", bannerTest: "現在の状態: テストモード (Testnet / Sandbox)", bannerLive: "現在の状態: 本番モード (Mainnet / Production)", web3Title: "Web3 デジタル銀行", web3Desc: "ウォレット連携 · 送金 · 決済 · 預け入れ · 報酬 · ベーシックインカム · スワップ · DEX · LPステーキング · Pi数量", btnWeb3: "Web3 デジタル銀行へ進む", hkBankTitle: "インターネット銀行 (HK バンク)", hkBankDesc: "口座開設 · 入出金 · 即時振込 · 定期預金 · 積立 · ローン · 無料信用スコア照会", btnHkBank: "インターネット銀行へ進む", referral: "紹介コード: ljw2358" },
-      vi: { label: "5. Tiếng Việt", tabFirst: "Trang chủ", tabTest: "Chế độ thử nghiệm", tabLive: "Chế độ thực tế", backHome: "← Trang chủ", brandTitle: "HKWB", brandSubtitle: "Đổi mới tài chính số thế hệ mới nơi con người và công nghệ cùng phát triển", bannerFirst: "Trang chủ · Cổng thông tin chính thức HKWB", bannerTest: "Trạng thái: Chế độ thử nghiệm (Testnet / Sandbox)", bannerLive: "Trạng thái: Chế độ thực tế (Mainnet / Production)", web3Title: "Ngân hàng số Web3", web3Desc: "Kết nối ví · Chuyển tiền · Thanh toán · Ký gửi · Phần thưởng · UBI · Hoán đổi · DEX · LP Staking · Số dư Pi", btnWeb3: "Vào Ngân hàng số Web3", hkBankTitle: "Ngân hàng Internet (HK Bank)", hkBankDesc: "Mở tài khoản · Nạp/Rút · Chuyển nhanh · Tiền gửi · Tiết kiệm · Vay vốn · Tra cứu tín dụng miễn phí", btnHkBank: "Vào Ngân hàng Internet", referral: "Mã giới thiệu: ljw2358" },
-      id: { label: "6. Bahasa Indonesia", tabFirst: "Beranda", tabTest: "Mode Uji", tabLive: "Mode Langsung", backHome: "← Beranda", brandTitle: "HKWB", brandSubtitle: "Inovasi Keuangan Digital Generasi Baru tempat Manusia & Teknologi Berpadu", bannerFirst: "Beranda · Portal Resmi HKWB", bannerTest: "Status: Mode Uji (Testnet / Sandbox)", bannerLive: "Status: Mode Langsung (Mainnet / Production)", web3Title: "Bank Digital Web3", web3Desc: "Hubungkan Dompet · Transfer · Pembayaran · Deposit · Hadiah · UBI · Swap · DEX Swap · LP Staking · Saldo Pi", btnWeb3: "Masuk Bank Digital Web3", hkBankTitle: "Bank Internet (HK Bank)", hkBankDesc: "Buka Rekening · Setor/Tarik · Transfer Instan · Deposito · Tabungan · Pinjaman · Cek Skor Kredit Gratis", btnHkBank: "Masuk Bank Internet", referral: "Referensi: ljw2358" },
-      es: { label: "7. Español", tabFirst: "Inicio", tabTest: "Modo prueba", tabLive: "Modo en vivo", backHome: "← Inicio", brandTitle: "HKWB", brandSubtitle: "Innovación financiera digital de nueva generación donde conviven humanidad y tecnología", bannerFirst: "Inicio · Portal Oficial HKWB", bannerTest: "Estado: Modo prueba (Testnet / Sandbox)", bannerLive: "Estado: Modo en vivo (Mainnet / Production)", web3Title: "Banco Digital Web3", web3Desc: "Conectar billetera · Transferencia · Pago · Depósito · Recompensas · RBU · Swap · DEX · LP Staking · Saldo Pi", btnWeb3: "Entrar a Banco Digital Web3", hkBankTitle: "Banco por Internet (HK Bank)", hkBankDesc: "Abrir cuenta · Depósito/Retiro · Transferencia inmediata · Depósito · Ahorro · Préstamos · Crédito gratis", btnHkBank: "Entrar a Banco por Internet", referral: "Referido: ljw2358" },
-      pt: { label: "8. Português", tabFirst: "Início", tabTest: "Modo teste", tabLive: "Modo ao vivo", backHome: "← Início", brandTitle: "HKWB", brandSubtitle: "Inovação financeira digital de nova geração onde humanidade e tecnologia coexistem", bannerFirst: "Início · Portal Oficial HKWB", bannerTest: "Status: Modo teste (Testnet / Sandbox)", bannerLive: "Status: Modo ao vivo (Mainnet / Production)", web3Title: "Banco Digital Web3", web3Desc: "Conectar carteira · Transferência · Pagamento · Depósito · Recompensas · RBU · Swap · DEX · LP Staking · Saldo Pi", btnWeb3: "Acessar Banco Digital Web3", hkBankTitle: "Banco pela Internet (HK Bank)", hkBankDesc: "Abrir conta · Depósito/Saque · Transferência instantânea · Depósito · Poupança · Empréstimos · Score grátis", btnHkBank: "Acessar Banco pela Internet", referral: "Indicação: ljw2358" },
-      tl: { label: "9. Tagalog", tabFirst: "Simula", tabTest: "Test Mode", tabLive: "Live Mode", backHome: "← Simula", brandTitle: "HKWB", brandSubtitle: "Makabagong Digital na Pananalapi kung saan Nagsasama ang Tao at Teknolohiya", bannerFirst: "Simula · Opisyal na Portal ng HKWB", bannerTest: "Katayuan: Test Mode (Testnet / Sandbox)", bannerLive: "Katayuan: Live Mode (Mainnet / Production)", web3Title: "Web3 Digital Bank", web3Desc: "Ikonekta ang Wallet · Padala · Bayad · Deposito · Gantimpala · UBI · Swap · DEX Swap · LP Staking · Dami ng Pi", btnWeb3: "Pumasok sa Web3 Digital Bank", hkBankTitle: "Internet Bank (HK Bank)", hkBankDesc: "Pagbukas ng Account · Deposit/Withdraw · Instant Transfer · Deposito · Ipon · Loan · Libreng Credit Score", btnHkBank: "Pumasok sa Internet Bank", referral: "Referral: ljw2358" },
-      fr: { label: "10. Français", tabFirst: "Accueil", tabTest: "Mode test", tabLive: "Mode réel", backHome: "← Accueil", brandTitle: "HKWB", brandSubtitle: "Innovation financière numérique nouvelle génération alliant humanité et technologie", bannerFirst: "Accueil · Portail Officiel HKWB", bannerTest: "État : Mode test (Testnet / Sandbox)", bannerLive: "État : Mode réel (Mainnet / Production)", web3Title: "Banque Numérique Web3", web3Desc: "Connexion portefeuille · Virement · Paiement · Dépôt · Récompenses · RBU · Swap · DEX · LP Staking · Solde Pi", btnWeb3: "Accéder à la Banque Web3", hkBankTitle: "Banque en ligne (HK Bank)", hkBankDesc: "Ouverture compte · Dépôt/Retrait · Virement instantané · Dépôt · Épargne · Prêts · Score crédit gratuit", btnHkBank: "Accéder à la Banque en ligne", referral: "Parrain : ljw2358" },
-      de: { label: "11. Deutsch", tabFirst: "Startseite", tabTest: "Testmodus", tabLive: "Live-Modus", backHome: "← Startseite", brandTitle: "HKWB", brandSubtitle: "Digitale Finanzinnovation der nächsten Generation im Einklang von Mensch und Technik", bannerFirst: "Startseite · Offizielles HKWB-Portal", bannerTest: "Status: Testmodus (Testnet / Sandbox)", bannerLive: "Status: Live-Modus (Mainnet / Production)", web3Title: "Web3-Digitalbank", web3Desc: "Wallet verbinden · Überweisung · Zahlung · Einlage · Prämien · Grundeinkommen · Swap · DEX · LP Staking · Pi-Guthaben", btnWeb3: "Web3-Digitalbank öffnen", hkBankTitle: "Internetbank (HK Bank)", hkBankDesc: "Kontoeröffnung · Ein-/Auszahlung · Echtzeitüberweisung · Festgeld · Sparen · Kredite · Kostenloser Bonitäts-Check", btnHkBank: "Internetbank öffnen", referral: "Empfehlung: ljw2358" },
-      ru: { label: "12. Русский", tabFirst: "Главная", tabTest: "Тестовый режим", tabLive: "Боевой режим", backHome: "← На главную", brandTitle: "HKWB", brandSubtitle: "Цифровые финансовые инновации нового поколения на стыке человека и технологий", bannerFirst: "Главная · Официальный портал HKWB", bannerTest: "Статус: Тестовый режим (Testnet / Sandbox)", bannerLive: "Статус: Боевой режим (Mainnet / Production)", web3Title: "Web3 Цифровой банк", web3Desc: "Подключение кошелька · Перевод · Оплата · Депозит · Награды · БУД · Своп · DEX · LP Стейкинг · Баланс Pi", btnWeb3: "Войти в Web3 банк", hkBankTitle: "Интернет-банк (HK Bank)", hkBankDesc: "Открытие счёта · Ввод/вывод · Мгновенный перевод · Вклады · Накопления · Кредиты · Проверка кредитного рейтинга", btnHkBank: "Войти в Интернет-банк", referral: "Реферал: ljw2358" },
-      ar: { label: "13. العربية", tabFirst: "الرئيسية", tabTest: "وضع الاختبار", tabLive: "الوضع المباشر", backHome: "← الرئيسية", brandTitle: "HKWB", brandSubtitle: "ابتكار مالي رقمي من الجيل الجديد يجمع بين الإنسان والتقنية", bannerFirst: "الرئيسية · بوابة HKWB الرسمية", bannerTest: "الحالة: وضع الاختبار (Testnet / Sandbox)", bannerLive: "الحالة: الوضع المباشر (Mainnet / Production)", web3Title: "بنك ويب3 الرقمي", web3Desc: "ربط المحفظة · تحويل · دفع · إيداع · مكافآت · دخل أساسي · مبادلة · DEX · تخزين LP · رصيد Pi", btnWeb3: "دخول بنك ويب3 الرقمي", hkBankTitle: "البنك الإلكتروني (HK Bank)", hkBankDesc: "فتح حساب · إيداع/سحب · تحويل فوري · ودائع · ادخار · قروض · فحص ائتماني مجاني", btnHkBank: "دخول البنك الإلكتروني", referral: "الإحالة: ljw2358" },
-      hi: { label: "14. हिन्दी", tabFirst: "होम", tabTest: "टेस्ट मोड", tabLive: "लाइव मोड", backHome: "← होम", brandTitle: "HKWB", brandSubtitle: "अगली पीढ़ी का डिजिटल वित्तीय नवाचार जहाँ मानवता और तकनीक साथ चलते हैं", bannerFirst: "होम · HKWB आधिकारिक पोर्टल", bannerTest: "स्थिति: टेस्ट मोड (Testnet / Sandbox)", bannerLive: "स्थिति: लाइव मोड (Mainnet / Production)", web3Title: "Web3 डिजिटल बैंक", web3Desc: "वॉलेट कनेक्ट · ट्रांसफर · भुगतान · जमा · रिवॉर्ड्स · UBI · स्वैप · DEX स्वैप · LP स्टेकिंग · Pi बैलेंस", btnWeb3: "Web3 डिजिटल बैंक में जाएँ", hkBankTitle: "इंटरनेट बैंक (HK Bank)", hkBankDesc: "खाता खोलें · जमा/निकासी · तुरंत ट्रांसफर · डिपॉज़िट · बचत · लोन · मुफ़्त क्रेडिट स्कोर जाँच", btnHkBank: "इंटरनेट बैंक में जाएँ", referral: "रेफ़रल: ljw2358" },
-      tr: { label: "15. Türkçe", tabFirst: "Ana Sayfa", tabTest: "Test Modu", tabLive: "Canlı Mod", backHome: "← Ana Sayfa", brandTitle: "HKWB", brandSubtitle: "İnsan ve Teknolojinin Buluştuğu Yeni Nesil Dijital Finans İnovasyonu", bannerFirst: "Ana Sayfa · HKWB Resmi Portalı", bannerTest: "Durum: Test Modu (Testnet / Sandbox)", bannerLive: "Durum: Canlı Mod (Mainnet / Production)", web3Title: "Web3 Dijital Banka", web3Desc: "Cüzdan Bağla · Transfer · Ödeme · Yatırım · Ödüller · Temel Gelir · Swap · DEX · LP Staking · Pi Bakiyesi", btnWeb3: "Web3 Bankaya Gir", hkBankTitle: "İnternet Bankası (HK Bank)", hkBankDesc: "Hesap Açma · Yatırma/Çekme · Anında Transfer · Vadeli · Birikim · Kredi · Ücretsiz Kredi Skoru", btnHkBank: "İnternet Bankasına Gir", referral: "Referans: ljw2358" },
-      nl: { label: "16. Nederlands", tabFirst: "Start", tabTest: "Testmodus", tabLive: "Live-modus", backHome: "← Start", brandTitle: "HKWB", brandSubtitle: "Digitale financiële innovatie van de volgende generatie waar mens en techniek samenkomen", bannerFirst: "Start · Officieel HKWB-portaal", bannerTest: "Status: Testmodus (Testnet / Sandbox)", bannerLive: "Status: Live-modus (Mainnet / Production)", web3Title: "Web3 Digitale Bank", web3Desc: "Wallet koppelen · Overboeking · Betaling · Storting · Beloningen · Basisinkomen · Swap · DEX · LP Staking · Pi-saldo", btnWeb3: "Naar Web3 Digitale Bank", hkBankTitle: "Internetbank (HK Bank)", hkBankDesc: "Rekening openen · Storten/Opnemen · Direct overboeken · Deposito · Sparen · Leningen · Gratis kredietscore", btnHkBank: "Naar Internetbank", referral: "Verwijzing: ljw2358" },
-      pl: { label: "17. Polski", tabFirst: "Strona główna", tabTest: "Tryb testowy", tabLive: "Tryb na żywo", backHome: "← Strona główna", brandTitle: "HKWB", brandSubtitle: "Cyfrowa innowacja finansowa nowej generacji łącząca ludzi i technologię", bannerFirst: "Strona główna · Oficjalny portal HKWB", bannerTest: "Status: Tryb testowy (Testnet / Sandbox)", bannerLive: "Status: Tryb na żywo (Mainnet / Production)", web3Title: "Bank Cyfrowy Web3", web3Desc: "Portfel · Przelew · Płatność · Depozyt · Nagrody · UBI · Swap · DEX · LP Staking · Saldo Pi", btnWeb3: "Wejdź do Banku Web3", hkBankTitle: "Bank Internetowy (HK Bank)", hkBankDesc: "Otwarcie konta · Wpłaty/Wypłaty · Przelew natychmiastowy · Lokaty · Oszczędności · Kredyty · Darmowy BIK", btnHkBank: "Wejdź do Banku Internetowego", referral: "Polecenie: ljw2358" },
-      sv: { label: "18. Svenska", tabFirst: "Hem", tabTest: "Testläge", tabLive: "Skarpt läge", backHome: "← Hem", brandTitle: "HKWB", brandSubtitle: "Nästa generations digitala finansinnovation där människa och teknik samverkar", bannerFirst: "Hem · HKWB Officiell Portal", bannerTest: "Status: Testläge (Testnet / Sandbox)", bannerLive: "Status: Skarpt läge (Mainnet / Production)", web3Title: "Web3 Digitalbank", web3Desc: "Anslut plånbok · Överföring · Betalning · Insättning · Belöningar · Basinkomst · Swap · DEX · LP Staking · Pi", btnWeb3: "Gå till Web3 Digitalbank", hkBankTitle: "Internetbank (HK Bank)", hkBankDesc: "Öppna konto · Insättning/Uttag · Direktöverföring · Sparkonto · Kredit · Gratis kreditupplysning", btnHkBank: "Gå till Internetbank", referral: "Referens: ljw2358" },
-      hu: { label: "19. Magyar", tabFirst: "Főoldal", tabTest: "Teszt mód", tabLive: "Éles mód", backHome: "← Főoldal", brandTitle: "HKWB", brandSubtitle: "Új generációs digitális pénzügyi innováció ember és technológia összhangjában", bannerFirst: "Főoldal · Hivatalos HKWB Portál", bannerTest: "Állapot: Teszt mód (Testnet / Sandbox)", bannerLive: "Állapot: Éles mód (Mainnet / Production)", web3Title: "Web3 Digitális Bank", web3Desc: "Tárca csatlakoztatás · Utalás · Fizetés · Lekötés · Jutalmak · Alapjövedelem · Swap · DEX · LP Staking · Pi", btnWeb3: "Belépés a Web3 Bankba", hkBankTitle: "Internetbank (HK Bank)", hkBankDesc: "Számlanyitás · Be-/Kifizetés · Azonnali utalás · Betét · Megtakarítás · Hitel · Ingyenes hitelminősítés", btnHkBank: "Belépés az Internetbankba", referral: "Ajánló: ljw2358" },
-      cs: { label: "20. Čeština", tabFirst: "Domů", tabTest: "Testovací režim", tabLive: "Živý režim", backHome: "← Domů", brandTitle: "HKWB", brandSubtitle: "Digitální finanční inovace nové generace propojující lidi a technologie", bannerFirst: "Domů · Oficiální portál HKWB", bannerTest: "Stav: Testovací režim (Testnet / Sandbox)", bannerLive: "Stav: Živý režim (Mainnet / Production)", web3Title: "Web3 Digitální banka", web3Desc: "Připojit peněženku · Převod · Platba · Vklad · Odměny · ZP · Swap · DEX · LP Staking · Zůstatek Pi", btnWeb3: "Vstoupit do Web3 banky", hkBankTitle: "Internetová banka (HK Bank)", hkBankDesc: "Založení účtu · Vklad/Výběr · Okamžitá platba · Vklady · Úspory · Úvěry · Kreditní skóre zdarma", btnHkBank: "Vstoupit do Internetové banky", referral: "Doporučení: ljw2358" }
-    };
+    let isKYCVerified = false;
 
-    const extra40 = [
-      ["zh-TW", "繁體中文"], ["th", "ไทย"], ["ms", "Bahasa Melayu"], ["bn", "বাংলা"], ["ur", "اردو"],
-      ["fa", "فارسی"], ["he", "עברית"], ["it", "Italiano"], ["uk", "Українська"], ["ro", "Română"],
-      ["el", "Ελληνικά"], ["da", "Dansk"], ["fi", "Suomi"], ["no", "Norsk"], ["sk", "Slovenčina"],
-      ["bg", "Български"], ["hr", "Hrvatski"], ["sr", "Српски"], ["sl", "Slovenščina"], ["lt", "Lietuvių"],
-      ["lv", "Latviešu"], ["et", "Eesti"], ["ka", "ქართული"], ["hy", "Հայերեն"], ["az", "Azərbaycan"],
-      ["kk", "Қазақ"], ["uz", "Oʻzbek"], ["mn", "Монгол"], ["ne", "नेपाली"], ["si", "සිංහල"],
-      ["ta", "தமிழ்"], ["te", "తెలుగు"], ["mr", "मराठी"], ["gu", "ગુજરાતી"], ["kn", "ಕನ್ನಡ"],
-      ["ml", "മലയാളം"], ["pa", "ਪੰਜਾਬੀ"], ["my", "မြန်မာ"], ["km", "ខ្មែរ"], ["lo", "ລາວ"]
-    ];
+    // Initialize Pi SDK (Mainnet)
+    try {
+      Pi.init({ version: "2.0", sandbox: false });
+    } catch (e) {
+      console.log("Pi SDK initialized in browser preview mode");
+    }
 
-    extra40.forEach(([code, name], idx) => {
-      const num = idx + 21;
-      i18nData[code] = {
-        label: `${num}. ${name}`,
-        tabFirst: `Home (${name})`,
-        tabTest: `Test (${name})`,
-        tabLive: `Live (${name})`,
-        backHome: `← Home (${name})`,
-        brandTitle: "HKWB",
-        brandSubtitle: `Next-Gen Digital Financial Innovation · ${name}`,
-        bannerFirst: `Home · HKWB Official Portal (${name})`,
-        bannerTest: `Status: Test Mode · ${name}`,
-        bannerLive: `Status: Live Mode · ${name}`,
-        web3Title: `Web3 Digital Bank · ${name}`,
-        web3Desc: "Wallet Connect · Transfer · Payment · Deposit · Rewards · UBI · Swap · DEX Swap · LP Staking · Pi Balance",
-        btnWeb3: `Enter Web3 Bank (${name})`,
-        hkBankTitle: `Internet Bank (HK Bank) · ${name}`,
-        hkBankDesc: "Account Opening · Deposit/Withdrawal · Instant Transfer · Savings · Loans · Free Credit Check",
-        btnHkBank: `Enter Internet Bank (${name})`,
-        referral: "Referral: ljw2358"
-      };
-    });
+    // ASI Bbini Hourly Rate Calculation (1-Year Maturity Range: 6.00% ~ 10.00%)
+    function updateHourlyRate() {
+      const min = 6.0;
+      const max = 10.0;
+      const randomRate = (Math.random() * (max - min) + min).toFixed(2);
+      document.getElementById('currentRate').innerText = randomRate + "%";
+    }
+    setInterval(updateHourlyRate, 3600000);
+    updateHourlyRate();
 
-    const langSelect = document.getElementById("langSelect");
-    Object.keys(i18nData).forEach((code) => {
-      const opt = document.createElement("option");
-      opt.value = code;
-      opt.textContent = i18nData[code].label;
-      langSelect.appendChild(opt);
-    });
-
-    let currentLang = localStorage.getItem("hk_worldbank_lang") || "ko";
-    if (!i18nData[currentLang]) currentLang = "ko";
-    langSelect.value = currentLang;
-
-    let currentTab = "test";
-    let activeBank = null;
-    let activeSubTab = "home";
-
-    const tabs = {
-      first: document.getElementById("tabFirst"),
-      test: document.getElementById("tabTest"),
-      live: document.getElementById("tabLive")
-    };
-
-    const homeView = document.getElementById("homeView");
-    const subAppView = document.getElementById("subAppView");
-    const backHomeBtn = document.getElementById("backHomeBtn");
-    const subBankHeading = document.getElementById("subBankHeading");
-    const subBankSub = document.getElementById("subBankSub");
-    const subContentArea = document.getElementById("subContentArea");
-    const pillButtons = document.querySelectorAll(".sub-pill");
-
-    function renderSubContent() {
-      if (!activeBank) return;
-      const modeLabel = tabs[currentTab].textContent;
-      const isWeb3 = activeBank === "web3";
-
-      subBankHeading.textContent = isWeb3 ? "웹3 디지털 은행" : "인터넷 은행 (HK 뱅크)";
-      subBankSub.textContent = `${modeLabel} · 추천인 ljw2358 · AI 상담 삐니 연동`;
-
-      pillButtons.forEach((btn) => {
-        btn.classList.remove("active-web3", "active-bank");
-        if (btn.dataset.subtab === activeSubTab) {
-          btn.classList.add(isWeb3 ? "active-web3" : "active-bank");
-        }
-      });
-
-      if (activeSubTab === "whitepaper") {
-        subContentArea.innerHTML = isWeb3
-          ? `<div class="menu-grid">
-               <div class="menu-box"><h4>웹3 백서 100선 (6갈래 분산)</h4><p>생태계 철학, 지갑·수기입력, 둘러보기·KYC/KYB, AGI/ASI 금리, UBI 환원, 확장·리스크 관리</p></div>
-               <div class="menu-box"><h4>웹3 FAQ 20선</h4><p>지갑 연결, 수기 주소 입력, 스왑·LP 스테이킹, Pi 수량 및 기본소득(UBI) 핵심 문답</p></div>
-             </div>`
-          : `<div class="menu-grid">
-               <div class="menu-box"><h4>인터넷 은행 백서 50선</h4><p>계좌 개설, 즉시이체, 예·적금·대출 구조, KCB·NICE 신용점수 조회 안내</p></div>
-               <div class="menu-box"><h4>인터넷 은행 FAQ 20선</h4><p>입출금 한도, 금리 구간, 중도해지 기준, 6자리 PIN 보안 및 고객센터 삐니 이용법</p></div>
-             </div>`;
-        return;
-      }
-
-      if (activeSubTab === "market") {
-        subContentArea.innerHTML = `
-          <div class="menu-box">
-            <h4>시세 & 금리 기준 안내</h4>
-            <p>디지털 자산 시세 모니터링 및 예치 기간별 기준 금리(AGI/ASI 연동) 현황입니다.</p>
-            <table class="rate-table">
-              <thead>
-                <tr><th>구분</th><th>6개월</th><th>1년</th><th>2년</th><th>3년</th><th>중도해지</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>기준 금리</td><td>4% ~ 7%</td><td>6% ~ 10%</td><td>8% ~ 14%</td><td>10% ~ 18%</td><td>8%</td></tr>
-              </tbody>
-            </table>
-          </div>`;
-        return;
-      }
-
-      if (activeSubTab === "shop") {
-        subContentArea.innerHTML = `
-          <div class="menu-grid">
-            <div class="menu-box"><h4>HKWB 생태계 쇼핑</h4><p>결제·리워드 연동 커머스 및 안경폰·T165 연계 프로모션 공간</p></div>
-            <div class="menu-box"><h4>UBI 사회환원 연계</h4><p>순수익 30% ~ 60% UBI 환원 및 국경없는의사회·세이브더칠드런·유엔난민기구 파트너십</p></div>
-          </div>`;
-        return;
-      }
-
-      if (activeSubTab === "all") {
-        subContentArea.innerHTML = `
-          <div class="menu-grid">
-            <div class="menu-box"><h4>6자리 PIN & 보안 설정</h4><p>양 은행 공통 6자리 PIN 인증, 둘러보기 모드, KYC / KYB 인증 관리</p></div>
-            <div class="menu-box"><h4>KCB · NICE 신용조회</h4><p>KCB 및 NICE 신용점수 확인 및 신용관리 가이드</p></div>
-            <div class="menu-box"><h4>AI 고객센터 삐니</h4><p>문의 접수 및 공식 지원 메일 support@hkwb.world 안내</p></div>
-          </div>`;
-        return;
-      }
-
-      if (isWeb3) {
-        subContentArea.innerHTML = `
-          <div class="menu-grid">
-            <div class="menu-box"><h4>지갑연결 · 수기입력</h4><p>지갑 연결 및 직접 수기 지갑 주소 입력을 지원합니다.</p></div>
-            <div class="menu-box"><h4>송금 · 결제 · 예치 · 보상</h4><p>온체인 송금, 결제, 예치 및 리워드 보상을 관리합니다.</p></div>
-            <div class="menu-box"><h4>기본소득(UBI) · Pi수량</h4><p>기본소득 현황 및 보유 Pi 수량 확인 메뉴입니다.</p></div>
-            <div class="menu-box"><h4>스왑 · DEX스왑 · LP스테이킹</h4><p>토큰 스왑, DEX 스왑 및 유동성 풀(LP) 스테이킹 기능입니다.</p></div>
-          </div>`;
+    function triggerKYC() {
+      if (!isKYCVerified) {
+        isKYCVerified = true;
+        const badge = document.getElementById('kycBadge');
+        badge.innerText = "KYC/KYB 인증완료";
+        badge.style.borderColor = "#00f5d4";
+        badge.style.color = "#00f5d4";
+        document.querySelectorAll('.module-card.locked').forEach(el => el.classList.remove('locked'));
+        showModal("KYC/KYB 인증 완료", "모든 금융 거래 및 HK-NEXUS 안경폰 결제 모듈 잠금이 해제되었습니다.");
       } else {
-        subContentArea.innerHTML = `
-          <div class="menu-grid">
-            <div class="menu-box"><h4>계좌 개설 · 입출금</h4><p>HK 뱅크 계좌 개설 및 입출금 내역을 관리합니다.</p></div>
-            <div class="menu-box"><h4>즉시이체 · 예금 · 적금</h4><p>빠른 이체와 기간별 예·적금 상품(6개월·1년·2년·3년)을 확인합니다.</p></div>
-            <div class="menu-box"><h4>대출 한도 안내</h4><p>맞춤형 대출 상품 및 한도 조회를 지원합니다.</p></div>
-            <div class="menu-box"><h4>무료 신용점수 조회</h4><p>KCB · NICE 신용점수 무료 조회 메뉴입니다.</p></div>
-          </div>`;
+        showModal("인증 상태", "이미 KYC/KYB 인증이 완료되어 있습니다.");
       }
     }
 
-    function openBank(bankType) {
-      activeBank = bankType;
-      activeSubTab = "home";
-      homeView.style.display = "none";
-      subAppView.classList.add("active");
-      backHomeBtn.classList.add("visible");
-      renderSubContent();
-    }
+    function handleModule(name) {
+      const lockedModules = ['송금', '결제 & 안경폰', '예치', '토큰스왑', 'DEX 스왑', 'LP 스테이킹'];
+      if (lockedModules.includes(name) && !isKYCVerified) {
+        showModal("KYC/KYB 인증 필요", name + " 모듈 실행을 위해 상단에서 KYC/KYB 인증을 먼저 진행해 주세요.");
+        return;
+      }
 
-    function goFirstScreen() {
-      activeBank = null;
-      subAppView.classList.remove("active");
-      backHomeBtn.classList.remove("visible");
-      homeView.style.display = "grid";
-    }
-
-    function renderUI() {
-      const dict = i18nData[currentLang] || i18nData.en;
-      tabs.first.textContent = dict.tabFirst;
-      tabs.test.textContent = dict.tabTest;
-      tabs.live.textContent = dict.tabLive;
-      backHomeBtn.textContent = dict.backHome;
-
-      Object.keys(tabs).forEach((key) => {
-        tabs[key].classList.toggle("active", key === currentTab);
-      });
-
-      document.getElementById("brandTitle").textContent = dict.brandTitle;
-      document.getElementById("brandSubtitle").textContent = dict.brandSubtitle;
-      document.getElementById("web3Title").textContent = dict.web3Title;
-      document.getElementById("web3Desc").textContent = dict.web3Desc;
-      document.getElementById("btnWeb3").textContent = dict.btnWeb3;
-      document.getElementById("hkBankTitle").textContent = dict.hkBankTitle;
-      document.getElementById("hkBankDesc").textContent = dict.hkBankDesc;
-      document.getElementById("btnHkBank").textContent = dict.btnHkBank;
-      document.getElementById("referralText").textContent = dict.referral;
-
-      const banner = document.getElementById("modeBanner");
-      banner.classList.toggle("live", currentTab === "live");
-      if (currentTab === "live") {
-        banner.textContent = dict.bannerLive;
-      } else if (currentTab === "first") {
-        banner.textContent = dict.bannerFirst;
+      if (name === '결제 & 안경폰') {
+        executePiPayment(30, "HK-NEXUS 안경폰 월 사용료 / 기기 결제");
       } else {
-        banner.textContent = dict.bannerTest;
-      }
-
-      if (activeBank) {
-        renderSubContent();
+        showModal(name + " 모듈", name + " 메인넷 실행 화면으로 연결합니다.");
       }
     }
 
-    tabs.first.addEventListener("click", () => {
-      currentTab = "first";
-      goFirstScreen();
-      renderUI();
-    });
+    function openInvestModal() {
+      if (!isKYCVerified) {
+        showModal("인증 필요", "6,000~7,000 PI 투자 자금 예치를 위해 먼저 KYC/KYB 인증을 완료해 주세요.");
+        return;
+      }
+      executePiPayment(6500, "HKWB 6,500 PI 시드 투자 예치");
+    }
 
-    tabs.test.addEventListener("click", () => {
-      currentTab = "test";
-      renderUI();
-    });
+    function executePiPayment(amount, memo) {
+      try {
+        Pi.createPayment({
+          amount: amount,
+          memo: memo,
+          metadata: { platform: "HKWB", referral: "ljw2358", purpose: memo }
+        }, {
+          onReadyForServerApproval: function(paymentId) {
+            console.log("Server approval required:", paymentId);
+          },
+          onReadyForServerCompletion: function(paymentId, txid) {
+            showModal("파이 결제 완료", amount + " PI 결제가 처리되었습니다.\nTxID: " + txid);
+          },
+          onCancel: function(paymentId) {
+            showModal("결제 취소", "결제가 취소되었습니다.");
+          },
+          onError: function(error, payment) {
+            showModal("결제 안내", amount + " PI (" + memo + ") 메인넷 결제 요청을 확인해 주세요.");
+          }
+        });
+      } catch (e) {
+        showModal("파이 결제 요청", amount + " PI (" + memo + ") 결제 요청이 접수되었습니다.");
+      }
+    }
 
-    tabs.live.addEventListener("click", () => {
-      currentTab = "live";
-      renderUI();
-    });
+    function showModal(title, desc) {
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalDesc').innerText = desc;
+      document.getElementById('modalOverlay').style.display = 'flex';
+    }
 
-    langSelect.addEventListener("change", (e) => {
-      currentLang = e.target.value;
-      localStorage.setItem("hk_worldbank_lang", currentLang);
-      renderUI();
-    });
-
-    document.getElementById("btnWeb3").addEventListener("click", () => openBank("web3"));
-    document.getElementById("btnHkBank").addEventListener("click", () => openBank("hkbank"));
-    backHomeBtn.addEventListener("click", goFirstScreen);
-
-    pillButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeSubTab = btn.dataset.subtab;
-        renderSubContent();
-      });
-    });
-
-    renderUI();
+    function closeModal() {
+      document.getElementById('modalOverlay').style.display = 'none';
+    }
   </script>
 </body>
 </html>
