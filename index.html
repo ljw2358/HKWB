@@ -29,7 +29,113 @@
     body {
       background-color: var(--bg-dark);
       color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    body.app-entered {
       padding-bottom: 92px;
+    }
+
+    /* 첫 장: 표지 화면 */
+    #coverScreen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 28px 20px;
+      background: radial-gradient(circle at top, rgba(157, 78, 221, 0.28), rgba(7, 3, 20, 0.98) 70%);
+    }
+
+    .cover-logo {
+      font-size: 2.6rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .cover-slogan {
+      font-size: 1.02rem;
+      color: var(--text-sub);
+      margin-bottom: 28px;
+      max-width: 360px;
+      line-height: 1.5;
+    }
+
+    .cover-cards {
+      width: 100%;
+      max-width: 420px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .cover-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border-purple);
+      border-radius: 18px;
+      padding: 18px 16px;
+      text-align: left;
+    }
+
+    .cover-box h2 {
+      font-size: 1.05rem;
+      color: var(--neon-cyan);
+      margin-bottom: 6px;
+    }
+
+    .cover-box p {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .enter-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .enter-btn.digital {
+      background: var(--neon-gold);
+      color: #000;
+    }
+
+    .enter-btn.internet {
+      background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple));
+      color: #070314;
+    }
+
+    .cover-meta {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    /* 둘째 장 이후: 본 플랫폼 화면 */
+    #mainApp {
+      display: none;
+    }
+
+    body.app-entered #mainApp {
+      display: block;
+    }
+
+    body.app-entered #coverScreen {
+      display: none;
     }
 
     header {
@@ -52,6 +158,7 @@
       background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      cursor: pointer;
     }
 
     .header-actions {
@@ -463,243 +570,263 @@
 </head>
 <body>
 
-  <header>
-    <div class="logo">HKWB</div>
-    <div class="header-actions">
-      <button class="pill-btn" onclick="autoLinkWallet()">보안 자동 연결</button>
-      <div class="auth-badge" id="kycBadge" onclick="triggerKYC()">둘러보기 (KYC/KYB)</div>
-    </div>
-  </header>
+  <!-- 첫 장: 표지 화면 -->
+  <section id="coverScreen">
+    <div class="cover-logo">HKWB</div>
+    <div class="cover-slogan">인류와 기술이 공존하는 차세대 디지털 금융 혁신</div>
 
-  <!-- 홈 화면 -->
-  <div class="container content-view active" id="view-home">
-    <div class="dashboard-card">
-      <div class="dash-top">
-        <div class="dash-title"><i class="fa-solid fa-chart-line"></i> 개인 자산 대시보드</div>
-        <div class="dash-sub">추천인: ljw2358</div>
+    <div class="cover-cards">
+      <div class="cover-box">
+        <h2>웹3 디지털 은행</h2>
+        <p>지갑연결 · 송금 · 결제 · 예치 · 보상 · 기본소득 · 스왑 · DEX · LP스테이킹 · PI수량</p>
+        <button class="enter-btn digital" onclick="enterPlatform('digital')">웹3 디지털 은행 진입하기</button>
       </div>
-      <div class="asset-grid">
-        <div class="asset-box">
-          <div class="asset-label">보유 PI 수량</div>
-          <div class="asset-num cyan" id="piBalance">6,500.000000 PI</div>
-        </div>
-        <div class="asset-box">
-          <div class="asset-label">예치 보상 현황</div>
-          <div class="asset-num" id="rewardBalance">+487.500000 PI</div>
-        </div>
-      </div>
-      <div class="rate-strip">
-        <span>ASI 삐니 고시 (현재 1년 만기 이율)</span>
-        <strong id="oneYearRate">8.40%</strong>
+
+      <div class="cover-box">
+        <h2>인터넷 은행 (HK 뱅크)</h2>
+        <p>계좌 개설 · 신용점수 · 예금 · 적금 · 대출 · 카드 발급 점수 조회</p>
+        <button class="enter-btn internet" onclick="enterPlatform('internet')">인터넷 뱅크 진입하기</button>
       </div>
     </div>
 
-    <div class="invest-banner">
-      <div>
-        <div style="font-size: 0.78rem; color: var(--neon-gold); font-weight: 800;">시드 투자 &amp; 안경폰 파이 결제 연계</div>
-        <div style="font-size: 0.98rem; font-weight: 700; margin-top: 2px;">6,000~7,000 PI 유치 · HK-NEXUS 결제</div>
+    <div class="cover-meta">
+      <span>추천인: ljw2358</span>
+      <span>support@hkwb.world</span>
+    </div>
+  </section>
+
+  <!-- 둘째 장 이후: 본 화면 -->
+  <div id="mainApp">
+    <header>
+      <div class="logo" onclick="backToCover()">HKWB</div>
+      <div class="header-actions">
+        <button class="pill-btn" onclick="autoLinkWallet()">보안 자동 연결</button>
+        <div class="auth-badge" id="kycBadge" onclick="triggerKYC()">둘러보기 (KYC/KYB)</div>
       </div>
-      <button class="invest-btn" onclick="openInvestModal()">투자 실행</button>
+    </header>
+
+    <div class="container content-view active" id="view-home">
+      <div class="dashboard-card">
+        <div class="dash-top">
+          <div class="dash-title"><i class="fa-solid fa-chart-line"></i> 개인 자산 대시보드</div>
+          <div class="dash-sub">추천인: ljw2358</div>
+        </div>
+        <div class="asset-grid">
+          <div class="asset-box">
+            <div class="asset-label">보유 PI 수량</div>
+            <div class="asset-num cyan" id="piBalance">6,500.000000 PI</div>
+          </div>
+          <div class="asset-box">
+            <div class="asset-label">예치 보상 현황</div>
+            <div class="asset-num" id="rewardBalance">+487.500000 PI</div>
+          </div>
+        </div>
+        <div class="rate-strip">
+          <span>ASI 삐니 고시 (현재 1년 만기 이율)</span>
+          <strong id="oneYearRate">8.40%</strong>
+        </div>
+      </div>
+
+      <div class="invest-banner">
+        <div>
+          <div style="font-size: 0.78rem; color: var(--neon-gold); font-weight: 800;">시드 투자 &amp; 안경폰 파이 결제 연계</div>
+          <div style="font-size: 0.98rem; font-weight: 700; margin-top: 2px;">6,000~7,000 PI 유치 · HK-NEXUS 결제</div>
+        </div>
+        <button class="invest-btn" onclick="openInvestModal()">투자 실행</button>
+      </div>
+
+      <div id="digitalSection">
+        <div class="section-title"><i class="fa-solid fa-cube"></i> Web3 디지털 뱅크 (10대 모듈)</div>
+        <div class="grid-2col">
+          <div class="tile-card" onclick="handleModule('지갑연결')">
+            <i class="fa-solid fa-wallet"></i>
+            <div class="name">지갑연결</div>
+            <div class="desc">파이 메인넷 지갑 연동</div>
+          </div>
+          <div class="tile-card locked" onclick="handleModule('송금')">
+            <i class="fa-solid fa-paper-plane"></i>
+            <div class="name">송금</div>
+            <div class="desc">P2P 및 외부 지갑 전송</div>
+          </div>
+          <div class="tile-card locked" onclick="handleModule('결제 & 안경폰')">
+            <i class="fa-solid fa-glasses"></i>
+            <div class="name">결제 &amp; 안경폰</div>
+            <div class="desc">기기 대금·월 사용료 파이 결제</div>
+          </div>
+          <div class="tile-card locked" onclick="handleModule('예치')">
+            <i class="fa-solid fa-vault"></i>
+            <div class="name">예치</div>
+            <div class="desc">1년 만기 기준 시간별 이율</div>
+          </div>
+          <div class="tile-card" onclick="handleModule('보상')">
+            <i class="fa-solid fa-gift"></i>
+            <div class="name">보상</div>
+            <div class="desc">생태계 활동 보상</div>
+          </div>
+          <div class="tile-card" onclick="handleModule('기본소득 UBI')">
+            <i class="fa-solid fa-hand-holding-dollar"></i>
+            <div class="name">기본소득 UBI</div>
+            <div class="desc">순이익 30~60% 사회환원</div>
+          </div>
+          <div class="tile-card locked" onclick="handleModule('토큰스왑')">
+            <i class="fa-solid fa-arrow-rotate-left"></i>
+            <div class="name">토큰스왑</div>
+            <div class="desc">디지털 자산 즉시 교환</div>
+          </div>
+          <div class="tile-card locked" onclick="handleModule('DEX 스왑')">
+            <i class="fa-solid fa-right-left"></i>
+            <div class="name">DEX 스왑</div>
+            <div class="desc">탈중앙 유동성 스왑</div>
+          </div>
+          <div class="tile-card locked" onclick="handleModule('LP 스테이킹')">
+            <i class="fa-solid fa-layer-group"></i>
+            <div class="name">LP 스테이킹</div>
+            <div class="desc">유동성 공급 지분 보상</div>
+          </div>
+          <div class="tile-card" onclick="handleModule('PI 수량')">
+            <i class="fa-solid fa-coins"></i>
+            <div class="name">PI 수량</div>
+            <div class="desc">보유 수량 및 환산 가치</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="internetSection">
+        <div class="section-title"><i class="fa-solid fa-building-columns"></i> 인터넷 은행 (HK-BANK · 무점포)</div>
+        <div class="bank-panel">
+          <div style="font-size: 0.85rem; color: var(--text-sub); margin-bottom: 10px;">6자리 PIN 인증으로 이용하는 무점포 인터넷 뱅킹</div>
+          <div class="grid-2x3">
+            <div class="tile-card" onclick="openPinBankModal('송금')">
+              <i class="fa-solid fa-money-bill-transfer"></i>
+              <div class="name">송금</div>
+            </div>
+            <div class="tile-card" onclick="openPinBankModal('입금')">
+              <i class="fa-solid fa-arrow-down"></i>
+              <div class="name">입금</div>
+            </div>
+            <div class="tile-card" onclick="openPinBankModal('출금')">
+              <i class="fa-solid fa-arrow-up"></i>
+              <div class="name">출금</div>
+            </div>
+            <div class="tile-card" onclick="openPinBankModal('예금')">
+              <i class="fa-solid fa-piggy-bank"></i>
+              <div class="name">예금</div>
+            </div>
+            <div class="tile-card" onclick="openPinBankModal('적금')">
+              <i class="fa-solid fa-calendar-check"></i>
+              <div class="name">적금</div>
+            </div>
+            <div class="tile-card" onclick="openPinBankModal('대출')">
+              <i class="fa-solid fa-landmark"></i>
+              <div class="name">대출</div>
+            </div>
+          </div>
+
+          <div class="credit-box">
+            <div class="credit-item">
+              <div class="agency">KCB 신용 점수</div>
+              <div class="score">885점</div>
+            </div>
+            <div class="credit-item">
+              <div class="agency">NICE 신용 점수</div>
+              <div class="score">892점</div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button class="sub-btn" onclick="openPinBankModal('계좌 개설')">계좌 개설</button>
+            <button class="sub-btn" onclick="openPinBankModal('카드 발급')">카드 발급</button>
+            <button class="sub-btn" onclick="openPinBankModal('대출 받기')">대출 받기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="support-card">
+        <div style="font-size: 0.88rem; line-height: 1.5; color: var(--text-sub);">
+          <strong style="color: var(--neon-cyan); font-size: 1rem;"><i class="fa-solid fa-robot"></i> AGI / ASI 삐니 고객센터</strong><br>
+          24시간 자동 상담 · 이율 고시 · 안경폰 파이 결제 문의<br>
+          이메일: support@hkwb.world
+        </div>
+        <div class="sns-row">
+          <button class="sns-btn" onclick="window.open('https://www.youtube.com/@Hyekong2026', '_blank')">
+            <i class="fa-brands fa-youtube"></i> 유튜브 (@Hyekong2026)
+          </button>
+          <button class="sns-btn" onclick="showModal('틱톡 채널', 'TikTok @Hyekong2026 라이브 및 영상 채널 안내')">
+            <i class="fa-brands fa-tiktok"></i> 틱톡 (@Hyekong2026)
+          </button>
+        </div>
+      </div>
     </div>
 
-    <!-- Web3 디지털 뱅크 10대 모듈 -->
-    <div class="section-title"><i class="fa-solid fa-cube"></i> Web3 디지털 뱅크 (10대 모듈)</div>
-    <div class="grid-2col">
-      <div class="tile-card" onclick="handleModule('지갑연결')">
-        <i class="fa-solid fa-wallet"></i>
-        <div class="name">지갑연결</div>
-        <div class="desc">파이 메인넷 지갑 연동</div>
-      </div>
-      <div class="tile-card locked" onclick="handleModule('송금')">
-        <i class="fa-solid fa-paper-plane"></i>
-        <div class="name">송금</div>
-        <div class="desc">P2P 및 외부 지갑 전송</div>
-      </div>
-      <div class="tile-card locked" onclick="handleModule('결제 & 안경폰')">
-        <i class="fa-solid fa-glasses"></i>
-        <div class="name">결제 &amp; 안경폰</div>
-        <div class="desc">기기 대금·월 사용료 파이 결제</div>
-      </div>
-      <div class="tile-card locked" onclick="handleModule('예치')">
-        <i class="fa-solid fa-vault"></i>
-        <div class="name">예치</div>
-        <div class="desc">1년 만기 기준 시간별 이율</div>
-      </div>
-      <div class="tile-card" onclick="handleModule('보상')">
-        <i class="fa-solid fa-gift"></i>
-        <div class="name">보상</div>
-        <div class="desc">생태계 활동 보상</div>
-      </div>
-      <div class="tile-card" onclick="handleModule('기본소득 UBI')">
-        <i class="fa-solid fa-hand-holding-dollar"></i>
-        <div class="name">기본소득 UBI</div>
-        <div class="desc">순이익 30~60% 사회환원</div>
-      </div>
-      <div class="tile-card locked" onclick="handleModule('토큰스왑')">
-        <i class="fa-solid fa-arrow-rotate-left"></i>
-        <div class="name">토큰스왑</div>
-        <div class="desc">디지털 자산 즉시 교환</div>
-      </div>
-      <div class="tile-card locked" onclick="handleModule('DEX 스왑')">
-        <i class="fa-solid fa-right-left"></i>
-        <div class="name">DEX 스왑</div>
-        <div class="desc">탈중앙 유동성 스왑</div>
-      </div>
-      <div class="tile-card locked" onclick="handleModule('LP 스테이킹')">
-        <i class="fa-solid fa-layer-group"></i>
-        <div class="name">LP 스테이킹</div>
-        <div class="desc">유동성 공급 지분 보상</div>
-      </div>
-      <div class="tile-card" onclick="handleModule('PI 수량')">
-        <i class="fa-solid fa-coins"></i>
-        <div class="name">PI 수량</div>
-        <div class="desc">보유 수량 및 환산 가치</div>
-      </div>
-    </div>
-
-    <!-- 무점포 인터넷 은행(HK-BANK) 2x3 & 신용점수 -->
-    <div class="section-title"><i class="fa-solid fa-building-columns"></i> 인터넷 은행 (HK-BANK · 무점포)</div>
-    <div class="bank-panel">
-      <div style="font-size: 0.85rem; color: var(--text-sub); margin-bottom: 10px;">6자리 PIN 인증으로 이용하는 무점포 인터넷 뱅킹</div>
-      <div class="grid-2x3">
-        <div class="tile-card" onclick="openPinBankModal('송금')">
-          <i class="fa-solid fa-money-bill-transfer"></i>
-          <div class="name">송금</div>
-        </div>
-        <div class="tile-card" onclick="openPinBankModal('입금')">
-          <i class="fa-solid fa-arrow-down"></i>
-          <div class="name">입금</div>
-        </div>
-        <div class="tile-card" onclick="openPinBankModal('출금')">
-          <i class="fa-solid fa-arrow-up"></i>
-          <div class="name">출금</div>
-        </div>
-        <div class="tile-card" onclick="openPinBankModal('예금')">
-          <i class="fa-solid fa-piggy-bank"></i>
-          <div class="name">예금</div>
-        </div>
-        <div class="tile-card" onclick="openPinBankModal('적금')">
-          <i class="fa-solid fa-calendar-check"></i>
-          <div class="name">적금</div>
-        </div>
-        <div class="tile-card" onclick="openPinBankModal('대출')">
-          <i class="fa-solid fa-landmark"></i>
-          <div class="name">대출</div>
-        </div>
-      </div>
-
-      <div class="credit-box">
-        <div class="credit-item">
-          <div class="agency">KCB 신용 점수</div>
-          <div class="score">885점</div>
-        </div>
-        <div class="credit-item">
-          <div class="agency">NICE 신용 점수</div>
-          <div class="score">892점</div>
-        </div>
-      </div>
-
-      <div class="action-row">
-        <button class="sub-btn" onclick="openPinBankModal('계좌 개설')">계좌 개설</button>
-        <button class="sub-btn" onclick="openPinBankModal('카드 발급')">카드 발급</button>
-        <button class="sub-btn" onclick="openPinBankModal('대출 받기')">대출 받기</button>
-      </div>
-    </div>
-
-    <!-- AGI/ASI 삐니 고객센터 & 채널 -->
-    <div class="support-card">
-      <div style="font-size: 0.88rem; line-height: 1.5; color: var(--text-sub);">
-        <strong style="color: var(--neon-cyan); font-size: 1rem;"><i class="fa-solid fa-robot"></i> AGI / ASI 삐니 고객센터</strong><br>
-        24시간 자동 상담 · 이율 고시 · 안경폰 파이 결제 문의<br>
-        이메일: support@hkwb.world
-      </div>
-      <div class="sns-row">
-        <button class="sns-btn" onclick="window.open('https://www.youtube.com/@Hyekong2026', '_blank')">
-          <i class="fa-brands fa-youtube"></i> 유튜브 (@Hyekong2026)
-        </button>
-        <button class="sns-btn" onclick="showModal('틱톡 채널', 'TikTok @Hyekong2026 라이브 및 영상 채널 안내')">
-          <i class="fa-brands fa-tiktok"></i> 틱톡 (@Hyekong2026)
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 백서 및 FAQ 뷰 (디지털 뱅크 / 인터넷 은행 구분) -->
-  <div class="container content-view" id="view-whitepaper">
-    <div class="section-title"><i class="fa-solid fa-file-invoice"></i> HKWB &amp; HK-BANK 백서 및 FAQ</div>
-
-    <div class="whitepaper-doc">
-      <div class="doc-section">
-        <h4>[디지털 뱅크 백서] HKWB (Web3 Digital Bank)</h4>
-        <p>HKWB 디지털 뱅크는 파이 네트워크 기반 탈중앙화 금융 플랫폼입니다. 방문자는 둘러보기 모드로 핵심 구조를 먼저 확인하고, 송금·예치·스왑·스테이킹·안경폰 파이 결제 및 6,000~7,000 PI 투자 실행은 KYC/KYB 인증을 통해 처리합니다. ASI 삐니가 1년 만기 기준 이율을 시간별로 고시합니다.</p>
-      </div>
-
-      <div class="doc-section">
-        <h4>[인터넷 은행 백서] HK-BANK (무점포 인터넷 은행)</h4>
-        <p>HK-BANK는 물리적 지점이 없는 무점포 인터넷 은행으로 송금, 입금, 출금, 예금, 적금, 대출을 2x3 그리드로 제공하며, 6자리 PIN 인증을 통해 계좌 개설, 카드 발급, 대출 받기 및 KCB·NICE 신용 점수 조회를 지원합니다.</p>
-      </div>
-
-      <div class="doc-section">
-        <h4>[순이익 배분 &amp; 사회적 가치]</h4>
-        <p>플랫폼 순이익은 기본소득(UBI) 30~60%, 회사 경영비 30%, HK 사회재단 30% 기준으로 운용되며, 국경없는의사회·세이브더칠드런·유엔난민기구 후원과 165층 사옥 구호단체 입주 우선권 정책과 연계됩니다.</p>
-      </div>
-
-      <div class="doc-section" style="margin-top: 26px;">
-        <h4 style="border-left-color: var(--neon-gold);">자주 묻는 질문 (FAQ)</h4>
-
-        <div class="faq-item">
-          <div class="faq-q">Q1. 둘러보기 모드와 KYC/KYB 인증은 어떻게 나뉘나요?</div>
-          <div class="faq-a">둘러보기 모드로 화면과 정보를 먼저 확인한 뒤, 실제 거래 및 자산 실행 시 KYC/KYB 인증을 진행합니다.</div>
+    <div class="container content-view" id="view-whitepaper">
+      <div class="section-title"><i class="fa-solid fa-file-invoice"></i> HKWB &amp; HK-BANK 백서 및 FAQ</div>
+      <div class="whitepaper-doc">
+        <div class="doc-section">
+          <h4>[디지털 뱅크 백서] HKWB (Web3 Digital Bank)</h4>
+          <p>HKWB 디지털 뱅크는 파이 네트워크 기반 탈중앙화 금융 플랫폼입니다. 방문자는 둘러보기 모드로 핵심 구조를 먼저 확인하고, 송금·예치·스왑·스테이킹·안경폰 파이 결제 및 6,000~7,000 PI 투자 실행은 KYC/KYB 인증을 통해 처리합니다. ASI 삐니가 1년 만기 기준 이율을 시간별로 고시합니다.</p>
         </div>
 
-        <div class="faq-item">
-          <div class="faq-q">Q2. 인터넷 은행(HK-BANK)은 어떻게 인증하나요?</div>
-          <div class="faq-a">무점포 인터넷 은행 메뉴는 6자리 PIN 인증을 기준으로 송금·입금·출금·예금·적금·대출 및 계좌·카드·대출 신청을 안내합니다.</div>
+        <div class="doc-section">
+          <h4>[인터넷 은행 백서] HK-BANK (무점포 인터넷 은행)</h4>
+          <p>HK-BANK는 물리적 지점이 없는 무점포 인터넷 은행으로 송금, 입금, 출금, 예금, 적금, 대출을 2x3 그리드로 제공하며, 6자리 PIN 인증을 통해 계좌 개설, 카드 발급, 대출 받기 및 KCB·NICE 신용 점수 조회를 지원합니다.</p>
         </div>
 
-        <div class="faq-item">
-          <div class="faq-q">Q3. 안경폰 파이 결제 및 투자 연계는 어디서 확인하나요?</div>
-          <div class="faq-a">홈 화면의 시드 투자 배너와 '결제 &amp; 안경폰' 모듈, 또는 AGI/ASI 삐니 고객센터에서 확인하실 수 있습니다.</div>
+        <div class="doc-section">
+          <h4>[순이익 배분 &amp; 사회적 가치]</h4>
+          <p>플랫폼 순이익은 기본소득(UBI) 30~60%, 회사 경영비 30%, HK 사회재단 30% 기준으로 운용되며, 국경없는의사회·세이브더칠드런·유엔난민기구 후원과 165층 사옥 구호단체 입주 우선권 정책과 연계됩니다.</p>
+        </div>
+
+        <div class="doc-section" style="margin-top: 26px;">
+          <h4 style="border-left-color: var(--neon-gold);">자주 묻는 질문 (FAQ)</h4>
+          <div class="faq-item">
+            <div class="faq-q">Q1. 둘러보기 모드와 KYC/KYB 인증은 어떻게 나뉘나요?</div>
+            <div class="faq-a">둘러보기 모드로 화면과 정보를 먼저 확인한 뒤, 실제 거래 및 자산 실행 시 KYC/KYB 인증을 진행합니다.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Q2. 인터넷 은행(HK-BANK)은 어떻게 인증하나요?</div>
+            <div class="faq-a">무점포 인터넷 은행 메뉴는 6자리 PIN 인증을 기준으로 송금·입금·출금·예금·적금·대출 및 계좌·카드·대출 신청을 안내합니다.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Q3. 안경폰 파이 결제 및 투자 연계는 어디서 확인하나요?</div>
+            <div class="faq-a">홈 화면의 시드 투자 배너와 '결제 &amp; 안경폰' 모듈, 또는 AGI/ASI 삐니 고객센터에서 확인하실 수 있습니다.</div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- 보상 뷰 -->
-  <div class="container content-view" id="view-rewards">
-    <div class="section-title"><i class="fa-solid fa-gift"></i> 생태계 활동 및 예치 보상</div>
-    <div class="support-card">
-      <p style="font-size: 0.88rem; color: var(--text-sub); line-height: 1.55;">
-        현재 누적 예치 보상: <strong style="color: var(--neon-cyan);">+487.500000 PI</strong><br>
-        생태계 참여 리워드 및 예치 수익 내역을 확인합니다.
-      </p>
+    <div class="container content-view" id="view-rewards">
+      <div class="section-title"><i class="fa-solid fa-gift"></i> 생태계 활동 및 예치 보상</div>
+      <div class="support-card">
+        <p style="font-size: 0.88rem; color: var(--text-sub); line-height: 1.55;">
+          현재 누적 예치 보상: <strong style="color: var(--neon-cyan);">+487.500000 PI</strong><br>
+          생태계 참여 리워드 및 예치 수익 내역을 확인합니다.
+        </p>
+      </div>
     </div>
-  </div>
 
-  <!-- UBI 뷰 -->
-  <div class="container content-view" id="view-ubi">
-    <div class="section-title"><i class="fa-solid fa-hand-holding-heart"></i> 기본소득 (UBI) 분배 현황</div>
-    <div class="support-card">
-      <p style="font-size: 0.88rem; color: var(--text-sub); line-height: 1.55;">
-        순이익 배분 기준: <strong style="color: var(--neon-gold);">UBI 30~60%</strong> · 경영비 30% · HK 사회재단 30%<br>
-        구호 파트너: 국경없는의사회 · 세이브더칠드런 · 유엔난민기구
-      </p>
+    <div class="container content-view" id="view-ubi">
+      <div class="section-title"><i class="fa-solid fa-hand-holding-heart"></i> 기본소득 (UBI) 분배 현황</div>
+      <div class="support-card">
+        <p style="font-size: 0.88rem; color: var(--text-sub); line-height: 1.55;">
+          순이익 배분 기준: <strong style="color: var(--neon-gold);">UBI 30~60%</strong> · 경영비 30% · HK 사회재단 30%<br>
+          구호 파트너: 국경없는의사회 · 세이브더칠드런 · 유엔난민기구
+        </p>
+      </div>
     </div>
-  </div>
 
-  <!-- 하단 네비게이션: 홈, 백서, 보상, UBI -->
-  <div class="bottom-nav">
-    <div class="nav-item active" onclick="switchTab('home', this)">
-      <i class="fa-solid fa-house"></i>홈
-    </div>
-    <div class="nav-item" onclick="switchTab('whitepaper', this)">
-      <i class="fa-solid fa-file-invoice"></i>백서
-    </div>
-    <div class="nav-item" onclick="switchTab('rewards', this)">
-      <i class="fa-solid fa-gift"></i>보상
-    </div>
-    <div class="nav-item" onclick="switchTab('ubi', this)">
-      <i class="fa-solid fa-hand-holding-heart"></i>UBI
+    <div class="bottom-nav">
+      <div class="nav-item active" onclick="switchTab('home', this)">
+        <i class="fa-solid fa-house"></i>홈
+      </div>
+      <div class="nav-item" onclick="switchTab('whitepaper', this)">
+        <i class="fa-solid fa-file-invoice"></i>백서
+      </div>
+      <div class="nav-item" onclick="switchTab('rewards', this)">
+        <i class="fa-solid fa-gift"></i>보상
+      </div>
+      <div class="nav-item" onclick="switchTab('ubi', this)">
+        <i class="fa-solid fa-hand-holding-heart"></i>UBI
+      </div>
     </div>
   </div>
 
@@ -718,6 +845,29 @@
       Pi.init({ version: "2.0", sandbox: false });
     } catch (e) {
       console.log("Pi SDK preview mode");
+    }
+
+    function enterPlatform(mode) {
+      document.body.classList.add("app-entered");
+      const digitalEl = document.getElementById("digitalSection");
+      const internetEl = document.getElementById("internetSection");
+
+      if (mode === "digital") {
+        digitalEl.style.display = "block";
+        internetEl.style.display = "block";
+      } else if (mode === "internet") {
+        internetEl.style.display = "block";
+        digitalEl.style.display = "block";
+        setTimeout(() => {
+          internetEl.scrollIntoView({ behavior: "smooth" });
+        }, 80);
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function backToCover() {
+      document.body.classList.remove("app-entered");
+      window.scrollTo(0, 0);
     }
 
     function updateHourlyRate() {
