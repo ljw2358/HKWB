@@ -124,7 +124,6 @@
       padding-top: 8px;
     }
 
-    /* 진입 버튼을 누른 뒤에만 보이는 개인 자산 대시보드 */
     .dashboard-view {
       display: none;
       background: #121726;
@@ -198,7 +197,7 @@
 <body>
   <div class="container">
     <div class="top-bar">
-      <select id="langSelect" class="lang-select" aria-label="60개국어 선택" onchange="applyLang(this.value)">
+      <select id="langSelect" class="lang-select" aria-label="60개국어 선택">
         <option value="ko">한국어 (Korean)</option>
         <option value="en">English</option>
         <option value="zh">中文 (简体)</option>
@@ -262,7 +261,6 @@
       </select>
     </div>
 
-    <!-- 메인 화면 -->
     <div id="mainView">
       <div class="header">
         <div class="brand">HKWB</div>
@@ -299,7 +297,6 @@
       </div>
     </div>
 
-    <!-- 진입 후 열리는 개인 자산 대시보드 (보유 수량 PI / 실시간 누적 이자 2가지만 표시) -->
     <section id="dashboardView" class="dashboard-view" aria-label="개인 자산 대시보드">
       <div class="dash-top">
         <h1 class="dash-title" data-i18n="dashTitle">개인 자산 대시보드</h1>
@@ -616,11 +613,25 @@
         backBtn: "Ana ekrana dön",
         holdingPi: "Bakiye (PI)",
         accInterest: "Canlı birikmiş faiz"
+      },
+      uk: {
+        subtitle: "Цифрові фінансові інновації нового покоління, де людина та технології співіснують",
+        web3Title: "Цифровий банк Web3",
+        web3Btn: "Увійти до цифрового банку Web3",
+        hkBankTitle: "Інтернет-банк (HK BANK)",
+        hkBankDesc: "Відкриття рахунку · Поповнення/Зняття · Миттєві перекази · Вклади · Кредити · Кредитний рейтинг",
+        hkBankBtn: "Увійти до інтернет-банку",
+        hkBankAlert: "Інтернет-банк (HK BANK) незабаром відкриється.",
+        referral: "Реферал",
+        dashTitle: "Панель особистих активів",
+        backBtn: "На головну",
+        holdingPi: "Баланс (PI)",
+        accInterest: "Накопичені відсотки в реальному часі"
       }
     };
 
     const extraLangs = [
-      "uk", "sv", "no", "da", "fi", "cs", "hu", "ro", "el", "he",
+      "sv", "no", "da", "fi", "cs", "hu", "ro", "el", "he",
       "fa", "ur", "bn", "ta", "te", "mr", "gu", "kn", "ml", "pa",
       "si", "ne", "my", "km", "lo", "mn", "kk", "uz", "az", "ka",
       "hy", "bg", "hr", "sr", "sk", "sl", "et", "lv", "lt"
@@ -655,13 +666,19 @@
 
     function applyLang(lang) {
       const dict = i18n[lang] || i18n.en;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = ["ar", "he", "fa", "ur"].includes(lang) ? "rtl" : "ltr";
+
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
-        if (dict[key]) {
+        if (Object.prototype.hasOwnProperty.call(dict, key)) {
           el.textContent = dict[key];
         }
       });
-      localStorage.setItem("hkwb_lang", lang);
+
+      try {
+        localStorage.setItem("hkwb_lang", lang);
+      } catch (e) {}
     }
 
     function handleHkBankClick() {
@@ -681,8 +698,17 @@
       document.getElementById("mainView").style.display = "block";
     }
 
-    const savedLang = localStorage.getItem("hkwb_lang") || "ko";
-    document.getElementById("langSelect").value = savedLang;
+    const langSelectEl = document.getElementById("langSelect");
+    langSelectEl.addEventListener("change", (event) => {
+      applyLang(event.target.value);
+    });
+
+    let savedLang = "ko";
+    try {
+      savedLang = localStorage.getItem("hkwb_lang") || "ko";
+    } catch (e) {}
+
+    langSelectEl.value = savedLang;
     applyLang(savedLang);
     renderTestAssets();
   </script>
