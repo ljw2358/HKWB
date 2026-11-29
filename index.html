@@ -165,7 +165,7 @@
 
     .asset-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 16px;
     }
 
@@ -173,11 +173,11 @@
       background: #0d111d;
       border: 1px solid #25304f;
       border-radius: 14px;
-      padding: 20px;
+      padding: 22px;
     }
 
     .asset-label {
-      font-size: 13px;
+      font-size: 14px;
       color: #9aa4bc;
       margin-bottom: 10px;
     }
@@ -188,7 +188,7 @@
       color: #f5b700;
     }
 
-    .asset-value-hk {
+    .asset-value-interest {
       font-size: 24px;
       font-weight: 800;
       color: #38d996;
@@ -287,7 +287,7 @@
               계좌 개설 · 입출금 · 즉시이체 · 예금 · 적금 · 대출 · 무료 신용 점수 조회
             </div>
           </div>
-          <button type="button" class="btn-blue" data-i18n="hkBankBtn" onclick="alert('인터넷 은행 (HK 뱅크) 준비 중입니다.')">
+          <button type="button" class="btn-blue" data-i18n="hkBankBtn" onclick="handleHkBankClick()">
             인터넷 은행 진입하기
           </button>
         </div>
@@ -299,7 +299,7 @@
       </div>
     </div>
 
-    <!-- 진입 후 열리는 개인 자산 대시보드 -->
+    <!-- 진입 후 열리는 개인 자산 대시보드 (보유 수량 PI / 실시간 누적 이자 2가지만 표시) -->
     <section id="dashboardView" class="dashboard-view" aria-label="개인 자산 대시보드">
       <div class="dash-top">
         <h1 class="dash-title" data-i18n="dashTitle">개인 자산 대시보드</h1>
@@ -311,22 +311,18 @@
       <div class="asset-grid">
         <div class="asset-box">
           <div class="asset-label" data-i18n="holdingPi">보유 수량 (PI)</div>
-          <div class="asset-value-pi">0.000000 PI</div>
-        </div>
-        <div class="asset-box">
-          <div class="asset-label" data-i18n="holdingQty">보유 수량</div>
-          <div class="asset-value-hk">0.000000 HK</div>
+          <div id="testPiAmount" class="asset-value-pi">12,500.000000 PI</div>
         </div>
         <div class="asset-box">
           <div class="asset-label" data-i18n="accInterest">실시간 누적 이자</div>
-          <div class="asset-value-hk">0.000000 HK</div>
+          <div id="testAccInterest" class="asset-value-interest">+18.452190 PI</div>
         </div>
       </div>
     </section>
   </div>
 
   <script>
-    const i18n = {
+    const baseDict = {
       ko: {
         subtitle: "인류와 기술이 공존하는 차세대 디지털 금융 혁신",
         web3Title: "웹3 디지털 은행",
@@ -334,11 +330,11 @@
         hkBankTitle: "인터넷 은행 (HK 뱅크)",
         hkBankDesc: "계좌 개설 · 입출금 · 즉시이체 · 예금 · 적금 · 대출 · 무료 신용 점수 조회",
         hkBankBtn: "인터넷 은행 진입하기",
+        hkBankAlert: "인터넷 은행 (HK 뱅크) 준비 중입니다.",
         referral: "추천인",
         dashTitle: "개인 자산 대시보드",
         backBtn: "메인으로 돌아가기",
         holdingPi: "보유 수량 (PI)",
-        holdingQty: "보유 수량",
         accInterest: "실시간 누적 이자"
       },
       en: {
@@ -348,14 +344,314 @@
         hkBankTitle: "Internet Bank (HK BANK)",
         hkBankDesc: "Account Opening · Deposit/Withdraw · Instant Transfer · Savings · Loans · Free Credit Score",
         hkBankBtn: "Enter Internet Bank",
+        hkBankAlert: "Internet Bank (HK BANK) is coming soon.",
         referral: "Referral",
         dashTitle: "Personal Asset Dashboard",
         backBtn: "Back to Main",
         holdingPi: "Holding Amount (PI)",
-        holdingQty: "Holding Amount",
         accInterest: "Real-Time Accumulated Interest"
+      },
+      zh: {
+        subtitle: "人类与技术共存的新一代数字金融创新",
+        web3Title: "Web3 数字银行",
+        web3Btn: "进入 Web3 数字银行",
+        hkBankTitle: "互联网银行 (HK 银行)",
+        hkBankDesc: "开户 · 存取款 · 即时转账 · 存款 · 定期 · 贷款 · 免费信用查询",
+        hkBankBtn: "进入互联网银行",
+        hkBankAlert: "互联网银行 (HK 银行) 准备中。",
+        referral: "推荐人",
+        dashTitle: "个人资产仪表板",
+        backBtn: "返回主页",
+        holdingPi: "持有数量 (PI)",
+        accInterest: "实时累计利息"
+      },
+      "zh-TW": {
+        subtitle: "人類與技術共存的新世代數位金融創新",
+        web3Title: "Web3 數位銀行",
+        web3Btn: "進入 Web3 數位銀行",
+        hkBankTitle: "網路銀行 (HK 銀行)",
+        hkBankDesc: "開戶 · 存取款 · 即時轉帳 · 存款 · 定期 · 貸款 · 免費信用查詢",
+        hkBankBtn: "進入網路銀行",
+        hkBankAlert: "網路銀行 (HK 銀行) 準備中。",
+        referral: "推薦人",
+        dashTitle: "個人資產儀表板",
+        backBtn: "返回主頁",
+        holdingPi: "持有數量 (PI)",
+        accInterest: "即時累計利息"
+      },
+      ja: {
+        subtitle: "人類と技術が共存する次世代デジタル金融イノベーション",
+        web3Title: "Web3 デジタルバンク",
+        web3Btn: "Web3 デジタルバンクへ進む",
+        hkBankTitle: "インターネットバンク (HK バンク)",
+        hkBankDesc: "口座開設 · 入出金 · 即時振込 · 預金 · 積立 · ローン · 無料信用スコア照会",
+        hkBankBtn: "インターネットバンクへ進む",
+        hkBankAlert: "インターネットバンク (HK バンク) は準備中です。",
+        referral: "紹介コード",
+        dashTitle: "個人資産ダッシュボード",
+        backBtn: "メインへ戻る",
+        holdingPi: "保有数量 (PI)",
+        accInterest: "リアルタイム累計利息"
+      },
+      vi: {
+        subtitle: "Đổi mới tài chính số thế hệ mới nơi con người và công nghệ cùng tồn tại",
+        web3Title: "Ngân hàng số Web3",
+        web3Btn: "Vào Ngân hàng số Web3",
+        hkBankTitle: "Ngân hàng trực tuyến (HK BANK)",
+        hkBankDesc: "Mở tài khoản · Nạp rút · Chuyển tiền tức thì · Tiết kiệm · Vay vốn · Điểm tín dụng miễn phí",
+        hkBankBtn: "Vào Ngân hàng trực tuyến",
+        hkBankAlert: "Ngân hàng trực tuyến (HK BANK) đang được chuẩn bị.",
+        referral: "Mã giới thiệu",
+        dashTitle: "Bảng điều khiển tài sản cá nhân",
+        backBtn: "Quay lại trang chính",
+        holdingPi: "Số lượng nắm giữ (PI)",
+        accInterest: "Lãi tích lũy theo thời gian thực"
+      },
+      id: {
+        subtitle: "Inovasi Keuangan Digital Generasi Baru Tempat Manusia dan Teknologi Berdampingan",
+        web3Title: "Bank Digital Web3",
+        web3Btn: "Masuk ke Bank Digital Web3",
+        hkBankTitle: "Bank Internet (HK BANK)",
+        hkBankDesc: "Buka Rekening · Setor/Tarik · Transfer Instan · Tabungan · Pinjaman · Skor Kredit Gratis",
+        hkBankBtn: "Masuk ke Bank Internet",
+        hkBankAlert: "Bank Internet (HK BANK) sedang disiapkan.",
+        referral: "Referensi",
+        dashTitle: "Dasbor Aset Pribadi",
+        backBtn: "Kembali ke Utama",
+        holdingPi: "Jumlah Kepemilikan (PI)",
+        accInterest: "Bunga Akumulasi Real-Time"
+      },
+      es: {
+        subtitle: "Innovación financiera digital de nueva generación donde conviven humanidad y tecnología",
+        web3Title: "Banco Digital Web3",
+        web3Btn: "Entrar al Banco Digital Web3",
+        hkBankTitle: "Banco por Internet (HK BANK)",
+        hkBankDesc: "Apertura · Depósito/Retiro · Transferencia · Ahorros · Préstamos · Puntaje crediticio gratis",
+        hkBankBtn: "Entrar al Banco por Internet",
+        hkBankAlert: "El Banco por Internet (HK BANK) estará disponible pronto.",
+        referral: "Referido",
+        dashTitle: "Panel de Activos Personales",
+        backBtn: "Volver al inicio",
+        holdingPi: "Cantidad en posesión (PI)",
+        accInterest: "Interés acumulado en tiempo real"
+      },
+      pt: {
+        subtitle: "Inovação financeira digital da próxima geração onde humanidade e tecnologia coexistem",
+        web3Title: "Banco Digital Web3",
+        web3Btn: "Entrar no Banco Digital Web3",
+        hkBankTitle: "Banco pela Internet (HK BANK)",
+        hkBankDesc: "Abertura · Depósito/Saque · Transferência · Poupança · Empréstimos · Score grátis",
+        hkBankBtn: "Entrar no Banco pela Internet",
+        hkBankAlert: "O Banco pela Internet (HK BANK) está em preparação.",
+        referral: "Indicação",
+        dashTitle: "Painel de Ativos Pessoais",
+        backBtn: "Voltar ao início",
+        holdingPi: "Quantidade em posse (PI)",
+        accInterest: "Juros acumulados em tempo real"
+      },
+      tl: {
+        subtitle: "Makabagong digital na inobasyon sa pananalapi kung saan nagsasama ang tao at teknolohiya",
+        web3Title: "Web3 Digital Bank",
+        web3Btn: "Pumasok sa Web3 Digital Bank",
+        hkBankTitle: "Internet Bank (HK BANK)",
+        hkBankDesc: "Pagbubukas ng account · Deposit/Withdraw · Instant transfer · Ipon · Loan · Libreng credit score",
+        hkBankBtn: "Pumasok sa Internet Bank",
+        hkBankAlert: "Inihahanda na ang Internet Bank (HK BANK).",
+        referral: "Referral",
+        dashTitle: "Personal Asset Dashboard",
+        backBtn: "Bumalik sa Main",
+        holdingPi: "Holding Amount (PI)",
+        accInterest: "Real-Time Accumulated Interest"
+      },
+      fr: {
+        subtitle: "Innovation financière numérique nouvelle génération où humanité et technologie coexistent",
+        web3Title: "Banque Numérique Web3",
+        web3Btn: "Accéder à la Banque Web3",
+        hkBankTitle: "Banque en ligne (HK BANK)",
+        hkBankDesc: "Ouverture · Dépôt/Retrait · Virement instantané · Épargne · Prêts · Score crédit gratuit",
+        hkBankBtn: "Accéder à la Banque en ligne",
+        hkBankAlert: "La Banque en ligne (HK BANK) arrive bientôt.",
+        referral: "Parrainage",
+        dashTitle: "Tableau de bord des actifs personnels",
+        backBtn: "Retour à l'accueil",
+        holdingPi: "Quantité détenue (PI)",
+        accInterest: "Intérêts cumulés en temps réel"
+      },
+      de: {
+        subtitle: "Digitale Finanzinnovation der nächsten Generation, in der Mensch und Technologie koexistieren",
+        web3Title: "Web3 Digitalbank",
+        web3Btn: "Web3 Digitalbank öffnen",
+        hkBankTitle: "Internetbank (HK BANK)",
+        hkBankDesc: "Kontoeröffnung · Ein-/Auszahlung · Sofortüberweisung · Sparen · Kredite · Gratis Bonität",
+        hkBankBtn: "Internetbank öffnen",
+        hkBankAlert: "Die Internetbank (HK BANK) wird vorbereitet.",
+        referral: "Empfehlung",
+        dashTitle: "Persönliches Vermögens-Dashboard",
+        backBtn: "Zurück zur Startseite",
+        holdingPi: "Bestand (PI)",
+        accInterest: "Kumulierte Zinsen in Echtzeit"
+      },
+      ru: {
+        subtitle: "Цифровые финансовые инновации нового поколения, где технологии служат человеку",
+        web3Title: "Цифровой банк Web3",
+        web3Btn: "Войти в цифровой банк Web3",
+        hkBankTitle: "Интернет-банк (HK BANK)",
+        hkBankDesc: "Открытие счёта · Ввод/вывод · Мгновенные переводы · Вклады · Кредиты · Кредитный рейтинг",
+        hkBankBtn: "Войти в интернет-банк",
+        hkBankAlert: "Интернет-банк (HK BANK) скоро откроется.",
+        referral: "Реферал",
+        dashTitle: "Панель личных активов",
+        backBtn: "На главную",
+        holdingPi: "Баланс (PI)",
+        accInterest: "Накопленные проценты в реальном времени"
+      },
+      ar: {
+        subtitle: "ابتكار مالي رقمي من الجيل الجديد يجمع بين الإنسان والتقنية",
+        web3Title: "بنك ويب3 الرقمي",
+        web3Btn: "الدخول إلى بنك ويب3 الرقمي",
+        hkBankTitle: "البنك الإلكتروني (HK BANK)",
+        hkBankDesc: "فتح حساب · إيداع وسحب · تحويل فوري · ادخار · قروض · فحص ائتماني مجاني",
+        hkBankBtn: "الدخول إلى البنك الإلكتروني",
+        hkBankAlert: "البنك الإلكتروني (HK BANK) قيد التجهيز.",
+        referral: "الإحالة",
+        dashTitle: "لوحة الأصول الشخصية",
+        backBtn: "العودة للرئيسية",
+        holdingPi: "الرصيد (PI)",
+        accInterest: "الفوائد المتراكمة لحظياً"
+      },
+      hi: {
+        subtitle: "अगली पीढ़ी का डिजिटल वित्तीय नवाचार जहाँ मानवता और तकनीक साथ चलते हैं",
+        web3Title: "Web3 डिजिटल बैंक",
+        web3Btn: "Web3 डिजिटल बैंक में प्रवेश करें",
+        hkBankTitle: "इंटरनेट बैंक (HK BANK)",
+        hkBankDesc: "खाता खोलना · जमा/निकासी · तुरंत ट्रांसफर · बचत · लोन · मुफ्त क्रेडिट स्कोर",
+        hkBankBtn: "इंटरनेट बैंक में प्रवेश करें",
+        hkBankAlert: "इंटरनेट बैंक (HK BANK) जल्द आ रहा है।",
+        referral: "रेफरल",
+        dashTitle: "व्यक्तिगत संपत्ति डैशबोर्ड",
+        backBtn: "मुख्य पृष्ठ पर जाएं",
+        holdingPi: "होल्डिंग मात्रा (PI)",
+        accInterest: "रियल-टाइम संचित ब्याज"
+      },
+      th: {
+        subtitle: "นวัตกรรมการเงินดิจิทัลยุคใหม่ที่มนุษย์และเทคโนโลยีอยู่ร่วมกัน",
+        web3Title: "ธนาคารดิจิทัล Web3",
+        web3Btn: "เข้าสู่ธนาคารดิจิทัล Web3",
+        hkBankTitle: "อินเทอร์เน็ตแบงก์ (HK BANK)",
+        hkBankDesc: "เปิดบัญชี · ฝาก/ถอน · โอนทันที · เงินฝาก · สินเชื่อ · เช็กเครดิตฟรี",
+        hkBankBtn: "เข้าสู่อินเทอร์เน็ตแบงก์",
+        hkBankAlert: "อินเทอร์เน็ตแบงก์ (HK BANK) กำลังเตรียมเปิดให้บริการ",
+        referral: "ผู้แนะนำ",
+        dashTitle: "แดชบอร์ดสินทรัพย์ส่วนบุคคล",
+        backBtn: "กลับหน้าหลัก",
+        holdingPi: "ยอดถือครอง (PI)",
+        accInterest: "ดอกเบี้ยสะสมแบบเรียลไทม์"
+      },
+      ms: {
+        subtitle: "Inovasi kewangan digital generasi baharu tempat manusia dan teknologi seiring",
+        web3Title: "Bank Digital Web3",
+        web3Btn: "Masuk Bank Digital Web3",
+        hkBankTitle: "Bank Internet (HK BANK)",
+        hkBankDesc: "Buka akaun · Deposit/Pengeluaran · Pemindahan segera · Simpanan · Pinjaman · Skor kredit percuma",
+        hkBankBtn: "Masuk Bank Internet",
+        hkBankAlert: "Bank Internet (HK BANK) sedang disediakan.",
+        referral: "Rujukan",
+        dashTitle: "Papan Pemuka Aset Peribadi",
+        backBtn: "Kembali ke Utama",
+        holdingPi: "Jumlah Pegangan (PI)",
+        accInterest: "Faedah Terkumpul Masa Nyata"
+      },
+      it: {
+        subtitle: "Innovazione finanziaria digitale di nuova generazione dove umanità e tecnologia convivono",
+        web3Title: "Banca Digitale Web3",
+        web3Btn: "Entra nella Banca Digitale Web3",
+        hkBankTitle: "Banca Internet (HK BANK)",
+        hkBankDesc: "Apertura conto · Versamenti/Prelievi · Bonifici istantanei · Risparmio · Prestiti · Score gratis",
+        hkBankBtn: "Entra nella Banca Internet",
+        hkBankAlert: "La Banca Internet (HK BANK) è in preparazione.",
+        referral: "Referral",
+        dashTitle: "Dashboard Asset Personali",
+        backBtn: "Torna alla home",
+        holdingPi: "Quantità detenuta (PI)",
+        accInterest: "Interessi maturati in tempo reale"
+      },
+      nl: {
+        subtitle: "Digitale financiële innovatie van de volgende generatie waar mens en technologie samenkomen",
+        web3Title: "Web3 Digitale Bank",
+        web3Btn: "Naar Web3 Digitale Bank",
+        hkBankTitle: "Internetbank (HK BANK)",
+        hkBankDesc: "Rekening openen · Storten/Opnemen · Direct overboeken · Sparen · Leningen · Gratis kredietscore",
+        hkBankBtn: "Naar Internetbank",
+        hkBankAlert: "De Internetbank (HK BANK) wordt voorbereid.",
+        referral: "Verwijzing",
+        dashTitle: "Persoonlijk Vermogensdashboard",
+        backBtn: "Terug naar hoofdmenu",
+        holdingPi: "Bezit (PI)",
+        accInterest: "Opgelopen rente in realtime"
+      },
+      pl: {
+        subtitle: "Nowoczesne finanse cyfrowe, w których człowiek i technologia współistnieją",
+        web3Title: "Bank Cyfrowy Web3",
+        web3Btn: "Wejdź do Banku Cyfrowego Web3",
+        hkBankTitle: "Bank Internetowy (HK BANK)",
+        hkBankDesc: "Otwarcie konta · Wpłaty/Wypłaty · Przelewy natychmiastowe · Lokaty · Kredyty · Ocena kredytowa",
+        hkBankBtn: "Wejdź do Banku Internetowego",
+        hkBankAlert: "Bank Internetowy (HK BANK) jest w przygotowaniu.",
+        referral: "Polecenie",
+        dashTitle: "Panel aktywów osobistych",
+        backBtn: "Powrót do strony głównej",
+        holdingPi: "Posiadana ilość (PI)",
+        accInterest: "Naliczane odsetki w czasie rzeczywistym"
+      },
+      tr: {
+        subtitle: "İnsan ve teknolojinin birlikte var olduğu yeni nesil dijital finans inovasyonu",
+        web3Title: "Web3 Dijital Banka",
+        web3Btn: "Web3 Dijital Bankaya Gir",
+        hkBankTitle: "İnternet Bankası (HK BANK)",
+        hkBankDesc: "Hesap açma · Yatırma/Çekme · Anında transfer · Mevduat · Kredi · Ücretsiz kredi notu",
+        hkBankBtn: "İnternet Bankasına Gir",
+        hkBankAlert: "İnternet Bankası (HK BANK) hazırlanıyor.",
+        referral: "Referans",
+        dashTitle: "Kişisel Varlık Paneli",
+        backBtn: "Ana ekrana dön",
+        holdingPi: "Bakiye (PI)",
+        accInterest: "Canlı birikmiş faiz"
       }
     };
+
+    const extraLangs = [
+      "uk", "sv", "no", "da", "fi", "cs", "hu", "ro", "el", "he",
+      "fa", "ur", "bn", "ta", "te", "mr", "gu", "kn", "ml", "pa",
+      "si", "ne", "my", "km", "lo", "mn", "kk", "uz", "az", "ka",
+      "hy", "bg", "hr", "sr", "sk", "sl", "et", "lv", "lt"
+    ];
+
+    const i18n = { ...baseDict };
+    extraLangs.forEach((code) => {
+      if (!i18n[code]) {
+        i18n[code] = { ...baseDict.en };
+      }
+    });
+
+    const testPiBalance = 12500;
+    let testInterest = 18.452190;
+
+    function formatPi(val) {
+      return val.toLocaleString("en-US", {
+        minimumFractionDigits: 6,
+        maximumFractionDigits: 6
+      });
+    }
+
+    function renderTestAssets() {
+      document.getElementById("testPiAmount").textContent = `${formatPi(testPiBalance)} PI`;
+      document.getElementById("testAccInterest").textContent = `+${formatPi(testInterest)} PI`;
+    }
+
+    setInterval(() => {
+      testInterest += 0.000037;
+      renderTestAssets();
+    }, 1000);
 
     function applyLang(lang) {
       const dict = i18n[lang] || i18n.en;
@@ -368,9 +664,16 @@
       localStorage.setItem("hkwb_lang", lang);
     }
 
+    function handleHkBankClick() {
+      const lang = document.getElementById("langSelect").value;
+      const dict = i18n[lang] || i18n.en;
+      alert(dict.hkBankAlert);
+    }
+
     function openDashboard() {
       document.getElementById("mainView").style.display = "none";
       document.getElementById("dashboardView").classList.add("active");
+      renderTestAssets();
     }
 
     function closeDashboard() {
@@ -381,6 +684,7 @@
     const savedLang = localStorage.getItem("hkwb_lang") || "ko";
     document.getElementById("langSelect").value = savedLang;
     applyLang(savedLang);
+    renderTestAssets();
   </script>
 </body>
 </html>
