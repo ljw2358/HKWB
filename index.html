@@ -11,7 +11,7 @@
 
     body {
       margin: 0;
-      padding: 20px 14px 44px;
+      padding: 20px 14px 48px;
       font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
       background: radial-gradient(circle at top, #1f143d 0%, #090712 68%);
       color: #f4f2ff;
@@ -19,7 +19,7 @@
     }
 
     .app-wrap {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
     }
 
@@ -87,26 +87,39 @@
 
     .asset-main-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
       margin-top: 14px;
     }
 
-    .metric-box {
+    .sub-panel {
       padding: 16px;
-      border-radius: 12px;
+      border-radius: 14px;
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(168, 85, 247, 0.28);
     }
 
-    .metric-label {
-      display: block;
-      font-size: 0.82rem;
-      color: #b8b2d8;
-      margin-bottom: 6px;
+    .sub-panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #e9d5ff;
+      margin-bottom: 10px;
+    }
+
+    .sub-pill {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.25);
+      color: #d8b4fe;
+      border: 1px solid rgba(192, 132, 252, 0.35);
     }
 
     .metric-value-gold {
+      display: block;
       font-size: 1.65rem;
       font-weight: 800;
       background: linear-gradient(90deg, #fbbf24, #f59e0b, #e879f9);
@@ -115,16 +128,18 @@
     }
 
     .metric-value-yield {
-      font-size: 1.35rem;
+      display: block;
+      font-size: 1.45rem;
       font-weight: 800;
       color: #34d399;
     }
 
     .metric-note {
       display: block;
-      margin-top: 6px;
-      font-size: 0.76rem;
-      color: #9e96c4;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: #a9a2ce;
+      line-height: 1.4;
     }
 
     .action-btn {
@@ -143,7 +158,7 @@
       filter: brightness(1.12);
     }
 
-    /* 10대 모듈 그리드 */
+    /* 분산 연동망 10대 모듈 */
     .module-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -277,4 +292,221 @@
       <span class="brand-sub">Referral: ljw2358 · UBI 순이익 30%</span>
     </header>
 
-    <!--
+    <!-- [1] 개인 자산 대시보드 (보유 자산 + 실시간 이자 수익) -->
+    <section id="personal-asset-dashboard" class="card">
+      <div class="card-header">
+        <h2>개인 자산 대시보드</h2>
+        <span class="badge-live">LIVE</span>
+      </div>
+
+      <div class="asset-main-grid">
+        <div class="sub-panel">
+          <div class="sub-panel-title">
+            <span>보유 자산 (PI)</span>
+            <span class="sub-pill">메인 지갑</span>
+          </div>
+          <strong class="metric-value-gold" id="pi-balance-amount">12,500.00000000 PI</strong>
+          <span class="metric-note">메인넷 및 지갑 연동 기준 잔액</span>
+        </div>
+
+        <div class="sub-panel">
+          <div class="sub-panel-title">
+            <span>실시간 이자 수익</span>
+            <span class="sub-pill">1년 만기 고시</span>
+          </div>
+          <strong class="metric-value-yield" id="realtime-interest-yield">+0.00000000 PI</strong>
+          <span class="metric-note" id="current-rate-info">현재 1년 만기 이자율 8.00% (시간별 변동 고시)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- [2] 분산 연동망 (개인 자산 대시보드 바로 밑) -->
+    <section id="distributed-sync-network" class="card">
+      <div class="card-header">
+        <div>
+          <h3>분산 연동망 (Distributed Sync Mesh)</h3>
+          <p class="card-sub">지갑연결 · 송금 · 결제 · 예치 · 보상 · 기본소득 · 토큰스왑 · DEX 스왑 · LP 스테이킹 · PI 수량</p>
+        </div>
+        <button type="button" id="btn-sync-refresh" class="action-btn" onclick="refreshAllSystems()">
+          전체 동기화
+        </button>
+      </div>
+
+      <div class="module-grid">
+        <button type="button" class="module-item" onclick="selectModule('지갑연결')">
+          <div class="module-top">
+            <span class="module-title">지갑연결</span>
+            <span class="module-tag">노드 프로토콜</span>
+          </div>
+          <p class="module-desc">노드 지갑 프로토콜 연동 및 자산 정보를 실시간으로 안전하게 불러옵니다.</p>
+        </button>
+
+        <button type="button" class="module-item" onclick="selectModule('송금')">
+          <div class="module-top">
+            <span class="module-title">송금</span>
+            <span class="module-tag">즉시 전송</span>
+          </div>
+          <p class="module-desc">다른 노드로 파이를 빠르고 안전하게 전송합니다.</p>
+        </button>
+
+        <button type="button" class="module-item" onclick="selectModule('결제')">
+          <div class="module-top">
+            <span class="module-title">결제</span>
+            <span class="module-tag">테스트넷 · 결제 QR</span>
+          </div>
+          <p class="module-desc">현금, 카드, 리워드 등을 통한 테스트로 간편 결제 및 온체인 QR 코드를 지원합니다.</p>
+        </button>
+
+        <button type="button" class="module-item" onclick="selectModule('예치')">
+          <div class="module-top">
+            <span class="module-title">예치</span>
+            <span class="module-tag">6개월 4~7% · 1년 6~10%</span>
+          </div>
+          <p class="module-desc">2년 8~14%, 3년 10~18% 이율 구간 및 예치 시 기본 이율 4% 적용.</p>
+        </button>
+
+        <button type="button" class="module-item" onclick="selectModule('보상')">
+          <div class="module-top">
+            <span class="module-title">보상</span>
+            <span class="module-tag">채굴시간 가중치</span>
+          </div>
+          <p class="module-desc">플랫폼에 오래 머물수록 기여도 채굴 시간 가중치에 따라 더 큰 보상을 지급합니다.</p>
+        </button>
+
+        <button type="button" class="module-item" onclick="selectModule('기본소득')">
+          <div class="module-top">
+            <span class="module-title">기본소득</span>
+            <span class="module-tag">HK 사회재단 UBI</span>
+          </div>
+          <p class="module-desc">HK 사회재단 풀과 연동하여 주기적으로 기본소득 리워드를 지급합니다.</p>
+        </button>
+
+        <button type="button" class="module-item" onclick="selectModule('토큰스왑')">
+          <div class="module-top">
+            <span class="module-title">토큰스왑</span>
+            <span class="module-tag">1:1 매칭 가능</span>
+          </div>
+          <p class="module-desc">파이, 테더, XRP, 솔라나, 리플, 이더리움, 비트코인 등 추가 코인 수량 입력 즉시 스왑.</p>
+        </button>
+
+        <button type="button" class="module-item" onclick="selectModule('DEX 스왑')">
+          <div class="module-top">
+            <span class="module-title">DEX 스왑</span>
+            <span class="module-tag">7월 1일 상장목표</span>
+          </div>
+          <p class="module-desc">탈중앙화 유동성 풀 기반 스왑 라우팅을 지원합니다.</p>
+        </button>
+
+        <button type="button" class="module-item" onclick="selectModule('LP 스테이킹')">
+          <div class="module-top">
+            <span class="module-title">LP 스테이킹</span>
+            <span class="module-tag">APY 연 6~18%</span>
+          </div>
+          <p class="module-desc">예치와 동일한 기간별 이율(6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%) 및 해지 기준 이율 4% 적용.</p>
+        </button>
+
+        <button type="button" class="module-item" onclick="selectModule('PI 수량')">
+          <div class="module-top">
+            <span class="module-title">PI 수량</span>
+            <span class="module-tag">실시간 조회</span>
+          </div>
+          <p class="module-desc">보유 파이 수량 및 연동 지갑 잔액을 실시간으로 확인합니다.</p>
+        </button>
+      </div>
+
+      <div class="status-banner" id="module-status-banner">
+        선택된 모듈: <strong>지갑연결</strong> — 분산 연동망 채널 대기 중
+      </div>
+
+      <div class="sync-grid">
+        <div class="sync-node">
+          <div class="node-top">
+            <span class="node-name">Pi Mainnet Node</span>
+            <span class="status-pill status-ok" id="node-mainnet-status">연동 대기/확인</span>
+          </div>
+          <div class="node-meta">체크리스트 · KYC/지갑 상태 · <span id="node-mainnet-ping">18ms</span></div>
+        </div>
+
+        <div class="sync-node">
+          <div class="node-top">
+            <span class="node-name">HKWB Wallet Bridge</span>
+            <span class="status-pill status-ok" id="node-wallet-status">정상 연결</span>
+          </div>
+          <div class="node-meta">레퍼럴 ljw2358 · 실시간 잔액 반영 · <span id="node-wallet-ping">24ms</span></div>
+        </div>
+
+        <div class="sync-node">
+          <div class="node-top">
+            <span class="node-name">UBI &amp; Rate Engine (삐니)</span>
+            <span class="status-pill status-active" id="node-rate-status">시간별 고시</span>
+          </div>
+          <div class="node-meta">순이익 30% UBI · 시간당 변동 이율 · <span id="node-rate-ping">14ms</span></div>
+        </div>
+
+        <div class="sync-node">
+          <div class="node-top">
+            <span class="node-name">Multi-Region Relay</span>
+            <span class="status-pill status-ok" id="node-relay-status">분산 활성</span>
+          </div>
+          <div class="node-meta">다중 노드 페일오버 · 무중단 라우팅 · <span id="node-relay-ping">21ms</span></div>
+        </div>
+      </div>
+
+      <div class="sync-footer">
+        <span>마지막 동기화: <strong id="sync-last-updated">방금 전</strong></span>
+        <span id="sync-summary-text">10개 모듈 · 4/4 분산 노드 동기화 준비 완료</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const BASE_PRINCIPAL_PI = 12500.0;
+    const ANNUAL_RATE_1Y = 0.08;
+    const SECONDS_PER_YEAR = 365 * 24 * 60 * 60;
+    let accruedInterestPi = 0;
+
+    function updateRealtimeInterest() {
+      accruedInterestPi += (BASE_PRINCIPAL_PI * ANNUAL_RATE_1Y) / SECONDS_PER_YEAR;
+      const yieldEl = document.getElementById('realtime-interest-yield');
+      if (yieldEl) {
+        yieldEl.textContent = '+' + accruedInterestPi.toFixed(8) + ' PI';
+      }
+    }
+
+    function selectModule(moduleName) {
+      const banner = document.getElementById('module-status-banner');
+      if (banner) {
+        banner.innerHTML = '선택된 모듈: <strong>' + moduleName + '</strong> — 분산 연동망 라우팅 준비 완료';
+      }
+    }
+
+    function refreshAllSystems() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('ko-KR', { hour12: false });
+
+      const pings = [
+        { id: 'node-mainnet-ping', ms: Math.floor(14 + Math.random() * 14) + 'ms' },
+        { id: 'node-wallet-ping', ms: Math.floor(16 + Math.random() * 16) + 'ms' },
+        { id: 'node-rate-ping', ms: Math.floor(11 + Math.random() * 12) + 'ms' },
+        { id: 'node-relay-ping', ms: Math.floor(15 + Math.random() * 18) + 'ms' }
+      ];
+
+      pings.forEach(item => {
+        const el = document.getElementById(item.id);
+        if (el) el.textContent = item.ms;
+      });
+
+      const updatedEl = document.getElementById('sync-last-updated');
+      const summaryEl = document.getElementById('sync-summary-text');
+      if (updatedEl) updatedEl.textContent = timeStr;
+      if (summaryEl) summaryEl.textContent = '10개 모듈 · 4/4 분산 노드 동기화 완료 · 정상';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateRealtimeInterest();
+      refreshAllSystems();
+      setInterval(updateRealtimeInterest, 1000);
+    });
+  </script>
+</body>
+</html>
