@@ -11,7 +11,7 @@
 
     body {
       margin: 0;
-      padding: 20px 14px 56px;
+      padding: 20px 14px 64px;
       font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
       background: radial-gradient(circle at top, #241347 0%, #090712 68%);
       color: #f4f2ff;
@@ -19,7 +19,7 @@
     }
 
     .app-wrap {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
     }
 
@@ -28,17 +28,17 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 16px;
-      padding: 12px 16px;
-      border-radius: 14px;
-      background: rgba(23, 18, 43, 0.9);
-      border: 1px solid rgba(168, 85, 247, 0.35);
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: rgba(23, 18, 43, 0.92);
+      border: 1px solid rgba(168, 85, 247, 0.38);
       flex-wrap: wrap;
       gap: 12px;
     }
 
     .brand-title {
       margin: 0;
-      font-size: 1.2rem;
+      font-size: 1.24rem;
       font-weight: 800;
       background: linear-gradient(90deg, #fde047, #f59e0b, #e879f9);
       -webkit-background-clip: text;
@@ -47,8 +47,8 @@
 
     .brand-sub {
       display: block;
-      margin-top: 3px;
-      font-size: 0.78rem;
+      margin-top: 4px;
+      font-size: 0.79rem;
       color: #b8b0dc;
     }
 
@@ -60,7 +60,7 @@
     }
 
     .lang-label {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: #e9d5ff;
       font-weight: 700;
     }
@@ -74,7 +74,7 @@
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
-      max-width: 260px;
+      max-width: 280px;
     }
 
     .card {
@@ -219,9 +219,11 @@
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
-    .module-item:hover {
+    .module-item:hover,
+    .module-item.active {
       transform: translateY(-2px);
-      border-color: rgba(251, 191, 36, 0.65);
+      border-color: rgba(251, 191, 36, 0.75);
+      background: rgba(124, 58, 237, 0.14);
     }
 
     .module-top {
@@ -254,6 +256,32 @@
       line-height: 1.42;
     }
 
+    .workbench-panel {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(10, 8, 20, 0.85);
+      border: 1px solid rgba(192, 132, 252, 0.3);
+    }
+
+    .workbench-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .workbench-input,
+    .workbench-select {
+      flex: 1 1 180px;
+      background: #17122c;
+      color: #f4f2ff;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+    }
+
     .status-banner {
       margin-top: 12px;
       padding: 11px 14px;
@@ -265,7 +293,8 @@
     }
 
     .sync-grid,
-    .auth-grid {
+    .auth-grid,
+    .rate-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
@@ -273,7 +302,8 @@
     }
 
     .sync-node,
-    .auth-node {
+    .auth-node,
+    .rate-card {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(139, 92, 246, 0.25);
       border-radius: 12px;
@@ -331,6 +361,21 @@
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 0.82rem;
       color: #a9a2ce;
+    }
+
+    .log-list {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      max-height: 170px;
+      overflow-y: auto;
+      font-size: 0.8rem;
+      color: #cfc8ec;
+    }
+
+    .log-list li {
+      padding: 6px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
   </style>
 </head>
@@ -401,8 +446,8 @@
         </button>
       </div>
 
-      <div class="module-grid">
-        <button type="button" class="module-item" onclick="selectModule('지갑연결')">
+      <div class="module-grid" id="module-grid">
+        <button type="button" class="module-item active" data-module="지갑연결" onclick="selectModule('지갑연결')">
           <div class="module-top">
             <span class="module-title">지갑연결</span>
             <span class="module-tag">노드 프로토콜</span>
@@ -410,7 +455,7 @@
           <p class="module-desc">노드 지갑 프로토콜 연동 및 PI 자산 정보를 실시간으로 불러옵니다.</p>
         </button>
 
-        <button type="button" class="module-item" onclick="selectModule('송금')">
+        <button type="button" class="module-item" data-module="송금" onclick="selectModule('송금')">
           <div class="module-top">
             <span class="module-title">송금</span>
             <span class="module-tag">즉시 전송</span>
@@ -418,7 +463,7 @@
           <p class="module-desc">다른 노드로 PI를 빠르고 안전하게 전송합니다.</p>
         </button>
 
-        <button type="button" class="module-item" onclick="selectModule('결제')">
+        <button type="button" class="module-item" data-module="결제" onclick="selectModule('결제')">
           <div class="module-top">
             <span class="module-title">결제</span>
             <span class="module-tag">테스트넷 · 결제 QR</span>
@@ -426,7 +471,7 @@
           <p class="module-desc">현금, 카드, 리워드 등을 통한 간편 결제 및 QR 코드를 지원합니다.</p>
         </button>
 
-        <button type="button" class="module-item" onclick="selectModule('예치')">
+        <button type="button" class="module-item" data-module="예치" onclick="selectModule('예치')">
           <div class="module-top">
             <span class="module-title">예치</span>
             <span class="module-tag">3년 10~18%</span>
@@ -434,7 +479,7 @@
           <p class="module-desc">6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18% 이율 구간 적용.</p>
         </button>
 
-        <button type="button" class="module-item" onclick="selectModule('보상')">
+        <button type="button" class="module-item" data-module="보상" onclick="selectModule('보상')">
           <div class="module-top">
             <span class="module-title">보상</span>
             <span class="module-tag">시간 가중치</span>
@@ -442,7 +487,7 @@
           <p class="module-desc">플랫폼 체류 및 기여 시간 가중치에 따른 PI 보상을 지급합니다.</p>
         </button>
 
-        <button type="button" class="module-item" onclick="selectModule('기본소득')">
+        <button type="button" class="module-item" data-module="기본소득" onclick="selectModule('기본소득')">
           <div class="module-top">
             <span class="module-title">기본소득</span>
             <span class="module-tag">HK 사회재단 UBI</span>
@@ -450,7 +495,7 @@
           <p class="module-desc">HK 사회재단 풀과 연동하여 기본소득 리워드를 분배합니다.</p>
         </button>
 
-        <button type="button" class="module-item" onclick="selectModule('토큰스왑')">
+        <button type="button" class="module-item" data-module="토큰스왑" onclick="selectModule('토큰스왑')">
           <div class="module-top">
             <span class="module-title">토큰스왑</span>
             <span class="module-tag">즉시 스왑</span>
@@ -458,7 +503,7 @@
           <p class="module-desc">PI 및 주요 디지털 자산 수량 입력 시 즉시 스왑을 지원합니다.</p>
         </button>
 
-        <button type="button" class="module-item" onclick="selectModule('DEX 스왑')">
+        <button type="button" class="module-item" data-module="DEX 스왑" onclick="selectModule('DEX 스왑')">
           <div class="module-top">
             <span class="module-title">DEX 스왑</span>
             <span class="module-tag">유동성 풀</span>
@@ -466,7 +511,7 @@
           <p class="module-desc">탈중앙화 유동성 풀 기반 스왑 라우팅을 제공합니다.</p>
         </button>
 
-        <button type="button" class="module-item" onclick="selectModule('LP 스테이킹')">
+        <button type="button" class="module-item" data-module="LP 스테이킹" onclick="selectModule('LP 스테이킹')">
           <div class="module-top">
             <span class="module-title">LP 스테이킹</span>
             <span class="module-tag">3년 최대 18%</span>
@@ -474,13 +519,50 @@
           <p class="module-desc">유동성 공급 스테이킹 및 기간별 이율 정책과 연동합니다.</p>
         </button>
 
-        <button type="button" class="module-item" onclick="selectModule('PI 수량')">
+        <button type="button" class="module-item" data-module="PI 수량" onclick="selectModule('PI 수량')">
           <div class="module-top">
             <span class="module-title">PI 수량</span>
             <span class="module-tag">원장 동기화</span>
           </div>
           <p class="module-desc">보유 PI 수량 및 보너스 수량을 원장 기준으로 확인합니다.</p>
         </button>
+      </div>
+
+      <div class="workbench-panel">
+        <strong id="workbench-title">선택 모듈 빠른 실행 (단위: PI)</strong>
+        <div class="workbench-row">
+          <input type="number" id="module-amount-input" class="workbench-input" value="100" min="0" step="0.000001" placeholder="수량 입력 (PI)" />
+          <select id="module-term-select" class="workbench-select">
+            <option value="6개월 (4~7%)">6개월 구간 (4~7%)</option>
+            <option value="1년 (6~10%)">1년 구간 (6~10%)</option>
+            <option value="2년 (8~14%)">2년 구간 (8~14%)</option>
+            <option value="3년 (10~18%)" selected>3년 만기 구간 (10~18%)</option>
+          </select>
+          <button type="button" class="action-btn" onclick="executeModuleAction()">모듈 실행</button>
+        </div>
+      </div>
+
+      <div class="rate-grid">
+        <div class="rate-card">
+          <span class="asset-label">6개월 예치·스테이킹</span>
+          <strong class="node-name" style="color:#fde047;">4% ~ 7%</strong>
+          <div class="node-meta">시간별 이율 고시 연동 (PI)</div>
+        </div>
+        <div class="rate-card">
+          <span class="asset-label">1년 예치·스테이킹</span>
+          <strong class="node-name" style="color:#fde047;">6% ~ 10%</strong>
+          <div class="node-meta">현재 1년 만기 기준 고시 (PI)</div>
+        </div>
+        <div class="rate-card">
+          <span class="asset-label">2년 예치·스테이킹</span>
+          <strong class="node-name" style="color:#fde047;">8% ~ 14%</strong>
+          <div class="node-meta">장기 유동성 가중치 반영 (PI)</div>
+        </div>
+        <div class="rate-card">
+          <span class="asset-label">3년 예치·스테이킹</span>
+          <strong class="node-name" style="color:#34d399;">10% ~ 18%</strong>
+          <div class="node-meta">실시간 누적 이자 기준 구간 (PI)</div>
+        </div>
       </div>
 
       <div class="status-banner" id="module-status-banner">
@@ -543,7 +625,7 @@
         <div class="auth-node">
           <div class="node-top">
             <span class="node-name">본인인증 (PASS / SMS)</span>
-            <span class="status-pill status-ok">완료</span>
+            <span class="status-pill status-ok" id="auth-pass-badge">완료</span>
           </div>
           <div class="node-meta">휴대폰 번호 및 기기 고유 식별값 연동</div>
         </div>
@@ -551,7 +633,7 @@
         <div class="auth-node">
           <div class="node-top">
             <span class="node-name">인증망 노드 검증</span>
-            <span class="status-pill status-ok">활성</span>
+            <span class="status-pill status-ok" id="auth-node-badge">활성</span>
           </div>
           <div class="node-meta">인증 릴레이 응답: <span id="auth-node-ping">12ms</span></div>
         </div>
@@ -559,7 +641,7 @@
         <div class="auth-node">
           <div class="node-top">
             <span class="node-name">보안 OTP 세션</span>
-            <span class="status-pill status-active">연동됨</span>
+            <span class="status-pill status-active" id="auth-otp-badge">연동됨</span>
           </div>
           <div class="node-meta">2FA 다중 보안 세션 보호</div>
         </div>
@@ -567,7 +649,7 @@
         <div class="auth-node">
           <div class="node-top">
             <span class="node-name">메인넷 지갑 서명</span>
-            <span class="status-pill status-wait">대기중</span>
+            <span class="status-pill status-wait" id="auth-sign-badge">대기중</span>
           </div>
           <div class="node-meta">휴대폰 인증 완료 후 메인넷 트랜잭션 승인</div>
         </div>
@@ -576,81 +658,95 @@
       <div class="status-banner" id="mobile-auth-banner">
         휴대폰 인증망 상태: <strong>정상 연동됨</strong> — 인증 갱신 시각: <span id="auth-last-time">방금 전</span>
       </div>
+
+      <ul class="log-list" id="activity-log-list">
+        <li>[시스템] HKWB 대시보드 초기화 완료 (단위: PI · 3년 18% 기준 · 60개국어 지원)</li>
+      </ul>
     </section>
   </div>
 
   <script>
     const LANGUAGES_60 = [
-      { code: 'ko', name: '한국어', native: '한국어', dir: 'ltr', dashboardTitle: '개인 자산 대시보드', balanceLabel: '보유 수량 (PI 수량 원장 동기화)', bonusLabel: '보너스 수량', interestLabel: '실시간 누적 이자 (3년 18% 기준)', coreBtn: '코어팀에게 메인넷 즉시 신청하기' },
-      { code: 'en', name: '영어', native: 'English', dir: 'ltr', dashboardTitle: 'Personal Asset Dashboard', balanceLabel: 'Held Balance (PI Ledger Sync)', bonusLabel: 'Bonus Balance', interestLabel: 'Real-Time Accrued Interest (3Y 18%)', coreBtn: 'Apply for Mainnet to Core Team Now' },
-      { code: 'zh-CN', name: '중국어(간체)', native: '简体中文', dir: 'ltr', dashboardTitle: '个人资产仪表板', balanceLabel: '持有数量（PI账本同步）', bonusLabel: '奖励数量', interestLabel: '实时累计利息（3年18%基准）', coreBtn: '立即向核心团队申请主网' },
-      { code: 'zh-TW', name: '중국어(번체)', native: '繁體中文', dir: 'ltr', dashboardTitle: '個人資產儀表板', balanceLabel: '持有數量（PI帳本同步）', bonusLabel: '獎勵數量', interestLabel: '即時累計利息（3年18%基準）', coreBtn: '立即向核心團隊申請主網' },
-      { code: 'ja', name: '일본어', native: '日本語', dir: 'ltr', dashboardTitle: '個人資産ダッシュボード', balanceLabel: '保有数量（PI台帳同期）', bonusLabel: 'ボーナス数量', interestLabel: 'リアルタイム累計利息（3年18%基準）', coreBtn: 'コアチームへメインネット即時申請' },
-      { code: 'es', name: '스페인어', native: 'Español', dir: 'ltr', dashboardTitle: 'Panel de Activos Personales', balanceLabel: 'Saldo Actual (Sincronización PI)', bonusLabel: 'Saldo de Bonificación', interestLabel: 'Interés Acumulado en Tiempo Real (3A 18%)', coreBtn: 'Solicitar Mainnet al Equipo Central' },
-      { code: 'fr', name: '프랑스어', native: 'Français', dir: 'ltr', dashboardTitle: 'Tableau de Bord des Actifs', balanceLabel: 'Solde Détenu (Synchro Registre PI)', bonusLabel: 'Solde Bonus', interestLabel: 'Intérêts Cumulés en Temps Réel (3A 18%)', coreBtn: 'Demander le Mainnet à l’Équipe Cœur' },
-      { code: 'de', name: '독일어', native: 'Deutsch', dir: 'ltr', dashboardTitle: 'Persönliches Vermögens-Dashboard', balanceLabel: 'Bestand (PI-Ledger-Sync)', bonusLabel: 'Bonusguthaben', interestLabel: 'Kumulierte Echtzeitzinsen (3J 18%)', coreBtn: 'Mainnet beim Core-Team beantragen' },
-      { code: 'ru', name: '러시아어', native: 'Русский', dir: 'ltr', dashboardTitle: 'Личная панель активов', balanceLabel: 'Баланс (Синхронизация реестра PI)', bonusLabel: 'Бонусный баланс', interestLabel: 'Накопленные проценты в реальном времени (3Г 18%)', coreBtn: 'Подать заявку в Mainnet команде ядра' },
-      { code: 'ar', name: '아랍어', native: 'العربية', dir: 'rtl', dashboardTitle: 'لوحة الأصول الشخصية', balanceLabel: 'الرصيد المتاح (مزامنة سجل PI)', bonusLabel: 'رصيد المكافآت', interestLabel: 'الفائدة التراكمية الفورية (3 سنوات 18%)', coreBtn: 'التقديم الفوري للشبكة الرئيسية للفريق الأساسي' },
-      { code: 'pt', name: '포르투갈어', native: 'Português', dir: 'ltr', dashboardTitle: 'Painel de Ativos Pessoais', balanceLabel: 'Saldo Atual (Sincronização PI)', bonusLabel: 'Saldo de Bônus', interestLabel: 'Juros Acumulados em Tempo Real (3A 18%)', coreBtn: 'Solicitar Mainnet à Equipe Principal' },
-      { code: 'vi', name: '베트남어', native: 'Tiếng Việt', dir: 'ltr', dashboardTitle: 'Bảng Điều Khiển Tài Sản Cá Nhân', balanceLabel: 'Số Dư Hiện Tại (Đồng Bộ Sổ Cái PI)', bonusLabel: 'Số Dư Thưởng', interestLabel: 'Lãi Tích Lũy Thời Gian Thực (3 Năm 18%)', coreBtn: 'Đăng Ký Mainnet Ngay Với Đội Ngũ Cốt Lõi' },
-      { code: 'th', name: '태국어', native: 'ไทย', dir: 'ltr', dashboardTitle: 'แดชบอร์ดสินทรัพย์ส่วนบุคคล', balanceLabel: 'ยอดคงเหลือ (ซิงค์บัญชี PI)', bonusLabel: 'ยอดโบนัส', interestLabel: 'ดอกเบี้ยสะสมเรียลไทม์ (3 ปี 18%)', coreBtn: 'สมัคร Mainnet กับทีมหลักทันที' },
-      { code: 'id', name: '인도네시아어', native: 'Bahasa Indonesia', dir: 'ltr', dashboardTitle: 'Dasbor Aset Pribadi', balanceLabel: 'Saldo Dimiliki (Sinkronisasi Buku Besar PI)', bonusLabel: 'Saldo Bonus', interestLabel: 'Bunga Akumulasi Real-Time (3 Thn 18%)', coreBtn: 'Ajukan Mainnet ke Tim Inti Sekarang' },
-      { code: 'hi', name: '힌디어', native: 'हिन्दी', dir: 'ltr', dashboardTitle: 'व्यक्तिगत संपत्ति डैशबोर्ड', balanceLabel: 'उपलब्ध राशि (PI लेज़र सिंक)', bonusLabel: 'बोनस राशि', interestLabel: 'रियल-टाइम संचित ब्याज (3 वर्ष 18%)', coreBtn: 'कोर टीम से मेननेट के लिए तुरंत आवेदन करें' },
-      { code: 'bn', name: '벵골어', native: 'বাংলা', dir: 'ltr', dashboardTitle: 'ব্যক্তিগত সম্পদ ড্যাশবোর্ড', balanceLabel: 'বর্তমান পরিমাণ (PI লেজার সিঙ্ক)', bonusLabel: 'বোনাস পরিমাণ', interestLabel: 'রিয়েল-টাইম সঞ্চিত সুদ (৩ বছর ১৮%)', coreBtn: 'কোর টিমে মেইননেটের জন্য এখনই আবেদন করুন' },
-      { code: 'tr', name: '터키어', native: 'Türkçe', dir: 'ltr', dashboardTitle: 'Kişisel Varlık Paneli', balanceLabel: 'Mevcut Bakiye (PI Defter Senkronu)', bonusLabel: 'Bonus Bakiyesi', interestLabel: 'Gerçek Zamanlı Birikmiş Faiz (3 Yıl %18)', coreBtn: 'Çekirdek Ekibe Hemen Mainnet Başvurusu Yap' },
-      { code: 'it', name: '이탈리아어', native: 'Italiano', dir: 'ltr', dashboardTitle: 'Dashboard Attivi Personali', balanceLabel: 'Saldo Attuale (Sincronizzazione PI)', bonusLabel: 'Saldo Bonus', interestLabel: 'Interessi Maturati in Tempo Reale (3A 18%)', coreBtn: 'Richiedi Subito il Mainnet al Core Team' },
-      { code: 'nl', name: '네덜란드어', native: 'Nederlands', dir: 'ltr', dashboardTitle: 'Persoonlijk Activadashboard', balanceLabel: 'Huidig Saldo (PI-Grootboek Sync)', bonusLabel: 'Bonussaldo', interestLabel: 'Realtime Opgelopen Rente (3J 18%)', coreBtn: 'Vraag Direct Mainnet Aan Bij Kernteam' },
-      { code: 'pl', name: '폴란드어', native: 'Polski', dir: 'ltr', dashboardTitle: 'Panel Aktywów Osobistych', balanceLabel: 'Posiadane Środki (Synchronizacja PI)', bonusLabel: 'Środki Bonusowe', interestLabel: 'Naliczane Odsetki w Czasie Rzeczywistym (3L 18%)', coreBtn: 'Zgłoś Się do Mainnet u Zespołu Głównego' },
-      { code: 'uk', name: '우크라이나어', native: 'Українська', dir: 'ltr', dashboardTitle: 'Особиста панель активів', balanceLabel: 'Наявний баланс (Синхронізація PI)', bonusLabel: 'Бонусний баланс', interestLabel: 'Накопичені відсотки в реальному часі (3Р 18%)', coreBtn: 'Подати заявку на Mainnet до основної команди' },
-      { code: 'fa', name: '페르시아어', native: 'فارسی', dir: 'rtl', dashboardTitle: 'داشبورد دارایی شخصی', balanceLabel: 'موجودی فعلی (همگام سازی دفتر کل PI)', bonusLabel: 'موجودی پاداش', interestLabel: 'سود انباشته لحظه ای (۳ سال ۱۸٪)', coreBtn: 'درخواست فوری شبکه اصلی به تیم مرکزی' },
-      { code: 'ur', name: '우르두어', native: 'اردو', dir: 'rtl', dashboardTitle: 'ذاتی اثاثوں کا ڈیش بورڈ', balanceLabel: 'موجودہ مقدار (PI لیجر سنک)', bonusLabel: 'بونس مقدار', interestLabel: 'ریئل ٹائم جمع شدہ سود (3 سال 18%)', coreBtn: 'کور ٹیم کو مین نیٹ کے لیے فوری درخواست دیں' },
-      { code: 'ms', name: '말레이어', native: 'Bahasa Melayu', dir: 'ltr', dashboardTitle: 'Papan Pemuka Aset Peribadi', balanceLabel: 'Baki Dipegang (Segerak Lejar PI)', bonusLabel: 'Baki Bonus', interestLabel: 'Faedah Terkumpul Masa Nyata (3 Thn 18%)', coreBtn: 'Mohon Mainnet Kepada Pasukan Teras Sekarang' },
-      { code: 'fil', name: '필리핀어', native: 'Filipino', dir: 'ltr', dashboardTitle: 'Personal na Asset Dashboard', balanceLabel: 'Hawakang Dami (PI Ledger Sync)', bonusLabel: 'Bonus na Dami', interestLabel: 'Real-Time na Naipong Interes (3 Taon 18%)', coreBtn: 'Mag-apply agad sa Mainnet sa Core Team' },
-      { code: 'sw', name: '스와힐리어', native: 'Kiswahili', dir: 'ltr', dashboardTitle: 'Dashibodi ya Mali Binafsi', balanceLabel: 'Kiasi Kilichopo (Usawazishaji wa PI)', bonusLabel: 'Kiasi cha Bonasi', interestLabel: 'Riba Iliyokusanywa Wakati Halisi (Miaka 3 18%)', coreBtn: 'Omba Mainnet kwa Timu Kuu Sasa' },
-      { code: 'he', name: '히브리어', native: 'עברית', dir: 'rtl', dashboardTitle: 'לוח נכסים אישי', balanceLabel: 'יתרה נוכחית (סנכרון פנקס PI)', bonusLabel: 'יתרת בונוס', interestLabel: 'ריבית מצטברת בזמן אמת (3 שנים 18%)', coreBtn: 'הגש בקשה מיידית לרשת הראשית לצוות הליבה' },
-      { code: 'el', name: '그리스어', native: 'Ελληνικά', dir: 'ltr', dashboardTitle: 'Πίνακας Προσωπικών Περιουσιακών Στοιχείων', balanceLabel: 'Διαθέσιμο Υπόλοιπο (Συγχρονισμός PI)', bonusLabel: 'Υπόλοιπο Μπόνους', interestLabel: 'Συσσωρευμένοι Τόκοι σε Πραγματικό Χρόνο (3Ε 18%)', coreBtn: 'Άμεση Αίτηση Mainnet στην Κεντρική Ομάδα' },
-      { code: 'cs', name: '체코어', native: 'Čeština', dir: 'ltr', dashboardTitle: 'Osobní přehled aktiv', balanceLabel: 'Držené množství (Synchronizace PI)', bonusLabel: 'Bonusové množství', interestLabel: 'Kumulovaný úrok v reálném čase (3R 18%)', coreBtn: 'Požádat hlavní tým o Mainnet ihned' },
-      { code: 'hu', name: '헝가리어', native: 'Magyar', dir: 'ltr', dashboardTitle: 'Személyes vagyon műszerfal', balanceLabel: 'Rendelkezésre álló mennyiség (PI szinkron)', bonusLabel: 'Bónusz mennyiség', interestLabel: 'Valós idejű felhalmozott kamat (3 Év 18%)', coreBtn: 'Azonnali Mainnet igénylés a Core Teamnek' },
-      { code: 'ro', name: '루마니아어', native: 'Română', dir: 'ltr', dashboardTitle: 'Tablou de bord active personale', balanceLabel: 'Sold deținut (Sincronizare registru PI)', bonusLabel: 'Sold bonus', interestLabel: 'Dobândă acumulată în timp real (3A 18%)', coreBtn: 'Aplică imediat pentru Mainnet la echipa centrală' },
-      { code: 'sv', name: '스웨덴어', native: 'Svenska', dir: 'ltr', dashboardTitle: 'Personlig tillgångspanel', balanceLabel: 'Innehaft belopp (PI-synk)', bonusLabel: 'Bonusbelopp', interestLabel: 'Ackumulerad ränta i realtid (3Å 18%)', coreBtn: 'Ansök om Mainnet hos kärnteamet nu' },
-      { code: 'da', name: '덴마크어', native: 'Dansk', dir: 'ltr', dashboardTitle: 'Personligt aktiv-dashboard', balanceLabel: 'Beholdning (PI-synkronisering)', bonusLabel: 'Bonusbeholdning', interestLabel: 'Akkumuleret rente i realtid (3Å 18%)', coreBtn: 'Ansøg om Mainnet hos kernetemaet nu' },
-      { code: 'no', name: '노르웨이어', native: 'Norsk', dir: 'ltr', dashboardTitle: 'Personlig aktivadashbord', balanceLabel: 'Innehatt saldo (PI-synk)', bonusLabel: 'Bonussaldo', interestLabel: 'Påløpt rente i sanntid (3År 18%)', coreBtn: 'Søk om Mainnet hos kjerneteamet nå' },
-      { code: 'fi', name: '핀란드어', native: 'Suomi', dir: 'ltr', dashboardTitle: 'Henkilökohtainen varallisuusnäkymä', balanceLabel: 'Saldo (PI-tilikirjan synkronointi)', bonusLabel: 'Bonussaldo', interestLabel: 'Kertynyt korko reaaliajassa (3V 18%)', coreBtn: 'Hae Mainnetiin ydinryhmältä heti' },
-      { code: 'sk', name: '슬로바키아어', native: 'Slovenčina', dir: 'ltr', dashboardTitle: 'Osobný prehľad aktív', balanceLabel: 'Zostatok (Synchronizácia PI)', bonusLabel: 'Bonusový zostatok', interestLabel: 'Nahromadený úrok v reálnom čase (3R 18%)', coreBtn: 'Požiadať hlavný tím o Mainnet ihneď' },
-      { code: 'bg', name: '불가리아어', native: 'Български', dir: 'ltr', dashboardTitle: 'Лично табло за активи', balanceLabel: 'Наличност (Синхронизация на PI)', bonusLabel: 'Бонус наличност', interestLabel: 'Натрупана лихва в реално време (3Г 18%)', coreBtn: 'Кандидатствай веднага за Mainnet към екипа' },
-      { code: 'hr', name: '크로아티아어', native: 'Hrvatski', dir: 'ltr', dashboardTitle: 'Osobna nadzorna ploča imovine', balanceLabel: 'Stanje (Sinkronizacija PI)', bonusLabel: 'Bonus stanje', interestLabel: 'Akumulirana kamata u stvarnom vremenu (3G 18%)', coreBtn: 'Odmah zatraži Mainnet od glavnog tima' },
-      { code: 'sr', name: '세르비아어', native: 'Српски', dir: 'ltr', dashboardTitle: 'Лична контролна табла имовине', balanceLabel: 'Стање (Синхронизација PI)', bonusLabel: 'Бонус стање', interestLabel: 'Акумулирана камата у реалном времену (3Г 18%)', coreBtn: 'Одмах затражи Mainnet од главног тима' },
-      { code: 'sl', name: '슬로베니아어', native: 'Slovenščina', dir: 'ltr', dashboardTitle: 'Osebna nadzorna plošča sredstev', balanceLabel: 'Stanje (Sinhronizacija PI)', bonusLabel: 'Bonus stanje', interestLabel: 'Nabrane obresti v realnem času (3L 18%)', coreBtn: 'Takoj zaprosite za Mainnet pri glavni ekipi' },
-      { code: 'et', name: '에스토니아어', native: 'Eesti', dir: 'ltr', dashboardTitle: 'Isiklik varade töölaud', balanceLabel: 'Jääk (PI pearaamatu sünkroonimine)', bonusLabel: 'Boonusjääk', interestLabel: 'Reaalajas kogunenud intress (3A 18%)', coreBtn: 'Taotle kohe Mainneti põhimeeskonnalt' },
-      { code: 'lv', name: '라트비아어', native: 'Latviešu', dir: 'ltr', dashboardTitle: 'Personīgo aktīvu panelis', balanceLabel: 'Atlikums (PI virsgrāmatas sinhronizācija)', bonusLabel: 'Bonusa atlikums', interestLabel: 'Uzkrātie procenti reāllaikā (3G 18%)', coreBtn: 'Nekavējoties pieteikties Mainnet galvenajā komandā' },
-      { code: 'lt', name: '리투아니아어', native: 'Lietuvių', dir: 'ltr', dashboardTitle: 'Asmeninio turto skydelis', balanceLabel: 'Likutis (PI knygos sinchronizavimas)', bonusLabel: 'Premijos likutis', interestLabel: 'Sukauptos palūkanos realiuoju laiku (3M 18%)', coreBtn: 'Nedelsiant kreiptis dėl Mainnet į pagrindinę komandą' },
-      { code: 'ta', name: '타밀어', native: 'தமிழ்', dir: 'ltr', dashboardTitle: 'தனிப்பட்ட சொத்து டாஷ்போர்டு', balanceLabel: 'இருப்பு அளவு (PI லெட்ஜர் ஒத்திசைவு)', bonusLabel: 'போனஸ் அளவு', interestLabel: 'நிகழ்நேர குவிந்த வட்டி (3 ஆண்டு 18%)', coreBtn: 'முதன்மை குழுவிடம் Mainnet-க்கு உடனே விண்ணப்பிக்கவும்' },
-      { code: 'te', name: '텔루구어', native: 'తెలుగు', dir: 'ltr', dashboardTitle: 'వ్యక్తిగత ఆస్తి డాష్ బోర్డ్', balanceLabel: 'నిల్వ మొత్తం (PI లెడ్జర్ సింక్)', bonusLabel: 'బోనస్ మొత్తం', interestLabel: 'రియల్-టైమ్ వడ్డీ మొత్తం (3 సం. 18%)', coreBtn: 'కోర్ టీమ్ కు మెయిన్ నెట్ కోసం వెంటనే దరఖాస్తు చేయండి' },
-      { code: 'mr', name: '마라티어', native: 'मराठी', dir: 'ltr', dashboardTitle: 'वैयक्तिक मालमत्ता डॅशबोर्ड', balanceLabel: 'उपलब्ध प्रमाण (PI लेजर सिंक)', bonusLabel: 'बोनस प्रमाण', interestLabel: 'रिअल-टाइम जमा व्याज (3 वर्षे 18%)', coreBtn: 'कोअर टीमकडे मेननेटसाठी त्वरित अर्ज करा' },
-      { code: 'gu', name: '구자라트어', native: 'ગુજરાતી', dir: 'ltr', dashboardTitle: 'વ્યક્તિગત સંપત્તિ ડેશબોર્ડ', balanceLabel: 'ઉપલબ્ધ જથ્થો (PI લેજર સિંક)', bonusLabel: 'બોનસ જથ્થો', interestLabel: 'રીઅલ-ટાઇમ સંચિત વ્યાજ (3 વર્ષ 18%)', coreBtn: 'કોર ટીમને મેઇનનેટ માટે તરત અરજી કરો' },
-      { code: 'kn', name: '칸나다어', native: 'ಕನ್ನಡ', dir: 'ltr', dashboardTitle: 'ವೈಯಕ್ತಿಕ ಆಸ್ತಿ ಡ್ಯಾಶ್ ಬೋರ್ಡ್', balanceLabel: 'ಲಭ್ಯ ಪ್ರಮಾಣ (PI ಲೆಡ್ಜರ್ ಸಿಂక్)', bonusLabel: 'ಬೋನಸ್ ಪ್ರಮಾಣ', interestLabel: 'ನೈಜ-ಸಮಯದ ಸಂಚಿತ ಬಡ್ಡಿ (3 ವರ್ಷ 18%)', coreBtn: 'ಕೋರ್ ತಂಡಕ್ಕೆ ಮೇನ್ ನೆಟ್ ಗಾಗಿ ತಕ್ಷಣ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ' },
-      { code: 'ml', name: '말라얄람어', native: 'മലയാളം', dir: 'ltr', dashboardTitle: 'വ്യക്തിഗത ആസ്തി ഡാഷ് ബോർഡ്', balanceLabel: 'കൈവശമുള്ള അളവ് (PI ലെഡ്ജർ സിങ്ക്)', bonusLabel: 'ബോണസ് അളവ്', interestLabel: 'തത്സമയ പലിശ സഞ്ചയം (3 വർഷം 18%)', coreBtn: 'കോർ ടീമിലേക്ക് മെയിൻനെറ്റിനായി ഉടൻ അപേക്ഷിക്കുക' },
-      { code: 'pa', name: '펀자브어', native: 'ਪੰਜਾਬੀ', dir: 'ltr', dashboardTitle: 'ਨਿੱਜੀ ਸੰਪਤੀ ਡੈਸ਼ਬੋਰਡ', balanceLabel: 'ਮੌਜੂਦਾ ਮਾਤਰਾ (PI ਲੇਜਰ ਸਿੰਕ)', bonusLabel: 'ਬੋਨਸ ਮਾਤਰਾ', interestLabel: 'ਰੀਅਲ-ਟਾਈਮ ਇਕੱਠਾ ਵਿਆਜ (3 ਸਾਲ 18%)', coreBtn: 'ਕੋਰ ਟੀਮ ਨੂੰ ਮੇਨਨੈੱਟ ਲਈ ਤੁਰੰਤ ਅਰਜ਼ੀ ਦਿਓ' },
-      { code: 'my', name: '미얀마어', native: 'မြန်မာ', dir: 'ltr', dashboardTitle: 'ကိုယ်ပိုင်ပိုင်ဆိုင်မှု ဒက်ရှ်ဘုတ်', balanceLabel: 'လက်ကျန်ပမာဏ (PI Ledger Sync)', bonusLabel: 'ဘောနပ်စ်ပမာဏ', interestLabel: 'အချိန်နှင့်တပြေးညီ တိုးပွားအတိုး (၃နှစ် ၁၈%)', coreBtn: 'Core Team သို့ Mainnet ချက်ချင်းလျှောက်ထားရန်' },
-      { code: 'km', name: '크메르어', native: 'ខ្មែរ', dir: 'ltr', dashboardTitle: 'ផ្ទាំងគ្រប់គ្រងទ្រព្យសម្បត្តិផ្ទាល់ខ្លួន', balanceLabel: 'ចំនួនមានស្រាប់ (ធ្វើសមកាលកម្ម PI)', bonusLabel: 'ចំនួនប្រាក់រង្វាន់', interestLabel: 'ការប្រាក់កើនឡើងតាមពេលវេលាជាក់ស្តែង (៣ឆ្នាំ ១៨%)', coreBtn: 'ដាក់ពាក្យ Mainnet ទៅក្រុមស្នូលភ្លាមៗ' },
-      { code: 'lo', name: '라오어', native: 'ລາວ', dir: 'ltr', dashboardTitle: 'ແຜງຄວບຄຸມຊັບສິນສ່ວນຕົວ', balanceLabel: 'ຍອດຄົງເຫຼືອ (ຊິ້ງບັນຊີ PI)', bonusLabel: 'ຍອດໂບນັດ', interestLabel: 'ດອກເບ້ຍສະສົມແບບສົດໆ (3 ປີ 18%)', coreBtn: 'ສະໝັກ Mainnet ກັບທີມຫຼັກທັນທີ' },
-      { code: 'ka', name: '조지아어', native: 'ქართული', dir: 'ltr', dashboardTitle: 'პირადი აქტივების დაფა', balanceLabel: 'არსებული რაოდენობა (PI სინქრონიზაცია)', bonusLabel: 'ბონუს რაოდენობა', interestLabel: 'დაგროვილი სარგებელი რეალურ დროში (3წ 18%)', coreBtn: 'Mainnet-ზე განაცხადის გაგზავნა ძირითად გუნდთან' },
-      { code: 'am', name: '암하라어', native: 'አማርኛ', dir: 'ltr', dashboardTitle: 'የግል ንብረት ዳሽቦርድ', balanceLabel: 'ያለው መጠን (PI ማመሳሰል)', bonusLabel: 'የቦነስ መጠን', interestLabel: 'በቅጽበት የተጠራቀመ ወለድ (3 ዓመት 18%)', coreBtn: 'ወደ Mainnet ለዋናው ቡድን አሁኑኑ ያመልክቱ' },
-      { code: 'az', name: '아제르바이잔어', native: 'Azərbaycan', dir: 'ltr', dashboardTitle: 'Şəxsi Aktivlər Paneli', balanceLabel: 'Mövcud Miqdar (PI Sinxronizasiyası)', bonusLabel: 'Bonus Miqdarı', interestLabel: 'Real Vaxtda Toplanan Faiz (3İl 18%)', coreBtn: 'Əsas Komandaya Dərhal Mainnet Müraciəti Et' },
-      { code: 'kk', name: '카자흐어', native: 'Қазақ', dir: 'ltr', dashboardTitle: 'Жеке активтер панелі', balanceLabel: 'Қолдағы мөлшер (PI синхрондау)', bonusLabel: 'Бонус мөлшері', interestLabel: 'Нақты уақыттағы жинақталған пайыз (3Ж 18%)', coreBtn: 'Негізгі топқа Mainnet-ке бірден өтінім беру' },
-      { code: 'uz', name: '우즈벡어', native: 'Oʻzbek', dir: 'ltr', dashboardTitle: 'Shaxsiy aktivlar paneli', balanceLabel: 'Mavjud miqdor (PI sinxronlash)', bonusLabel: 'Bonus miqdori', interestLabel: 'Real vaqtdagi jamg‘arma foizi (3Y 18%)', coreBtn: 'Asosiy jamoaga Mainnet uchun darhol ariza bering' },
-      { code: 'mn', name: '몽골어', native: 'Монгол', dir: 'ltr', dashboardTitle: 'Хувийн хөрөнгийн самбар', balanceLabel: 'Үлдэгдэл тоо (PI синк)', bonusLabel: 'Урамшууллын тоо', interestLabel: 'Бодит цагийн хуримтлагдсан хүү (3Ж 18%)', coreBtn: 'Үндсэн багт Mainnet-д яаралтай хүсэлт гаргах' }
+      { code: 'ko', name: '한국어', native: '한국어', dir: 'ltr', dashboardTitle: '개인 자산 대시보드', balanceLabel: '보유 수량 (PI 수량 원장 동기화)', bonusLabel: '보너스 수량', interestLabel: '실시간 누적 이자 (3년 18% 기준)', coreBtn: '코어팀에게 메인넷 즉시 신청하기', syncTitle: '분산 연동망 (Distributed Sync Mesh)', authTitle: '휴대폰 인증망 (Mobile Auth Mesh)', authBtn: '휴대폰 인증 갱신' },
+      { code: 'en', name: '영어', native: 'English', dir: 'ltr', dashboardTitle: 'Personal Asset Dashboard', balanceLabel: 'Held Balance (PI Ledger Sync)', bonusLabel: 'Bonus Balance', interestLabel: 'Real-Time Accrued Interest (3Y 18%)', coreBtn: 'Apply for Mainnet to Core Team Now', syncTitle: 'Distributed Sync Mesh', authTitle: 'Mobile Auth Mesh', authBtn: 'Refresh Mobile Auth' },
+      { code: 'zh-CN', name: '중국어(간체)', native: '简体中文', dir: 'ltr', dashboardTitle: '个人资产仪表板', balanceLabel: '持有数量（PI账本同步）', bonusLabel: '奖励数量', interestLabel: '实时累计利息（3年18%基准）', coreBtn: '立即向核心团队申请主网', syncTitle: '分布式联动网 (Distributed Sync Mesh)', authTitle: '手机认证网 (Mobile Auth Mesh)', authBtn: '刷新手机认证' },
+      { code: 'zh-TW', name: '중국어(번체)', native: '繁體中文', dir: 'ltr', dashboardTitle: '個人資產儀表板', balanceLabel: '持有數量（PI帳本同步）', bonusLabel: '獎勵數量', interestLabel: '即時累計利息（3年18%基準）', coreBtn: '立即向核心團隊申請主網', syncTitle: '分散式聯動網 (Distributed Sync Mesh)', authTitle: '手機認證網 (Mobile Auth Mesh)', authBtn: '重新整理手機認證' },
+      { code: 'ja', name: '일본어', native: '日本語', dir: 'ltr', dashboardTitle: '個人資産ダッシュボード', balanceLabel: '保有数量（PI台帳同期）', bonusLabel: 'ボーナス数量', interestLabel: 'リアルタイム累計利息（3年18%基準）', coreBtn: 'コアチームへメインネット即時申請', syncTitle: '分散連動メッシュ (Distributed Sync Mesh)', authTitle: '携帯認証メッシュ (Mobile Auth Mesh)', authBtn: '携帯認証を更新' },
+      { code: 'es', name: '스페인어', native: 'Español', dir: 'ltr', dashboardTitle: 'Panel de Activos Personales', balanceLabel: 'Saldo Actual (Sincronización PI)', bonusLabel: 'Saldo de Bonificación', interestLabel: 'Interés Acumulado en Tiempo Real (3A 18%)', coreBtn: 'Solicitar Mainnet al Equipo Central', syncTitle: 'Malla de Sincronización Distribuida', authTitle: 'Red de Autenticación Móvil', authBtn: 'Actualizar Autenticación' },
+      { code: 'fr', name: '프랑스어', native: 'Français', dir: 'ltr', dashboardTitle: 'Tableau de Bord des Actifs', balanceLabel: 'Solde Détenu (Synchro Registre PI)', bonusLabel: 'Solde Bonus', interestLabel: 'Intérêts Cumulés en Temps Réel (3A 18%)', coreBtn: 'Demander le Mainnet à l’Équipe Cœur', syncTitle: 'Maillage de Synchronisation Distribué', authTitle: 'Réseau d’Authentification Mobile', authBtn: 'Actualiser Auth Mobile' },
+      { code: 'de', name: '독일어', native: 'Deutsch', dir: 'ltr', dashboardTitle: 'Persönliches Vermögens-Dashboard', balanceLabel: 'Bestand (PI-Ledger-Sync)', bonusLabel: 'Bonusguthaben', interestLabel: 'Kumulierte Echtzeitzinsen (3J 18%)', coreBtn: 'Mainnet beim Core-Team beantragen', syncTitle: 'Verteiltes Sync-Netzwerk', authTitle: 'Mobiles Authentifizierungsnetz', authBtn: 'Mobil-Auth aktualisieren' },
+      { code: 'ru', name: '러시아어', native: 'Русский', dir: 'ltr', dashboardTitle: 'Личная панель активов', balanceLabel: 'Баланс (Синхронизация реестра PI)', bonusLabel: 'Бонусный баланс', interestLabel: 'Накопленные проценты в реальном времени (3Г 18%)', coreBtn: 'Подать заявку в Mainnet команде ядра', syncTitle: 'Распределённая сеть синхронизации', authTitle: 'Мобильная сеть аутентификации', authBtn: 'Обновить мобильную проверку' },
+      { code: 'ar', name: '아랍어', native: 'العربية', dir: 'rtl', dashboardTitle: 'لوحة الأصول الشخصية', balanceLabel: 'الرصيد المتاح (مزامنة سجل PI)', bonusLabel: 'رصيد المكافآت', interestLabel: 'الفائدة التراكمية الفورية (3 سنوات 18%)', coreBtn: 'التقديم الفوري للشبكة الرئيسية للفريق الأساسي', syncTitle: 'شبكة المزامنة الموزعة', authTitle: 'شبكة المصادقة عبر الجوال', authBtn: 'تحديث مصادقة الجوال' },
+      { code: 'pt', name: '포르투갈어', native: 'Português', dir: 'ltr', dashboardTitle: 'Painel de Ativos Pessoais', balanceLabel: 'Saldo Atual (Sincronização PI)', bonusLabel: 'Saldo de Bônus', interestLabel: 'Juros Acumulados em Tempo Real (3A 18%)', coreBtn: 'Solicitar Mainnet à Equipe Principal', syncTitle: 'Malha de Sincronização Distribuída', authTitle: 'Rede de Autenticação Móvel', authBtn: 'Atualizar Auth Móvel' },
+      { code: 'vi', name: '베트남어', native: 'Tiếng Việt', dir: 'ltr', dashboardTitle: 'Bảng Điều Khiển Tài Sản Cá Nhân', balanceLabel: 'Số Dư Hiện Tại (Đồng Bộ Sổ Cái PI)', bonusLabel: 'Số Dư Thưởng', interestLabel: 'Lãi Tích Lũy Thời Gian Thực (3 Năm 18%)', coreBtn: 'Đăng Ký Mainnet Ngay Với Đội Ngũ Cốt Lõi', syncTitle: 'Lưới Đồng Bộ Phân Tán', authTitle: 'Mạng Xác Thực Di Động', authBtn: 'Làm Mới Xác Thực' },
+      { code: 'th', name: '태국어', native: 'ไทย', dir: 'ltr', dashboardTitle: 'แดชบอร์ดสินทรัพย์ส่วนบุคคล', balanceLabel: 'ยอดคงเหลือ (ซิงค์บัญชี PI)', bonusLabel: 'ยอดโบนัส', interestLabel: 'ดอกเบี้ยสะสมเรียลไทม์ (3 ปี 18%)', coreBtn: 'สมัคร Mainnet กับทีมหลักทันที', syncTitle: 'เครือข่ายซิงค์แบบกระจาย', authTitle: 'เครือข่ายยืนยันตัวตนมือถือ', authBtn: 'รีเฟรชการยืนยันมือถือ' },
+      { code: 'id', name: '인도네시아어', native: 'Bahasa Indonesia', dir: 'ltr', dashboardTitle: 'Dasbor Aset Pribadi', balanceLabel: 'Saldo Dimiliki (Sinkronisasi Buku Besar PI)', bonusLabel: 'Saldo Bonus', interestLabel: 'Bunga Akumulasi Real-Time (3 Thn 18%)', coreBtn: 'Ajukan Mainnet ke Tim Inti Sekarang', syncTitle: 'Jaringan Sinkronisasi Terdistribusi', authTitle: 'Jaringan Autentikasi Ponsel', authBtn: 'Perbarui Auth Ponsel' },
+      { code: 'hi', name: '힌디어', native: 'हिन्दी', dir: 'ltr', dashboardTitle: 'व्यक्तिगत संपत्ति डैशबोर्ड', balanceLabel: 'उपलब्ध राशि (PI लेज़र सिंक)', bonusLabel: 'बोनस राशि', interestLabel: 'रियल-टाइम संचित ब्याज (3 वर्ष 18%)', coreBtn: 'कोर टीम से मेननेट के लिए तुरंत आवेदन करें', syncTitle: 'वितरित सिंक नेटवर्क', authTitle: 'मोबाइल प्रमाणीकरण नेटवर्क', authBtn: 'मोबाइल प्रमाणीकरण रीफ़्रेश करें' },
+      { code: 'bn', name: '벵골어', native: 'বাংলা', dir: 'ltr', dashboardTitle: 'ব্যক্তিগত সম্পদ ড্যাশবোর্ড', balanceLabel: 'বর্তমান পরিমাণ (PI লেজার সিঙ্ক)', bonusLabel: 'বোনাস পরিমাণ', interestLabel: 'রিয়েল-টাইম সঞ্চিত সুদ (৩ বছর ১৮%)', coreBtn: 'কোর টিমে মেইননেটের জন্য এখনই আবেদন করুন', syncTitle: 'বিতরণকৃত সিঙ্ক নেটওয়ার্ক', authTitle: 'মোবাইল প্রমাণীকরণ নেটওয়ার্ক', authBtn: 'মোবাইল প্রমাণীকরণ রিফ্রেশ করুন' },
+      { code: 'tr', name: '터키어', native: 'Türkçe', dir: 'ltr', dashboardTitle: 'Kişisel Varlık Paneli', balanceLabel: 'Mevcut Bakiye (PI Defter Senkronu)', bonusLabel: 'Bonus Bakiyesi', interestLabel: 'Gerçek Zamanlı Birikmiş Faiz (3 Yıl %18)', coreBtn: 'Çekirdek Ekibe Hemen Mainnet Başvurusu Yap', syncTitle: 'Dağıtık Senkronizasyon Ağı', authTitle: 'Mobil Kimlik Doğrulama Ağı', authBtn: 'Mobil Doğrulamayı Yenile' },
+      { code: 'it', name: '이탈리아어', native: 'Italiano', dir: 'ltr', dashboardTitle: 'Dashboard Attivi Personali', balanceLabel: 'Saldo Attuale (Sincronizzazione PI)', bonusLabel: 'Saldo Bonus', interestLabel: 'Interessi Maturati in Tempo Reale (3A 18%)', coreBtn: 'Richiedi Subito il Mainnet al Core Team', syncTitle: 'Rete di Sincronizzazione Distribuita', authTitle: 'Rete di Autenticazione Mobile', authBtn: 'Aggiorna Auth Mobile' },
+      { code: 'nl', name: '네덜란드어', native: 'Nederlands', dir: 'ltr', dashboardTitle: 'Persoonlijk Activadashboard', balanceLabel: 'Huidig Saldo (PI-Grootboek Sync)', bonusLabel: 'Bonussaldo', interestLabel: 'Realtime Opgelopen Rente (3J 18%)', coreBtn: 'Vraag Direct Mainnet Aan Bij Kernteam', syncTitle: 'Gedistribueerd Sync-Netwerk', authTitle: 'Mobiel Verificatienetwerk', authBtn: 'Mobiele Auth Vernieuwen' },
+      { code: 'pl', name: '폴란드어', native: 'Polski', dir: 'ltr', dashboardTitle: 'Panel Aktywów Osobistych', balanceLabel: 'Posiadane Środki (Synchronizacja PI)', bonusLabel: 'Środki Bonusowe', interestLabel: 'Naliczane Odsetki w Czasie Rzeczywistym (3L 18%)', coreBtn: 'Zgłoś Się do Mainnet u Zespołu Głównego', syncTitle: 'Rozproszona Sieć Synchronizacji', authTitle: 'Sieć Uwierzytelniania Mobilnego', authBtn: 'Odśwież Auth Mobilne' },
+      { code: 'uk', name: '우크라이나어', native: 'Українська', dir: 'ltr', dashboardTitle: 'Особиста панель активів', balanceLabel: 'Наявний баланс (Синхронізація PI)', bonusLabel: 'Бонусний баланс', interestLabel: 'Накопичені відсотки в реальному часі (3Р 18%)', coreBtn: 'Подати заявку на Mainnet до основної команди', syncTitle: 'Розподілена мережа синхронізації', authTitle: 'Мобільна мережа автентифікації', authBtn: 'Оновити мобільну перевірку' },
+      { code: 'fa', name: '페르시아어', native: 'فارسی', dir: 'rtl', dashboardTitle: 'داشبورد دارایی شخصی', balanceLabel: 'موجودی فعلی (همگام سازی دفتر کل PI)', bonusLabel: 'موجودی پاداش', interestLabel: 'سود انباشته لحظه ای (۳ سال ۱۸٪)', coreBtn: 'درخواست فوری شبکه اصلی به تیم مرکزی', syncTitle: 'شبکه همگام سازی توزیع شده', authTitle: 'شبکه احراز هویت موبایل', authBtn: 'به روزرسانی احراز موبایل' },
+      { code: 'ur', name: '우르두어', native: 'اردو', dir: 'rtl', dashboardTitle: 'ذاتی اثاثوں کا ڈیش بورڈ', balanceLabel: 'موجودہ مقدار (PI لیجر سنک)', bonusLabel: 'بونس مقدار', interestLabel: 'ریئل ٹائم جمع شدہ سود (3 سال 18%)', coreBtn: 'کور ٹیم کو مین نیٹ کے لیے فوری درخواست دیں', syncTitle: 'تقسیم شدہ سنک نیٹ ورک', authTitle: 'موبائل تصدیقی نیٹ ورک', authBtn: 'موبائل تصدیق تازہ کریں' },
+      { code: 'ms', name: '말레이어', native: 'Bahasa Melayu', dir: 'ltr', dashboardTitle: 'Papan Pemuka Aset Peribadi', balanceLabel: 'Baki Dipegang (Segerak Lejar PI)', bonusLabel: 'Baki Bonus', interestLabel: 'Faedah Terkumpul Masa Nyata (3 Thn 18%)', coreBtn: 'Mohon Mainnet Kepada Pasukan Teras Sekarang', syncTitle: 'Jaringan Segerak Teragih', authTitle: 'Rangkaian Pengesahan Mudah Alih', authBtn: 'Muat Semula Auth Mudah Alih' },
+      { code: 'fil', name: '필리핀어', native: 'Filipino', dir: 'ltr', dashboardTitle: 'Personal na Asset Dashboard', balanceLabel: 'Hawakang Dami (PI Ledger Sync)', bonusLabel: 'Bonus na Dami', interestLabel: 'Real-Time na Naipong Interes (3 Taon 18%)', coreBtn: 'Mag-apply agad sa Mainnet sa Core Team', syncTitle: 'Distributed Sync Network', authTitle: 'Mobile Authentication Network', authBtn: 'I-refresh ang Mobile Auth' },
+      { code: 'sw', name: '스와힐리어', native: 'Kiswahili', dir: 'ltr', dashboardTitle: 'Dashibodi ya Mali Binafsi', balanceLabel: 'Kiasi Kilichopo (Usawazishaji wa PI)', bonusLabel: 'Kiasi cha Bonasi', interestLabel: 'Riba Iliyokusanywa Wakati Halisi (Miaka 3 18%)', coreBtn: 'Omba Mainnet kwa Timu Kuu Sasa', syncTitle: 'Mtandao wa Usawazishaji Uliotawanywa', authTitle: 'Mtandao wa Uthibitishaji wa Simu', authBtn: 'Sasisha Uthibitishaji wa Simu' },
+      { code: 'he', name: '히브리어', native: 'עברית', dir: 'rtl', dashboardTitle: 'לוח נכסים אישי', balanceLabel: 'יתרה נוכחית (סנכרון פנקס PI)', bonusLabel: 'יתרת בונוס', interestLabel: 'ריבית מצטברת בזמן אמת (3 שנים 18%)', coreBtn: 'הגש בקשה מיידית לרשת הראשית לצוות הליבה', syncTitle: 'רשת סנכרון מבוזרת', authTitle: 'רשת אימות ניידת', authBtn: 'רענן אימות נייד' },
+      { code: 'el', name: '그리스어', native: 'Ελληνικά', dir: 'ltr', dashboardTitle: 'Πίνακας Προσωπικών Περιουσιακών Στοιχείων', balanceLabel: 'Διαθέσιμο Υπόλοιπο (Συγχρονισμός PI)', bonusLabel: 'Υπόλοιπο Μπόνους', interestLabel: 'Συσσωρευμένοι Τόκοι σε Πραγματικό Χρόνο (3Ε 18%)', coreBtn: 'Άμεση Αίτηση Mainnet στην Κεντρική Ομάδα', syncTitle: 'Κατανεμημένο Δίκτυο Συγχρονισμού', authTitle: 'Δίκτυο Ελέγχου Ταυτότητας Κινητού', authBtn: 'Ανανέωση Ελέγχου Κινητού' },
+      { code: 'cs', name: '체코어', native: 'Čeština', dir: 'ltr', dashboardTitle: 'Osobní přehled aktiv', balanceLabel: 'Držené množství (Synchronizace PI)', bonusLabel: 'Bonusové množství', interestLabel: 'Kumulovaný úrok v reálném čase (3R 18%)', coreBtn: 'Požádat hlavní tým o Mainnet ihned', syncTitle: 'Distribuovaná synchronizační síť', authTitle: 'Mobilní ověřovací síť', authBtn: 'Obnovit mobilní ověření' },
+      { code: 'hu', name: '헝가리어', native: 'Magyar', dir: 'ltr', dashboardTitle: 'Személyes vagyon műszerfal', balanceLabel: 'Rendelkezésre álló mennyiség (PI szinkron)', bonusLabel: 'Bónusz mennyiség', interestLabel: 'Valós idejű felhalmozott kamat (3 Év 18%)', coreBtn: 'Azonnali Mainnet igénylés a Core Teamnek', syncTitle: 'Elosztott szinkronizáló hálózat', authTitle: 'Mobil hitelesítési hálózat', authBtn: 'Mobil hitelesítés frissítése' },
+      { code: 'ro', name: '루마니아어', native: 'Română', dir: 'ltr', dashboardTitle: 'Tablou de bord active personale', balanceLabel: 'Sold deținut (Sincronizare registru PI)', bonusLabel: 'Sold bonus', interestLabel: 'Dobândă acumulată în timp real (3A 18%)', coreBtn: 'Aplică imediat pentru Mainnet la echipa centrală', syncTitle: 'Rețea distribuită de sincronizare', authTitle: 'Rețea de autentificare mobilă', authBtn: 'Actualizează autentificarea mobilă' },
+      { code: 'sv', name: '스웨덴어', native: 'Svenska', dir: 'ltr', dashboardTitle: 'Personlig tillgångspanel', balanceLabel: 'Innehaft belopp (PI-synk)', bonusLabel: 'Bonusbelopp', interestLabel: 'Ackumulerad ränta i realtid (3Å 18%)', coreBtn: 'Ansök om Mainnet hos kärnteamet nu', syncTitle: 'Distribuerat synknätverk', authTitle: 'Mobilt autentiseringsnätverk', authBtn: 'Uppdatera mobil autentisering' },
+      { code: 'da', name: '덴마크어', native: 'Dansk', dir: 'ltr', dashboardTitle: 'Personligt aktiv-dashboard', balanceLabel: 'Beholdning (PI-synkronisering)', bonusLabel: 'Bonusbeholdning', interestLabel: 'Akkumuleret rente i realtid (3Å 18%)', coreBtn: 'Ansøg om Mainnet hos kernetemaet nu', syncTitle: 'Distribueret synkroniseringsnetværk', authTitle: 'Mobilt godkendelsesnetværk', authBtn: 'Opdater mobil godkendelse' },
+      { code: 'no', name: '노르웨이어', native: 'Norsk', dir: 'ltr', dashboardTitle: 'Personlig aktivadashbord', balanceLabel: 'Innehatt saldo (PI-synk)', bonusLabel: 'Bonussaldo', interestLabel: 'Påløpt rente i sanntid (3År 18%)', coreBtn: 'Søk om Mainnet hos kjerneteamet nå', syncTitle: 'Distribuert synkroniseringsnettverk', authTitle: 'Mobilt autentiseringsnettverk', authBtn: 'Oppdater mobil autentisering' },
+      { code: 'fi', name: '핀란드어', native: 'Suomi', dir: 'ltr', dashboardTitle: 'Henkilökohtainen varallisuusnäkymä', balanceLabel: 'Saldo (PI-tilikirjan synkronointi)', bonusLabel: 'Bonussaldo', interestLabel: 'Kertynyt korko reaaliajassa (3V 18%)', coreBtn: 'Hae Mainnetiin ydinryhmältä heti', syncTitle: 'Hajautettu synkronointiverkko', authTitle: 'Mobiilitodennusverkko', authBtn: 'Päivitä mobiilitodennus' },
+      { code: 'sk', name: '슬로바키아어', native: 'Slovenčina', dir: 'ltr', dashboardTitle: 'Osobný prehľad aktív', balanceLabel: 'Zostatok (Synchronizácia PI)', bonusLabel: 'Bonusový zostatok', interestLabel: 'Nahromadený úrok v reálnom čase (3R 18%)', coreBtn: 'Požiadať hlavný tím o Mainnet ihneď', syncTitle: 'Distribuovaná synchronizačná sieť', authTitle: 'Mobilná overovacia sieť', authBtn: 'Obnoviť mobilné overenie' },
+      { code: 'bg', name: '불가리아어', native: 'Български', dir: 'ltr', dashboardTitle: 'Лично табло за активи', balanceLabel: 'Наличност (Синхронизация на PI)', bonusLabel: 'Бонус наличност', interestLabel: 'Натрупана лихва в реално време (3Г 18%)', coreBtn: 'Кандидатствай веднага за Mainnet към екипа', syncTitle: 'Разпределена мрежа за синхронизация', authTitle: 'Мобилна мрежа за удостоверяване', authBtn: 'Обнови мобилното удостоверяване' },
+      { code: 'hr', name: '크로아티아어', native: 'Hrvatski', dir: 'ltr', dashboardTitle: 'Osobna nadzorna ploča imovine', balanceLabel: 'Stanje (Sinkronizacija PI)', bonusLabel: 'Bonus stanje', interestLabel: 'Akumulirana kamata u stvarnom vremenu (3G 18%)', coreBtn: 'Odmah zatraži Mainnet od glavnog tima', syncTitle: 'Distribuirana mreža sinkronizacije', authTitle: 'Mobilna mreža autentifikacije', authBtn: 'Osvježi mobilnu autentifikaciju' },
+      { code: 'sr', name: '세르비아어', native: 'Српски', dir: 'ltr', dashboardTitle: 'Лична контролна табла имовине', balanceLabel: 'Стање (Синхронизација PI)', bonusLabel: 'Бонус стање', interestLabel: 'Акумулирана камата у реалном времену (3Г 18%)', coreBtn: 'Одмах затражи Mainnet од главног тима', syncTitle: 'Дистрибуирана мрежа синхронизације', authTitle: 'Мобилна мрежа аутентификације', authBtn: 'Освежи мобилну аутентификацију' },
+      { code: 'sl', name: '슬로베니아어', native: 'Slovenščina', dir: 'ltr', dashboardTitle: 'Osebna nadzorna plošča sredstev', balanceLabel: 'Stanje (Sinhronizacija PI)', bonusLabel: 'Bonus stanje', interestLabel: 'Nabrane obresti v realnem času (3L 18%)', coreBtn: 'Takoj zaprosite za Mainnet pri glavni ekipi', syncTitle: 'Porazdeljeno sinhronizacijsko omrežje', authTitle: 'Mobilno omrežje za preverjanje', authBtn: 'Osveži mobilno preverjanje' },
+      { code: 'et', name: '에스토니아어', native: 'Eesti', dir: 'ltr', dashboardTitle: 'Isiklik varade töölaud', balanceLabel: 'Jääk (PI pearaamatu sünkroonimine)', bonusLabel: 'Boonusjääk', interestLabel: 'Reaalajas kogunenud intress (3A 18%)', coreBtn: 'Taotle kohe Mainneti põhimeeskonnalt', syncTitle: 'Hajutatud sünkroonimisvõrk', authTitle: 'Mobiilne autentimisvõrk', authBtn: 'Värskenda mobiilset autentimist' },
+      { code: 'lv', name: '라트비아어', native: 'Latviešu', dir: 'ltr', dashboardTitle: 'Personīgo aktīvu panelis', balanceLabel: 'Atlikums (PI virsgrāmatas sinhronizācija)', bonusLabel: 'Bonusa atlikums', interestLabel: 'Uzkrātie procenti reāllaikā (3G 18%)', coreBtn: 'Nekavējoties pieteikties Mainnet galvenajā komandā', syncTitle: 'Sadalīts sinhronizācijas tīkls', authTitle: 'Mobils autentifikācijas tīkls', authBtn: 'Atsvaidzināt mobilo autentifikāciju' },
+      { code: 'lt', name: '리투아니아어', native: 'Lietuvių', dir: 'ltr', dashboardTitle: 'Asmeninio turto skydelis', balanceLabel: 'Likutis (PI knygos sinchronizavimas)', bonusLabel: 'Premijos likutis', interestLabel: 'Sukauptos palūkanos realiuoju laiku (3M 18%)', coreBtn: 'Nedelsiant kreiptis dėl Mainnet į pagrindinę komandą', syncTitle: 'Paskirstytas sinchronizavimo tinklas', authTitle: 'Mobilusis autentifikavimo tinklas', authBtn: 'Atnaujinti mobilųjį autentifikavimą' },
+      { code: 'ta', name: '타밀어', native: 'தமிழ்', dir: 'ltr', dashboardTitle: 'தனிப்பட்ட சொத்து டாஷ்போர்டு', balanceLabel: 'இருப்பு அளவு (PI லெட்ஜர் ஒத்திசைவு)', bonusLabel: 'போனஸ் அளவு', interestLabel: 'நிகழ்நேர குவிந்த வட்டி (3 ஆண்டு 18%)', coreBtn: 'முதன்மை குழுவிடம் Mainnet-க்கு உடனே விண்ணப்பிக்கவும்', syncTitle: 'பரவலாக்கப்பட்ட ஒத்திசைவு வலையமைப்பு', authTitle: 'மொபைல் அங்கீகார வலையமைப்பு', authBtn: 'மொபைல் அங்கீகாரத்தைப் புதுப்பிக்கவும்' },
+      { code: 'te', name: '텔루구어', native: 'తెలుగు', dir: 'ltr', dashboardTitle: 'వ్యక్తిగత ఆస్తి డాష్ బోర్డ్', balanceLabel: 'నిల్వ మొత్తం (PI లెడ్జర్ సింక్)', bonusLabel: 'బోనస్ మొత్తం', interestLabel: 'రియల్-టైమ్ వడ్డీ మొత్తం (3 సం. 18%)', coreBtn: 'కోర్ టీమ్ కు మెయిన్ నెట్ కోసం వెంటనే దరఖాస్తు చేయండి', syncTitle: 'పంపిణీ చేయబడిన సింక్ నెట్ వర్క్', authTitle: 'మొబైల్ ప్రమాణీకరణ నెట్ వర్క్', authBtn: 'మొబైల్ ఆథ్ రిఫ్రెష్ చేయండి' },
+      { code: 'mr', name: '마라티어', native: 'मराठी', dir: 'ltr', dashboardTitle: 'वैयक्तिक मालमत्ता डॅशबोर्ड', balanceLabel: 'उपलब्ध प्रमाण (PI लेजर सिंक)', bonusLabel: 'बोनस प्रमाण', interestLabel: 'रिअल-टाइम जमा व्याज (3 वर्षे 18%)', coreBtn: 'कोअर टीमकडे मेननेटसाठी त्वरित अर्ज करा', syncTitle: 'वितरित सिंक नेटवर्क', authTitle: 'मोबाइल प्रमाणीकरण नेटवर्क', authBtn: 'मोबाइल प्रमाणीकरण रीफ्रेश करा' },
+      { code: 'gu', name: '구자라트어', native: 'ગુજરાતી', dir: 'ltr', dashboardTitle: 'વ્યક્તિગત સંપત્તિ ડેશબોર્ડ', balanceLabel: 'ઉપલબ્ધ જથ્થો (PI લેજર સિંક)', bonusLabel: 'બોનસ જથ્થો', interestLabel: 'રીઅલ-ટાઇમ સંચિત વ્યાજ (3 વર્ષ 18%)', coreBtn: 'કોર ટીમને મેઇનનેટ માટે તરત અરજી કરો', syncTitle: 'વિતરિત સિંક નેટવર્ક', authTitle: 'મોબાઇલ પ્રમાણીકરણ નેટવર્ક', authBtn: 'મોબાઇલ પ્રમાણીકરણ રિફ્રેશ કરો' },
+      { code: 'kn', name: '칸나다어', native: 'ಕನ್ನಡ', dir: 'ltr', dashboardTitle: 'ವೈಯಕ್ತಿಕ ಆಸ್ತಿ ಡ್ಯಾಶ್ ಬೋರ್ಡ್', balanceLabel: 'ಲಭ್ಯ ಪ್ರಮಾಣ (PI ಲೆಡ್ಜರ್ ಸಿಂಕ್)', bonusLabel: 'ಬೋನಸ್ ಪ್ರಮಾಣ', interestLabel: 'ನೈಜ-ಸಮಯದ ಸಂಚಿತ ಬಡ್ಡಿ (3 ವರ್ಷ 18%)', coreBtn: 'ಕೋರ್ ತಂಡಕ್ಕೆ ಮೇನ್ ನೆಟ್ ಗಾಗಿ ತಕ್ಷಣ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ', syncTitle: 'ವಿತರಿತ ಸಿಂಕ್ ನೆಟ್ ವರ್ಕ್', authTitle: 'ಮೊಬೈಲ್ ದೃಢೀಕರಣ ನೆಟ್ ವರ್ಕ್', authBtn: 'ಮೊಬೈಲ್ ದೃಢೀಕರಣ ರಿಫ್ರೆಶ್ ಮಾಡಿ' },
+      { code: 'ml', name: '말라얄람어', native: 'മലയാളം', dir: 'ltr', dashboardTitle: 'വ്യക്തിഗത ആസ്തി ഡാഷ് ബോർഡ്', balanceLabel: 'കൈവശമുള്ള അളവ് (PI ലെഡ്ജർ സിങ്ക്)', bonusLabel: 'ബോണസ് അളവ്', interestLabel: 'തത്സമയ പലിശ സഞ്ചയം (3 വർഷം 18%)', coreBtn: 'കോർ ടീമിലേക്ക് മെയിൻനെറ്റിനായി ഉടൻ അപേക്ഷിക്കുക', syncTitle: 'വിതരണം ചെയ്ത സിങ്ക് നെറ്റ് വർക്ക്', authTitle: 'മൊബൈൽ പ്രാമാണീകരണ നെറ്റ് വർക്ക്', authBtn: 'മൊബൈൽ പ്രാമാണീകരണം പുതുക്കുക' },
+      { code: 'pa', name: '펀자브어', native: 'ਪੰਜਾਬੀ', dir: 'ltr', dashboardTitle: 'ਨਿੱਜੀ ਸੰਪਤੀ ਡੈਸ਼ਬੋਰਡ', balanceLabel: 'ਮੌਜੂਦਾ ਮਾਤਰਾ (PI ਲੇਜਰ ਸਿੰਕ)', bonusLabel: 'ਬੋਨਸ ਮਾਤਰਾ', interestLabel: 'ਰੀਅਲ-ਟਾਈਮ ਇਕੱਠਾ ਵਿਆਜ (3 ਸਾਲ 18%)', coreBtn: 'ਕੋਰ ਟੀਮ ਨੂੰ ਮੇਨਨੈੱਟ ਲਈ ਤੁਰੰਤ ਅਰਜ਼ੀ ਦਿਓ', syncTitle: 'ਵੰਡਿਆ ਸਿੰਕ ਨੈੱਟਵਰਕ', authTitle: 'ਮੋਬਾਈਲ ਪ੍ਰਮਾਣਿਕਤਾ ਨੈੱਟਵਰਕ', authBtn: 'ਮੋਬਾਈਲ ਪ੍ਰਮਾਣਿਕਤਾ ਤਾਜ਼ਾ ਕਰੋ' },
+      { code: 'my', name: '미얀마어', native: 'မြန်မာ', dir: 'ltr', dashboardTitle: 'ကိုယ်ပိုင်ပိုင်ဆိုင်မှု ဒက်ရှ်ဘုတ်', balanceLabel: 'လက်ကျန်ပမာဏ (PI Ledger Sync)', bonusLabel: 'ဘောနပ်စ်ပမာဏ', interestLabel: 'အချိန်နှင့်တပြေးညီ တိုးပွားအတိုး (၃နှစ် ၁၈%)', coreBtn: 'Core Team သို့ Mainnet ချက်ချင်းလျှောက်ထားရန်', syncTitle: 'ဖြန့်ဝေထားသော Sync ကွန်ရက်', authTitle: 'မိုဘိုင်းအထောက်အထားစိစစ်ရေး ကွန်ရက်', authBtn: 'မိုဘိုင်းစိစစ်ချက် ပြန်လည်ဆန်းသစ်ရန်' },
+      { code: 'km', name: '크메르어', native: 'ខ្មែរ', dir: 'ltr', dashboardTitle: 'ផ្ទាំងគ្រប់គ្រងទ្រព្យសម្បត្តិផ្ទាល់ខ្លួន', balanceLabel: 'ចំនួនមានស្រាប់ (ធ្វើសមកាលកម្ម PI)', bonusLabel: 'ចំនួនប្រាក់រង្វាន់', interestLabel: 'ការប្រាក់កើនឡើងតាមពេលវេលាជាក់ស្តែង (៣ឆ្នាំ ១៨%)', coreBtn: 'ដាក់ពាក្យ Mainnet ទៅក្រុមស្នូលភ្លាមៗ', syncTitle: 'បណ្តាញធ្វើសមកាលកម្មចែកចាយ', authTitle: 'បណ្តាញផ្ទៀងផ្ទាត់ទូរស័ព្ទ', authBtn: 'ផ្ទៀងផ្ទាត់ទូរស័ព្ទឡើងវិញ' },
+      { code: 'lo', name: '라오어', native: 'ລາວ', dir: 'ltr', dashboardTitle: 'ແຜງຄວບຄຸມຊັບສິນສ່ວນຕົວ', balanceLabel: 'ຍອດຄົງເຫຼືອ (ຊິ້ງບັນຊີ PI)', bonusLabel: 'ຍອດໂບນັດ', interestLabel: 'ດອກເບ້ຍສະສົມແບບສົດໆ (3 ປີ 18%)', coreBtn: 'ສະໝັກ Mainnet ກັບທີມຫຼັກທັນທີ', syncTitle: 'ເຄືອຂ່າຍຊິ້ງແບບກະຈາຍ', authTitle: 'ເຄືອຂ່າຍຢືນຢັນມືຖື', authBtn: 'ໂຫຼດການຢືນຢັນມືຖືຄືນໃໝ່' },
+      { code: 'ka', name: '조지아어', native: 'ქართული', dir: 'ltr', dashboardTitle: 'პირადი აქტივების დაფა', balanceLabel: 'არსებული რაოდენობა (PI სინქრონიზაცია)', bonusLabel: 'ბონუს რაოდენობა', interestLabel: 'დაგროვილი სარგებელი რეალურ დროში (3წ 18%)', coreBtn: 'Mainnet-ზე განაცხადის გაგზავნა ძირითად გუნდთან', syncTitle: 'განაწილებული სინქრონიზაციის ქსელი', authTitle: 'მობილური ავტორიზაციის ქსელი', authBtn: 'მობილური ავტორიზაციის განახლება' },
+      { code: 'am', name: '암하라어', native: 'አማርኛ', dir: 'ltr', dashboardTitle: 'የግል ንብረት ዳሽቦርድ', balanceLabel: 'ያለው መጠን (PI ማመሳሰል)', bonusLabel: 'የቦነስ መጠን', interestLabel: 'በቅጽበት የተጠራቀመ ወለድ (3 ዓመት 18%)', coreBtn: 'ወደ Mainnet ለዋናው ቡድን አሁኑኑ ያመልክቱ', syncTitle: 'የተከፋፈለ የማመሳሰያ አውታረ መረብ', authTitle: 'የሞባይል ማረጋገጫ አውታረ መረብ', authBtn: 'የሞባይል ማረጋገጫ አድስ' },
+      { code: 'az', name: '아제르바이잔어', native: 'Azərbaycan', dir: 'ltr', dashboardTitle: 'Şəxsi Aktivlər Paneli', balanceLabel: 'Mövcud Miqdar (PI Sinxronizasiyası)', bonusLabel: 'Bonus Miqdarı', interestLabel: 'Real Vaxtda Toplanan Faiz (3İl 18%)', coreBtn: 'Əsas Komandaya Dərhal Mainnet Müraciəti Et', syncTitle: 'Paylanmış Sinxronizasiya Şəbəkəsi', authTitle: 'Mobil Doğrulama Şəbəkəsi', authBtn: 'Mobil Doğrulamanı Yenilə' },
+      { code: 'kk', name: '카자흐어', native: 'Қазақ', dir: 'ltr', dashboardTitle: 'Жеке активтер панелі', balanceLabel: 'Қолдағы мөлшер (PI синхрондау)', bonusLabel: 'Бонус мөлшері', interestLabel: 'Нақты уақыттағы жинақталған пайыз (3Ж 18%)', coreBtn: 'Негізгі топқа Mainnet-ке бірден өтінім беру', syncTitle: 'Бөлінген синхрондау желісі', authTitle: 'Мобильді аутентификация желісі', authBtn: 'Мобильді тексеруді жаңарту' },
+      { code: 'uz', name: '우즈벡어', native: 'Oʻzbek', dir: 'ltr', dashboardTitle: 'Shaxsiy aktivlar paneli', balanceLabel: 'Mavjud miqdor (PI sinxronlash)', bonusLabel: 'Bonus miqdori', interestLabel: 'Real vaqtdagi jamg‘arma foizi (3Y 18%)', coreBtn: 'Asosiy jamoaga Mainnet uchun darhol ariza bering', syncTitle: 'Taqsimlangan sinxronlash tarmog‘i', authTitle: 'Mobil autentifikatsiya tarmog‘i', authBtn: 'Mobil tekshiruvni yangilash' },
+      { code: 'mn', name: '몽골어', native: 'Монгол', dir: 'ltr', dashboardTitle: 'Хувийн хөрөнгийн самбар', balanceLabel: 'Үлдэгдэл тоо (PI синк)', bonusLabel: 'Урамшууллын тоо', interestLabel: 'Бодит цагийн хуримтлагдсан хүү (3Ж 18%)', coreBtn: 'Үндсэн багт Mainnet-д яаралтай хүсэлт гаргах', syncTitle: 'Тархсан синк сүлжээ', authTitle: 'Мобайл баталгаажуулалтын сүлжээ', authBtn: 'Мобайл баталгаажуулалт шинэчлэх' }
     ];
 
     const BASE_PRINCIPAL_PI = 314159.0;
     let accruedInterestPi = 12450895.548752;
     const RATE_3Y = 0.18;
     const SECONDS_PER_3Y = 3 * 365 * 24 * 60 * 60;
+    let selectedModuleName = '지갑연결';
 
     function formatNumberWithCommas(num, decimals) {
       const parts = num.toFixed(decimals).split('.');
       parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
       return parts.join('.');
+    }
+
+    function appendActivityLog(message) {
+      const list = document.getElementById('activity-log-list');
+      if (!list) return;
+      const nowStr = new Date().toLocaleTimeString('ko-KR', { hour12: false });
+      const item = document.createElement('li');
+      item.textContent = `[${nowStr}] ${message}`;
+      list.prepend(item);
     }
 
     function populateLanguageSelector() {
@@ -681,13 +777,18 @@
         'ui-balance-label': lang.balanceLabel,
         'ui-bonus-label': lang.bonusLabel,
         'ui-interest-label': lang.interestLabel,
-        'ui-core-btn': lang.coreBtn
+        'ui-core-btn': lang.coreBtn,
+        'ui-sync-title': lang.syncTitle,
+        'ui-auth-title': lang.authTitle,
+        'ui-auth-btn': lang.authBtn
       };
 
       Object.keys(map).forEach(id => {
         const el = document.getElementById(id);
         if (el) el.textContent = map[id];
       });
+
+      appendActivityLog(`언어 전환: ${lang.name} (${lang.code}) [${idx}/60]`);
     }
 
     function updateRealtimeYield() {
@@ -703,13 +804,40 @@
       if (banner) {
         banner.innerHTML = '메인넷 신청 상태: <strong>코어팀에게 메인넷 즉시 신청 접수 준비 완료</strong> (단위: PI)';
       }
+      appendActivityLog('코어팀 메인넷 즉시 신청 요청 접수 완료 (단위: PI)');
     }
 
     function selectModule(moduleName) {
+      selectedModuleName = moduleName;
+      const buttons = document.querySelectorAll('.module-item');
+      buttons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.module === moduleName);
+      });
+
+      const wbTitle = document.getElementById('workbench-title');
+      if (wbTitle) {
+        wbTitle.textContent = `[${moduleName}] 모듈 빠른 실행 (단위: PI)`;
+      }
+
       const banner = document.getElementById('module-status-banner');
       if (banner) {
         banner.innerHTML = '선택된 모듈: <strong>' + moduleName + '</strong> — 분산 연동망 라우팅 준비 완료 (단위: PI)';
       }
+      appendActivityLog(`모듈 선택: ${moduleName}`);
+    }
+
+    function executeModuleAction() {
+      const amountInput = document.getElementById('module-amount-input');
+      const termSelect = document.getElementById('module-term-select');
+      const rawAmount = parseFloat(amountInput ? amountInput.value : '0');
+      const amount = Number.isFinite(rawAmount) && rawAmount > 0 ? rawAmount : 0;
+      const term = termSelect ? termSelect.value : '3년 (10~18%)';
+
+      const banner = document.getElementById('module-status-banner');
+      if (banner) {
+        banner.innerHTML = `모듈 실행 완료: <strong>${selectedModuleName}</strong> · 수량 <strong>${formatNumberWithCommas(amount, 6)} PI</strong> · 구간 <strong>${term}</strong>`;
+      }
+      appendActivityLog(`${selectedModuleName} 실행: ${formatNumberWithCommas(amount, 6)} PI (${term})`);
     }
 
     function refreshAllSystems() {
@@ -732,6 +860,7 @@
       const summaryEl = document.getElementById('sync-summary-text');
       if (updatedEl) updatedEl.textContent = timeStr;
       if (summaryEl) summaryEl.textContent = '10개 모듈 · 4/4 분산 노드 동기화 완료 · 정상';
+      appendActivityLog('분산 연동망 4/4 노드 및 10개 모듈 전체 동기화 완료');
     }
 
     function verifyMobileAuth() {
@@ -740,12 +869,18 @@
       const pingEl = document.getElementById('auth-node-ping');
       const timeEl = document.getElementById('auth-last-time');
       const bannerEl = document.getElementById('mobile-auth-banner');
+      const signBadge = document.getElementById('auth-sign-badge');
 
       if (pingEl) pingEl.textContent = Math.floor(10 + Math.random() * 10) + 'ms';
       if (timeEl) timeEl.textContent = timeStr;
+      if (signBadge) {
+        signBadge.textContent = '검증됨';
+        signBadge.className = 'status-pill status-ok';
+      }
       if (bannerEl) {
         bannerEl.innerHTML = '휴대폰 인증망 상태: <strong>인증 확인 완료</strong> — 갱신 시각: ' + timeStr;
       }
+      appendActivityLog(`휴대폰 인증 갱신 완료 (${timeStr})`);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
