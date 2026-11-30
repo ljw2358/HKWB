@@ -1,895 +1,997 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKWB · hkwb.world — 웹3 디지털 은행 통합 대시보드 (60개국어)</title>
+  <title>HKWB</title>
   <style>
+    :root {
+      --bg-color: #0b0f19;
+      --card-bg: #161e31;
+      --text-main: #ffffff;
+      --text-sub: #94a3b8;
+      --accent-yellow: #eab308;
+      --accent-blue: #3b82f6;
+      --border-color: #2e3b56;
+    }
+
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
-      padding: 20px 14px 64px;
-      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #241347 0%, #090712 68%);
-      color: #f4f2ff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      padding: 40px 20px;
       min-height: 100vh;
-    }
-
-    .app-wrap {
-      max-width: 1040px;
-      margin: 0 auto;
-    }
-
-    .top-bar {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-      padding: 14px 18px;
-      border-radius: 16px;
-      background: rgba(23, 18, 43, 0.92);
-      border: 1px solid rgba(168, 85, 247, 0.38);
-      flex-wrap: wrap;
-      gap: 12px;
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    header {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 36px;
+    }
+
+    .language-selector {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      outline: none;
+      min-width: 260px;
+    }
+
+    .language-selector option {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+    }
+
+    .brand-section {
+      text-align: center;
+      margin-bottom: 56px;
     }
 
     .brand-title {
-      margin: 0;
-      font-size: 1.24rem;
-      font-weight: 800;
-      background: linear-gradient(90deg, #fde047, #f59e0b, #e879f9);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-size: 4rem;
+      font-weight: 900;
+      color: var(--accent-yellow);
+      margin-bottom: 16px;
+      letter-spacing: 2px;
     }
 
-    .brand-sub {
-      display: block;
-      margin-top: 4px;
-      font-size: 0.79rem;
-      color: #b8b0dc;
+    .brand-subtitle {
+      font-size: 1.45rem;
+      color: #cbd5e1;
+      font-weight: 600;
     }
 
-    .lang-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .lang-label {
-      font-size: 0.82rem;
-      color: #e9d5ff;
-      font-weight: 700;
-    }
-
-    .lang-select {
-      background: #140f26;
-      color: #fef08a;
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      max-width: 280px;
-    }
-
-    .card {
-      background: linear-gradient(145deg, #18122e 0%, #0d0b18 100%);
-      border: 1px solid rgba(168, 85, 247, 0.36);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52);
-      margin-bottom: 18px;
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .card-header h2,
-    .card-header h3 {
-      margin: 0;
-      font-size: 1.16rem;
-      font-weight: 700;
-      color: #f3e8ff;
-    }
-
-    .card-sub {
-      margin: 4px 0 0;
-      font-size: 0.82rem;
-      color: #a9a2ce;
-    }
-
-    .badge-live {
-      background: rgba(245, 158, 11, 0.2);
-      color: #fbbf24;
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-
-    .asset-grid {
+    .banking-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-top: 16px;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 40px;
     }
 
-    .asset-box {
-      padding: 18px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(192, 132, 252, 0.22);
+    .bank-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 240px;
+      transition: transform 0.2s;
     }
 
-    .asset-label {
-      display: block;
-      font-size: 0.84rem;
-      color: #c7c0e6;
-      margin-bottom: 8px;
+    .bank-card:hover {
+      transform: translateY(-4px);
     }
 
-    .asset-value-gold {
-      font-size: 1.65rem;
-      font-weight: 800;
-      background: linear-gradient(90deg, #fde047, #f59e0b, #e879f9);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .asset-value-mint {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: #34d399;
-    }
-
-    .asset-unit {
-      font-size: 0.88rem;
+    .card-title {
+      font-size: 1.75rem;
       font-weight: 700;
-      color: #e9d5ff;
-      margin-left: 6px;
+      margin-bottom: 12px;
     }
 
-    .asset-note {
-      display: block;
-      margin-top: 8px;
-      font-size: 0.77rem;
-      color: #a59ec9;
-    }
-
-    .core-btn {
-      width: 100%;
-      margin-top: 16px;
-      background: linear-gradient(135deg, #7c3aed, #2563eb);
-      color: #ffffff;
-      border: none;
-      border-radius: 12px;
-      padding: 15px 16px;
-      font-size: 0.96rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: filter 0.18s ease;
-    }
-
-    .core-btn:hover {
-      filter: brightness(1.12);
+    .card-desc {
+      font-size: 1rem;
+      color: var(--text-sub);
+      line-height: 1.55;
+      margin-bottom: 24px;
     }
 
     .action-btn {
-      background: linear-gradient(135deg, #7c3aed, #2563eb);
-      color: #ffffff;
+      width: 100%;
+      padding: 18px;
+      border-radius: 12px;
       border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-size: 1.1rem;
+      font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
+      text-align: center;
+      text-decoration: none;
+      transition: opacity 0.2s;
+      display: inline-block;
     }
 
     .action-btn:hover {
-      filter: brightness(1.12);
+      opacity: 0.9;
     }
 
-    .module-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
+    .btn-yellow {
+      background-color: var(--accent-yellow);
+      color: #000000;
     }
 
-    .module-item {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(139, 92, 246, 0.26);
-      border-radius: 12px;
-      padding: 14px;
+    .btn-blue {
+      background-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .referral-info {
       text-align: left;
-      color: #f4f2ff;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .module-item:hover,
-    .module-item.active {
-      transform: translateY(-2px);
-      border-color: rgba(251, 191, 36, 0.75);
-      background: rgba(124, 58, 237, 0.14);
-    }
-
-    .module-top {
+      font-size: 1.05rem;
+      color: var(--text-sub);
+      border-top: 1px solid var(--border-color);
+      padding-top: 24px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .module-title {
-      font-weight: 700;
-      font-size: 0.94rem;
-    }
-
-    .module-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.16);
-      color: #fcd34d;
-      border: 1px solid rgba(251, 191, 36, 0.35);
-    }
-
-    .module-desc {
-      margin: 0;
-      font-size: 0.8rem;
-      color: #c2bce0;
-      line-height: 1.42;
-    }
-
-    .workbench-panel {
-      margin-top: 14px;
-      padding: 16px;
-      border-radius: 12px;
-      background: rgba(10, 8, 20, 0.85);
-      border: 1px solid rgba(192, 132, 252, 0.3);
-    }
-
-    .workbench-row {
-      display: flex;
-      gap: 10px;
       flex-wrap: wrap;
-      margin-top: 10px;
-    }
-
-    .workbench-input,
-    .workbench-select {
-      flex: 1 1 180px;
-      background: #17122c;
-      color: #f4f2ff;
-      border: 1px solid rgba(168, 85, 247, 0.4);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.86rem;
-    }
-
-    .status-banner {
-      margin-top: 12px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      background: rgba(124, 58, 237, 0.16);
-      border: 1px solid rgba(168, 85, 247, 0.35);
-      font-size: 0.83rem;
-      color: #ede9fe;
-    }
-
-    .sync-grid,
-    .auth-grid,
-    .rate-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      justify-content: space-between;
       gap: 12px;
-      margin-top: 14px;
     }
 
-    .sync-node,
-    .auth-node,
-    .rate-card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(139, 92, 246, 0.25);
-      border-radius: 12px;
-      padding: 14px;
+    .referral-info strong {
+      color: var(--text-main);
     }
 
-    .node-top,
-    .sync-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    @media (max-width: 768px) {
+      .banking-grid {
+        grid-template-columns: 1fr;
+      }
 
-    .node-name {
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-
-    .node-meta {
-      margin-top: 8px;
-      font-size: 0.8rem;
-      color: #c2bce0;
-    }
-
-    .status-pill {
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
-    .status-ok {
-      background: rgba(16, 185, 129, 0.18);
-      color: #34d399;
-      border: 1px solid rgba(52, 211, 153, 0.35);
-    }
-
-    .status-active {
-      background: rgba(59, 130, 246, 0.2);
-      color: #60a5fa;
-      border: 1px solid rgba(96, 165, 250, 0.35);
-    }
-
-    .status-wait {
-      background: rgba(245, 158, 11, 0.18);
-      color: #fbbf24;
-      border: 1px solid rgba(251, 191, 36, 0.35);
-    }
-
-    .sync-footer {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.82rem;
-      color: #a9a2ce;
-    }
-
-    .log-list {
-      margin: 12px 0 0;
-      padding: 0;
-      list-style: none;
-      max-height: 170px;
-      overflow-y: auto;
-      font-size: 0.8rem;
-      color: #cfc8ec;
-    }
-
-    .log-list li {
-      padding: 6px 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      .brand-title {
+        font-size: 3rem;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="app-wrap">
-    <header class="top-bar">
-      <div>
-        <h1 class="brand-title">HKWB · hkwb.world</h1>
-        <span class="brand-sub">웹3 디지털 은행 · 추천인 ljw2358 · UBI 순이익 30% · 지원언어: <strong id="active-lang-display">한국어 (Korean, ko) [1/60]</strong></span>
-      </div>
-
-      <div class="lang-box">
-        <label for="lang-selector" class="lang-label">60개국어 선택</label>
-        <select id="lang-selector" class="lang-select" onchange="changeLanguage(this.value)"></select>
-      </div>
+  <div class="main-container">
+    <header>
+      <select id="language-select" class="language-selector" aria-label="언어 선택"></select>
     </header>
 
-    <!-- [1] 개인 자산 대시보드 -->
-    <section id="personal-asset-dashboard" class="card">
-      <div class="card-header">
-        <h2 id="ui-dashboard-title">개인 자산 대시보드</h2>
-        <span class="badge-live">LIVE · PI</span>
-      </div>
-
-      <div class="asset-grid">
-        <div class="asset-box">
-          <span class="asset-label" id="ui-balance-label">보유 수량 (PI 수량 원장 동기화)</span>
-          <div>
-            <strong class="asset-value-gold" id="pi-balance">314,159.000000</strong>
-            <span class="asset-unit">PI</span>
-          </div>
-          <span class="asset-note" id="ui-balance-note">원장 동기화 기준 보유 파이 수량</span>
-        </div>
-
-        <div class="asset-box">
-          <span class="asset-label" id="ui-bonus-label">보너스 수량</span>
-          <div>
-            <strong class="asset-value-gold" id="bonus-balance">1,250.000000</strong>
-            <span class="asset-unit">PI</span>
-          </div>
-          <span class="asset-note" id="ui-bonus-note">네트워크 기여 및 리워드 적립 수량</span>
-        </div>
-
-        <div class="asset-box">
-          <span class="asset-label" id="ui-interest-label">실시간 누적 이자 (3년 18% 기준)</span>
-          <div>
-            <strong class="asset-value-mint" id="realtime-interest">12,450,895.548752</strong>
-            <span class="asset-unit" style="color: #34d399;">PI</span>
-          </div>
-          <span class="asset-note" id="ui-interest-note">3년 18% 기준 실시간 누적 이자 고시</span>
-        </div>
-      </div>
-
-      <button type="button" class="core-btn" id="ui-core-btn" onclick="applyMainnetNow()">
-        코어팀에게 메인넷 즉시 신청하기
-      </button>
+    <section class="brand-section">
+      <h1 class="brand-title" data-key="brand">HKWB</h1>
+      <p class="brand-subtitle" data-key="subtitle">인류와 기술이 공존하는 차세대 디지털 금융 혁신</p>
     </section>
 
-    <!-- [2] 분산 연동망 -->
-    <section id="distributed-sync-network" class="card">
-      <div class="card-header">
+    <section class="banking-grid">
+      <article class="bank-card">
         <div>
-          <h3 id="ui-sync-title">분산 연동망 (Distributed Sync Mesh)</h3>
-          <p class="card-sub">지갑연결 · 송금 · 결제 · 예치 · 보상 · 기본소득 · 토큰스왑 · DEX 스왑 · LP 스테이킹 · PI 수량</p>
+          <h2 class="card-title" data-key="web3_title">웹3 디지털 은행</h2>
+          <p class="card-desc" data-key="web3_desc">지갑연결 · 송금 · 결제 · 예치 · 보상 · 기본소득 · 스왑 · DEX스왑 · LP스테이킹 · PI수량</p>
         </div>
-        <button type="button" id="btn-sync-refresh" class="action-btn" onclick="refreshAllSystems()">
-          전체 동기화
-        </button>
-      </div>
+        <a href="#web3" class="action-btn btn-yellow" data-key="web3_btn">웹3 디지털 은행 진입하기</a>
+      </article>
 
-      <div class="module-grid" id="module-grid">
-        <button type="button" class="module-item active" data-module="지갑연결" onclick="selectModule('지갑연결')">
-          <div class="module-top">
-            <span class="module-title">지갑연결</span>
-            <span class="module-tag">노드 프로토콜</span>
-          </div>
-          <p class="module-desc">노드 지갑 프로토콜 연동 및 PI 자산 정보를 실시간으로 불러옵니다.</p>
-        </button>
-
-        <button type="button" class="module-item" data-module="송금" onclick="selectModule('송금')">
-          <div class="module-top">
-            <span class="module-title">송금</span>
-            <span class="module-tag">즉시 전송</span>
-          </div>
-          <p class="module-desc">다른 노드로 PI를 빠르고 안전하게 전송합니다.</p>
-        </button>
-
-        <button type="button" class="module-item" data-module="결제" onclick="selectModule('결제')">
-          <div class="module-top">
-            <span class="module-title">결제</span>
-            <span class="module-tag">테스트넷 · 결제 QR</span>
-          </div>
-          <p class="module-desc">현금, 카드, 리워드 등을 통한 간편 결제 및 QR 코드를 지원합니다.</p>
-        </button>
-
-        <button type="button" class="module-item" data-module="예치" onclick="selectModule('예치')">
-          <div class="module-top">
-            <span class="module-title">예치</span>
-            <span class="module-tag">3년 10~18%</span>
-          </div>
-          <p class="module-desc">6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18% 이율 구간 적용.</p>
-        </button>
-
-        <button type="button" class="module-item" data-module="보상" onclick="selectModule('보상')">
-          <div class="module-top">
-            <span class="module-title">보상</span>
-            <span class="module-tag">시간 가중치</span>
-          </div>
-          <p class="module-desc">플랫폼 체류 및 기여 시간 가중치에 따른 PI 보상을 지급합니다.</p>
-        </button>
-
-        <button type="button" class="module-item" data-module="기본소득" onclick="selectModule('기본소득')">
-          <div class="module-top">
-            <span class="module-title">기본소득</span>
-            <span class="module-tag">HK 사회재단 UBI</span>
-          </div>
-          <p class="module-desc">HK 사회재단 풀과 연동하여 기본소득 리워드를 분배합니다.</p>
-        </button>
-
-        <button type="button" class="module-item" data-module="토큰스왑" onclick="selectModule('토큰스왑')">
-          <div class="module-top">
-            <span class="module-title">토큰스왑</span>
-            <span class="module-tag">즉시 스왑</span>
-          </div>
-          <p class="module-desc">PI 및 주요 디지털 자산 수량 입력 시 즉시 스왑을 지원합니다.</p>
-        </button>
-
-        <button type="button" class="module-item" data-module="DEX 스왑" onclick="selectModule('DEX 스왑')">
-          <div class="module-top">
-            <span class="module-title">DEX 스왑</span>
-            <span class="module-tag">유동성 풀</span>
-          </div>
-          <p class="module-desc">탈중앙화 유동성 풀 기반 스왑 라우팅을 제공합니다.</p>
-        </button>
-
-        <button type="button" class="module-item" data-module="LP 스테이킹" onclick="selectModule('LP 스테이킹')">
-          <div class="module-top">
-            <span class="module-title">LP 스테이킹</span>
-            <span class="module-tag">3년 최대 18%</span>
-          </div>
-          <p class="module-desc">유동성 공급 스테이킹 및 기간별 이율 정책과 연동합니다.</p>
-        </button>
-
-        <button type="button" class="module-item" data-module="PI 수량" onclick="selectModule('PI 수량')">
-          <div class="module-top">
-            <span class="module-title">PI 수량</span>
-            <span class="module-tag">원장 동기화</span>
-          </div>
-          <p class="module-desc">보유 PI 수량 및 보너스 수량을 원장 기준으로 확인합니다.</p>
-        </button>
-      </div>
-
-      <div class="workbench-panel">
-        <strong id="workbench-title">선택 모듈 빠른 실행 (단위: PI)</strong>
-        <div class="workbench-row">
-          <input type="number" id="module-amount-input" class="workbench-input" value="100" min="0" step="0.000001" placeholder="수량 입력 (PI)" />
-          <select id="module-term-select" class="workbench-select">
-            <option value="6개월 (4~7%)">6개월 구간 (4~7%)</option>
-            <option value="1년 (6~10%)">1년 구간 (6~10%)</option>
-            <option value="2년 (8~14%)">2년 구간 (8~14%)</option>
-            <option value="3년 (10~18%)" selected>3년 만기 구간 (10~18%)</option>
-          </select>
-          <button type="button" class="action-btn" onclick="executeModuleAction()">모듈 실행</button>
-        </div>
-      </div>
-
-      <div class="rate-grid">
-        <div class="rate-card">
-          <span class="asset-label">6개월 예치·스테이킹</span>
-          <strong class="node-name" style="color:#fde047;">4% ~ 7%</strong>
-          <div class="node-meta">시간별 이율 고시 연동 (PI)</div>
-        </div>
-        <div class="rate-card">
-          <span class="asset-label">1년 예치·스테이킹</span>
-          <strong class="node-name" style="color:#fde047;">6% ~ 10%</strong>
-          <div class="node-meta">현재 1년 만기 기준 고시 (PI)</div>
-        </div>
-        <div class="rate-card">
-          <span class="asset-label">2년 예치·스테이킹</span>
-          <strong class="node-name" style="color:#fde047;">8% ~ 14%</strong>
-          <div class="node-meta">장기 유동성 가중치 반영 (PI)</div>
-        </div>
-        <div class="rate-card">
-          <span class="asset-label">3년 예치·스테이킹</span>
-          <strong class="node-name" style="color:#34d399;">10% ~ 18%</strong>
-          <div class="node-meta">실시간 누적 이자 기준 구간 (PI)</div>
-        </div>
-      </div>
-
-      <div class="status-banner" id="module-status-banner">
-        선택된 모듈: <strong>지갑연결</strong> — 분산 연동망 채널 대기 중 (단위: PI)
-      </div>
-
-      <div class="sync-grid">
-        <div class="sync-node">
-          <div class="node-top">
-            <span class="node-name">Pi Mainnet Node</span>
-            <span class="status-pill status-ok">원장 동기화</span>
-          </div>
-          <div class="node-meta">체크리스트 · KYC/지갑 상태 · <span id="node-mainnet-ping">18ms</span></div>
-        </div>
-
-        <div class="sync-node">
-          <div class="node-top">
-            <span class="node-name">HKWB Wallet Bridge</span>
-            <span class="status-pill status-ok">정상 연결</span>
-          </div>
-          <div class="node-meta">레퍼럴 ljw2358 · 실시간 PI 반영 · <span id="node-wallet-ping">24ms</span></div>
-        </div>
-
-        <div class="sync-node">
-          <div class="node-top">
-            <span class="node-name">UBI &amp; Rate Engine (삐니)</span>
-            <span class="status-pill status-active">시간별 고시</span>
-          </div>
-          <div class="node-meta">3년 18% 기준 · 시간당 이율 고시 · <span id="node-rate-ping">14ms</span></div>
-        </div>
-
-        <div class="sync-node">
-          <div class="node-top">
-            <span class="node-name">Multi-Region Relay</span>
-            <span class="status-pill status-ok">분산 활성</span>
-          </div>
-          <div class="node-meta">다중 노드 페일오버 · 무중단 라우팅 · <span id="node-relay-ping">21ms</span></div>
-        </div>
-      </div>
-
-      <div class="sync-footer">
-        <span>마지막 동기화: <strong id="sync-last-updated">방금 전</strong></span>
-        <span id="sync-summary-text">10개 모듈 · 4/4 분산 노드 동기화 준비 완료</span>
-      </div>
-    </section>
-
-    <!-- [3] 휴대폰 인증망 -->
-    <section id="mobile-auth-network" class="card">
-      <div class="card-header">
+      <article class="bank-card">
         <div>
-          <h3 id="ui-auth-title">휴대폰 인증망 (Mobile Auth Mesh)</h3>
-          <p class="card-sub">본인인증 · 기기 식별 연동 · 2FA OTP 세션 · 메인넷 서명 검증</p>
+          <h2 class="card-title" data-key="internet_title">인터넷 은행 (HK 뱅크)</h2>
+          <p class="card-desc" data-key="internet_desc">계좌 개설 · 입출금 · 즉시이체 · 예금 · 적금 · 대출 · 무료 신용점수 조회</p>
         </div>
-        <button type="button" class="action-btn" id="ui-auth-btn" onclick="verifyMobileAuth()">
-          휴대폰 인증 갱신
-        </button>
-      </div>
-
-      <div class="auth-grid">
-        <div class="auth-node">
-          <div class="node-top">
-            <span class="node-name">본인인증 (PASS / SMS)</span>
-            <span class="status-pill status-ok" id="auth-pass-badge">완료</span>
-          </div>
-          <div class="node-meta">휴대폰 번호 및 기기 고유 식별값 연동</div>
-        </div>
-
-        <div class="auth-node">
-          <div class="node-top">
-            <span class="node-name">인증망 노드 검증</span>
-            <span class="status-pill status-ok" id="auth-node-badge">활성</span>
-          </div>
-          <div class="node-meta">인증 릴레이 응답: <span id="auth-node-ping">12ms</span></div>
-        </div>
-
-        <div class="auth-node">
-          <div class="node-top">
-            <span class="node-name">보안 OTP 세션</span>
-            <span class="status-pill status-active" id="auth-otp-badge">연동됨</span>
-          </div>
-          <div class="node-meta">2FA 다중 보안 세션 보호</div>
-        </div>
-
-        <div class="auth-node">
-          <div class="node-top">
-            <span class="node-name">메인넷 지갑 서명</span>
-            <span class="status-pill status-wait" id="auth-sign-badge">대기중</span>
-          </div>
-          <div class="node-meta">휴대폰 인증 완료 후 메인넷 트랜잭션 승인</div>
-        </div>
-      </div>
-
-      <div class="status-banner" id="mobile-auth-banner">
-        휴대폰 인증망 상태: <strong>정상 연동됨</strong> — 인증 갱신 시각: <span id="auth-last-time">방금 전</span>
-      </div>
-
-      <ul class="log-list" id="activity-log-list">
-        <li>[시스템] HKWB 대시보드 초기화 완료 (단위: PI · 3년 18% 기준 · 60개국어 지원)</li>
-      </ul>
+        <a href="#internet" class="action-btn btn-blue" data-key="internet_btn">인터넷 은행 진입하기</a>
+      </article>
     </section>
+
+    <footer class="referral-info">
+      <p><span data-key="referrer">추천인</span>: <strong>ljw2358</strong></p>
+      <p>support@hkwb.world</p>
+    </footer>
   </div>
 
   <script>
-    const LANGUAGES_60 = [
-      { code: 'ko', name: '한국어', native: '한국어', dir: 'ltr', dashboardTitle: '개인 자산 대시보드', balanceLabel: '보유 수량 (PI 수량 원장 동기화)', bonusLabel: '보너스 수량', interestLabel: '실시간 누적 이자 (3년 18% 기준)', coreBtn: '코어팀에게 메인넷 즉시 신청하기', syncTitle: '분산 연동망 (Distributed Sync Mesh)', authTitle: '휴대폰 인증망 (Mobile Auth Mesh)', authBtn: '휴대폰 인증 갱신' },
-      { code: 'en', name: '영어', native: 'English', dir: 'ltr', dashboardTitle: 'Personal Asset Dashboard', balanceLabel: 'Held Balance (PI Ledger Sync)', bonusLabel: 'Bonus Balance', interestLabel: 'Real-Time Accrued Interest (3Y 18%)', coreBtn: 'Apply for Mainnet to Core Team Now', syncTitle: 'Distributed Sync Mesh', authTitle: 'Mobile Auth Mesh', authBtn: 'Refresh Mobile Auth' },
-      { code: 'zh-CN', name: '중국어(간체)', native: '简体中文', dir: 'ltr', dashboardTitle: '个人资产仪表板', balanceLabel: '持有数量（PI账本同步）', bonusLabel: '奖励数量', interestLabel: '实时累计利息（3年18%基准）', coreBtn: '立即向核心团队申请主网', syncTitle: '分布式联动网 (Distributed Sync Mesh)', authTitle: '手机认证网 (Mobile Auth Mesh)', authBtn: '刷新手机认证' },
-      { code: 'zh-TW', name: '중국어(번체)', native: '繁體中文', dir: 'ltr', dashboardTitle: '個人資產儀表板', balanceLabel: '持有數量（PI帳本同步）', bonusLabel: '獎勵數量', interestLabel: '即時累計利息（3年18%基準）', coreBtn: '立即向核心團隊申請主網', syncTitle: '分散式聯動網 (Distributed Sync Mesh)', authTitle: '手機認證網 (Mobile Auth Mesh)', authBtn: '重新整理手機認證' },
-      { code: 'ja', name: '일본어', native: '日本語', dir: 'ltr', dashboardTitle: '個人資産ダッシュボード', balanceLabel: '保有数量（PI台帳同期）', bonusLabel: 'ボーナス数量', interestLabel: 'リアルタイム累計利息（3年18%基準）', coreBtn: 'コアチームへメインネット即時申請', syncTitle: '分散連動メッシュ (Distributed Sync Mesh)', authTitle: '携帯認証メッシュ (Mobile Auth Mesh)', authBtn: '携帯認証を更新' },
-      { code: 'es', name: '스페인어', native: 'Español', dir: 'ltr', dashboardTitle: 'Panel de Activos Personales', balanceLabel: 'Saldo Actual (Sincronización PI)', bonusLabel: 'Saldo de Bonificación', interestLabel: 'Interés Acumulado en Tiempo Real (3A 18%)', coreBtn: 'Solicitar Mainnet al Equipo Central', syncTitle: 'Malla de Sincronización Distribuida', authTitle: 'Red de Autenticación Móvil', authBtn: 'Actualizar Autenticación' },
-      { code: 'fr', name: '프랑스어', native: 'Français', dir: 'ltr', dashboardTitle: 'Tableau de Bord des Actifs', balanceLabel: 'Solde Détenu (Synchro Registre PI)', bonusLabel: 'Solde Bonus', interestLabel: 'Intérêts Cumulés en Temps Réel (3A 18%)', coreBtn: 'Demander le Mainnet à l’Équipe Cœur', syncTitle: 'Maillage de Synchronisation Distribué', authTitle: 'Réseau d’Authentification Mobile', authBtn: 'Actualiser Auth Mobile' },
-      { code: 'de', name: '독일어', native: 'Deutsch', dir: 'ltr', dashboardTitle: 'Persönliches Vermögens-Dashboard', balanceLabel: 'Bestand (PI-Ledger-Sync)', bonusLabel: 'Bonusguthaben', interestLabel: 'Kumulierte Echtzeitzinsen (3J 18%)', coreBtn: 'Mainnet beim Core-Team beantragen', syncTitle: 'Verteiltes Sync-Netzwerk', authTitle: 'Mobiles Authentifizierungsnetz', authBtn: 'Mobil-Auth aktualisieren' },
-      { code: 'ru', name: '러시아어', native: 'Русский', dir: 'ltr', dashboardTitle: 'Личная панель активов', balanceLabel: 'Баланс (Синхронизация реестра PI)', bonusLabel: 'Бонусный баланс', interestLabel: 'Накопленные проценты в реальном времени (3Г 18%)', coreBtn: 'Подать заявку в Mainnet команде ядра', syncTitle: 'Распределённая сеть синхронизации', authTitle: 'Мобильная сеть аутентификации', authBtn: 'Обновить мобильную проверку' },
-      { code: 'ar', name: '아랍어', native: 'العربية', dir: 'rtl', dashboardTitle: 'لوحة الأصول الشخصية', balanceLabel: 'الرصيد المتاح (مزامنة سجل PI)', bonusLabel: 'رصيد المكافآت', interestLabel: 'الفائدة التراكمية الفورية (3 سنوات 18%)', coreBtn: 'التقديم الفوري للشبكة الرئيسية للفريق الأساسي', syncTitle: 'شبكة المزامنة الموزعة', authTitle: 'شبكة المصادقة عبر الجوال', authBtn: 'تحديث مصادقة الجوال' },
-      { code: 'pt', name: '포르투갈어', native: 'Português', dir: 'ltr', dashboardTitle: 'Painel de Ativos Pessoais', balanceLabel: 'Saldo Atual (Sincronização PI)', bonusLabel: 'Saldo de Bônus', interestLabel: 'Juros Acumulados em Tempo Real (3A 18%)', coreBtn: 'Solicitar Mainnet à Equipe Principal', syncTitle: 'Malha de Sincronização Distribuída', authTitle: 'Rede de Autenticação Móvel', authBtn: 'Atualizar Auth Móvel' },
-      { code: 'vi', name: '베트남어', native: 'Tiếng Việt', dir: 'ltr', dashboardTitle: 'Bảng Điều Khiển Tài Sản Cá Nhân', balanceLabel: 'Số Dư Hiện Tại (Đồng Bộ Sổ Cái PI)', bonusLabel: 'Số Dư Thưởng', interestLabel: 'Lãi Tích Lũy Thời Gian Thực (3 Năm 18%)', coreBtn: 'Đăng Ký Mainnet Ngay Với Đội Ngũ Cốt Lõi', syncTitle: 'Lưới Đồng Bộ Phân Tán', authTitle: 'Mạng Xác Thực Di Động', authBtn: 'Làm Mới Xác Thực' },
-      { code: 'th', name: '태국어', native: 'ไทย', dir: 'ltr', dashboardTitle: 'แดชบอร์ดสินทรัพย์ส่วนบุคคล', balanceLabel: 'ยอดคงเหลือ (ซิงค์บัญชี PI)', bonusLabel: 'ยอดโบนัส', interestLabel: 'ดอกเบี้ยสะสมเรียลไทม์ (3 ปี 18%)', coreBtn: 'สมัคร Mainnet กับทีมหลักทันที', syncTitle: 'เครือข่ายซิงค์แบบกระจาย', authTitle: 'เครือข่ายยืนยันตัวตนมือถือ', authBtn: 'รีเฟรชการยืนยันมือถือ' },
-      { code: 'id', name: '인도네시아어', native: 'Bahasa Indonesia', dir: 'ltr', dashboardTitle: 'Dasbor Aset Pribadi', balanceLabel: 'Saldo Dimiliki (Sinkronisasi Buku Besar PI)', bonusLabel: 'Saldo Bonus', interestLabel: 'Bunga Akumulasi Real-Time (3 Thn 18%)', coreBtn: 'Ajukan Mainnet ke Tim Inti Sekarang', syncTitle: 'Jaringan Sinkronisasi Terdistribusi', authTitle: 'Jaringan Autentikasi Ponsel', authBtn: 'Perbarui Auth Ponsel' },
-      { code: 'hi', name: '힌디어', native: 'हिन्दी', dir: 'ltr', dashboardTitle: 'व्यक्तिगत संपत्ति डैशबोर्ड', balanceLabel: 'उपलब्ध राशि (PI लेज़र सिंक)', bonusLabel: 'बोनस राशि', interestLabel: 'रियल-टाइम संचित ब्याज (3 वर्ष 18%)', coreBtn: 'कोर टीम से मेननेट के लिए तुरंत आवेदन करें', syncTitle: 'वितरित सिंक नेटवर्क', authTitle: 'मोबाइल प्रमाणीकरण नेटवर्क', authBtn: 'मोबाइल प्रमाणीकरण रीफ़्रेश करें' },
-      { code: 'bn', name: '벵골어', native: 'বাংলা', dir: 'ltr', dashboardTitle: 'ব্যক্তিগত সম্পদ ড্যাশবোর্ড', balanceLabel: 'বর্তমান পরিমাণ (PI লেজার সিঙ্ক)', bonusLabel: 'বোনাস পরিমাণ', interestLabel: 'রিয়েল-টাইম সঞ্চিত সুদ (৩ বছর ১৮%)', coreBtn: 'কোর টিমে মেইননেটের জন্য এখনই আবেদন করুন', syncTitle: 'বিতরণকৃত সিঙ্ক নেটওয়ার্ক', authTitle: 'মোবাইল প্রমাণীকরণ নেটওয়ার্ক', authBtn: 'মোবাইল প্রমাণীকরণ রিফ্রেশ করুন' },
-      { code: 'tr', name: '터키어', native: 'Türkçe', dir: 'ltr', dashboardTitle: 'Kişisel Varlık Paneli', balanceLabel: 'Mevcut Bakiye (PI Defter Senkronu)', bonusLabel: 'Bonus Bakiyesi', interestLabel: 'Gerçek Zamanlı Birikmiş Faiz (3 Yıl %18)', coreBtn: 'Çekirdek Ekibe Hemen Mainnet Başvurusu Yap', syncTitle: 'Dağıtık Senkronizasyon Ağı', authTitle: 'Mobil Kimlik Doğrulama Ağı', authBtn: 'Mobil Doğrulamayı Yenile' },
-      { code: 'it', name: '이탈리아어', native: 'Italiano', dir: 'ltr', dashboardTitle: 'Dashboard Attivi Personali', balanceLabel: 'Saldo Attuale (Sincronizzazione PI)', bonusLabel: 'Saldo Bonus', interestLabel: 'Interessi Maturati in Tempo Reale (3A 18%)', coreBtn: 'Richiedi Subito il Mainnet al Core Team', syncTitle: 'Rete di Sincronizzazione Distribuita', authTitle: 'Rete di Autenticazione Mobile', authBtn: 'Aggiorna Auth Mobile' },
-      { code: 'nl', name: '네덜란드어', native: 'Nederlands', dir: 'ltr', dashboardTitle: 'Persoonlijk Activadashboard', balanceLabel: 'Huidig Saldo (PI-Grootboek Sync)', bonusLabel: 'Bonussaldo', interestLabel: 'Realtime Opgelopen Rente (3J 18%)', coreBtn: 'Vraag Direct Mainnet Aan Bij Kernteam', syncTitle: 'Gedistribueerd Sync-Netwerk', authTitle: 'Mobiel Verificatienetwerk', authBtn: 'Mobiele Auth Vernieuwen' },
-      { code: 'pl', name: '폴란드어', native: 'Polski', dir: 'ltr', dashboardTitle: 'Panel Aktywów Osobistych', balanceLabel: 'Posiadane Środki (Synchronizacja PI)', bonusLabel: 'Środki Bonusowe', interestLabel: 'Naliczane Odsetki w Czasie Rzeczywistym (3L 18%)', coreBtn: 'Zgłoś Się do Mainnet u Zespołu Głównego', syncTitle: 'Rozproszona Sieć Synchronizacji', authTitle: 'Sieć Uwierzytelniania Mobilnego', authBtn: 'Odśwież Auth Mobilne' },
-      { code: 'uk', name: '우크라이나어', native: 'Українська', dir: 'ltr', dashboardTitle: 'Особиста панель активів', balanceLabel: 'Наявний баланс (Синхронізація PI)', bonusLabel: 'Бонусний баланс', interestLabel: 'Накопичені відсотки в реальному часі (3Р 18%)', coreBtn: 'Подати заявку на Mainnet до основної команди', syncTitle: 'Розподілена мережа синхронізації', authTitle: 'Мобільна мережа автентифікації', authBtn: 'Оновити мобільну перевірку' },
-      { code: 'fa', name: '페르시아어', native: 'فارسی', dir: 'rtl', dashboardTitle: 'داشبورد دارایی شخصی', balanceLabel: 'موجودی فعلی (همگام سازی دفتر کل PI)', bonusLabel: 'موجودی پاداش', interestLabel: 'سود انباشته لحظه ای (۳ سال ۱۸٪)', coreBtn: 'درخواست فوری شبکه اصلی به تیم مرکزی', syncTitle: 'شبکه همگام سازی توزیع شده', authTitle: 'شبکه احراز هویت موبایل', authBtn: 'به روزرسانی احراز موبایل' },
-      { code: 'ur', name: '우르두어', native: 'اردو', dir: 'rtl', dashboardTitle: 'ذاتی اثاثوں کا ڈیش بورڈ', balanceLabel: 'موجودہ مقدار (PI لیجر سنک)', bonusLabel: 'بونس مقدار', interestLabel: 'ریئل ٹائم جمع شدہ سود (3 سال 18%)', coreBtn: 'کور ٹیم کو مین نیٹ کے لیے فوری درخواست دیں', syncTitle: 'تقسیم شدہ سنک نیٹ ورک', authTitle: 'موبائل تصدیقی نیٹ ورک', authBtn: 'موبائل تصدیق تازہ کریں' },
-      { code: 'ms', name: '말레이어', native: 'Bahasa Melayu', dir: 'ltr', dashboardTitle: 'Papan Pemuka Aset Peribadi', balanceLabel: 'Baki Dipegang (Segerak Lejar PI)', bonusLabel: 'Baki Bonus', interestLabel: 'Faedah Terkumpul Masa Nyata (3 Thn 18%)', coreBtn: 'Mohon Mainnet Kepada Pasukan Teras Sekarang', syncTitle: 'Jaringan Segerak Teragih', authTitle: 'Rangkaian Pengesahan Mudah Alih', authBtn: 'Muat Semula Auth Mudah Alih' },
-      { code: 'fil', name: '필리핀어', native: 'Filipino', dir: 'ltr', dashboardTitle: 'Personal na Asset Dashboard', balanceLabel: 'Hawakang Dami (PI Ledger Sync)', bonusLabel: 'Bonus na Dami', interestLabel: 'Real-Time na Naipong Interes (3 Taon 18%)', coreBtn: 'Mag-apply agad sa Mainnet sa Core Team', syncTitle: 'Distributed Sync Network', authTitle: 'Mobile Authentication Network', authBtn: 'I-refresh ang Mobile Auth' },
-      { code: 'sw', name: '스와힐리어', native: 'Kiswahili', dir: 'ltr', dashboardTitle: 'Dashibodi ya Mali Binafsi', balanceLabel: 'Kiasi Kilichopo (Usawazishaji wa PI)', bonusLabel: 'Kiasi cha Bonasi', interestLabel: 'Riba Iliyokusanywa Wakati Halisi (Miaka 3 18%)', coreBtn: 'Omba Mainnet kwa Timu Kuu Sasa', syncTitle: 'Mtandao wa Usawazishaji Uliotawanywa', authTitle: 'Mtandao wa Uthibitishaji wa Simu', authBtn: 'Sasisha Uthibitishaji wa Simu' },
-      { code: 'he', name: '히브리어', native: 'עברית', dir: 'rtl', dashboardTitle: 'לוח נכסים אישי', balanceLabel: 'יתרה נוכחית (סנכרון פנקס PI)', bonusLabel: 'יתרת בונוס', interestLabel: 'ריבית מצטברת בזמן אמת (3 שנים 18%)', coreBtn: 'הגש בקשה מיידית לרשת הראשית לצוות הליבה', syncTitle: 'רשת סנכרון מבוזרת', authTitle: 'רשת אימות ניידת', authBtn: 'רענן אימות נייד' },
-      { code: 'el', name: '그리스어', native: 'Ελληνικά', dir: 'ltr', dashboardTitle: 'Πίνακας Προσωπικών Περιουσιακών Στοιχείων', balanceLabel: 'Διαθέσιμο Υπόλοιπο (Συγχρονισμός PI)', bonusLabel: 'Υπόλοιπο Μπόνους', interestLabel: 'Συσσωρευμένοι Τόκοι σε Πραγματικό Χρόνο (3Ε 18%)', coreBtn: 'Άμεση Αίτηση Mainnet στην Κεντρική Ομάδα', syncTitle: 'Κατανεμημένο Δίκτυο Συγχρονισμού', authTitle: 'Δίκτυο Ελέγχου Ταυτότητας Κινητού', authBtn: 'Ανανέωση Ελέγχου Κινητού' },
-      { code: 'cs', name: '체코어', native: 'Čeština', dir: 'ltr', dashboardTitle: 'Osobní přehled aktiv', balanceLabel: 'Držené množství (Synchronizace PI)', bonusLabel: 'Bonusové množství', interestLabel: 'Kumulovaný úrok v reálném čase (3R 18%)', coreBtn: 'Požádat hlavní tým o Mainnet ihned', syncTitle: 'Distribuovaná synchronizační síť', authTitle: 'Mobilní ověřovací síť', authBtn: 'Obnovit mobilní ověření' },
-      { code: 'hu', name: '헝가리어', native: 'Magyar', dir: 'ltr', dashboardTitle: 'Személyes vagyon műszerfal', balanceLabel: 'Rendelkezésre álló mennyiség (PI szinkron)', bonusLabel: 'Bónusz mennyiség', interestLabel: 'Valós idejű felhalmozott kamat (3 Év 18%)', coreBtn: 'Azonnali Mainnet igénylés a Core Teamnek', syncTitle: 'Elosztott szinkronizáló hálózat', authTitle: 'Mobil hitelesítési hálózat', authBtn: 'Mobil hitelesítés frissítése' },
-      { code: 'ro', name: '루마니아어', native: 'Română', dir: 'ltr', dashboardTitle: 'Tablou de bord active personale', balanceLabel: 'Sold deținut (Sincronizare registru PI)', bonusLabel: 'Sold bonus', interestLabel: 'Dobândă acumulată în timp real (3A 18%)', coreBtn: 'Aplică imediat pentru Mainnet la echipa centrală', syncTitle: 'Rețea distribuită de sincronizare', authTitle: 'Rețea de autentificare mobilă', authBtn: 'Actualizează autentificarea mobilă' },
-      { code: 'sv', name: '스웨덴어', native: 'Svenska', dir: 'ltr', dashboardTitle: 'Personlig tillgångspanel', balanceLabel: 'Innehaft belopp (PI-synk)', bonusLabel: 'Bonusbelopp', interestLabel: 'Ackumulerad ränta i realtid (3Å 18%)', coreBtn: 'Ansök om Mainnet hos kärnteamet nu', syncTitle: 'Distribuerat synknätverk', authTitle: 'Mobilt autentiseringsnätverk', authBtn: 'Uppdatera mobil autentisering' },
-      { code: 'da', name: '덴마크어', native: 'Dansk', dir: 'ltr', dashboardTitle: 'Personligt aktiv-dashboard', balanceLabel: 'Beholdning (PI-synkronisering)', bonusLabel: 'Bonusbeholdning', interestLabel: 'Akkumuleret rente i realtid (3Å 18%)', coreBtn: 'Ansøg om Mainnet hos kernetemaet nu', syncTitle: 'Distribueret synkroniseringsnetværk', authTitle: 'Mobilt godkendelsesnetværk', authBtn: 'Opdater mobil godkendelse' },
-      { code: 'no', name: '노르웨이어', native: 'Norsk', dir: 'ltr', dashboardTitle: 'Personlig aktivadashbord', balanceLabel: 'Innehatt saldo (PI-synk)', bonusLabel: 'Bonussaldo', interestLabel: 'Påløpt rente i sanntid (3År 18%)', coreBtn: 'Søk om Mainnet hos kjerneteamet nå', syncTitle: 'Distribuert synkroniseringsnettverk', authTitle: 'Mobilt autentiseringsnettverk', authBtn: 'Oppdater mobil autentisering' },
-      { code: 'fi', name: '핀란드어', native: 'Suomi', dir: 'ltr', dashboardTitle: 'Henkilökohtainen varallisuusnäkymä', balanceLabel: 'Saldo (PI-tilikirjan synkronointi)', bonusLabel: 'Bonussaldo', interestLabel: 'Kertynyt korko reaaliajassa (3V 18%)', coreBtn: 'Hae Mainnetiin ydinryhmältä heti', syncTitle: 'Hajautettu synkronointiverkko', authTitle: 'Mobiilitodennusverkko', authBtn: 'Päivitä mobiilitodennus' },
-      { code: 'sk', name: '슬로바키아어', native: 'Slovenčina', dir: 'ltr', dashboardTitle: 'Osobný prehľad aktív', balanceLabel: 'Zostatok (Synchronizácia PI)', bonusLabel: 'Bonusový zostatok', interestLabel: 'Nahromadený úrok v reálnom čase (3R 18%)', coreBtn: 'Požiadať hlavný tím o Mainnet ihneď', syncTitle: 'Distribuovaná synchronizačná sieť', authTitle: 'Mobilná overovacia sieť', authBtn: 'Obnoviť mobilné overenie' },
-      { code: 'bg', name: '불가리아어', native: 'Български', dir: 'ltr', dashboardTitle: 'Лично табло за активи', balanceLabel: 'Наличност (Синхронизация на PI)', bonusLabel: 'Бонус наличност', interestLabel: 'Натрупана лихва в реално време (3Г 18%)', coreBtn: 'Кандидатствай веднага за Mainnet към екипа', syncTitle: 'Разпределена мрежа за синхронизация', authTitle: 'Мобилна мрежа за удостоверяване', authBtn: 'Обнови мобилното удостоверяване' },
-      { code: 'hr', name: '크로아티아어', native: 'Hrvatski', dir: 'ltr', dashboardTitle: 'Osobna nadzorna ploča imovine', balanceLabel: 'Stanje (Sinkronizacija PI)', bonusLabel: 'Bonus stanje', interestLabel: 'Akumulirana kamata u stvarnom vremenu (3G 18%)', coreBtn: 'Odmah zatraži Mainnet od glavnog tima', syncTitle: 'Distribuirana mreža sinkronizacije', authTitle: 'Mobilna mreža autentifikacije', authBtn: 'Osvježi mobilnu autentifikaciju' },
-      { code: 'sr', name: '세르비아어', native: 'Српски', dir: 'ltr', dashboardTitle: 'Лична контролна табла имовине', balanceLabel: 'Стање (Синхронизација PI)', bonusLabel: 'Бонус стање', interestLabel: 'Акумулирана камата у реалном времену (3Г 18%)', coreBtn: 'Одмах затражи Mainnet од главног тима', syncTitle: 'Дистрибуирана мрежа синхронизације', authTitle: 'Мобилна мрежа аутентификације', authBtn: 'Освежи мобилну аутентификацију' },
-      { code: 'sl', name: '슬로베니아어', native: 'Slovenščina', dir: 'ltr', dashboardTitle: 'Osebna nadzorna plošča sredstev', balanceLabel: 'Stanje (Sinhronizacija PI)', bonusLabel: 'Bonus stanje', interestLabel: 'Nabrane obresti v realnem času (3L 18%)', coreBtn: 'Takoj zaprosite za Mainnet pri glavni ekipi', syncTitle: 'Porazdeljeno sinhronizacijsko omrežje', authTitle: 'Mobilno omrežje za preverjanje', authBtn: 'Osveži mobilno preverjanje' },
-      { code: 'et', name: '에스토니아어', native: 'Eesti', dir: 'ltr', dashboardTitle: 'Isiklik varade töölaud', balanceLabel: 'Jääk (PI pearaamatu sünkroonimine)', bonusLabel: 'Boonusjääk', interestLabel: 'Reaalajas kogunenud intress (3A 18%)', coreBtn: 'Taotle kohe Mainneti põhimeeskonnalt', syncTitle: 'Hajutatud sünkroonimisvõrk', authTitle: 'Mobiilne autentimisvõrk', authBtn: 'Värskenda mobiilset autentimist' },
-      { code: 'lv', name: '라트비아어', native: 'Latviešu', dir: 'ltr', dashboardTitle: 'Personīgo aktīvu panelis', balanceLabel: 'Atlikums (PI virsgrāmatas sinhronizācija)', bonusLabel: 'Bonusa atlikums', interestLabel: 'Uzkrātie procenti reāllaikā (3G 18%)', coreBtn: 'Nekavējoties pieteikties Mainnet galvenajā komandā', syncTitle: 'Sadalīts sinhronizācijas tīkls', authTitle: 'Mobils autentifikācijas tīkls', authBtn: 'Atsvaidzināt mobilo autentifikāciju' },
-      { code: 'lt', name: '리투아니아어', native: 'Lietuvių', dir: 'ltr', dashboardTitle: 'Asmeninio turto skydelis', balanceLabel: 'Likutis (PI knygos sinchronizavimas)', bonusLabel: 'Premijos likutis', interestLabel: 'Sukauptos palūkanos realiuoju laiku (3M 18%)', coreBtn: 'Nedelsiant kreiptis dėl Mainnet į pagrindinę komandą', syncTitle: 'Paskirstytas sinchronizavimo tinklas', authTitle: 'Mobilusis autentifikavimo tinklas', authBtn: 'Atnaujinti mobilųjį autentifikavimą' },
-      { code: 'ta', name: '타밀어', native: 'தமிழ்', dir: 'ltr', dashboardTitle: 'தனிப்பட்ட சொத்து டாஷ்போர்டு', balanceLabel: 'இருப்பு அளவு (PI லெட்ஜர் ஒத்திசைவு)', bonusLabel: 'போனஸ் அளவு', interestLabel: 'நிகழ்நேர குவிந்த வட்டி (3 ஆண்டு 18%)', coreBtn: 'முதன்மை குழுவிடம் Mainnet-க்கு உடனே விண்ணப்பிக்கவும்', syncTitle: 'பரவலாக்கப்பட்ட ஒத்திசைவு வலையமைப்பு', authTitle: 'மொபைல் அங்கீகார வலையமைப்பு', authBtn: 'மொபைல் அங்கீகாரத்தைப் புதுப்பிக்கவும்' },
-      { code: 'te', name: '텔루구어', native: 'తెలుగు', dir: 'ltr', dashboardTitle: 'వ్యక్తిగత ఆస్తి డాష్ బోర్డ్', balanceLabel: 'నిల్వ మొత్తం (PI లెడ్జర్ సింక్)', bonusLabel: 'బోనస్ మొత్తం', interestLabel: 'రియల్-టైమ్ వడ్డీ మొత్తం (3 సం. 18%)', coreBtn: 'కోర్ టీమ్ కు మెయిన్ నెట్ కోసం వెంటనే దరఖాస్తు చేయండి', syncTitle: 'పంపిణీ చేయబడిన సింక్ నెట్ వర్క్', authTitle: 'మొబైల్ ప్రమాణీకరణ నెట్ వర్క్', authBtn: 'మొబైల్ ఆథ్ రిఫ్రెష్ చేయండి' },
-      { code: 'mr', name: '마라티어', native: 'मराठी', dir: 'ltr', dashboardTitle: 'वैयक्तिक मालमत्ता डॅशबोर्ड', balanceLabel: 'उपलब्ध प्रमाण (PI लेजर सिंक)', bonusLabel: 'बोनस प्रमाण', interestLabel: 'रिअल-टाइम जमा व्याज (3 वर्षे 18%)', coreBtn: 'कोअर टीमकडे मेननेटसाठी त्वरित अर्ज करा', syncTitle: 'वितरित सिंक नेटवर्क', authTitle: 'मोबाइल प्रमाणीकरण नेटवर्क', authBtn: 'मोबाइल प्रमाणीकरण रीफ्रेश करा' },
-      { code: 'gu', name: '구자라트어', native: 'ગુજરાતી', dir: 'ltr', dashboardTitle: 'વ્યક્તિગત સંપત્તિ ડેશબોર્ડ', balanceLabel: 'ઉપલબ્ધ જથ્થો (PI લેજર સિંક)', bonusLabel: 'બોનસ જથ્થો', interestLabel: 'રીઅલ-ટાઇમ સંચિત વ્યાજ (3 વર્ષ 18%)', coreBtn: 'કોર ટીમને મેઇનનેટ માટે તરત અરજી કરો', syncTitle: 'વિતરિત સિંક નેટવર્ક', authTitle: 'મોબાઇલ પ્રમાણીકરણ નેટવર્ક', authBtn: 'મોબાઇલ પ્રમાણીકરણ રિફ્રેશ કરો' },
-      { code: 'kn', name: '칸나다어', native: 'ಕನ್ನಡ', dir: 'ltr', dashboardTitle: 'ವೈಯಕ್ತಿಕ ಆಸ್ತಿ ಡ್ಯಾಶ್ ಬೋರ್ಡ್', balanceLabel: 'ಲಭ್ಯ ಪ್ರಮಾಣ (PI ಲೆಡ್ಜರ್ ಸಿಂಕ್)', bonusLabel: 'ಬೋನಸ್ ಪ್ರಮಾಣ', interestLabel: 'ನೈಜ-ಸಮಯದ ಸಂಚಿತ ಬಡ್ಡಿ (3 ವರ್ಷ 18%)', coreBtn: 'ಕೋರ್ ತಂಡಕ್ಕೆ ಮೇನ್ ನೆಟ್ ಗಾಗಿ ತಕ್ಷಣ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ', syncTitle: 'ವಿತರಿತ ಸಿಂಕ್ ನೆಟ್ ವರ್ಕ್', authTitle: 'ಮೊಬೈಲ್ ದೃಢೀಕರಣ ನೆಟ್ ವರ್ಕ್', authBtn: 'ಮೊಬೈಲ್ ದೃಢೀಕರಣ ರಿಫ್ರೆಶ್ ಮಾಡಿ' },
-      { code: 'ml', name: '말라얄람어', native: 'മലയാളം', dir: 'ltr', dashboardTitle: 'വ്യക്തിഗത ആസ്തി ഡാഷ് ബോർഡ്', balanceLabel: 'കൈവശമുള്ള അളവ് (PI ലെഡ്ജർ സിങ്ക്)', bonusLabel: 'ബോണസ് അളവ്', interestLabel: 'തത്സമയ പലിശ സഞ്ചയം (3 വർഷം 18%)', coreBtn: 'കോർ ടീമിലേക്ക് മെയിൻനെറ്റിനായി ഉടൻ അപേക്ഷിക്കുക', syncTitle: 'വിതരണം ചെയ്ത സിങ്ക് നെറ്റ് വർക്ക്', authTitle: 'മൊബൈൽ പ്രാമാണീകരണ നെറ്റ് വർക്ക്', authBtn: 'മൊബൈൽ പ്രാമാണീകരണം പുതുക്കുക' },
-      { code: 'pa', name: '펀자브어', native: 'ਪੰਜਾਬੀ', dir: 'ltr', dashboardTitle: 'ਨਿੱਜੀ ਸੰਪਤੀ ਡੈਸ਼ਬੋਰਡ', balanceLabel: 'ਮੌਜੂਦਾ ਮਾਤਰਾ (PI ਲੇਜਰ ਸਿੰਕ)', bonusLabel: 'ਬੋਨਸ ਮਾਤਰਾ', interestLabel: 'ਰੀਅਲ-ਟਾਈਮ ਇਕੱਠਾ ਵਿਆਜ (3 ਸਾਲ 18%)', coreBtn: 'ਕੋਰ ਟੀਮ ਨੂੰ ਮੇਨਨੈੱਟ ਲਈ ਤੁਰੰਤ ਅਰਜ਼ੀ ਦਿਓ', syncTitle: 'ਵੰਡਿਆ ਸਿੰਕ ਨੈੱਟਵਰਕ', authTitle: 'ਮੋਬਾਈਲ ਪ੍ਰਮਾਣਿਕਤਾ ਨੈੱਟਵਰਕ', authBtn: 'ਮੋਬਾਈਲ ਪ੍ਰਮਾਣਿਕਤਾ ਤਾਜ਼ਾ ਕਰੋ' },
-      { code: 'my', name: '미얀마어', native: 'မြန်မာ', dir: 'ltr', dashboardTitle: 'ကိုယ်ပိုင်ပိုင်ဆိုင်မှု ဒက်ရှ်ဘုတ်', balanceLabel: 'လက်ကျန်ပမာဏ (PI Ledger Sync)', bonusLabel: 'ဘောနပ်စ်ပမာဏ', interestLabel: 'အချိန်နှင့်တပြေးညီ တိုးပွားအတိုး (၃နှစ် ၁၈%)', coreBtn: 'Core Team သို့ Mainnet ချက်ချင်းလျှောက်ထားရန်', syncTitle: 'ဖြန့်ဝေထားသော Sync ကွန်ရက်', authTitle: 'မိုဘိုင်းအထောက်အထားစိစစ်ရေး ကွန်ရက်', authBtn: 'မိုဘိုင်းစိစစ်ချက် ပြန်လည်ဆန်းသစ်ရန်' },
-      { code: 'km', name: '크메르어', native: 'ខ្មែរ', dir: 'ltr', dashboardTitle: 'ផ្ទាំងគ្រប់គ្រងទ្រព្យសម្បត្តិផ្ទាល់ខ្លួន', balanceLabel: 'ចំនួនមានស្រាប់ (ធ្វើសមកាលកម្ម PI)', bonusLabel: 'ចំនួនប្រាក់រង្វាន់', interestLabel: 'ការប្រាក់កើនឡើងតាមពេលវេលាជាក់ស្តែង (៣ឆ្នាំ ១៨%)', coreBtn: 'ដាក់ពាក្យ Mainnet ទៅក្រុមស្នូលភ្លាមៗ', syncTitle: 'បណ្តាញធ្វើសមកាលកម្មចែកចាយ', authTitle: 'បណ្តាញផ្ទៀងផ្ទាត់ទូរស័ព្ទ', authBtn: 'ផ្ទៀងផ្ទាត់ទូរស័ព្ទឡើងវិញ' },
-      { code: 'lo', name: '라오어', native: 'ລາວ', dir: 'ltr', dashboardTitle: 'ແຜງຄວບຄຸມຊັບສິນສ່ວນຕົວ', balanceLabel: 'ຍອດຄົງເຫຼືອ (ຊິ້ງບັນຊີ PI)', bonusLabel: 'ຍອດໂບນັດ', interestLabel: 'ດອກເບ້ຍສະສົມແບບສົດໆ (3 ປີ 18%)', coreBtn: 'ສະໝັກ Mainnet ກັບທີມຫຼັກທັນທີ', syncTitle: 'ເຄືອຂ່າຍຊິ້ງແບບກະຈາຍ', authTitle: 'ເຄືອຂ່າຍຢືນຢັນມືຖື', authBtn: 'ໂຫຼດການຢືນຢັນມືຖືຄືນໃໝ່' },
-      { code: 'ka', name: '조지아어', native: 'ქართული', dir: 'ltr', dashboardTitle: 'პირადი აქტივების დაფა', balanceLabel: 'არსებული რაოდენობა (PI სინქრონიზაცია)', bonusLabel: 'ბონუს რაოდენობა', interestLabel: 'დაგროვილი სარგებელი რეალურ დროში (3წ 18%)', coreBtn: 'Mainnet-ზე განაცხადის გაგზავნა ძირითად გუნდთან', syncTitle: 'განაწილებული სინქრონიზაციის ქსელი', authTitle: 'მობილური ავტორიზაციის ქსელი', authBtn: 'მობილური ავტორიზაციის განახლება' },
-      { code: 'am', name: '암하라어', native: 'አማርኛ', dir: 'ltr', dashboardTitle: 'የግል ንብረት ዳሽቦርድ', balanceLabel: 'ያለው መጠን (PI ማመሳሰል)', bonusLabel: 'የቦነስ መጠን', interestLabel: 'በቅጽበት የተጠራቀመ ወለድ (3 ዓመት 18%)', coreBtn: 'ወደ Mainnet ለዋናው ቡድን አሁኑኑ ያመልክቱ', syncTitle: 'የተከፋፈለ የማመሳሰያ አውታረ መረብ', authTitle: 'የሞባይል ማረጋገጫ አውታረ መረብ', authBtn: 'የሞባይል ማረጋገጫ አድስ' },
-      { code: 'az', name: '아제르바이잔어', native: 'Azərbaycan', dir: 'ltr', dashboardTitle: 'Şəxsi Aktivlər Paneli', balanceLabel: 'Mövcud Miqdar (PI Sinxronizasiyası)', bonusLabel: 'Bonus Miqdarı', interestLabel: 'Real Vaxtda Toplanan Faiz (3İl 18%)', coreBtn: 'Əsas Komandaya Dərhal Mainnet Müraciəti Et', syncTitle: 'Paylanmış Sinxronizasiya Şəbəkəsi', authTitle: 'Mobil Doğrulama Şəbəkəsi', authBtn: 'Mobil Doğrulamanı Yenilə' },
-      { code: 'kk', name: '카자흐어', native: 'Қазақ', dir: 'ltr', dashboardTitle: 'Жеке активтер панелі', balanceLabel: 'Қолдағы мөлшер (PI синхрондау)', bonusLabel: 'Бонус мөлшері', interestLabel: 'Нақты уақыттағы жинақталған пайыз (3Ж 18%)', coreBtn: 'Негізгі топқа Mainnet-ке бірден өтінім беру', syncTitle: 'Бөлінген синхрондау желісі', authTitle: 'Мобильді аутентификация желісі', authBtn: 'Мобильді тексеруді жаңарту' },
-      { code: 'uz', name: '우즈벡어', native: 'Oʻzbek', dir: 'ltr', dashboardTitle: 'Shaxsiy aktivlar paneli', balanceLabel: 'Mavjud miqdor (PI sinxronlash)', bonusLabel: 'Bonus miqdori', interestLabel: 'Real vaqtdagi jamg‘arma foizi (3Y 18%)', coreBtn: 'Asosiy jamoaga Mainnet uchun darhol ariza bering', syncTitle: 'Taqsimlangan sinxronlash tarmog‘i', authTitle: 'Mobil autentifikatsiya tarmog‘i', authBtn: 'Mobil tekshiruvni yangilash' },
-      { code: 'mn', name: '몽골어', native: 'Монгол', dir: 'ltr', dashboardTitle: 'Хувийн хөрөнгийн самбар', balanceLabel: 'Үлдэгдэл тоо (PI синк)', bonusLabel: 'Урамшууллын тоо', interestLabel: 'Бодит цагийн хуримтлагдсан хүү (3Ж 18%)', coreBtn: 'Үндсэн багт Mainnet-д яаралтай хүсэлт гаргах', syncTitle: 'Тархсан синк сүлжээ', authTitle: 'Мобайл баталгаажуулалтын сүлжээ', authBtn: 'Мобайл баталгаажуулалт шинэчлэх' }
+    const RTL_LOCALES = new Set(["ar", "fa", "he", "ur"]);
+
+    const LANGUAGES = [
+      { code: "ko", label: "한국어 (Korean)" },
+      { code: "en", label: "English (영어)" },
+      { code: "zh-CN", label: "简体中文 (중국어 간체)" },
+      { code: "zh-TW", label: "繁體中文 (중국어 번체)" },
+      { code: "ja", label: "日本語 (일본어)" },
+      { code: "es", label: "Español (스페인어)" },
+      { code: "fr", label: "Français (프랑스어)" },
+      { code: "de", label: "Deutsch (독일어)" },
+      { code: "it", label: "Italiano (이탈리아어)" },
+      { code: "pt", label: "Português (포르투갈어)" },
+      { code: "pt-BR", label: "Português Brasil (포르투갈어 브라질)" },
+      { code: "ru", label: "Русский (러시아어)" },
+      { code: "ar", label: "العربية (아랍어)" },
+      { code: "fa", label: "فارسی (페르시아어)" },
+      { code: "he", label: "עברית (히브리어)" },
+      { code: "hi", label: "हिन्दी (힌디어)" },
+      { code: "bn", label: "বাংলা (벵골어)" },
+      { code: "pa", label: "ਪੰਜਾਬੀ (펀자브어)" },
+      { code: "ta", label: "தமிழ் (타밀어)" },
+      { code: "te", label: "తెలుగు (텔루구어)" },
+      { code: "mr", label: "मराठी (마라티어)" },
+      { code: "ur", label: "اردو (우르두어)" },
+      { code: "vi", label: "Tiếng Việt (베트남어)" },
+      { code: "th", label: "ไทย (태국어)" },
+      { code: "id", label: "Bahasa Indonesia (인도네시아어)" },
+      { code: "ms", label: "Bahasa Melayu (말레이어)" },
+      { code: "fil", label: "Filipino (필리핀어)" },
+      { code: "km", label: "ខ្មែរ (크메르어)" },
+      { code: "lo", label: "ລາວ (라오어)" },
+      { code: "my", label: "မြန်မာ (미얀마어)" },
+      { code: "mn", label: "Монгол (몽골어)" },
+      { code: "tr", label: "Türkçe (터키어)" },
+      { code: "nl", label: "Nederlands (네덜란드어)" },
+      { code: "pl", label: "Polski (폴란드어)" },
+      { code: "uk", label: "Українська (우크라이나어)" },
+      { code: "cs", label: "Čeština (체코어)" },
+      { code: "sk", label: "Slovenčina (슬로바키아어)" },
+      { code: "hu", label: "Magyar (헝가리어)" },
+      { code: "ro", label: "Română (루마니아어)" },
+      { code: "bg", label: "Български (불가리아어)" },
+      { code: "el", label: "Ελληνικά (그리스어)" },
+      { code: "sv", label: "Svenska (스웨덴어)" },
+      { code: "no", label: "Norsk (노르웨이어)" },
+      { code: "da", label: "Dansk (덴마크어)" },
+      { code: "fi", label: "Suomi (핀란드어)" },
+      { code: "et", label: "Eesti (에스토니아어)" },
+      { code: "lv", label: "Latviešu (라트비아어)" },
+      { code: "lt", label: "Lietuvių (리투아니아어)" },
+      { code: "hr", label: "Hrvatski (크로아티아어)" },
+      { code: "sr", label: "Српски (세르비아어)" },
+      { code: "sl", label: "Slovenščina (슬로베니아어)" },
+      { code: "sw", label: "Kiswahili (스와힐리어)" },
+      { code: "am", label: "አማርኛ (암하라어)" },
+      { code: "zu", label: "isiZulu (줄루어)" },
+      { code: "af", label: "Afrikaans (아프리칸스어)" },
+      { code: "ca", label: "Català (카탈루냐어)" },
+      { code: "eu", label: "Euskara (바스크어)" },
+      { code: "gl", label: "Galego (갈리시아어)" },
+      { code: "is", label: "Íslenska (아이슬란드어)" },
+      { code: "ga", label: "Gaeilge (아일랜드어)" },
+      { code: "mt", label: "Malti (몰타어)" }
     ];
 
-    const BASE_PRINCIPAL_PI = 314159.0;
-    let accruedInterestPi = 12450895.548752;
-    const RATE_3Y = 0.18;
-    const SECONDS_PER_3Y = 3 * 365 * 24 * 60 * 60;
-    let selectedModuleName = '지갑연결';
-
-    function formatNumberWithCommas(num, decimals) {
-      const parts = num.toFixed(decimals).split('.');
-      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-      return parts.join('.');
-    }
-
-    function appendActivityLog(message) {
-      const list = document.getElementById('activity-log-list');
-      if (!list) return;
-      const nowStr = new Date().toLocaleTimeString('ko-KR', { hour12: false });
-      const item = document.createElement('li');
-      item.textContent = `[${nowStr}] ${message}`;
-      list.prepend(item);
-    }
-
-    function populateLanguageSelector() {
-      const select = document.getElementById('lang-selector');
-      if (!select) return;
-      select.innerHTML = '';
-      LANGUAGES_60.forEach((lang, index) => {
-        const option = document.createElement('option');
-        option.value = lang.code;
-        option.textContent = `[${index + 1}/60] ${lang.name} (${lang.native}) · ${lang.code}`;
-        select.appendChild(option);
-      });
-    }
-
-    function changeLanguage(code) {
-      const lang = LANGUAGES_60.find(item => item.code === code) || LANGUAGES_60[0];
-      const idx = LANGUAGES_60.indexOf(lang) + 1;
-      document.documentElement.lang = lang.code;
-      document.documentElement.dir = lang.dir || 'ltr';
-
-      const activeLangEl = document.getElementById('active-lang-display');
-      if (activeLangEl) {
-        activeLangEl.textContent = `${lang.name} (${lang.native}, ${lang.code}) [${idx}/60]`;
+    const translations = {
+      ko: {
+        brand: "HKWB",
+        subtitle: "인류와 기술이 공존하는 차세대 디지털 금융 혁신",
+        web3_title: "웹3 디지털 은행",
+        web3_desc: "지갑연결 · 송금 · 결제 · 예치 · 보상 · 기본소득 · 스왑 · DEX스왑 · LP스테이킹 · PI수량",
+        web3_btn: "웹3 디지털 은행 진입하기",
+        internet_title: "인터넷 은행 (HK 뱅크)",
+        internet_desc: "계좌 개설 · 입출금 · 즉시이체 · 예금 · 적금 · 대출 · 무료 신용점수 조회",
+        internet_btn: "인터넷 은행 진입하기",
+        referrer: "추천인"
+      },
+      en: {
+        brand: "HKWB",
+        subtitle: "Next-Generation Digital Financial Innovation Where Humanity and Technology Coexist",
+        web3_title: "Web3 Digital Bank",
+        web3_desc: "Wallet Connect · Remittance · Payment · Deposit · Reward · UBI · Swap · DEX Swap · LP Staking · PI Quantity",
+        web3_btn: "Enter Web3 Digital Bank",
+        internet_title: "Internet Bank (HK Bank)",
+        internet_desc: "Account Opening · Deposit/Withdrawal · Instant Transfer · Savings · Time Deposit · Loan · Free Credit Score Check",
+        internet_btn: "Enter Internet Bank",
+        referrer: "Referrer"
+      },
+      "zh-CN": {
+        brand: "HKWB",
+        subtitle: "人类与技术共存的下一代数字金融创新",
+        web3_title: "Web3 数字银行",
+        web3_desc: "钱包连接 · 汇款 · 支付 · 存款 · 奖励 · 基本收入 · 兑换 · DEX兑换 · LP质押 · PI数量",
+        web3_btn: "进入 Web3 数字银行",
+        internet_title: "互联网银行 (HK 银行)",
+        internet_desc: "开户 · 存取款 · 即时转账 · 活期存款 · 定期存款 · 贷款 · 免费信用评分查询",
+        internet_btn: "进入互联网银行",
+        referrer: "推荐人"
+      },
+      "zh-TW": {
+        brand: "HKWB",
+        subtitle: "人類與技術共存的下一代數位金融創新",
+        web3_title: "Web3 數位銀行",
+        web3_desc: "錢包連接 · 匯款 · 支付 · 存款 · 獎勵 · 基本收入 · 兌換 · DEX兌換 · LP質押 · PI數量",
+        web3_btn: "進入 Web3 數位銀行",
+        internet_title: "網際網路銀行 (HK 銀行)",
+        internet_desc: "開戶 · 存取款 · 即時轉帳 · 活期存款 · 定期存款 · 貸款 · 免費信用評分查詢",
+        internet_btn: "進入網際網路銀行",
+        referrer: "推薦人"
+      },
+      ja: {
+        brand: "HKWB",
+        subtitle: "人類と技術が共存する次世代デジタル金融革新",
+        web3_title: "Web3 デジタル銀行",
+        web3_desc: "ウォレット接続 · 送金 · 決済 · 預치 · 報酬 · 基本所得 · スワップ · DEXスワップ · LPステーミング · PI数量",
+        web3_btn: "Web3 デジタル銀行に入る",
+        internet_title: "インターネット銀行 (HKバンク)",
+        internet_desc: "口座開設 · 入出金 · 即時振込 · 普通預金 · 定期預金 · ローン · 無料信用スコア照会",
+        internet_btn: "インターネット銀行に入る",
+        referrer: "紹介者"
+      },
+      es: {
+        brand: "HKWB",
+        subtitle: "Innovación Financiera Digital de Próxima Generación donde la Humanidad y la Tecnología Coexisten",
+        web3_title: "Banco Digital Web3",
+        web3_desc: "Conexión de Billetera · Remesas · Pago · Depósito · Recompensas · RBU · Intercambio · Intercambio DEX · Staking LP · Cantidad PI",
+        web3_btn: "Ingresar al Banco Digital Web3",
+        internet_title: "Banco de Internet (HK Bank)",
+        internet_desc: "Apertura de Cuenta · Depósito/Retiro · Transferencia Instantánea · Ahorros · Depósito a Plazo · Préstamos · Consulta de Crédito Gratuita",
+        internet_btn: "Ingresar al Banco de Internet",
+        referrer: "Referidor"
+      },
+      fr: {
+        brand: "HKWB",
+        subtitle: "Innovation financière numérique de nouvelle génération où l'humanité et la technologie coexistent",
+        web3_title: "Banque Numérique Web3",
+        web3_desc: "Connexion Portefeuille · Virement · Paiement · Dépôt · Récompenses · RBU · Échange · Échange DEX · Staking LP · Quantité PI",
+        web3_btn: "Entrer dans la Banque Numérique Web3",
+        internet_title: "Banque Internet (HK Bank)",
+        internet_desc: "Ouverture de Compte · Dépôt/Retrait · Virement Instantané · Épargne · Dépôt à Terme · Prêt · Vérification de Crédit Gratuite",
+        internet_btn: "Entrer dans la Banque Internet",
+        referrer: "Parrain"
+      },
+      de: {
+        brand: "HKWB",
+        subtitle: "Digitale Finanzinnovation der nächsten Generation, in der Menschlichkeit und Technologie koexistieren",
+        web3_title: "Web3 Digitalbank",
+        web3_desc: "Wallet-Verbindung · Überweisung · Zahlung · Einzahlung · Belohnung · Grundeinkommen · Swap · DEX-Swap · LP-Staking · PI-Menge",
+        web3_btn: "Web3 Digitalbank betreten",
+        internet_title: "Internetbank (HK Bank)",
+        internet_desc: "Kontoeröffnung · Ein-/Auszahlung · Sofortüberweisung · Sparguthaben · Festgeld · Kredit · Kostenlose Bonitätsprüfung",
+        internet_btn: "Internetbank betreten",
+        referrer: "Empfehlungsgeber"
+      },
+      it: {
+        brand: "HKWB",
+        subtitle: "Innovazione finanziaria digitale di nuova generazione in cui umanità e tecnologia coesistono",
+        web3_title: "Banca Digitale Web3",
+        web3_desc: "Connessione Wallet · Bonifico · Pagamento · Deposito · Ricompense · RBU · Swap · DEX Swap · LP Staking · Quantità PI",
+        web3_btn: "Accedi alla Banca Digitale Web3",
+        internet_title: "Banca Internet (HK Bank)",
+        internet_desc: "Apertura Conto · Versamento/Prelievo · Bonifico Istantaneo · Risparmio · Deposito a Termine · Prestiti · Verifica Credito Gratuita",
+        internet_btn: "Accedi alla Banca Internet",
+        referrer: "Referente"
+      },
+      pt: {
+        brand: "HKWB",
+        subtitle: "Inovação financeira digital de próxima geração onde humanidade e tecnologia coexistem",
+        web3_title: "Banco Digital Web3",
+        web3_desc: "Conexão de Carteira · Transferência · Pagamento · Depósito · Recompensas · RBU · Swap · DEX Swap · LP Staking · Quantidade PI",
+        web3_btn: "Entrar no Banco Digital Web3",
+        internet_title: "Banco Internet (HK Bank)",
+        internet_desc: "Abertura de Conta · Depósito/Saque · Transferência Instantânea · Poupança · Depósito a Prazo · Empréstimo · Consulta de Crédito Gratuita",
+        internet_btn: "Entrar no Banco Internet",
+        referrer: "Indicador"
+      },
+      "pt-BR": {
+        brand: "HKWB",
+        subtitle: "Inovação financeira digital de próxima geração onde humanidade e tecnologia coexistem",
+        web3_title: "Banco Digital Web3",
+        web3_desc: "Conexão de Carteira · Transferência · Pagamento · Depósito · Recompensas · RBU · Swap · DEX Swap · LP Staking · Quantidade PI",
+        web3_btn: "Acessar Banco Digital Web3",
+        internet_title: "Banco Internet (HK Bank)",
+        internet_desc: "Abertura de Conta · Depósito/Saque · Transferência Instantânea · Poupança · Depósito a Prazo · Empréstimo · Consulta de Crédito Gratuita",
+        internet_btn: "Acessar Banco Internet",
+        referrer: "Indicador"
+      },
+      ru: {
+        brand: "HKWB",
+        subtitle: "Цифровые финансовые инновации нового поколения, где человечество и технологии сосуществуют",
+        web3_title: "Цифровой банк Web3",
+        web3_desc: "Подключение кошелька · Перевод · Оплата · Депозит · Награда · БДД · Своп · DEX Своп · LP Стейкинг · Количество PI",
+        web3_btn: "Войти в цифровой банк Web3",
+        internet_title: "Интернет-банк (HK Bank)",
+        internet_desc: "Открытие счета · Ввод/вывод · Мгновенный перевод · Сбережения · Срочный вклад · Кредит · Бесплатная проверка кредитного рейтинга",
+        internet_btn: "Войти в интернет-банк",
+        referrer: "Реферер"
+      },
+      ar: {
+        brand: "HKWB",
+        subtitle: "الابتكار المالي الرقمي للجيل القادم حيث تتعايش الإنسانية والتكنولوجيا",
+        web3_title: "بنك ويب3 الرقمي",
+        web3_desc: "ربط المحفظة · التحويل · الدفع · الإيداع · المكافآت · الدخل الأساسي · المبادلة · مبادلة DEX · تخزين LP · كمية PI",
+        web3_btn: "الدخول إلى بنك ويب3 الرقمي",
+        internet_title: "بنك الإنترنت (HK Bank)",
+        internet_desc: "فتح حساب · إيداع وسحب · تحويل فوري · ادخار · وديعة لأجل · قروض · استعلام مجاني عن التصنيف الائتماني",
+        internet_btn: "الدخول إلى بنك الإنترنت",
+        referrer: "المُحيل"
+      },
+      fa: {
+        brand: "HKWB",
+        subtitle: "نوآوری مالی دیجیتال نسل آینده که در آن انسانیت و فناوری همزیستی دارند",
+        web3_title: "بانک دیجیتال وب۳",
+        web3_desc: "اتصال کیف پول · حواله · پرداخت · سپرده · پاداش · درآمد پایه · سواپ · سواپ DEX · استیکینگ LP · مقدار PI",
+        web3_btn: "ورود به بانک دیجیتال وب۳",
+        internet_title: "بانک اینترنتی (HK Bank)",
+        internet_desc: "افتتاح حساب · واریز/برداشت · انتقال آنی · پس انداز · سپرده مدت دار · وام · استعلام رایگان رتبه اعتباری",
+        internet_btn: "ورود به بانک اینترنتی",
+        referrer: "معرف"
+      },
+      he: {
+        brand: "HKWB",
+        subtitle: "חדשנות פיננסית דיגיטלית מהדור הבא שבה אנושות וטכנולוגיה מתקיימות יחד",
+        web3_title: "בנק דיגיטלי Web3",
+        web3_desc: "חיבור ארנק · העברה · תשלום · הפקדה · תגמולים · הכנסה בסיסית · החלפה · החלפת DEX · סטייקינג LP · כמות PI",
+        web3_btn: "כניסה לבנק דיגיטלי Web3",
+        internet_title: "בנק אינטרנט (HK Bank)",
+        internet_desc: "פתיחת חשבון · הפקדה/משיכה · העברה מיידית · חיסכון · פיקדון · הלוואה · בדיקת דירוג אשראי חינם",
+        internet_btn: "כניסה לבנק אינטרנט",
+        referrer: "ממליץ"
+      },
+      hi: {
+        brand: "HKWB",
+        subtitle: "अगली पीढ़ी का डिजिटल वित्तीय नवाचार जहाँ मानवता और तकनीक साथ-साथ चलते हैं",
+        web3_title: "वेब3 डिजिटल बैंक",
+        web3_desc: "वॉलेट कनेक्ट · प्रेषण · भुगतान · जमा · रिवॉर्ड · यूबीआई · स्वैप · DEX स्वैप · LP स्टेकिंग · PI मात्रा",
+        web3_btn: "वेब3 डिजिटल बैंक में प्रवेश करें",
+        internet_title: "इंटरनेट बैंक (HK Bank)",
+        internet_desc: "खाता खोलना · जमा/निकासी · त्वरित ट्रांसफर · बचत · सावधि जमा · ऋण · निःशुल्क क्रेडिट स्कोर जाँच",
+        internet_btn: "इंटरनेट बैंक में प्रवेश करें",
+        referrer: "रेफ़रर"
+      },
+      bn: {
+        brand: "HKWB",
+        subtitle: "পরবর্তী প্রজন্মের ডিজিটাল আর্থিক উদ্ভাবন যেখানে মানবতা ও প্রযুক্তি একসাথে চলে",
+        web3_title: "ওয়েব৩ ডিজিটাল ব্যাংক",
+        web3_desc: "ওয়ালেট সংযোগ · রেমিট্যান্স · পেমেন্ট · ডিপোজিট · রিওয়ার্ড · ইউবিআই · সোয়াপ · DEX সোয়াপ · LP স্টেকিং · PI পরিমাণ",
+        web3_btn: "ওয়েব৩ ডিজিটাল ব্যাংকে প্রবেশ করুন",
+        internet_title: "ইন্টারনেট ব্যাংক (HK Bank)",
+        internet_desc: "অ্যাকাউন্ট খোলা · জমা/উত্তোলন · তাৎক্ষণিক ট্রান্সফার · সঞ্চয় · স্থায়ী আমানত · লোন · বিনামূল্যে ক্রেডিট স্কোর যাচাই",
+        internet_btn: "ইন্টারনেট ব্যাংকে প্রবেশ করুন",
+        referrer: "রেফারার"
+      },
+      pa: {
+        brand: "HKWB",
+        subtitle: "ਅਗਲੀ ਪੀੜ੍ਹੀ ਦੀ ਡਿਜੀਟਲ ਵਿੱਤੀ ਨਵੀਨਤਾ ਜਿੱਥੇ ਮਨੁੱਖਤਾ ਅਤੇ ਤਕਨਾਲੋਜੀ ਨਾਲ-ਨਾਲ ਚੱਲਦੇ ਹਨ",
+        web3_title: "ਵੈੱਬ3 ਡਿਜੀਟਲ ਬੈਂਕ",
+        web3_desc: "ਵਾਲਿਟ ਕਨੈਕਟ · ਰੈਮਿਟੈਂਸ · ਭੁਗਤਾਨ · ਡਿਪਾਜ਼ਿਟ · ਇਨਾਮ · ਯੂਬੀਆਈ · ਸਵੈਪ · DEX ਸਵੈਪ · LP ਸਟੇਕਿੰਗ · PI ਮਾਤਰਾ",
+        web3_btn: "ਵੈੱਬ3 ਡਿਜੀਟਲ ਬੈਂਕ ਵਿੱਚ ਦਾਖਲ ਹੋਵੋ",
+        internet_title: "ਇੰਟਰਨੈੱਟ ਬੈਂਕ (HK Bank)",
+        internet_desc: "ਖਾਤਾ ਖੋਲ੍ਹਣਾ · ਜਮ੍ਹਾਂ/ਕਢਵਾਉਣਾ · ਤੁਰੰਤ ਟ੍ਰਾਂਸਫਰ · ਬੱਚਤ · ਫਿਕਸਡ ਡਿਪਾਜ਼ਿਟ · ਕਰਜ਼ਾ · ਮੁਫ਼ਤ ਕ੍ਰੈਡਿਟ ਸਕੋਰ ਜਾਂਚ",
+        internet_btn: "ਇੰਟਰਨੈੱਟ ਬੈਂਕ ਵਿੱਚ ਦਾਖਲ ਹੋਵੋ",
+        referrer: "ਰੈਫ਼ਰਰ"
+      },
+      ta: {
+        brand: "HKWB",
+        subtitle: "மனிதகுலமும் தொழில்நுட்பமும் இணைந்து செயல்படும் அடுத்த தலைமுறை டிஜிட்டல் நிதி கண்டுபிடிப்பு",
+        web3_title: "வெப்3 டிஜிட்டல் வங்கி",
+        web3_desc: "வாலட் இணைப்பு · பணம் அனுப்புதல் · கட்டணம் · வைப்பு · வெகுமதி · அடிப்படை வருமானம் · ஸ்வாப் · DEX ஸ்வாப் · LP ஸ்டேக்கிங் · PI அளவு",
+        web3_btn: "வெப்3 டிஜிட்டல் வங்கியில் நுழையவும்",
+        internet_title: "இணைய வங்கி (HK Bank)",
+        internet_desc: "கணக்கு தொடங்குதல் · வைப்பு/எடுத்தல் · உடனடி பரிமாற்றம் · சேமிப்பு · நிலையான வைப்பு · கடன் · இலவச கிரெடிட் ஸ்கோர் சரிபார்ப்பு",
+        internet_btn: "இணைய வங்கியில் நுழையவும்",
+        referrer: "பரிந்துரைப்பாளர்"
+      },
+      te: {
+        brand: "HKWB",
+        subtitle: "మానవత్వం మరియు సాంకేతికత కలిసి సాగే తదుపరి తరం డిజిటల్ ఆర్థిక ఆవిష్కరణ",
+        web3_title: "వెబ్3 డిజిటల్ బ్యాంక్",
+        web3_desc: "వాలెట్ కనెక్ట్ · బదిలీ · చెల్లింపు · డిపాజిట్ · రివార్డ్ · ప్రాథమిక ఆదాయం · స్వాప్ · DEX స్వాప్ · LP స్టేకింగ్ · PI పరిమాణం",
+        web3_btn: "వెబ్3 డిజిటల్ బ్యాంక్ లోకి ప్రవేశించండి",
+        internet_title: "ఇంటర్నెట్ బ్యాంక్ (HK Bank)",
+        internet_desc: "ఖాతా తెరవడం · డిపాజిట్/విత్ డ్రా · తక్షణ బదిలీ · పొదుపు · ఫిక్స్ డ్ డిపాజిట్ · రుణం · ఉచిత క్రెడిట్ స్కోర్ తనిఖీ",
+        internet_btn: "ఇంటర్నెట్ బ్యాంక్ లోకి ప్రవేశించండి",
+        referrer: "సిఫార్సుదారు"
+      },
+      mr: {
+        brand: "HKWB",
+        subtitle: "मानवता आणि तंत्रज्ञान एकत्र नांदणारा पुढील पिढीतील डिजिटल आर्थिक नावीन्यपूर्ण उपक्रम",
+        web3_title: "वेब३ डिजिटल बँक",
+        web3_desc: "वॉलेट कनेक्ट · पाठवणे · पेमेंट · ठेव · रिवॉर्ड · मूलभूत उत्पन्न · स्वॅप · DEX स्वॅप · LP स्टेकिंग · PI प्रमाण",
+        web3_btn: "वेब३ डिजिटल बँकेत प्रवेश करा",
+        internet_title: "इंटरनेट बँक (HK Bank)",
+        internet_desc: "खाते उघडणे · जमा/काढणे · झटपट ट्रान्सफर · बचत · मुदत ठेव · कर्ज · मोफत क्रेडिट स्कोअर तपासणी",
+        internet_btn: "इंटरनेट बँकेत प्रवेश करा",
+        referrer: "रेफरर"
+      },
+      ur: {
+        brand: "HKWB",
+        subtitle: "اگلی نسل کی ڈیجیٹل مالیاتی جدت جہاں انسانیت اور ٹیکنالوجی ساتھ چلتے ہیں",
+        web3_title: "ویب3 ڈیجیٹل بینک",
+        web3_desc: "والٹ کنیکٹ · ترسیل زر · ادائیگی · ڈپازٹ · انعام · بنیادی آمدنی · سویپ · DEX سویپ · LP اسٹیکنگ · PI مقدار",
+        web3_btn: "ویب3 ڈیجیٹل بینک میں داخل ہوں",
+        internet_title: "انٹرنیٹ بینک (HK Bank)",
+        internet_desc: "اکاؤنٹ کھولنا · جمع/نکالنا · فوری منتقلی · بچت · فکسڈ ڈپازٹ · قرض · مفت کریڈٹ اسکور چیک",
+        internet_btn: "انٹرنیٹ بینک میں داخل ہوں",
+        referrer: "حوالہ دہندہ"
+      },
+      vi: {
+        brand: "HKWB",
+        subtitle: "Đổi mới tài chính số thế hệ mới nơi nhân loại và công nghệ cùng tồn tại",
+        web3_title: "Ngân hàng số Web3",
+        web3_desc: "Kết nối ví · Chuyển tiền · Thanh toán · Tiền gửi · Phần thưởng · Thu nhập cơ bản · Hoán đổi · Hoán đổi DEX · LP Staking · Số lượng PI",
+        web3_btn: "Vào Ngân hàng số Web3",
+        internet_title: "Ngân hàng Internet (HK Bank)",
+        internet_desc: "Mở tài khoản · Nạp/rút tiền · Chuyển khoản tức thì · Tiết kiệm · Tiền gửi có kỳ hạn · Vay vốn · Tra cứu điểm tín dụng miễn phí",
+        internet_btn: "Vào Ngân hàng Internet",
+        referrer: "Người giới thiệu"
+      },
+      th: {
+        brand: "HKWB",
+        subtitle: "นวัตกรรมการเงินดิจิทัลยุคใหม่ที่มนุษยชาติและเทคโนโลยีอยู่ร่วมกัน",
+        web3_title: "ธนาคารดิจิทัล Web3",
+        web3_desc: "เชื่อมต่อกระเป๋าเงิน · โอนเงิน · ชำระเงิน · ฝากเงิน · รางวัล · รายได้พื้นฐาน · สวอป · DEX สวอป · LP สเตกกิ้ง · จำนวน PI",
+        web3_btn: "เข้าสู่ธนาคารดิจิทัล Web3",
+        internet_title: "ธนาคารอินเทอร์เน็ต (HK Bank)",
+        internet_desc: "เปิดบัญชี · ฝาก/ถอน · โอนทันที · ออมทรัพย์ · เงินฝากประจำ · สินเชื่อ · ตรวจสอบคะแนนเครดิตฟรี",
+        internet_btn: "เข้าสู่ธนาคารอินเทอร์เน็ต",
+        referrer: "ผู้แนะนำ"
+      },
+      id: {
+        brand: "HKWB",
+        subtitle: "Inovasi Keuangan Digital Generasi Baru tempat Kemanusiaan dan Teknologi Berdampingan",
+        web3_title: "Bank Digital Web3",
+        web3_desc: "Hubungkan Dompet · Kirim Uang · Pembayaran · Deposito · Hadiah · Pendapatan Dasar · Swap · Swap DEX · LP Staking · Jumlah PI",
+        web3_btn: "Masuk ke Bank Digital Web3",
+        internet_title: "Bank Internet (HK Bank)",
+        internet_desc: "Buka Rekening · Setor/Tarik · Transfer Instan · Tabungan · Deposito Berjangka · Pinjaman · Cek Skor Kredit Gratis",
+        internet_btn: "Masuk ke Bank Internet",
+        referrer: "Perujuk"
+      },
+      ms: {
+        brand: "HKWB",
+        subtitle: "Inovasi Kewangan Digital Generasi Baharu di mana Kemanusiaan dan Teknologi Wujud Bersama",
+        web3_title: "Bank Digital Web3",
+        web3_desc: "Sambung Dompet · Kiriman Wang · Pembayaran · Deposit · Ganjaran · Pendapatan Asas · Tukar · Tukar DEX · LP Staking · Kuantiti PI",
+        web3_btn: "Masuk ke Bank Digital Web3",
+        internet_title: "Bank Internet (HK Bank)",
+        internet_desc: "Buka Akaun · Deposit/Pengeluaran · Pemindahan Segera · Simpanan · Deposit Tetap · Pinjaman · Semakan Skor Kredit Percuma",
+        internet_btn: "Masuk ke Bank Internet",
+        referrer: "Perujuk"
+      },
+      fil: {
+        brand: "HKWB",
+        subtitle: "Makabagong Pinansyal na Teknolohiya kung saan Nagkakaisa ang Sangkatauhan at Teknolohiya",
+        web3_title: "Web3 Digital Bank",
+        web3_desc: "Konek Wallet · Padala · Bayad · Deposito · Gantimpala · Pangunahing Kita · Swap · DEX Swap · LP Staking · Dami ng PI",
+        web3_btn: "Pumasok sa Web3 Digital Bank",
+        internet_title: "Internet Bank (HK Bank)",
+        internet_desc: "Pagbukas ng Account · Deposito/Withdraw · Instant Transfer · Ipon · Time Deposit · Pautang · Libreng Credit Score Check",
+        internet_btn: "Pumasok sa Internet Bank",
+        referrer: "Nagrekomenda"
+      },
+      km: {
+        brand: "HKWB",
+        subtitle: "ការច្នៃប្រឌិតហិរញ្ញវត្ថុឌីជីថលជំនាន់ថ្មី ដែលមនុស្សជាតិ និងបច្ចេកវិទ្យារួមរស់ជាមួយគ្នា",
+        web3_title: "ធនាគារឌីជីថល Web3",
+        web3_desc: "ភ្ជាប់កាបូប · ផ្ទេរប្រាក់ · ការទូទាត់ · ដាក់ប្រាក់ · រង្វាន់ · ប្រាក់ចំណូលមូលដ្ឋាន · ដូរ · ដូរ DEX · LP Staking · បរិមាណ PI",
+        web3_btn: "ចូលទៅកាន់ធនាគារឌីជីថល Web3",
+        internet_title: "ធនាគារអ៊ីនធឺណិត (HK Bank)",
+        internet_desc: "បើកគណនី · ដាក់/ដកប្រាក់ · ផ្ទេរភ្លាមៗ · សន្សំ · ប្រាក់បញ្ញើមានកាលកំណត់ · កម្ចី · ពិនិត្យពិន្ទុឥណទានឥតគិតថ្លៃ",
+        internet_btn: "ចូលទៅកាន់ធនាគារអ៊ីនធឺណិត",
+        referrer: "អ្នកណែនាំ"
+      },
+      lo: {
+        brand: "HKWB",
+        subtitle: "ນະວັດຕະກຳການເງິນດິຈິຕອນຍຸກໃໝ່ ບ່ອນທີ່ມະນຸດ ແລະ ເຕັກໂນໂລຊີຢູ່ຮ່ວມກັນ",
+        web3_title: "ທະນາຄານດິຈິຕອນ Web3",
+        web3_desc: "ເຊື່ອມຕໍ່ກະເປົາເງິນ · ໂອນເງິນ · ຊຳລະເງິນ · ຝາກເງິນ · ລາງວັນ · ລາຍໄດ້ພື້ນຖານ · ແລກປ່ຽນ · ແລກປ່ຽນ DEX · LP Staking · ຈຳນວນ PI",
+        web3_btn: "ເຂົ້າສູ່ທະນາຄານດິຈິຕອນ Web3",
+        internet_title: "ທະນາຄານອິນເຕີເນັດ (HK Bank)",
+        internet_desc: "ເປີດບັນຊີ · ຝາກ/ຖອນ · ໂອນທັນທີ · ເງິນຝາກປະຢັດ · ເງິນຝາກປະຈຳ · ເງິນກູ້ · ກວດສອບຄະແນນສິນເຊື່ອຟຣີ",
+        internet_btn: "ເຂົ້າສູ່ທະນາຄານອິນເຕີເນັດ",
+        referrer: "ຜູ້ແນະນຳ"
+      },
+      my: {
+        brand: "HKWB",
+        subtitle: "လူသားနှင့် နည်းပညာ အတူယှဉ်တွဲသော မျိုးဆက်သစ် ဒစ်ဂျစ်တယ် ဘဏ္ဍာရေး ဆန်းသစ်တီထွင်မှု",
+        web3_title: "Web3 ဒစ်ဂျစ်တယ်ဘဏ်",
+        web3_desc: "ပိုက်ဆံအိတ်ချိတ်ဆက် · ငွေလွှဲ · ငွေပေးချေ · အပ်ငွေ · ဆုလာဘ် · အခြေခံဝင်ငွေ · လဲလှယ် · DEX လဲလှယ် · LP Staking · PI ပမာဏ",
+        web3_btn: "Web3 ဒစ်ဂျစ်တယ်ဘဏ်သို့ ဝင်ရောက်ရန်",
+        internet_title: "အင်တာနက်ဘဏ် (HK Bank)",
+        internet_desc: "စာရင်းဖွင့် · ငွေသွင်း/ထုတ် · ချက်ချင်းလွှဲ · စုငွေ · ပုံသေအပ်ငွေ · ချေးငွေ · ခရက်ဒစ်ရမှတ် အခမဲ့စစ်ဆေး",
+        internet_btn: "အင်တာနက်ဘဏ်သို့ ဝင်ရောက်ရန်",
+        referrer: "ညွှန်းဆိုသူ"
+      },
+      mn: {
+        brand: "HKWB",
+        subtitle: "Хүн төрөлхтөн ба технологи зэрэгцэн орших дараа үеийн дижитал санхүүгийн шинэчлэл",
+        web3_title: "Web3 Дижитал Банк",
+        web3_desc: "Хэтэвч холбох · Шилжүүлэг · Төлбөр · Хадгаламж · Шагнал · Суурь орлого · Солилцоо · DEX солилцоо · LP Staking · PI тоо хэмжээ",
+        web3_btn: "Web3 Дижитал Банк руу орох",
+        internet_title: "Интернэт Банк (HK Bank)",
+        internet_desc: "Данс нээх · Орлого/зарлага · Шуурхай шилжүүлэг · Хадгаламж · Хугацаат хадгаламж · Зээл · Зээлийн оноо үнэгүй шалгах",
+        internet_btn: "Интернэт Банк руу орох",
+        referrer: "Зөвлөгч"
+      },
+      tr: {
+        brand: "HKWB",
+        subtitle: "İnsanlık ve Teknolojinin Birlikte Var Olduğu Yeni Nesil Dijital Finans İnovasyonu",
+        web3_title: "Web3 Dijital Bankası",
+        web3_desc: "Cüzdan Bağlantısı · Havale · Ödeme · Mevduat · Ödül · Temel Gelir · Takas · DEX Takas · LP Staking · PI Miktarı",
+        web3_btn: "Web3 Dijital Bankasına Gir",
+        internet_title: "İnternet Bankası (HK Bank)",
+        internet_desc: "Hesap Açılışı · Yatırma/Çekme · Anında Transfer · Birikim · Vadeli Mevduat · Kredi · Ücretsiz Kredi Notu Sorgulama",
+        internet_btn: "İnternet Bankasına Gir",
+        referrer: "Referans"
+      },
+      nl: {
+        brand: "HKWB",
+        subtitle: "Digitale financiële innovatie van de volgende generatie waar mens en technologie samengaan",
+        web3_title: "Web3 Digitale Bank",
+        web3_desc: "Wallet Koppelen · Overboeking · Betaling · Storting · Beloning · Basisinkomen · Swap · DEX Swap · LP Staking · PI Hoeveelheid",
+        web3_btn: "Naar Web3 Digitale Bank",
+        internet_title: "Internetbank (HK Bank)",
+        internet_desc: "Rekening Openen · Storten/Opnemen · Directe Overboeking · Sparen · Termijndeposito · Lening · Gratis Kredietscore Check",
+        internet_btn: "Naar Internetbank",
+        referrer: "Verwijzer"
+      },
+      pl: {
+        brand: "HKWB",
+        subtitle: "Innowacja finansowa nowej generacji, w której ludzkość i technologia współistnieją",
+        web3_title: "Bank Cyfrowy Web3",
+        web3_desc: "Połączenie Portfela · Przelew · Płatność · Depozyt · Nagrody · Dochód Podstawowy · Swap · Swap DEX · LP Staking · Ilość PI",
+        web3_btn: "Wejdź do Banku Cyfrowego Web3",
+        internet_title: "Bank Internetowy (HK Bank)",
+        internet_desc: "Otwarcie Konta · Wpłaty/Wypłaty · Przelew Natychmiastowy · Oszczędności · Lokata · Pożyczka · Darmowy Raport Kredytowy",
+        internet_btn: "Wejdź do Banku Internetowego",
+        referrer: "Polecający"
+      },
+      uk: {
+        brand: "HKWB",
+        subtitle: "Цифрові фінансові інновації нового покоління, де людство і технології співіснують",
+        web3_title: "Цифровий банк Web3",
+        web3_desc: "Підключення гаманця · Переказ · Оплата · Депозит · Винагорода · Базовий дохід · Своп · DEX Своп · LP Стейкінг · Кількість PI",
+        web3_btn: "Увійти до цифрового банку Web3",
+        internet_title: "Інтернет-банк (HK Bank)",
+        internet_desc: "Відкриття рахунку · Поповнення/зняття · Миттєвий переказ · Заощадження · Строковий вклад · Кредит · Безкоштовна перевірка кредитного рейтингу",
+        internet_btn: "Увійти до інтернет-банку",
+        referrer: "Реферер"
+      },
+      cs: {
+        brand: "HKWB",
+        subtitle: "Digitální finanční inovace nové generace, kde lidstvo a technologie žijí v souladu",
+        web3_title: "Digitální banka Web3",
+        web3_desc: "Připojení peněženky · Platba převodem · Platba · Vklad · Odměny · Základní příjem · Swap · DEX Swap · LP Staking · Množství PI",
+        web3_btn: "Vstoupit do digitální banky Web3",
+        internet_title: "Internetová banka (HK Bank)",
+        internet_desc: "Založení účtu · Vklad/výběr · Okamžitý převod · Spoření · Termínovaný vklad · Úvěr · Ověření úvěrového skóre zdarma",
+        internet_btn: "Vstoupit do internetové banky",
+        referrer: "Doporučitel"
+      },
+      sk: {
+        brand: "HKWB",
+        subtitle: "Digitálna finančná inovácia novej generácie, kde ľudstvo a technológia spolunažívajú",
+        web3_title: "Digitálna banka Web3",
+        web3_desc: "Pripojenie peňaženky · Prevod · Platba · Vklad · Odmeny · Základný príjem · Swap · DEX Swap · LP Staking · Množstvo PI",
+        web3_btn: "Vstúpiť do digitálnej banky Web3",
+        internet_title: "Internetová banka (HK Bank)",
+        internet_desc: "Otvorenie účtu · Vklad/výber · Okamžitý prevod · Úspory · Termínovaný vklad · Úver · Bezplatné overenie úverového skóre",
+        internet_btn: "Vstúpiť do internetovej banky",
+        referrer: "Odporúčateľ"
+      },
+      hu: {
+        brand: "HKWB",
+        subtitle: "Új generációs digitális pénzügyi innováció, ahol az emberiség és a technológia egymás mellett él",
+        web3_title: "Web3 Digitális Bank",
+        web3_desc: "Tárca csatlakoztatás · Utalás · Fizetés · Betét · Jutalmak · Alapjövedelem · Swap · DEX Swap · LP Staking · PI mennyiség",
+        web3_btn: "Belépés a Web3 Digitális Bankba",
+        internet_title: "Internetbank (HK Bank)",
+        internet_desc: "Számlanyitás · Befizetés/kifizetés · Azonnali átutalás · Megtakarítás · Lekötött betét · Hitel · Ingyenes hitelminősítés",
+        internet_btn: "Belépés az Internetbankba",
+        referrer: "Ajánló"
+      },
+      ro: {
+        brand: "HKWB",
+        subtitle: "Inovație financiară digitală de nouă generație în care umanitatea și tehnologia coexistă",
+        web3_title: "Bancă Digitală Web3",
+        web3_desc: "Conectare Portofel · Transfer · Plată · Depozit · Recompense · Venit de Bază · Swap · Swap DEX · LP Staking · Cantitate PI",
+        web3_btn: "Intră în Banca Digitală Web3",
+        internet_title: "Bancă Internet (HK Bank)",
+        internet_desc: "Deschidere Cont · Depunere/Retragere · Transfer Instant · Economii · Depozit la Termen · Credit · Verificare Scor Credit Gratuită",
+        internet_btn: "Intră în Banca Internet",
+        referrer: "Referent"
+      },
+      bg: {
+        brand: "HKWB",
+        subtitle: "Дигитална финансова иновация от ново поколение, където човечеството и технологиите съжителстват",
+        web3_title: "Дигитална банка Web3",
+        web3_desc: "Свързване на портфейл · Превод · Плащане · Депозит · Награди · Базов доход · Суап · DEX Суап · LP Стейкинг · Количество PI",
+        web3_btn: "Вход в Дигитална банка Web3",
+        internet_title: "Интернет банка (HK Bank)",
+        internet_desc: "Откриване на сметка · Внасяне/теглене · Незабавен превод · Спестявания · Срочен депозит · Кредит · Безплатна кредитна оценка",
+        internet_btn: "Вход в Интернет банка",
+        referrer: "Препоръчител"
+      },
+      el: {
+        brand: "HKWB",
+        subtitle: "Ψηφιακή χρηματοοικονομική καινοτομία νέας γενιάς όπου η ανθρωπότητα και η τεχνολογία συνυπάρχουν",
+        web3_title: "Ψηφιακή Τράπεζα Web3",
+        web3_desc: "Σύνδεση Πορτοφολιού · Έμβασμα · Πληρωμή · Κατάθεση · Ανταμοιβές · Βασικό Εισόδημα · Swap · DEX Swap · LP Staking · Ποσότητα PI",
+        web3_btn: "Είσοδος στην Ψηφιακή Τράπεζα Web3",
+        internet_title: "Διαδικτυακή Τράπεζα (HK Bank)",
+        internet_desc: "Άνοιγμα Λογαριασμού · Κατάθεση/Ανάληψη · Άμεση Μεταφορά · Αποταμίευση · Προθεσμιακή Κατάθεση · Δάνειο · Δωρεάν Πιστωτικός Έλεγχος",
+        internet_btn: "Είσοδος στη Διαδικτυακή Τράπεζα",
+        referrer: "Συστήνων"
+      },
+      sv: {
+        brand: "HKWB",
+        subtitle: "Nästa generations digitala finansiella innovation där mänsklighet och teknik samexisterar",
+        web3_title: "Web3 Digitalbank",
+        web3_desc: "Anslut Plånbok · Överföring · Betalning · Insättning · Belöningar · Basinkomst · Swap · DEX Swap · LP Staking · PI Mängd",
+        web3_btn: "Gå till Web3 Digitalbank",
+        internet_title: "Internetbank (HK Bank)",
+        internet_desc: "Öppna Konto · Insättning/Uttag · Direktöverföring · Sparkonto · Fasträntekonto · Lån · Kostnadsfri Kreditupplysning",
+        internet_btn: "Gå till Internetbank",
+        referrer: "Hänvisare"
+      },
+      no: {
+        brand: "HKWB",
+        subtitle: "Neste generasjons digitale finansinnovasjon der menneskehet og teknologi sameksisterer",
+        web3_title: "Web3 Digitalbank",
+        web3_desc: "Koble Lommebok · Overføring · Betaling · Innskudd · Belønninger · Basis inntekt · Swap · DEX Swap · LP Staking · PI Mengde",
+        web3_btn: "Gå til Web3 Digitalbank",
+        internet_title: "Internettbank (HK Bank)",
+        internet_desc: "Åpne Konto · Innskudd/Uttak · Straksoverføring · Sparing · Fastrenteinnskudd · Lån · Gratis Kredittsjekk",
+        internet_btn: "Gå til Internettbank",
+        referrer: "Henviser"
+      },
+      da: {
+        brand: "HKWB",
+        subtitle: "Næste generations digitale finansielle innovation, hvor menneskelighed og teknologi sameksisterer",
+        web3_title: "Web3 Digitalbank",
+        web3_desc: "Tilslut Tegnebog · Overførsel · Betaling · Indskud · Belønninger · Basisindkomst · Swap · DEX Swap · LP Staking · PI Mængde",
+        web3_btn: "Gå til Web3 Digitalbank",
+        internet_title: "Netbank (HK Bank)",
+        internet_desc: "Åbn Konto · Indbetaling/Udbetaling · Straksoverførsel · Opsparing · Indskudskonto · Lån · Gratis Kreditvurdering",
+        internet_btn: "Gå til Netbank",
+        referrer: "Henviser"
+      },
+      fi: {
+        brand: "HKWB",
+        subtitle: "Seuraavan sukupolven digitaalinen rahoitusinnovaatio, jossa ihmisyys ja teknologia elävät rinnakkain",
+        web3_title: "Web3 Digipankki",
+        web3_desc: "Yhdistä Lompakko · Tilisiirto · Maksu · Talletus · Palkkiot · Perustulo · Swap · DEX Swap · LP Staking · PI Määrä",
+        web3_btn: "Siirry Web3 Digipankkiin",
+        internet_title: "Verkkopankki (HK Bank)",
+        internet_desc: "Avaa Tili · Talletus/Nosto · Pikasiirto · Säästötili · Määräaikaistalletus · Laina · Maksuton Luottotietotarkistus",
+        internet_btn: "Siirry Verkkopankkiin",
+        referrer: "Suosittelija"
+      },
+      et: {
+        brand: "HKWB",
+        subtitle: "Uue põlvkonna digitaalne finantsinnovatsioon, kus inimkond ja tehnoloogia eksisteerivad koos",
+        web3_title: "Web3 Digipank",
+        web3_desc: "Ühenda Rahakott · Ülekanne · Makse · Hoius · Preemiad · Põhisissetulek · Swap · DEX Swap · LP Staking · PI Kogus",
+        web3_btn: "Sisene Web3 Digipanka",
+        internet_title: "Internetipank (HK Bank)",
+        internet_desc: "Konto Avamine · Sissemakse/Väljamakse · Kiirülekanne · Kogumine · Tähtajaline Hoius · Laen · Tasuta Krediidiskoor",
+        internet_btn: "Sisene Internetipanka",
+        referrer: "Soovitaja"
+      },
+      lv: {
+        brand: "HKWB",
+        subtitle: "Nākamās paaudzes digitālās finanšu inovācijas, kur cilvēce un tehnoloģijas pastāv līdzās",
+        web3_title: "Web3 Digitālā Banka",
+        web3_desc: "Savienot Maku · Pārskaitījums · Maksājums · Noguldījums · Atlīdzības · Pamata ienākumi · Swap · DEX Swap · LP Staking · PI Daudzums",
+        web3_btn: "Ieiet Web3 Digitālajā Bankā",
+        internet_title: "Interneta Banka (HK Bank)",
+        internet_desc: "Konta Atvēršana · Iemaksa/Izmaksa · Zibmaksājums · Uzkrājumi · Termiņnoguldījums · Aizdevums · Bezmaksas Kredītvēsture",
+        internet_btn: "Ieiet Interneta Bankā",
+        referrer: "Ieteicējs"
+      },
+      lt: {
+        brand: "HKWB",
+        subtitle: "Naujos kartos skaitmeninės finansų inovacijos, kuriose žmonija ir technologijos egzistuoja kartu",
+        web3_title: "Web3 Skaitmeninis Bankas",
+        web3_desc: "Prijungti Piniginę · Pavedimas · Mokėjimas · Indėlis · Atlygiai · Bazinės pajamos · Swap · DEX Swap · LP Staking · PI Kiekis",
+        web3_btn: "Įeiti į Web3 Skaitmeninį Banką",
+        internet_title: "Internetinis Bankas (HK Bank)",
+        internet_desc: "Sąskaitos Atidarymas · Įnešimas/Išėmimas · Greitas Pavedimas · Taupymas · Terminuotas Indėlis · Paskola · Nemokamas Kredito Patikrinimas",
+        internet_btn: "Įeiti į Internetinį Banką",
+        referrer: "Rekomenduotojas"
+      },
+      hr: {
+        brand: "HKWB",
+        subtitle: "Digitalna financijska inovacija nove generacije u kojoj čovječanstvo i tehnologija žive zajedno",
+        web3_title: "Web3 Digitalna Banka",
+        web3_desc: "Poveži Novčanik · Prijenos · Plaćanje · Polog · Nagrade · Temeljni dohodak · Swap · DEX Swap · LP Staking · Količina PI",
+        web3_btn: "Uđi u Web3 Digitalnu Banku",
+        internet_title: "Internetska Banka (HK Bank)",
+        internet_desc: "Otvaranje Računa · Uplata/Isplata · Trenutni Prijenos · Štednja · Oročena Štednja · Kredit · Besplatna Provjera Kreditnog Rejtinga",
+        internet_btn: "Uđi u Internetsku Banku",
+        referrer: "Preporučitelj"
+      },
+      sr: {
+        brand: "HKWB",
+        subtitle: "Дигитална финансијска иновација нове генерације у којој човечанство и технологија коегзистирају",
+        web3_title: "Web3 Дигитална Банка",
+        web3_desc: "Повежи Новчаник · Пренос · Плаћање · Депозит · Награде · Основни приход · Swap · DEX Swap · LP Staking · Количина PI",
+        web3_btn: "Уђи у Web3 Дигиталну Банку",
+        internet_title: "Интернет Банка (HK Bank)",
+        internet_desc: "Отварање Рачуна · Уплата/Исплата · Тренутни Пренос · Штедња · Орочени Депозит · Кредит · Бесплатна Провера Кредитног Скора",
+        internet_btn: "Уђи у Интернет Банку",
+        referrer: "Препоручилац"
+      },
+      sl: {
+        brand: "HKWB",
+        subtitle: "Digitalna finančna inovacija nove generacije, kjer človeštvo in tehnologija sobivata",
+        web3_title: "Web3 Digitalna Banka",
+        web3_desc: "Poveži Denarnico · Nakazilo · Plačilo · Vlog · Nagrade · Temeljni dohodek · Swap · DEX Swap · LP Staking · Količina PI",
+        web3_btn: "Vstopi v Web3 Digitalno Banko",
+        internet_title: "Spletna Banka (HK Bank)",
+        internet_desc: "Odprtje Računa · Polog/Dvig · Takojšnje Nakazilo · Varčevanje · Vezani Depozit · Posojilo · Brezplačno Preverjanje Bonitete",
+        internet_btn: "Vstopi v Spletno Banko",
+        referrer: "Priporočitelj"
+      },
+      sw: {
+        brand: "HKWB",
+        subtitle: "Ubunifu wa kifedha wa kidijitali wa kizazi kipya ambapo ubinadamu na teknolojia huishi pamoja",
+        web3_title: "Benki ya Kidijitali ya Web3",
+        web3_desc: "Unganisha Wallet · Uhamisho · Malipo · Amana · Zawadi · Mapato ya Msingi · Swap · DEX Swap · LP Staking · Kiasi cha PI",
+        web3_btn: "Ingia Benki ya Kidijitali ya Web3",
+        internet_title: "Benki ya Mtandao (HK Bank)",
+        internet_desc: "Kufungua Akaunti · Kuweka/Kutoa · Uhamisho wa Papo Hapo · Akiba · Amana Maalum · Mkopo · Ukaguzi wa Alama za Mkopo Bure",
+        internet_btn: "Ingia Benki ya Mtandao",
+        referrer: "Mwongozaji"
+      },
+      am: {
+        brand: "HKWB",
+        subtitle: "ሰብአዊነት እና ቴክኖሎጂ አብረው የሚጓዙበት የቀጣይ ትውልድ ዲጂታል የፋይናንስ ፈጠራ",
+        web3_title: "Web3 ዲጂታል ባንክ",
+        web3_desc: "ዋሌት ያገናኙ · ዝውውር · ክፍያ · ተቀማጭ · ሽልማት · መሠረታዊ ገቢ · Swap · DEX Swap · LP Staking · የPI መጠን",
+        web3_btn: "ወደ Web3 ዲጂታል ባንክ ይግቡ",
+        internet_title: "የኢንተርኔት ባንክ (HK Bank)",
+        internet_desc: "ሂሳብ መክፈት · ማስገባት/ማውጣት · ፈጣን ዝውውር · ቁጠባ · የጊዜ ተቀማጭ · ብድር · ነፃ የክሬዲት ነጥብ ፍተሻ",
+        internet_btn: "ወደ ኢንተርኔት ባንክ ይግቡ",
+        referrer: "ጠቋሚ"
+      },
+      zu: {
+        brand: "HKWB",
+        subtitle: "Ukuqamba okusha kwezezimali kwedijithali kwesizukulwane esilandelayo lapho ubuntu nobuchwepheshe kuhambisana khona",
+        web3_title: "Ibhange Ledijithali le-Web3",
+        web3_desc: "Xhuma I-Wallet · Ukudlulisa Imali · Inkokhelo · Idiphozithi · Imivuzo · Imali Eyisisekelo · Swap · DEX Swap · LP Staking · Inani le-PI",
+        web3_btn: "Ngena Ebhange Ledijithali le-Web3",
+        internet_title: "Ibhange Le-Inthanethi (HK Bank)",
+        internet_desc: "Ukuvula I-akhawunti · Ukufaka/Ukukhipha · Ukudlulisa Ngokushesha · Ukonga · Idiphozithi Yesikhathi · Imalimboleko · Ukuhlola I-Credit Score Mahhala",
+        internet_btn: "Ngena Ebhange Le-Inthanethi",
+        referrer: "Umphakeli"
+      },
+      af: {
+        brand: "HKWB",
+        subtitle: "Volgende-generasie digitale finansiële innovasie waar menslikheid en tegnologie saamleef",
+        web3_title: "Web3 Digitale Bank",
+        web3_desc: "Koppel Beursie · Oordrag · Betaling · Deposito · Belonings · Basiese Inkomste · Ruil · DEX Ruil · LP Staking · PI Hoeveelheid",
+        web3_btn: "Betree Web3 Digitale Bank",
+        internet_title: "Internetbank (HK Bank)",
+        internet_desc: "Rekening Opening · Deposito/Onttrekking · Onmiddellike Oordrag · Spaargeld · Vaste Deposito · Lening · Gratis Krediettelling",
+        internet_btn: "Betree Internetbank",
+        referrer: "Verwyser"
+      },
+      ca: {
+        brand: "HKWB",
+        subtitle: "Innovació financera digital de nova generació on la humanitat i la tecnologia conviuen",
+        web3_title: "Banc Digital Web3",
+        web3_desc: "Connecta la Cartera · Transferència · Pagament · Dipòsit · Recompenses · Renda Bàsica · Swap · Swap DEX · LP Staking · Quantitat PI",
+        web3_btn: "Entra al Banc Digital Web3",
+        internet_title: "Banc d'Internet (HK Bank)",
+        internet_desc: "Obertura de Compte · Dipòsit/Retirada · Transferència Instantània · Estalvi · Dipòsit a Termini · Préstec · Consulta de Crèdit Gratuïta",
+        internet_btn: "Entra al Banc d'Internet",
+        referrer: "Referent"
+      },
+      eu: {
+        brand: "HKWB",
+        subtitle: "Hurrengo belaunaldiko finantza berrikuntza digitala, gizadia eta teknologia elkarrekin bizi diren lekua",
+        web3_title: "Web3 Banku Digitala",
+        web3_desc: "Konektatu Zorrorra · Transferentzia · Ordainketa · Gordailua · Sariak · Oinarrizko Errenta · Swap · DEX Swap · LP Staking · PI Kopurua",
+        web3_btn: "Sartu Web3 Banku Digitalean",
+        internet_title: "Interneteko Bankua (HK Bank)",
+        internet_desc: "Kontua Irekitzea · Gordailua/Ateratzea · Berehalako Transferentzia · Aurrezkia · Epe Finkoko Gordailua · Mailegua · Doako Kreditu Kontsulta",
+        internet_btn: "Sartu Interneteko Bankuan",
+        referrer: "Erreferentea"
+      },
+      gl: {
+        brand: "HKWB",
+        subtitle: "Innovación financeira dixital de nova xeración onde a humanidade e a tecnoloxía conviven",
+        web3_title: "Banco Dixital Web3",
+        web3_desc: "Conectar Carteira · Transferencia · Pago · Depósito · Recompensas · Renda Básica · Swap · Swap DEX · LP Staking · Cantidade PI",
+        web3_btn: "Entrar no Banco Dixital Web3",
+        internet_title: "Banco de Internet (HK Bank)",
+        internet_desc: "Apertura de Conta · Depósito/Retirada · Transferencia Instantánea · Aforro · Depósito a Prazo · Préstamo · Consulta de Crédito Gratuíta",
+        internet_btn: "Entrar no Banco de Internet",
+        referrer: "Recomendador"
+      },
+      is: {
+        brand: "HKWB",
+        subtitle: "Ný kynslóð stafrænnar fjármálanýsköpunar þar sem mannkyn og tækni lifa saman",
+        web3_title: "Web3 Stafrænn Banki",
+        web3_desc: "Tengja Veski · Millifærsla · Greiðsla · Innlán · Verðlaun · Grunntekjur · Skipti · DEX Skipti · LP Staking · PI Magn",
+        web3_btn: "Fara í Web3 Stafrænan Banka",
+        internet_title: "Netbanki (HK Bank)",
+        internet_desc: "Reikningsopnun · Innlán/Úttekt · Hraðmillifærsla · Sparnaður · Bundið Innlán · Lán · Ókeypis Lánshæfismat",
+        internet_btn: "Fara í Netbanka",
+        referrer: "Tilvísun"
+      },
+      ga: {
+        brand: "HKWB",
+        subtitle: "Nuálaíocht airgeadais dhigiteach den chéad ghlúin eile ina maireann an cine daonna agus an teicneolaíocht le chéile",
+        web3_title: "Banc Digiteach Web3",
+        web3_desc: "Ceangail Sparán · Aistriú · Íocaíocht · Taisce · Luaíochtaí · Bunioncam · Babhtáil · Babhtáil DEX · LP Staking · Méid PI",
+        web3_btn: "Téigh go Banc Digiteach Web3",
+        internet_title: "Banc Idirlín (HK Bank)",
+        internet_desc: "Cuntas a Oscailt · Taisce/Tarraingt Siar · Aistriú Láithreach · Coigilteas · Taisce Téarma · Iasacht · Seiceáil Scóir Creidmheasa Saor in Aisce",
+        internet_btn: "Téigh go Banc Idirlín",
+        referrer: "Moltóir"
+      },
+      mt: {
+        brand: "HKWB",
+        subtitle: "Innovazzjoni finanzjarja diġitali tal-ġenerazzjoni li jmiss fejn l-umanità u t-teknoloġija jeżistu flimkien",
+        web3_title: "Bank Diġitali Web3",
+        web3_desc: "Qabbad il-Kartiera · Trasferiment · Ħlas · Depożitu · Premjijiet · Dħul Bażiku · Swap · Swap DEX · LP Staking · Kwantità PI",
+        web3_btn: "Idħol fil-Bank Diġitali Web3",
+        internet_title: "Bank tal-Internet (HK Bank)",
+        internet_desc: "Ftuħ ta' Kont · Depożitu/Rtirar · Trasferiment Instantanju · Tifdil · Depożitu b'Terminu · Self · Iċċekkjar tal-Kreditu B'xejn",
+        internet_btn: "Idħol fil-Bank tal-Internet",
+        referrer: "Referent"
       }
+    };
 
-      const map = {
-        'ui-dashboard-title': lang.dashboardTitle,
-        'ui-balance-label': lang.balanceLabel,
-        'ui-bonus-label': lang.bonusLabel,
-        'ui-interest-label': lang.interestLabel,
-        'ui-core-btn': lang.coreBtn,
-        'ui-sync-title': lang.syncTitle,
-        'ui-auth-title': lang.authTitle,
-        'ui-auth-btn': lang.authBtn
-      };
+    const selectElement = document.getElementById("language-select");
 
-      Object.keys(map).forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = map[id];
-      });
-
-      appendActivityLog(`언어 전환: ${lang.name} (${lang.code}) [${idx}/60]`);
-    }
-
-    function updateRealtimeYield() {
-      accruedInterestPi += (BASE_PRINCIPAL_PI * RATE_3Y) / SECONDS_PER_3Y;
-      const el = document.getElementById('realtime-interest');
-      if (el) {
-        el.textContent = formatNumberWithCommas(accruedInterestPi, 6);
-      }
-    }
-
-    function applyMainnetNow() {
-      const banner = document.getElementById('module-status-banner');
-      if (banner) {
-        banner.innerHTML = '메인넷 신청 상태: <strong>코어팀에게 메인넷 즉시 신청 접수 준비 완료</strong> (단위: PI)';
-      }
-      appendActivityLog('코어팀 메인넷 즉시 신청 요청 접수 완료 (단위: PI)');
-    }
-
-    function selectModule(moduleName) {
-      selectedModuleName = moduleName;
-      const buttons = document.querySelectorAll('.module-item');
-      buttons.forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.module === moduleName);
-      });
-
-      const wbTitle = document.getElementById('workbench-title');
-      if (wbTitle) {
-        wbTitle.textContent = `[${moduleName}] 모듈 빠른 실행 (단위: PI)`;
-      }
-
-      const banner = document.getElementById('module-status-banner');
-      if (banner) {
-        banner.innerHTML = '선택된 모듈: <strong>' + moduleName + '</strong> — 분산 연동망 라우팅 준비 완료 (단위: PI)';
-      }
-      appendActivityLog(`모듈 선택: ${moduleName}`);
-    }
-
-    function executeModuleAction() {
-      const amountInput = document.getElementById('module-amount-input');
-      const termSelect = document.getElementById('module-term-select');
-      const rawAmount = parseFloat(amountInput ? amountInput.value : '0');
-      const amount = Number.isFinite(rawAmount) && rawAmount > 0 ? rawAmount : 0;
-      const term = termSelect ? termSelect.value : '3년 (10~18%)';
-
-      const banner = document.getElementById('module-status-banner');
-      if (banner) {
-        banner.innerHTML = `모듈 실행 완료: <strong>${selectedModuleName}</strong> · 수량 <strong>${formatNumberWithCommas(amount, 6)} PI</strong> · 구간 <strong>${term}</strong>`;
-      }
-      appendActivityLog(`${selectedModuleName} 실행: ${formatNumberWithCommas(amount, 6)} PI (${term})`);
-    }
-
-    function refreshAllSystems() {
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString('ko-KR', { hour12: false });
-
-      const pings = [
-        { id: 'node-mainnet-ping', ms: Math.floor(14 + Math.random() * 14) + 'ms' },
-        { id: 'node-wallet-ping', ms: Math.floor(16 + Math.random() * 16) + 'ms' },
-        { id: 'node-rate-ping', ms: Math.floor(11 + Math.random() * 12) + 'ms' },
-        { id: 'node-relay-ping', ms: Math.floor(15 + Math.random() * 18) + 'ms' }
-      ];
-
-      pings.forEach(item => {
-        const el = document.getElementById(item.id);
-        if (el) el.textContent = item.ms;
-      });
-
-      const updatedEl = document.getElementById('sync-last-updated');
-      const summaryEl = document.getElementById('sync-summary-text');
-      if (updatedEl) updatedEl.textContent = timeStr;
-      if (summaryEl) summaryEl.textContent = '10개 모듈 · 4/4 분산 노드 동기화 완료 · 정상';
-      appendActivityLog('분산 연동망 4/4 노드 및 10개 모듈 전체 동기화 완료');
-    }
-
-    function verifyMobileAuth() {
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString('ko-KR', { hour12: false });
-      const pingEl = document.getElementById('auth-node-ping');
-      const timeEl = document.getElementById('auth-last-time');
-      const bannerEl = document.getElementById('mobile-auth-banner');
-      const signBadge = document.getElementById('auth-sign-badge');
-
-      if (pingEl) pingEl.textContent = Math.floor(10 + Math.random() * 10) + 'ms';
-      if (timeEl) timeEl.textContent = timeStr;
-      if (signBadge) {
-        signBadge.textContent = '검증됨';
-        signBadge.className = 'status-pill status-ok';
-      }
-      if (bannerEl) {
-        bannerEl.innerHTML = '휴대폰 인증망 상태: <strong>인증 확인 완료</strong> — 갱신 시각: ' + timeStr;
-      }
-      appendActivityLog(`휴대폰 인증 갱신 완료 (${timeStr})`);
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      populateLanguageSelector();
-      changeLanguage('ko');
-      updateRealtimeYield();
-      refreshAllSystems();
-      setInterval(updateRealtimeYield, 1000);
+    LANGUAGES.forEach((lang) => {
+      const option = document.createElement("option");
+      option.value = lang.code;
+      option.textContent = lang.label;
+      selectElement.appendChild(option);
     });
+
+    function updateLanguage(langCode) {
+      const selectedTranslation = translations[langCode] || translations.en || translations.ko;
+      document.documentElement.lang = langCode;
+      document.documentElement.dir = RTL_LOCALES.has(langCode) ? "rtl" : "ltr";
+
+      document.querySelectorAll("[data-key]").forEach((element) => {
+        const key = element.getAttribute("data-key");
+        if (selectedTranslation && selectedTranslation[key]) {
+          element.textContent = selectedTranslation[key];
+        }
+      });
+
+      selectElement.value = langCode;
+
+      try {
+        localStorage.setItem("hkwb_lang", langCode);
+      } catch (_err) {
+        // 저장소 접근 제한 환경 무시
+      }
+    }
+
+    selectElement.addEventListener("change", (event) => {
+      updateLanguage(event.target.value);
+    });
+
+    let initialLang = "ko";
+    try {
+      initialLang = localStorage.getItem("hkwb_lang") || "ko";
+    } catch (_err) {
+      initialLang = "ko";
+    }
+
+    if (!translations[initialLang]) {
+      initialLang = "ko";
+    }
+
+    updateLanguage(initialLang);
   </script>
 </body>
 </html>
