@@ -3,18 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKWB &amp; HK-BANK | 차세대 디지털 금융 플랫폼</title>
+  <title>HKWB | 인류와 기술이 공존하는 차세대 디지털 금융 혁신</title>
   <style>
     :root {
-      --bg-main: #0c0617;
-      --bg-card: #190d2e;
-      --bg-card-hover: #241342;
+      --bg-main: #090414;
+      --bg-surface: #15092b;
+      --bg-card: #1e0e3d;
+      --bg-card-alt: #281352;
       --accent-gold: #ffd54f;
-      --accent-gold-soft: rgba(255, 213, 79, 0.16);
+      --accent-gold-bright: #ffe57f;
+      --accent-gold-glow: rgba(255, 213, 79, 0.24);
       --accent-purple: #7c3aed;
       --text-main: #ffffff;
-      --text-muted: #c8bfe0;
-      --border-subtle: rgba(255, 213, 79, 0.25);
+      --text-muted: #c8bfe2;
+      --border-gold: rgba(255, 213, 79, 0.32);
+      --border-soft: rgba(255, 255, 255, 0.1);
     }
 
     * {
@@ -25,152 +28,295 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      background: radial-gradient(circle at top, #27104a 0%, var(--bg-main) 65%);
+      background: radial-gradient(circle at top center, #331669 0%, var(--bg-main) 68%);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 88px;
+      padding-bottom: 96px;
     }
 
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 100;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       padding: 14px 18px;
-      background: rgba(12, 6, 23, 0.9);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(9, 4, 20, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-gold);
     }
 
-    .brand {
+    .brand-block {
       display: flex;
       flex-direction: column;
       gap: 2px;
     }
 
-    .brand-title {
-      font-size: 18px;
-      font-weight: 800;
+    .brand-logo {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
       color: var(--accent-gold);
-      letter-spacing: 0.4px;
+      text-shadow: 0 0 14px var(--accent-gold-glow);
     }
 
-    .brand-sub {
+    .brand-meta {
       font-size: 11px;
       color: var(--text-muted);
     }
 
-    .badge-group {
-      display: flex;
-      gap: 6px;
-    }
-
-    .badge {
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--accent-gold-soft);
+    .lang-select {
+      background: var(--bg-surface);
       color: var(--accent-gold);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
     }
 
     main {
-      max-width: 960px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 20px 16px 32px;
     }
 
     .hero {
-      background: linear-gradient(135deg, rgba(124, 58, 237, 0.28), rgba(25, 13, 46, 0.95));
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 22px 18px;
-      margin-bottom: 20px;
+      text-align: center;
+      padding: 32px 18px;
+      margin-bottom: 22px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(124, 58, 237, 0.28), rgba(21, 9, 43, 0.95));
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     }
 
-    .hero h1 {
-      font-size: 21px;
-      line-height: 1.4;
-      margin-bottom: 8px;
+    .hero-kicker {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-gold-bright);
+      background: rgba(255, 213, 79, 0.12);
+      border: 1px solid var(--border-gold);
+    }
+
+    .hero-title {
+      font-size: 25px;
+      line-height: 1.42;
+      font-weight: 800;
       color: var(--accent-gold);
+      text-shadow: 0 0 14px var(--accent-gold-glow);
+      margin-bottom: 10px;
     }
 
-    .hero p {
+    .hero-desc {
       font-size: 14px;
-      line-height: 1.6;
+      line-height: 1.65;
       color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto;
     }
 
-    .section-card {
+    .tab-panel {
       display: none;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 16px;
+      animation: panelFade 0.22s ease;
     }
 
-    .section-card.active {
+    .tab-panel.active {
       display: block;
     }
 
-    .section-title {
-      font-size: 17px;
+    @keyframes panelFade {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-heading {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent-gold);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 18px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      background: var(--bg-card-alt);
+      border-color: var(--accent-gold-bright);
+    }
+
+    .card-num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--bg-main);
+      background: var(--accent-gold);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-size: 16px;
       font-weight: 700;
       color: var(--accent-gold);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-muted);
       margin-bottom: 12px;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .info-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .info-box h3 {
-      font-size: 14px;
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-gold);
+      background: rgba(255, 213, 79, 0.14);
       color: var(--accent-gold);
-      margin-bottom: 6px;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.18s ease, transform 0.15s ease;
     }
 
-    .info-box p {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.5;
+    .btn:hover {
+      background: rgba(255, 213, 79, 0.26);
     }
 
-    .rate-list {
-      list-style: none;
+    .btn-primary {
+      background: var(--accent-gold);
+      color: var(--bg-main);
+      border-color: var(--accent-gold);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-gold-bright);
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 16px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 800;
+      border: 1px solid var(--border-gold);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .social-link.youtube {
+      background: linear-gradient(135deg, #d91e18, #7a0c09);
+      color: #ffffff;
+    }
+
+    .social-link.tiktok {
+      background: linear-gradient(135deg, #22d3ee, #3b82f6);
+      color: #090414;
+    }
+
+    .social-link:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .rate-table {
       display: grid;
       gap: 10px;
-      margin-top: 10px;
+      margin-bottom: 16px;
     }
 
-    .rate-item {
+    .rate-row {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(255, 213, 79, 0.08);
-      border: 1px solid var(--border-subtle);
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
       font-size: 14px;
     }
 
-    .rate-value {
+    .rate-term {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .rate-val {
       font-weight: 800;
       color: var(--accent-gold);
+    }
+
+    .status-box {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(255, 213, 79, 0.08);
+      border: 1px dashed var(--border-gold);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-muted);
     }
 
     .bottom-nav {
@@ -178,13 +324,13 @@
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 30;
+      z-index: 200;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      background: rgba(14, 7, 27, 0.96);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border-subtle);
-      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(4, 1fr);
+      background: rgba(9, 4, 20, 0.96);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-gold);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
     }
 
     .nav-btn {
@@ -196,183 +342,348 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      padding: 7px 2px;
-      border-radius: 10px;
+      gap: 4px;
+      padding: 7px 4px;
+      border-radius: 12px;
       cursor: pointer;
-      font-size: 12px;
-      font-weight: 600;
-      transition: background 0.15s ease, color 0.15s ease;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background 0.16s ease, color 0.16s ease;
     }
 
-    .nav-btn .icon {
-      font-size: 17px;
+    .nav-btn .nav-icon {
+      font-size: 18px;
       line-height: 1;
     }
 
     .nav-btn.active {
       color: var(--accent-gold);
-      background: var(--accent-gold-soft);
+      background: rgba(255, 213, 79, 0.16);
       font-weight: 800;
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 21px;
+      }
+
+      .brand-logo {
+        font-size: 20px;
+      }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">
-      <span class="brand-title">HKWB &amp; HK-BANK</span>
-      <span class="brand-sub">hkwb.world · ljw2358.github.io/HKWB</span>
+    <div class="brand-block">
+      <span id="brandName" class="brand-logo">HKWB</span>
+      <span id="brandSub" class="brand-meta">hkwb.world · ljw2358.github.io/HKWB · 추천인: ljw2358</span>
     </div>
-    <div class="badge-group">
-      <span class="badge">Web3</span>
-      <span class="badge">인터넷뱅크</span>
-    </div>
+    <select id="langSelect" class="lang-select" aria-label="언어 선택" onchange="applyLanguage(this.value)">
+      <option value="ko" selected>한국어 (KO)</option>
+      <option value="en">English (EN)</option>
+      <option value="ja">日本語 (JA)</option>
+      <option value="zh">中文 (ZH)</option>
+      <option value="es">Español (ES)</option>
+      <option value="fr">Français (FR)</option>
+    </select>
   </header>
 
   <main>
-    <section class="hero">
-      <h1>인류와 기술이 공존하는 차세대 디지털 금융 혁신</h1>
-      <p>
-        하단 고정 바에서 <strong>홈</strong>, <strong>이율</strong>, <strong>뱅크</strong>, <strong>폰</strong>, <strong>은행</strong> 메뉴를 눌러 각 화면을 바로 전환할 수 있습니다.
+    <section class="hero" aria-label="소개 배너">
+      <span id="heroKicker" class="hero-kicker">HKWB WEB3 DIGITAL ECOSYSTEM</span>
+      <h1 id="heroTitle" class="hero-title">인류와 기술이 공존하는 차세대 디지털 금융 혁신</h1>
+      <p id="heroDesc" class="hero-desc">
+        HKWB는 디지털 자산 연동과 단계별 접근 체계를 기반으로 설계된 차세대 금융 허브입니다. 하단 고정 바의 홈, 이율, 뱅크, 폰 메뉴로 빠르게 이동할 수 있습니다.
       </p>
     </section>
 
-    <section id="tab-home" class="section-card active" aria-label="홈">
-      <h2 class="section-title">홈 · 통합 대시보드</h2>
-      <p style="color: var(--text-muted); font-size: 14px; line-height: 1.6;">
-        HKWB Web3 디지털 뱅크와 HK-BANK 인터넷 뱅크의 주요 현황을 한눈에 확인하는 메인 화면입니다.
-      </p>
-      <div class="grid-2">
-        <div class="info-box">
-          <h3>순수익 배분 구조</h3>
-          <p>UBI 30%, 회사 경영비 30%, HK 사회재단 30% 기반의 투명한 환원 및 성장 구조입니다.</p>
+    <!-- 홈 탭 -->
+    <section id="panel-home" class="tab-panel active" aria-label="홈">
+      <div class="section-heading">
+        <span id="homeHeading">HKWB 핵심 4대 모듈</span>
+        <span id="homeSub" class="section-sub">hkwb.world</span>
+      </div>
+
+      <div class="menu-grid">
+        <article class="card">
+          <span class="card-num">1</span>
+          <h3 id="m1Title">개인 자산 대시보드</h3>
+          <p id="m1Desc">
+            보유 디지털 자산과 예치 현황, 배분 구조를 한눈에 파악하는 개인 자산 관리 화면입니다. 둘러보기 모드와 본인인증 단계를 구분하여 안전하게 운영합니다.
+          </p>
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" onclick="inspectModule('개인 자산 대시보드')">자산 현황 보기</button>
+            <button type="button" class="btn" onclick="openBottomTab('panel-rate')">이율 확인</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="card-num">2</span>
+          <h3 id="m2Title">칩 기반 분산 연동망</h3>
+          <p id="m2Desc">
+            보안 칩 기반 인증과 분산 네트워크 노드를 연계해 글로벌 디지털 금융 거래의 무결성과 연속성을 지원하는 핵심 연동 구조입니다.
+          </p>
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" onclick="inspectModule('칩 기반 분산 연동망')">연동망 상태 점검</button>
+            <button type="button" class="btn" onclick="openBottomTab('panel-bank')">뱅크로 이동</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="card-num">3</span>
+          <h3 id="m3Title">고객센터 AI 사이드킥</h3>
+          <p id="m3Desc">
+            이용 안내, 다국어 지원, 예치 이율 및 서비스 구조를 즉시 안내하는 지능형 고객 지원 모듈입니다. 공식 문의 메일은 support@hkwb.world로 연결됩니다.
+          </p>
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" onclick="inspectModule('고객센터 AI 사이드킥')">AI 사이드킥 호출</button>
+            <a class="btn" href="mailto:support@hkwb.world">이메일 문의</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="card-num">4</span>
+          <h3 id="m4Title">유튜브 · 틱톡 채널</h3>
+          <p id="m4Desc">
+            HKWB 프로젝트 소식과 지식·스케치·디지털 금융 콘텐츠를 영상 채널로 바로 연결합니다.
+          </p>
+          <div class="social-grid">
+            <a class="social-link youtube" href="https://www.youtube.com/@Hyekong2026" target="_blank" rel="noopener noreferrer">
+              <span>▶</span>
+              <span>YouTube</span>
+            </a>
+            <a class="social-link tiktok" href="https://www.tiktok.com/@hyekong2026" target="_blank" rel="noopener noreferrer">
+              <span>♪</span>
+              <span>TikTok</span>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div id="moduleFeedback" class="status-box">
+        하단 고정 바의 <strong>홈</strong>, <strong>이율</strong>, <strong>뱅크</strong>, <strong>폰</strong> 버튼을 누르거나 각 카드의 버튼을 눌러 기능을 확인할 수 있습니다.
+      </div>
+    </section>
+
+    <!-- 이율 탭 -->
+    <section id="panel-rate" class="tab-panel" aria-label="이율">
+      <div class="section-heading">
+        <span id="rateHeading">예치 기간별 기준 이율 안내</span>
+        <span id="rateSub" class="section-sub">연 환산 기준</span>
+      </div>
+
+      <div class="rate-table">
+        <div class="rate-row">
+          <span class="rate-term">6개월 만기</span>
+          <span class="rate-val">연 4% ~ 7%</span>
         </div>
-        <div class="info-box">
-          <h3>추천인 코드</h3>
-          <p>공식 추천인 ID: <strong>ljw2358</strong> · 문의: <strong>support@hkwb.world</strong></p>
+        <div class="rate-row">
+          <span class="rate-term">1년 만기</span>
+          <span class="rate-val">연 6% ~ 10%</span>
+        </div>
+        <div class="rate-row">
+          <span class="rate-term">2년 만기</span>
+          <span class="rate-val">연 8% ~ 14%</span>
+        </div>
+        <div class="rate-row">
+          <span class="rate-term">3년 만기</span>
+          <span class="rate-val">연 10% ~ 18%</span>
+        </div>
+      </div>
+
+      <div class="status-box">
+        <strong>1년 만기 기준 이율:</strong> 연 6% ~ 10% 구간을 기준으로 운영하며, 순수익 배분은 UBI 30%, 회사 경영비 30%, HK 사회재단 30% 원칙을 따릅니다.
+      </div>
+    </section>
+
+    <!-- 뱅크 탭 (HK-BANK로 이동) -->
+    <section id="panel-bank" class="tab-panel" aria-label="뱅크">
+      <div class="section-heading">
+        <span id="bankHeading">뱅크 · HK-BANK 연결</span>
+        <span class="section-sub">무점포 인터넷 뱅크</span>
+      </div>
+
+      <div class="card">
+        <h3>HK-BANK 인터넷 뱅킹으로 이동</h3>
+        <p>
+          하단 바에서 <strong>뱅크</strong>를 선택하면 모바일 중심의 무점포 인터넷 뱅킹 <strong>HK-BANK</strong>로 연결됩니다. 저장소 경로 <code>ljw2358.github.io/HK-BANK2</code> 및 별도 인터넷 뱅킹 화면으로 전환할 수 있습니다.
+        </p>
+        <div class="action-row">
+          <a class="btn btn-primary" href="https://ljw2358.github.io/HK-BANK2/" target="_blank" rel="noopener noreferrer">
+            HK-BANK 열기
+          </a>
+          <button type="button" class="btn" onclick="openBottomTab('panel-home')">홈으로 돌아가기</button>
         </div>
       </div>
     </section>
 
-    <section id="tab-rate" class="section-card" aria-label="이율">
-      <h2 class="section-title">이율 · 기간별 안내</h2>
-      <p style="color: var(--text-muted); font-size: 14px; line-height: 1.6;">
-        기준 기간별 이율 안내 화면입니다.
-      </p>
-      <ul class="rate-list">
-        <li class="rate-item">
-          <span>6개월 만기</span>
-          <span class="rate-value">연 4% ~ 7%</span>
-        </li>
-        <li class="rate-item">
-          <span>1년 만기</span>
-          <span class="rate-value">연 6% ~ 10%</span>
-        </li>
-        <li class="rate-item">
-          <span>2년 만기</span>
-          <span class="rate-value">연 8% ~ 14%</span>
-        </li>
-        <li class="rate-item">
-          <span>3년 만기</span>
-          <span class="rate-value">연 10% ~ 18%</span>
-        </li>
-      </ul>
-    </section>
-
-    <section id="tab-bank" class="section-card" aria-label="뱅크">
-      <h2 class="section-title">뱅크 · HKWB Web3 디지털 뱅크</h2>
-      <p style="color: var(--text-muted); font-size: 14px; line-height: 1.6;">
-        디지털 자산 및 파이코인 생태계 연동을 중심으로 구성된 HKWB Web3 뱅크 영역입니다.
-      </p>
-      <div class="grid-2">
-        <div class="info-box">
-          <h3>둘러보기 &amp; 본인인증</h3>
-          <p>비회원 둘러보기 모드와 KYC/KYB 인증 후 상세 자산 기능을 분리 운영합니다.</p>
-        </div>
-        <div class="info-box">
-          <h3>분산 연동망</h3>
-          <p>글로벌 60개 언어 지원 및 지갑·생태계 모듈 연동을 준비합니다.</p>
-        </div>
+    <!-- 폰 탭 (HK-NEXUS로 이동) -->
+    <section id="panel-phone" class="tab-panel" aria-label="폰">
+      <div class="section-heading">
+        <span id="phoneHeading">폰 · HK-NEXUS 연결</span>
+        <span class="section-sub">독립형 스마트 글래스 폰</span>
       </div>
-    </section>
 
-    <section id="tab-phone" class="section-card" aria-label="폰">
-      <h2 class="section-title">폰 · HK-NEXUS 스마트 글래스 폰</h2>
-      <p style="color: var(--text-muted); font-size: 14px; line-height: 1.6;">
-        스마트폰을 대체하는 독립형 웨어러블 단말 HK-NEXUS 사양 및 연동 안내 화면입니다.
-      </p>
-      <div class="grid-2">
-        <div class="info-box">
-          <h3>초경량 &amp; 배터리</h3>
-          <p>30g 이하 설계와 36시간 사용 목표, 별도 보조 배터리 팩 없이 단독 구동을 지향합니다.</p>
-        </div>
-        <div class="info-box">
-          <h3>렌즈 &amp; 서비스</h3>
-          <p>다초점·변색 렌즈 옵션과 통신사 대리점 연계 A/S 체계를 반영합니다.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="tab-finance" class="section-card" aria-label="은행">
-      <h2 class="section-title">은행 · HK-BANK 인터넷 은행</h2>
-      <p style="color: var(--text-muted); font-size: 14px; line-height: 1.6;">
-        지점 없이 모바일 중심으로 운영하는 HK-BANK 인터넷 은행 전용 영역입니다.
-      </p>
-      <div class="grid-2">
-        <div class="info-box">
-          <h3>빠른 진입</h3>
-          <p>6자리 간편 비밀번호 중심의 직관적인 인터넷 뱅킹 인터페이스를 제공합니다.</p>
-        </div>
-        <div class="info-box">
-          <h3>생활 금융</h3>
-          <p>계좌 조회, 이체, 예·적금 상품 안내를 한 곳에서 이어갑니다.</p>
+      <div class="card">
+        <h3>HK-NEXUS 스마트 글래스 폰으로 이동</h3>
+        <p>
+          하단 바에서 <strong>폰</strong>을 선택하면 스마트폰을 대체하는 독립형 스마트 글래스 폰 <strong>HK-NEXUS</strong> 안내 및 전용 페이지로 연결됩니다. 30g 이하 경량 설계, 36시간 배터리, 다초점·변색 렌즈, 통신사 대리점 연계 A/S 구성을 반영합니다.
+        </p>
+        <div class="action-row">
+          <a class="btn btn-primary" href="https://hkwb.world/#hk-nexus" target="_blank" rel="noopener noreferrer">
+            HK-NEXUS 페이지 열기
+          </a>
+          <button type="button" class="btn" onclick="openBottomTab('panel-home')">홈으로 돌아가기</button>
         </div>
       </div>
     </section>
   </main>
 
-  <nav class="bottom-nav" aria-label="하단 고정 메뉴">
-    <button type="button" class="nav-btn active" data-target="tab-home" onclick="switchTab('tab-home', this)">
-      <span class="icon">🏠</span>
+  <nav class="bottom-nav" aria-label="하단 고정 네비게이션">
+    <button type="button" class="nav-btn active" data-panel="panel-home" onclick="handleBottomNav('panel-home', this)">
+      <span class="nav-icon">🏠</span>
       <span>홈</span>
     </button>
-    <button type="button" class="nav-btn" data-target="tab-rate" onclick="switchTab('tab-rate', this)">
-      <span class="icon">📈</span>
+    <button type="button" class="nav-btn" data-panel="panel-rate" onclick="handleBottomNav('panel-rate', this)">
+      <span class="nav-icon">📈</span>
       <span>이율</span>
     </button>
-    <button type="button" class="nav-btn" data-target="tab-bank" onclick="switchTab('tab-bank', this)">
-      <span class="icon">🌐</span>
+    <button type="button" class="nav-btn" data-panel="panel-bank" onclick="handleBottomNav('panel-bank', this)">
+      <span class="nav-icon">🏦</span>
       <span>뱅크</span>
     </button>
-    <button type="button" class="nav-btn" data-target="tab-phone" onclick="switchTab('tab-phone', this)">
-      <span class="icon">👓</span>
+    <button type="button" class="nav-btn" data-panel="panel-phone" onclick="handleBottomNav('panel-phone', this)">
+      <span class="nav-icon">👓</span>
       <span>폰</span>
-    </button>
-    <button type="button" class="nav-btn" data-target="tab-finance" onclick="switchTab('tab-finance', this)">
-      <span class="icon">🏦</span>
-      <span>은행</span>
     </button>
   </nav>
 
   <script>
-    function switchTab(targetId, clickedBtn) {
-      var sections = document.querySelectorAll('.section-card');
-      for (var i = 0; i < sections.length; i++) {
-        sections[i].classList.remove('active');
+    const i18nMap = {
+      ko: {
+        heroKicker: "HKWB WEB3 DIGITAL ECOSYSTEM",
+        heroTitle: "인류와 기술이 공존하는 차세대 디지털 금융 혁신",
+        heroDesc: "HKWB는 디지털 자산 연동과 단계별 접근 체계를 기반으로 설계된 차세대 금융 허브입니다. 하단 고정 바의 홈, 이율, 뱅크, 폰 메뉴로 빠르게 이동할 수 있습니다.",
+        homeHeading: "HKWB 핵심 4대 모듈",
+        m1Title: "개인 자산 대시보드",
+        m2Title: "칩 기반 분산 연동망",
+        m3Title: "고객센터 AI 사이드킥",
+        m4Title: "유튜브 · 틱톡 채널"
+      },
+      en: {
+        heroKicker: "HKWB WEB3 DIGITAL ECOSYSTEM",
+        heroTitle: "Next-Generation Digital Financial Innovation Where Humanity and Technology Coexist",
+        heroDesc: "HKWB is a digital financial hub built around asset integration and structured access. Use the bottom bar to switch across Home, Rates, Bank, and Phone.",
+        homeHeading: "HKWB Core 4 Modules",
+        m1Title: "Personal Asset Dashboard",
+        m2Title: "Chip-Based Distributed Network",
+        m3Title: "Customer Center AI Sidekick",
+        m4Title: "YouTube & TikTok Channels"
+      },
+      ja: {
+        heroKicker: "HKWB WEB3 DIGITAL ECOSYSTEM",
+        heroTitle: "人類と技術が共存する次世代デジタル金融イノベーション",
+        heroDesc: "HKWBはデジタル資産連携と段階的アクセス設計を備えた次世代金融ハブです。下部バーのホーム・金利・バンク・フォンから移動できます。",
+        homeHeading: "HKWB コア4モジュール",
+        m1Title: "個人資産ダッシュボード",
+        m2Title: "チップ基盤分散連携網",
+        m3Title: "カスタマーセンター AIサイドキック",
+        m4Title: "YouTube・TikTok チャンネル"
+      },
+      zh: {
+        heroKicker: "HKWB WEB3 DIGITAL ECOSYSTEM",
+        heroTitle: "人类与技术共存的新一代数字金融创新",
+        heroDesc: "HKWB是围绕数字资产联动与分层访问机制构建的数字金融枢纽。可通过底部固定栏切换首页、利率、银行与手机。",
+        homeHeading: "HKWB 核心四大模块",
+        m1Title: "个人资产仪表盘",
+        m2Title: "芯片分布式联动网",
+        m3Title: "客服中心 AI 助手",
+        m4Title: "YouTube 与 TikTok 频道"
+      },
+      es: {
+        heroKicker: "HKWB WEB3 DIGITAL ECOSYSTEM",
+        heroTitle: "Innovación Financiera Digital de Próxima Generación Donde Conviven Humanidad y Tecnología",
+        heroDesc: "HKWB es un centro financiero digital diseñado con integración de activos y acceso gradual. Usa la barra inferior para navegar.",
+        homeHeading: "4 Módulos Principales de HKWB",
+        m1Title: "Panel de Activos Personales",
+        m2Title: "Red Distribuida Basada en Chip",
+        m3Title: "Asistente IA de Atención",
+        m4Title: "Canales de YouTube y TikTok"
+      },
+      fr: {
+        heroKicker: "HKWB WEB3 DIGITAL ECOSYSTEM",
+        heroTitle: "Innovation Financière Numérique Nouvelle Génération Où Coexistent Humain et Technologie",
+        heroDesc: "HKWB est un pôle financier numérique conçu autour de l'intégration d'actifs et d'un accès progressif.",
+        homeHeading: "4 Modules Clés HKWB",
+        m1Title: "Tableau de Bord des Actifs",
+        m2Title: "Réseau Distribué sur Puce",
+        m3Title: "Assistant IA Support Client",
+        m4Title: "Chaînes YouTube et TikTok"
       }
+    };
 
-      var buttons = document.querySelectorAll('.nav-btn');
-      for (var j = 0; j < buttons.length; j++) {
-        buttons[j].classList.remove('active');
-      }
+    function applyLanguage(lang) {
+      const dict = i18nMap[lang] || i18nMap.ko;
+      document.documentElement.lang = lang;
+      document.getElementById("heroKicker").textContent = dict.heroKicker;
+      document.getElementById("heroTitle").textContent = dict.heroTitle;
+      document.getElementById("heroDesc").textContent = dict.heroDesc;
+      document.getElementById("homeHeading").textContent = dict.homeHeading;
+      document.getElementById("m1Title").textContent = dict.m1Title;
+      document.getElementById("m2Title").textContent = dict.m2Title;
+      document.getElementById("m3Title").textContent = dict.m3Title;
+      document.getElementById("m4Title").textContent = dict.m4Title;
+    }
 
-      var targetSection = document.getElementById(targetId);
-      if (targetSection) {
-        targetSection.classList.add('active');
+    function openBottomTab(panelId) {
+      const targetBtn = document.querySelector('.nav-btn[data-panel="' + panelId + '"]');
+      handleBottomNav(panelId, targetBtn);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleBottomNav(panelId, clickedBtn) {
+      const panels = document.querySelectorAll(".tab-panel");
+      panels.forEach(function (panel) {
+        panel.classList.remove("active");
+      });
+
+      const buttons = document.querySelectorAll(".nav-btn");
+      buttons.forEach(function (btn) {
+        btn.classList.remove("active");
+      });
+
+      const activePanel = document.getElementById(panelId);
+      if (activePanel) {
+        activePanel.classList.add("active");
       }
       if (clickedBtn) {
-        clickedBtn.classList.add('active');
+        clickedBtn.classList.add("active");
       }
+
+      if (panelId === "panel-bank") {
+        const goBank = confirm("HK-BANK 인터넷 뱅킹 페이지(ljw2358.github.io/HK-BANK2/)로 바로 이동할까요?");
+        if (goBank) {
+          window.open("https://ljw2358.github.io/HK-BANK2/", "_blank", "noopener,noreferrer");
+        }
+      } else if (panelId === "panel-phone") {
+        const goPhone = confirm("HK-NEXUS 스마트 글래스 폰 페이지(hkwb.world/#hk-nexus)로 바로 이동할까요?");
+        if (goPhone) {
+          window.open("https://hkwb.world/#hk-nexus", "_blank", "noopener,noreferrer");
+        }
+      }
+    }
+
+    function inspectModule(moduleName) {
+      const box = document.getElementById("moduleFeedback");
+      if (!box) return;
+      const now = new Date().toLocaleTimeString("ko-KR");
+      box.innerHTML =
+        "<strong>[" +
+        now +
+        "] " +
+        moduleName +
+        " 선택됨:</strong> HKWB 플랫폼 모듈이 활성화되었습니다. 추천인 ID <code>ljw2358</code>, 문의 <code>support@hkwb.world</code>.";
     }
   </script>
 </body>
