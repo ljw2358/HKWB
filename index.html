@@ -30,7 +30,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
       background: radial-gradient(circle at top, #1d103d 0%, var(--bg-main) 55%);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.5;
       padding-bottom: 84px;
       min-height: 100vh;
     }
@@ -357,7 +357,7 @@
       border-color: var(--gold);
     }
 
-    .rate-trigger-btn {
+    .accordion-btn {
       width: 100%;
       background: linear-gradient(90deg, rgba(109, 40, 217, 0.4), rgba(250, 204, 21, 0.2));
       border: 1px solid rgba(250, 204, 21, 0.45);
@@ -370,14 +370,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
     }
 
-    .rate-panel {
+    .accordion-panel {
       display: none;
       margin-top: 12px;
     }
 
-    .rate-panel.open {
+    .accordion-panel.open {
       display: block;
     }
 
@@ -404,6 +405,76 @@
       font-weight: 900;
       color: var(--gold);
       margin-top: 4px;
+    }
+
+    /* 백서 100문장 & FAQ 20선 스타일 */
+    .doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .doc-search {
+      flex: 1;
+      min-width: 210px;
+      background: rgba(6, 9, 25, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 9px 12px;
+      font-size: 12.5px;
+    }
+
+    .doc-search:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .doc-scroll {
+      max-height: 360px;
+      overflow-y: auto;
+      display: grid;
+      gap: 8px;
+      padding-right: 4px;
+    }
+
+    .wp-item {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .wp-num {
+      font-weight: 800;
+      color: var(--gold);
+      min-width: 34px;
+      flex-shrink: 0;
+    }
+
+    .faq-item {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .faq-q {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold-soft);
+      margin-bottom: 5px;
+    }
+
+    .faq-a {
+      font-size: 12.5px;
+      color: var(--text);
+      opacity: 0.92;
     }
   </style>
 </head>
@@ -581,11 +652,11 @@
     </section>
 
     <section class="section">
-      <button type="button" class="rate-trigger-btn" id="rateToggleBtn" aria-expanded="false">
+      <button type="button" class="accordion-btn" id="rateToggleBtn" aria-expanded="false">
         <span data-i18n="rate_btn">기간별 이율 안내 보기</span>
         <span id="rateArrow">▾</span>
       </button>
-      <div class="rate-panel" id="ratePanel">
+      <div class="accordion-panel" id="ratePanel">
         <div class="rate-grid">
           <div class="rate-card">
             <div class="rate-period" data-i18n="rate_30d">30일 예치</div>
@@ -606,9 +677,173 @@
         </div>
       </div>
     </section>
+
+    <!-- 백서 100문장 -->
+    <section class="section">
+      <button type="button" class="accordion-btn" id="whitepaperToggleBtn" aria-expanded="false">
+        <span data-i18n="whitepaper_btn">HKWB 백서 100문장 보기</span>
+        <span id="whitepaperArrow">▾</span>
+      </button>
+      <div class="accordion-panel" id="whitepaperPanel">
+        <div class="doc-toolbar">
+          <input
+            type="text"
+            class="doc-search"
+            id="whitepaperSearch"
+            data-i18n-placeholder="whitepaper_search_ph"
+            placeholder="백서 문장 검색 (예: UBI, 파이코인, 보안, 유동성)..."
+          />
+        </div>
+        <div class="doc-scroll" id="whitepaperList"></div>
+      </div>
+    </section>
+
+    <!-- FAQ 20선 -->
+    <section class="section">
+      <button type="button" class="accordion-btn" id="faqToggleBtn" aria-expanded="false">
+        <span data-i18n="faq_btn">HKWB 자주 묻는 질문 (FAQ 20선) 보기</span>
+        <span id="faqArrow">▾</span>
+      </button>
+      <div class="accordion-panel" id="faqPanel">
+        <div class="doc-toolbar">
+          <input
+            type="text"
+            class="doc-search"
+            id="faqSearch"
+            data-i18n-placeholder="faq_search_ph"
+            placeholder="FAQ 검색 (예: 지갑, 이자, KYC, 추천인)..."
+          />
+        </div>
+        <div class="doc-scroll" id="faqList"></div>
+      </div>
+    </section>
   </div>
 
   <script>
+    const WHITEPAPER_100 = [
+      "HKWB는 인류와 기술이 공존하는 차세대 디지털 금융 혁신을 목표로 설계되었습니다.",
+      "우리는 폐쇄적인 기존 금융의 경계를 넘어 개방형 분산 원장 기반의 투명한 금융 생태계를 지향합니다.",
+      "파이코인(Pi)과 디지털 자산이 실생활 결제와 자산 증식의 중심으로 자리 잡는 글로벌 인프라를 구축합니다.",
+      "사용자의 자산 주권은 중앙 기관이 아닌 암호학적 키와 분산 검증 구조를 통해 보호됩니다.",
+      "10대 분산 연동망은 지갑 연결부터 메인넷 브리지까지 단일 흐름으로 연결됩니다.",
+      "빠르고 예측 가능한 정산 속도는 글로벌 상거래와 개인 간 송금의 마찰을 획기적으로 줄입니다.",
+      "우리는 모바일 중심의 직관적인 인터페이스로 누구나 쉽게 디지털 금융에 접근하도록 합니다.",
+      "초보 개척자부터 전문 운용자까지 단계별 안내와 안전한 검증 절차를 지원합니다.",
+      "AGI/ASI 지능형 리스크 코어는 시장 변동성과 비정상 거래 패턴을 실시간으로 감시합니다.",
+      "투명한 규칙과 코드 기반 자동화는 인간의 편향과 불필요한 중개 비용을 최소화합니다.",
+      "HKWB의 기본소득(UBI) 철학은 기술 발전의 과실이 소수에 집중되지 않고 사회로 환원되어야 한다는 믿음에서 출발합니다.",
+      "순이익 배분 원칙에 따라 지속 가능한 사회 환원과 운영 안정성의 균형을 추구합니다.",
+      "인도주의 구호 파트너와의 연대는 금융 기술이 생명과 존엄을 지키는 실질적 힘으로 이어지게 합니다.",
+      "국경 없는 긴급 구호와 아동·난민 지원 생태계에 기여하는 책임 있는 플랫폼을 지향합니다.",
+      "예치와 스테이킹 구조는 단기 투기보다 장기적인 생태계 신뢰와 유동성 깊이를 강화합니다.",
+      "기간별 수익률 안내는 시장 상황과 유동성 지표에 맞춰 명확하고 일관되게 고시됩니다.",
+      "실시간 복리 계산은 자산 운용의 투명성과 가시성을 높여 사용자 경험을 개선합니다.",
+      "DEX 스왑 모듈은 온체인 유동성 풀을 활용해 중간 개입 없는 자산 교환을 지원합니다.",
+      "LP 스테이킹은 유동성 공급자에게 생태계 성장과 수수료 흐름에 참여할 기회를 제공합니다.",
+      "글로벌 결제 게이트웨이는 온라인과 오프라인 가맹점이 디지털 자산을 원활히 수용하도록 돕습니다.",
+      "다국어 지원은 언어 장벽을 낮춰 전 세계 사용자들이 동일한 정보와 경험을 누리게 합니다.",
+      "우리는 60개 언어 확장을 통해 지역별 커뮤니티와 글로벌 네트워크를 하나로 연결합니다.",
+      "규제 준수와 컴플라이언스는 지속 가능한 글로벌 확장의 필수 조건입니다.",
+      "KYC 및 KYB 인증 체계는 건전한 금융 질서와 사기 방지를 위한 핵심 안전장치입니다.",
+      "방문객 둘러보기 모드와 인증 회원 기능의 분리는 보안성과 접근성을 함께 높입니다.",
+      "트래블 룰과 자금세탁 방지 원칙을 존중하며 국제 기준에 부합하는 운영 체계를 갖춥니다.",
+      "모든 스마트 컨트랙트와 연동 모듈은 단계적 검증과 모니터링을 거쳐 고도화됩니다.",
+      "오류 복구와 이중 확인 절차는 사용자의 소중한 자산을 실수로부터 보호합니다.",
+      "우리는 기술적 화려함보다 실제 작동하는 안정성과 명확한 사용자 피드백을 우선합니다.",
+      "각 분산 모듈은 독립성과 상호운용성을 동시에 갖추어 확장성을 확보합니다.",
+      "실시간 원장 동기화는 지갑 잔액과 거래 내역의 일관성을 유지하는 기반입니다.",
+      "네트워크 지연이나 외부 변수 발생 시에도 사용자에게 상태를 즉시 알리는 구조를 지향합니다.",
+      "커뮤니티의 피드백은 HKWB 로드맵을 다듬는 가장 중요한 나침반입니다.",
+      "투명한 공지와 명확한 정책 안내는 플랫폼과 사용자 사이의 신뢰를 단단하게 합니다.",
+      "우리는 디지털 자산의 유틸리티가 확대될수록 실질적 경제 가치가 커진다고 믿습니다.",
+      "단순 보유를 넘어 결제, 예치, 스왑, 리워드가 연결된 순환형 경제를 만듭니다.",
+      "추천 및 기여 보상 구조는 건강한 네트워크 확산과 참여를 장려합니다.",
+      "과도한 약속이나 비현실적 수익률 대신 지속 가능한 경제 모델을 지향합니다.",
+      "리스크 관리는 수익 추구보다 앞서는 HKWB의 불변 원칙입니다.",
+      "비상 시 자산 보호와 시스템 격리 절차는 플랫폼의 복원력을 높입니다.",
+      "하드웨어와 소프트웨어의 결합은 차세대 디지털 금융의 새로운 접점을 열어줍니다.",
+      "스마트 기기와 웨어러블, 글로벌 허브 구상은 미래 생활 인프라와 맞닿아 있습니다.",
+      "우리는 지역 거점과 글로벌 네트워크가 연결되는 초연결 메가 생태계를 구상합니다.",
+      "기술 혁신은 결국 사람의 삶을 더 안전하고 자유롭게 만드는 방향으로 쓰여야 합니다.",
+      "금융 소외 계층도 스마트폰 한 대로 글로벌 금융 네트워크에 참여할 수 있어야 합니다.",
+      "명확한 용어와 쉬운 설명은 복잡한 블록체인 개념을 일상 언어로 바꿉니다.",
+      "모든 화면과 메뉴는 모바일과 데스크톱 환경 모두에서 읽기 쉽고 빠르게 반응해야 합니다.",
+      "불필요한 시각적 혼란을 줄이고 핵심 정보와 실행 버튼을 직관적으로 배치합니다.",
+      "사용자의 선택과 설정은 브라우저 저장소 및 연동 계정을 통해 일관되게 유지됩니다.",
+      "보안 키와 민감 정보는 안전하게 취급되어야 하며 불필요한 노출을 원천 차단합니다.",
+      "우리는 단기 유행에 편승하지 않고 수년 뒤에도 통할 견고한 기반을 쌓습니다.",
+      "파트너십은 상호 신뢰와 공동 가치 창출을 기준으로 신중하게 구축합니다.",
+      "개발, 운영, 거버넌스 각 영역의 역할과 책임을 분명히 하여 실행력을 높입니다.",
+      "변화하는 글로벌 디지털 자산 법제에 기민하게 대응하며 투명성을 유지합니다.",
+      "사용자 교육과 안내 문서는 오해를 줄이고 안전한 이용 문화를 정착시킵니다.",
+      "모든 거래 흐름은 추적 가능하고 검증 가능한 형태로 기록되는 것을 원칙으로 합니다.",
+      "유동성 풀의 균형과 건전성은 스왑과 결제의 품질을 좌우합니다.",
+      "우리는 생태계 참여자 모두가 공정한 기회 속에서 성장할 수 있는 구조를 만듭니다.",
+      "작은 개선의 축적이 큰 혁신을 만든다는 믿음으로 매일 코드를 다듬습니다.",
+      "싱글 파일과 모듈형 구조 모두 유지보수성과 가독성을 최우선으로 설계합니다.",
+      "성능 최적화는 저사양 기기와 느린 네트워크 환경에서도 원활한 구동을 가능하게 합니다.",
+      "명확한 에러 메시지와 안내 상태는 사용자가 당황하지 않고 다음 행동을 취하게 돕습니다.",
+      "HKWB는 디지털 금융의 신뢰 기준을 새롭게 정의하는 것을 목표로 합니다.",
+      "기술과 인문학, 경제와 사회 환원이 균형을 이루는 모델을 완성해 나갑니다.",
+      "개척자 한 사람 한 사람의 참여가 네트워크의 진정한 가치와 생명력입니다.",
+      "우리는 과장 없는 사실과 검증 가능한 구조로 장기적 신뢰를 얻고자 합니다.",
+      "예치 상품의 기간과 조건은 사용자가 충분히 이해하고 선택할 수 있도록 안내합니다.",
+      "스테이킹과 리워드 프로그램은 생태계 기여도에 따른 합리적 기준을 따릅니다.",
+      "크로스체인 및 브리지 기능은 자산 이동의 자유도를 넓히는 동시에 보안을 강화합니다.",
+      "시스템 점검과 업데이트는 사용자 피해를 최소화하는 방식으로 계획하고 공지합니다.",
+      "우리는 글로벌 표준과 현지화 감각을 결합해 각국 사용자에게 친숙한 경험을 제공합니다.",
+      "오른쪽-왼쪽(RTL) 문자권과 다양한 글자체 환경에서도 깨짐 없는 레이아웃을 지향합니다.",
+      "데이터 정합성과 화면 표시 값의 일치는 금융 서비스의 기본입니다.",
+      "실시간 지표는 참고용 시뮬레이션과 실제 원장 연동 값을 명확히 구분해 보여줍니다.",
+      "우리는 무분별한 복잡성 대신 명확한 모듈화와 직관적 조작을 선택합니다.",
+      "사용자의 시간과 주의를 존중하는 빠르고 간결한 인터페이스를 유지합니다.",
+      "모든 정책과 고지는 최신 기준에 맞춰 지속적으로 검토하고 갱신합니다.",
+      "책임 있는 금융 혁신은 투명한 리스크 고지와 함께 이루어집니다.",
+      "디지털 자산 시장의 변동성을 이해하고 분산과 신중함을 권장합니다.",
+      "HKWB는 기술 기업을 넘어 신뢰받는 디지털 금융 허브로 성장합니다.",
+      "인간 중심의 디자인은 복잡한 기술 뒤에 따뜻한 목적을 남깁니다.",
+      "우리는 협력을 통해 더 큰 가치를 만드는 개방적 생태계를 지향합니다.",
+      "각종 연동 테스트와 검증 과정은 실서비스 안정성을 높이기 위한 필수 단계입니다.",
+      "문제 발생 시 원인을 빠르게 파악하고 개선하는 투명한 피드백 루프를 운영합니다.",
+      "지속 가능한 수익 구조는 생태계 전반의 건강성을 지키는 핵심입니다.",
+      "사회적 책임과 기술 혁신이 함께 가는 길은 HKWB만의 정체성입니다.",
+      "우리는 다음 세대에게 더 열리고 공정한 금융 환경을 물려주고자 합니다.",
+      "신뢰는 하루아침에 만들어지지 않으며 일관된 실행으로 증명됩니다.",
+      "모든 기능은 실제 사용자의 송금, 결제, 예치, 조회 시나리오에서 검증됩니다.",
+      "명확한 내비게이션과 검색 기능은 방대한 정보 속에서 원하는 답을 빠르게 찾게 합니다.",
+      "HKWB의 비전은 기술이 사람을 돕고 사람이 세상을 이롭게 하는 금융입니다.",
+      "우리는 끊임없는 학습과 개선을 통해 차세대 디지털 금융의 표준을 만들어 갑니다.",
+      "안전성, 투명성, 확장성, 포용성은 HKWB를 움직이는 네 가지 핵심 축입니다.",
+      "참여자의 목소리를 경청하며 더 나은 플랫폼으로 진화하겠습니다.",
+      "디지털 금융의 미래는 폐쇄된 장벽이 아니라 연결과 신뢰 위에 세워집니다.",
+      "HKWB는 오늘의 준비로 내일의 글로벌 디지털 금융 시대를 엽니다.",
+      "모든 연결이 안전하고 모든 가치가 공정하게 흐르는 세상을 향해 나아갑니다.",
+      "인류와 기술이 공존하는 차세대 디지털 금융 혁신, 그것이 바로 HKWB입니다."
+    ];
+
+    const FAQ_20 = [
+      { q: "1. HKWB는 어떤 플랫폼인가요?", a: "디지털 자산(파이코인 등)의 지갑 연동, 송금, 결제, 예치, 리워드, 스왑, 스테이킹을 지원하는 차세대 디지털 금융 플랫폼입니다." },
+      { q: "2. 둘러보기 모드와 인증 회원의 차이는 무엇인가요?", a: "방문객은 둘러보기 모드로 주요 화면과 안내를 확인할 수 있으며, 주요 금융 기능 및 상세 거래는 인증 절차 후 이용할 수 있습니다." },
+      { q: "3. KYC / KYB 인증은 왜 필요한가요?", a: "안전한 자산 보호, 부정 이용 방지, 글로벌 컴플라이언스 및 트래블 룰 기준 준수를 위해 본인 및 법인 확인 절차가 적용됩니다." },
+      { q: "4. 10대 분산 연동망에는 어떤 기능이 있나요?", a: "지갑 연결, 즉시 전송, 글로벌 결제, 금고 예치, 생태계 리워드, LP 스테이킹, DEX 스왑, Pi 원장 동기화, AGI 리스크 코어, 메인넷 브리지로 구성됩니다." },
+      { q: "5. 실시간 누적 이자는 어떻게 표시되나요?", a: "대시보드에서 예치·운용 기준에 따른 누적 이자 흐름을 실시간 단위로 확인할 수 있도록 구성되어 있습니다." },
+      { q: "6. 기간별 이율은 어떻게 확인하나요?", a: "화면의 '기간별 이율 안내 보기' 버튼을 누르면 예치 기간별 안내 항목이 펼쳐집니다." },
+      { q: "7. 다국어(60개 언어) 설정은 저장되나요?", a: "상단 언어 드롭다운에서 언어를 선택하면 화면 문구가 즉시 바뀌며 브라우저 localStorage에 선택 언어가 저장됩니다." },
+      { q: "8. 백서 100문장과 FAQ 20선은 어디서 볼 수 있나요?", a: "하단 섹션의 'HKWB 백서 100문장 보기'와 'FAQ 20선 보기' 버튼을 클릭해 펼치고 키워드로 검색할 수 있습니다." },
+      { q: "9. 지갑 주소나 노드 코드는 어디에 입력하나요?", a: "10대 분산 연동망 카드 하단의 입력란에 지갑 주소, 수신처, 가맹점 ID, 풀 정보 등을 입력해 활용할 수 있습니다." },
+      { q: "10. DEX 스왑과 LP 스테이킹은 무엇이 다른가요?", a: "DEX 스왑은 온체인 유동성 풀을 이용해 자산을 교환하는 기능이고, LP 스테이킹은 유동성 풀 공급 및 보상 참여와 관련된 기능입니다." },
+      { q: "11. Pi 원장 동기화는 어떤 역할을 하나요?", a: "메인넷 원장 기준의 잔액 및 거래 상태를 대조하고 동기화 상태를 점검하기 위한 연동 모듈입니다." },
+      { q: "12. AGI 리스크 코어는 무엇을 하나요?", a: "비정상적인 거래 패턴이나 리스크 임계치를 모니터링해 자산 보호 기준을 지원하는 지능형 모듈입니다." },
+      { q: "13. 사회 환원 및 UBI 비전은 어떻게 연결되나요?", a: "플랫폼 수익 일부를 기본소득(UBI) 및 인도주의 구호 파트너십 등 공익적 가치와 연계하는 철학을 담고 있습니다." },
+      { q: "14. 모바일과 PC 화면에서 레이아웃이 어떻게 바뀌나요?", a: "모바일에서는 2열 그리드 중심으로, 넓은 PC 화면에서는 5열 그리드 등으로 자연스럽게 맞춰지도록 반응형으로 설계되었습니다." },
+      { q: "15. 언어가 일부만 번역되어 보이는 경우가 있나요?", a: "핵심 UI 문구는 우선 번역되며, 세부 항목 사전을 확장할수록 더 많은 문장이 현지어로 표시됩니다." },
+      { q: "16. 비밀번호나 개인키를 입력할 때 주의할 점은 무엇인가요?", a: "개인키나 복구 문구는 타인에게 절대 공유하지 마시고, 공식 도메인 및 검증된 환경에서만 이용해야 합니다." },
+      { q: "17. 검색창으로 원하는 백서 문장이나 FAQ를 찾을 수 있나요?", a: "네, 백서 검색창과 FAQ 검색창에 단어를 입력하면 일치하는 항목만 실시간으로 걸러집니다." },
+      { q: "18. 화면이 깨지거나 버튼이 반응하지 않을 때는 어떻게 하나요?", a: "브라우저 캐시를 새로고침하거나 저장된 언어 설정을 초기화한 뒤 다시 시도해 보세요." },
+      { q: "19. 향후 어떤 기능들이 더 확장되나요?", a: "상단 메뉴 서랍, 추가 다국어 사전, 원장 API 연동, 결제 및 스테이킹 세부 흐름이 단계적으로 고도화됩니다." },
+      { q: "20. 문의나 피드백은 어디로 전달할 수 있나요?", a: "공식 안내 채널 및 고객지원 창구(support@hkwb.world 등 공식 공지 경로)를 통해 피드백을 남길 수 있습니다." }
+    ];
+
     const BASE_DICT = {
       page_title: "HKWB — Next-Gen Digital Financial Innovation",
       slogan: "Next-Gen Digital Financial Innovation Where Humanity & Technology Coexist — HKWB",
@@ -635,7 +870,11 @@
       rate_30d: "30-Day Lock",
       rate_90d: "90-Day Lock",
       rate_180d: "180-Day Lock",
-      rate_365d: "365-Day Lock"
+      rate_365d: "365-Day Lock",
+      whitepaper_btn: "View HKWB Whitepaper (100 Statements)",
+      whitepaper_search_ph: "Search whitepaper statements (e.g. UBI, Pi, security)...",
+      faq_btn: "View Frequently Asked Questions (FAQ 20)",
+      faq_search_ph: "Search FAQ (e.g. wallet, yield, KYC)..."
     };
 
     const OVERRIDES = {
@@ -665,7 +904,11 @@
         rate_30d: "30일 예치",
         rate_90d: "90일 예치",
         rate_180d: "180일 예치",
-        rate_365d: "365일 예치"
+        rate_365d: "365일 예치",
+        whitepaper_btn: "HKWB 백서 100문장 보기",
+        whitepaper_search_ph: "백서 문장 검색 (예: UBI, 파이코인, 보안, 유동성)...",
+        faq_btn: "HKWB 자주 묻는 질문 (FAQ 20선) 보기",
+        faq_search_ph: "FAQ 검색 (예: 지갑, 이자, KYC, 추천인)..."
       },
       zh: {
         page_title: "HKWB — 人机共生的下一代数字金融创新",
@@ -693,7 +936,11 @@
         rate_30d: "30天锁仓",
         rate_90d: "90天锁仓",
         rate_180d: "180天锁仓",
-        rate_365d: "365天锁仓"
+        rate_365d: "365天锁仓",
+        whitepaper_btn: "查看 HKWB 白皮书（100 句）",
+        whitepaper_search_ph: "搜索白皮书语句...",
+        faq_btn: "查看常见问题（FAQ 20 问）",
+        faq_search_ph: "搜索常见问题..."
       },
       ja: {
         page_title: "HKWB — 人類と技術が共存する次世代デジタル金融革新",
@@ -721,7 +968,11 @@
         rate_30d: "30日預入",
         rate_90d: "90日預入",
         rate_180d: "180日預入",
-        rate_365d: "365日預入"
+        rate_365d: "365日預入",
+        whitepaper_btn: "HKWB ホワイトペーパー（100文）を見る",
+        whitepaper_search_ph: "ホワイトペーパーを検索...",
+        faq_btn: "よくある質問（FAQ 20選）を見る",
+        faq_search_ph: "FAQを検索..."
       },
       vi: {
         page_title: "HKWB — Đổi mới tài chính số thế hệ mới",
@@ -749,7 +1000,11 @@
         rate_30d: "Kỳ hạn 30 ngày",
         rate_90d: "Kỳ hạn 90 ngày",
         rate_180d: "Kỳ hạn 180 ngày",
-        rate_365d: "Kỳ hạn 365 ngày"
+        rate_365d: "Kỳ hạn 365 ngày",
+        whitepaper_btn: "Xem Sách trắng HKWB (100 câu)",
+        whitepaper_search_ph: "Tìm kiếm trong sách trắng...",
+        faq_btn: "Xem Câu hỏi thường gặp (FAQ 20)",
+        faq_search_ph: "Tìm kiếm FAQ..."
       },
       id: {
         page_title: "HKWB — Inovasi Keuangan Digital Generasi Baru",
@@ -777,7 +1032,11 @@
         rate_30d: "Tenor 30 Hari",
         rate_90d: "Tenor 90 Hari",
         rate_180d: "Tenor 180 Hari",
-        rate_365d: "Tenor 365 Hari"
+        rate_365d: "Tenor 365 Hari",
+        whitepaper_btn: "Lihat Whitepaper HKWB (100 Kalimat)",
+        whitepaper_search_ph: "Cari kalimat whitepaper...",
+        faq_btn: "Lihat FAQ (20 Pertanyaan)",
+        faq_search_ph: "Cari FAQ..."
       },
       es: {
         page_title: "HKWB — Innovación financiera digital de próxima generación",
@@ -805,7 +1064,11 @@
         rate_30d: "Plazo de 30 días",
         rate_90d: "Plazo de 90 días",
         rate_180d: "Plazo de 180 días",
-        rate_365d: "Plazo de 365 días"
+        rate_365d: "Plazo de 365 días",
+        whitepaper_btn: "Ver Whitepaper HKWB (100 frases)",
+        whitepaper_search_ph: "Buscar en el whitepaper...",
+        faq_btn: "Ver preguntas frecuentes (FAQ 20)",
+        faq_search_ph: "Buscar en FAQ..."
       },
       tl: {
         page_title: "HKWB — Makabagong Digital na Pinansyal na Inobasyon",
@@ -833,49 +1096,65 @@
         rate_30d: "30-Araw na Lock",
         rate_90d: "90-Araw na Lock",
         rate_180d: "180-Araw na Lock",
-        rate_365d: "365-Araw na Lock"
+        rate_365d: "365-Araw na Lock",
+        whitepaper_btn: "Tingnan ang HKWB Whitepaper (100 Pangungusap)",
+        whitepaper_search_ph: "Maghanap sa whitepaper...",
+        faq_btn: "Tingnan ang Madalas Itanong (FAQ 20)",
+        faq_search_ph: "Maghanap sa FAQ..."
       },
       fr: {
         page_title: "HKWB — Innovation financière numérique nouvelle génération",
         slogan: "Innovation financière numérique où humanité et technologie coexistent — HKWB",
         ref_badge: "Cœur financier distribué mondial",
         dashboard_title: "Tableau de bord des actifs personnels",
-        rate_btn: "Voir les taux par durée"
+        rate_btn: "Voir les taux par durée",
+        whitepaper_btn: "Voir le Livre blanc HKWB (100 phrases)",
+        faq_btn: "Voir la FAQ (20 questions)"
       },
       de: {
         page_title: "HKWB — Digitale Finanzinnovation der nächsten Generation",
         slogan: "Digitale Finanzinnovation, in der Mensch und Technologie koexistieren — HKWB",
         ref_badge: "Globaler verteilter Finanzkern",
         dashboard_title: "Persönliches Vermögens-Dashboard",
-        rate_btn: "Laufzeitzinsen anzeigen"
+        rate_btn: "Laufzeitzinsen anzeigen",
+        whitepaper_btn: "HKWB-Whitepaper anzeigen (100 Sätze)",
+        faq_btn: "FAQ anzeigen (20 Fragen)"
       },
       ru: {
         page_title: "HKWB — Цифровые финансовые инновации нового поколения",
         slogan: "Цифровые финансы, где технологии и человек развиваются вместе — HKWB",
         ref_badge: "Глобальное ядро распределённых финансов",
         dashboard_title: "Личный дашборд активов",
-        rate_btn: "Ставки по срокам"
+        rate_btn: "Ставки по срокам",
+        whitepaper_btn: "Белая книга HKWB (100 тезисов)",
+        faq_btn: "Частые вопросы (FAQ 20)"
       },
       ar: {
         page_title: "HKWB — ابتكار مالي رقمي للجيل القادم",
         slogan: "ابتكار مالي رقمي يجمع بين الإنسان والتقنية — HKWB",
         ref_badge: "النواة المالية الموزعة العالمية",
         dashboard_title: "لوحة الأصول الشخصية",
-        rate_btn: "عرض أسعار الفائدة حسب المدة"
+        rate_btn: "عرض أسعار الفائدة حسب المدة",
+        whitepaper_btn: "الورقة البيضاء لـ HKWB (100 عبارة)",
+        faq_btn: "الأسئلة الشائعة (20 سؤالاً)"
       },
       hi: {
         page_title: "HKWB — अगली पीढ़ी का डिजिटल वित्तीय नवाचार",
         slogan: "जहाँ मानवता और तकनीक साथ आगे बढ़ें — HKWB",
         ref_badge: "वैश्विक वितरित वित्त कोर",
         dashboard_title: "व्यक्तिगत एसेट डैशबोर्ड",
-        rate_btn: "अवधि अनुसार ब्याज दरें देखें"
+        rate_btn: "अवधि अनुसार ब्याज दरें देखें",
+        whitepaper_btn: "HKWB श्वेतपत्र देखें (100 वाक्य)",
+        faq_btn: "सामान्य प्रश्न देखें (FAQ 20)"
       },
       pt: {
         page_title: "HKWB — Inovação financeira digital da próxima geração",
         slogan: "Inovação financeira digital onde humanidade e tecnologia coexistem — HKWB",
         ref_badge: "Núcleo financeiro distribuído global",
         dashboard_title: "Painel de ativos pessoais",
-        rate_btn: "Ver taxas por prazo"
+        rate_btn: "Ver taxas por prazo",
+        whitepaper_btn: "Ver Whitepaper HKWB (100 frases)",
+        faq_btn: "Ver Perguntas Frequentes (FAQ 20)"
       }
     };
 
@@ -984,6 +1263,13 @@
         }
       });
 
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (dict[key]) {
+          el.setAttribute("placeholder", dict[key]);
+        }
+      });
+
       langItems.forEach((item) => {
         const isSelected = item.getAttribute("data-lang") === targetLang;
         item.classList.toggle("active", isSelected);
@@ -1019,15 +1305,64 @@
       }
     });
 
-    const rateToggleBtn = document.getElementById("rateToggleBtn");
-    const ratePanel = document.getElementById("ratePanel");
-    const rateArrow = document.getElementById("rateArrow");
+    function bindAccordion(btnId, panelId, arrowId) {
+      const btn = document.getElementById(btnId);
+      const panel = document.getElementById(panelId);
+      const arrow = document.getElementById(arrowId);
+      btn.addEventListener("click", () => {
+        const opened = panel.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(opened));
+        if (arrow) arrow.textContent = opened ? "▴" : "▾";
+      });
+    }
 
-    rateToggleBtn.addEventListener("click", () => {
-      const opened = ratePanel.classList.toggle("open");
-      rateToggleBtn.setAttribute("aria-expanded", String(opened));
-      rateArrow.textContent = opened ? "▴" : "▾";
-    });
+    bindAccordion("rateToggleBtn", "ratePanel", "rateArrow");
+    bindAccordion("whitepaperToggleBtn", "whitepaperPanel", "whitepaperArrow");
+    bindAccordion("faqToggleBtn", "faqPanel", "faqArrow");
+
+    const whitepaperListEl = document.getElementById("whitepaperList");
+    const whitepaperSearchEl = document.getElementById("whitepaperSearch");
+
+    function renderWhitepaper(keyword = "") {
+      const q = keyword.trim().toLowerCase();
+      const rows = WHITEPAPER_100
+        .map((text, idx) => ({ num: idx + 1, text }))
+        .filter((row) => !q || row.text.toLowerCase().includes(q) || String(row.num) === q);
+
+      whitepaperListEl.innerHTML = rows.length
+        ? rows.map((r) => `
+            <div class="wp-item">
+              <span class="wp-num">#${String(r.num).padStart(2, "0")}</span>
+              <span>${r.text}</span>
+            </div>
+          `).join("")
+        : `<div class="wp-item"><span>검색 결과가 없습니다.</span></div>`;
+    }
+
+    whitepaperSearchEl.addEventListener("input", (e) => renderWhitepaper(e.target.value));
+    renderWhitepaper();
+
+    const faqListEl = document.getElementById("faqList");
+    const faqSearchEl = document.getElementById("faqSearch");
+
+    function renderFaq(keyword = "") {
+      const q = keyword.trim().toLowerCase();
+      const rows = FAQ_20.filter(
+        (item) => !q || item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q)
+      );
+
+      faqListEl.innerHTML = rows.length
+        ? rows.map((item) => `
+            <div class="faq-item">
+              <div class="faq-q">${item.q}</div>
+              <div class="faq-a">${item.a}</div>
+            </div>
+          `).join("")
+        : `<div class="faq-item"><div class="faq-a">검색 결과가 없습니다.</div></div>`;
+    }
+
+    faqSearchEl.addEventListener("input", (e) => renderFaq(e.target.value));
+    renderFaq();
 
     const liveInterestEl = document.getElementById("liveInterest");
     let accrued = 0;
@@ -1044,4 +1379,3 @@
   </script>
 </body>
 </html>
-
