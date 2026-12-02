@@ -3,19 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKWB — 10대 분산 연동망</title>
+  <title>HKWB — 차세대 디지털 금융 플랫폼</title>
   <style>
     :root {
-      --bg-main: #060919;
-      --bg-card-top: rgba(30, 41, 59, 0.85);
-      --bg-card-bot: rgba(15, 23, 42, 0.95);
+      --bg-main: #070b19;
+      --bg-card: #111830;
+      --bg-card-2: #172142;
+      --purple: #6d28d9;
+      --violet: #8b5cf6;
       --gold: #facc15;
       --gold-soft: #fde047;
-      --violet: #8b5cf6;
       --cyan: #38bdf8;
-      --text-main: #f8fafc;
-      --text-sub: #94a3b8;
-      --border-color: rgba(250, 204, 21, 0.24);
+      --green: #22c55e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
     }
 
     * {
@@ -26,287 +28,944 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      background: radial-gradient(circle at top, #1b1038 0%, var(--bg-main) 58%);
-      color: var(--text-main);
-      padding: 20px;
+      background: radial-gradient(circle at top, #1e103f 0%, var(--bg-main) 55%);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 84px;
       min-height: 100vh;
     }
 
     .container {
-      max-width: 1200px;
+      max-width: 1120px;
       margin: 0 auto;
+      padding: 16px;
     }
 
-    .header {
-      text-align: center;
-      margin-bottom: 28px;
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(17, 24, 48, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      backdrop-filter: blur(10px);
     }
 
-    .logo {
-      font-size: 28px;
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      font-size: 20px;
       font-weight: 900;
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
       background: linear-gradient(90deg, var(--gold), #ffffff, var(--violet), var(--cyan));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 6px;
+      white-space: nowrap;
     }
 
-    .brand-sub {
-      font-size: 13.5px;
-      color: var(--text-sub);
+    .ref-inline {
+      font-size: 13px;
+      color: var(--gold-soft);
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lang-box {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      background: var(--bg-card-2);
+      color: var(--text);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      width: 230px;
+      max-height: 220px;
+      overflow-y: auto;
+      background: #0d1326;
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      z-index: 50;
+      padding: 4px;
+    }
+
+    .lang-menu.open {
+      display: block;
+    }
+
+    .lang-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 7px 10px;
+      font-size: 12.5px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+    }
+
+    .lang-item:hover,
+    .lang-item.active {
+      background: linear-gradient(90deg, rgba(109, 40, 217, 0.45), rgba(250, 204, 21, 0.2));
+      color: var(--gold-soft);
+    }
+
+    .section {
+      background: rgba(17, 24, 48, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
     }
 
     .section-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .toggle-btn {
+      background: var(--bg-card-2);
+      color: var(--gold-soft);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: linear-gradient(145deg, rgba(109, 40, 217, 0.22), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 14px;
+      padding: 14px;
+      min-width: 0;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      white-space: nowrap;
+    }
+
+    .stat-value {
       font-size: 20px;
       font-weight: 800;
-      margin-bottom: 18px;
-      border-left: 4px solid var(--gold);
-      padding-left: 12px;
+      color: var(--gold);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* 모바일: 세로로 긴 2열 그리드 */
-    .network-grid {
+    .stat-value.pi {
+      color: var(--cyan);
+    }
+
+    .stat-value.live {
+      color: var(--green);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 10대 분산 연동망: PC 5열 가로, 모바일 2열 세로 */
+    .net-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
     }
 
-    .network-card {
-      background: linear-gradient(145deg, var(--bg-card-top), var(--bg-card-bot));
-      border: 1px solid var(--border-color);
+    .net-card {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
-      min-height: 190px;
+      padding: 12px;
+      min-height: 175px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      gap: 8px;
+      min-width: 0;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
-    .network-card:hover {
+    .net-card:hover {
       transform: translateY(-2px);
       border-color: var(--gold);
     }
 
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .card-num {
-      font-size: 17px;
-      font-weight: 900;
-      color: var(--gold);
-    }
-
-    .card-badge {
-      font-size: 10px;
+    .net-num {
+      font-size: 11px;
       font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 5px;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--cyan);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      white-space: nowrap;
+      color: var(--gold-soft);
     }
 
-    .card-title {
-      font-size: 16px;
+    .net-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .net-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .net-input {
+      width: 100%;
+      background: #090e1e;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 6px 8px;
+      font-size: 11.5px;
+    }
+
+    .net-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .rate-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+    }
+
+    .rate-table th,
+    .rate-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: center;
+      font-size: 13.5px;
+    }
+
+    .rate-table th {
+      background: rgba(109, 40, 217, 0.3);
+      color: var(--gold-soft);
+      font-weight: 700;
+    }
+
+    .rate-table td {
+      background: rgba(10, 15, 32, 0.7);
+      font-weight: 700;
+    }
+
+    .ubi-box {
+      background: rgba(250, 204, 21, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .doc-list {
+      display: none;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .doc-list.open {
+      display: grid;
+      gap: 10px;
+    }
+
+    .sub-heading {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold);
+      background: rgba(109, 40, 217, 0.25);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-top: 4px;
+    }
+
+    .doc-item {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+
+    .doc-item strong {
+      color: var(--gold-soft);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .doc-item span {
+      color: var(--muted);
+    }
+
+    .support-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 12px;
+    }
+
+    .info-box {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .info-heading {
+      font-size: 15px;
       font-weight: 800;
       color: var(--gold-soft);
       margin-bottom: 6px;
     }
 
-    .card-desc {
+    .info-text {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .channel-links {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .channel-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(90deg, var(--purple), #4f46e5);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .channel-btn.tiktok {
+      background: linear-gradient(90deg, #111827, #be185d);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 66px;
+      background: rgba(9, 13, 28, 0.96);
+      border-top: 1px solid rgba(139, 92, 246, 0.35);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 40;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
       font-size: 12px;
-      color: var(--text-sub);
-      line-height: 1.45;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      white-space: nowrap;
     }
 
-    .input-group input {
-      width: 100%;
-      background: rgba(6, 9, 25, 0.75);
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      border-radius: 8px;
-      padding: 8px 10px;
-      color: var(--text-main);
-      font-size: 12px;
+    .nav-btn.active,
+    .nav-btn:hover {
+      color: var(--gold);
     }
 
-    .input-group input:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
-
-    /* PC: 가로로 넓은 5열 그리드 */
-    @media (min-width: 768px) {
-      .network-grid {
-        grid-template-columns: repeat(5, 1fr);
-        gap: 16px;
+    @media (max-width: 768px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
       }
 
-      .network-card {
-        min-height: 215px;
-        padding: 18px;
+      .net-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .net-card {
+        min-height: 195px;
+      }
+
+      .support-row {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-logo {
+        font-size: 17px;
+      }
+
+      .ref-inline {
+        font-size: 11.5px;
+        padding: 3px 8px;
       }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header class="header">
-      <div class="logo">HKWB</div>
-      <div class="brand-sub">차세대 디지털 금융 · 10대 분산 연동망</div>
+    <header class="topbar">
+      <div class="brand-wrap">
+        <span class="brand-logo">HKWB</span>
+        <span class="ref-inline">추천인: ljw2358</span>
+      </div>
+
+      <div class="lang-box">
+        <button type="button" class="lang-btn" id="langToggle" onclick="toggleLangMenu()">
+          <span id="currentLangLabel">1. 한국어</span>
+          <span>▾</span>
+        </button>
+        <div class="lang-menu" id="langMenu" role="listbox"></div>
+      </div>
     </header>
 
-    <section>
-      <div class="section-title">10대 분산 연동망</div>
-      <div class="network-grid">
-        <div class="network-card">
+    <section class="section" id="sec-home">
+      <div class="section-title">
+        <span>개인자산 대시보드</span>
+      </div>
+      <div class="dashboard-grid">
+        <div class="stat-card">
+          <div class="stat-label">통합 추정 자산</div>
+          <div class="stat-value">₩ 12,840,000</div>
+          <div class="stat-sub">HKWB 통합 자산 기준</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">파이코인 연동 잔고</div>
+          <div class="stat-value pi">11,778.8954 π</div>
+          <div class="stat-sub">메인넷 연동 지갑 잔고</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">실시간 누적 이자</div>
+          <div class="stat-value live" id="liveInterest">₩ 482,502.0000</div>
+          <div class="stat-sub">초단위 실시간 누적 반영</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sec-network">
+      <div class="section-title">
+        <span>10대 분산 연동망</span>
+      </div>
+      <div class="net-grid">
+        <div class="net-card">
           <div>
-            <div class="card-top">
-              <span class="card-num">01</span>
-              <span class="card-badge">CONNECT</span>
-            </div>
-            <h3 class="card-title">지갑연결</h3>
-            <p class="card-desc">노드 지갑 프로토콜 연결 및 자산 연동</p>
+            <div class="net-num">01</div>
+            <div class="net-name">지갑연결</div>
+            <div class="net-desc">노드 지갑 프로토콜 연결 및 자산 연동</div>
           </div>
-          <div class="input-group">
-            <input type="text" placeholder="지역 주소 입력" />
-          </div>
+          <input type="text" class="net-input" placeholder="지역 주소 입력" />
         </div>
 
-        <div class="network-card">
+        <div class="net-card">
           <div>
-            <div class="card-top">
-              <span class="card-num">02</span>
-              <span class="card-badge">TRANSFER</span>
-            </div>
-            <h3 class="card-title">송금</h3>
-            <p class="card-desc">대량·초고속 전송 및 온체인 정산</p>
+            <div class="net-num">02</div>
+            <div class="net-name">송금</div>
+            <div class="net-desc">대량·초고속 전송 및 온체인 정산</div>
           </div>
-          <div class="input-group">
-            <input type="text" placeholder="지역 주소 입력" />
-          </div>
+          <input type="text" class="net-input" placeholder="지역 주소 입력" />
         </div>
 
-        <div class="network-card">
+        <div class="net-card">
           <div>
-            <div class="card-top">
-              <span class="card-num">03</span>
-              <span class="card-badge">PAYMENT</span>
-            </div>
-            <h3 class="card-title">결제</h3>
-            <p class="card-desc">현금·카드·디지털자산 실시간 결제 패스</p>
+            <div class="net-num">03</div>
+            <div class="net-name">결제</div>
+            <div class="net-desc">현금·카드·디지털자산 실시간 결제 패스</div>
           </div>
-          <div class="input-group">
-            <input type="text" placeholder="지역 주소 입력" />
-          </div>
+          <input type="text" class="net-input" placeholder="지역 주소 입력" />
         </div>
 
-        <div class="network-card">
+        <div class="net-card">
           <div>
-            <div class="card-top">
-              <span class="card-num">04</span>
-              <span class="card-badge">DEPOSIT</span>
-            </div>
-            <h3 class="card-title">예치</h3>
-            <p class="card-desc">기간별 예치 및 이자 수익 연동</p>
+            <div class="net-num">04</div>
+            <div class="net-name">예치</div>
+            <div class="net-desc">기간별 예치 및 이자 수익 연동</div>
           </div>
-          <div class="input-group">
-            <input type="text" placeholder="지역 주소 입력" />
-          </div>
+          <input type="text" class="net-input" placeholder="지역 주소 입력" />
         </div>
 
-        <div class="network-card">
+        <div class="net-card">
           <div>
-            <div class="card-top">
-              <span class="card-num">05</span>
-              <span class="card-badge">REWARD</span>
-            </div>
-            <h3 class="card-title">보상</h3>
-            <p class="card-desc">기여도 기반 리워드 및 환원</p>
+            <div class="net-num">05</div>
+            <div class="net-name">보상</div>
+            <div class="net-desc">기여도 기반 리워드 및 환원</div>
           </div>
-          <div class="input-group">
-            <input type="text" placeholder="지역 주소 입력" />
-          </div>
+          <input type="text" class="net-input" placeholder="지역 주소 입력" />
         </div>
 
-        <div class="network-card">
+        <div class="net-card">
           <div>
-            <div class="card-top">
-              <span class="card-num">06</span>
-              <span class="card-badge">UBI</span>
-            </div>
-            <h3 class="card-title">기본소득</h3>
-            <p class="card-desc">참여율 기반 UBI 분배 연동</p>
+            <div class="net-num">06</div>
+            <div class="net-name">기본소득</div>
+            <div class="net-desc">참여율 기반 UBI 분배 연동</div>
           </div>
-          <div class="input-group">
-            <input type="text" placeholder="지역 주소 입력" />
-          </div>
+          <input type="text" class="net-input" placeholder="지역 주소 입력" />
         </div>
 
-        <div class="network-card">
+        <div class="net-card">
           <div>
-            <div class="card-top">
-              <span class="card-num">07</span>
-              <span class="card-badge">SWAP</span>
-            </div>
-            <h3 class="card-title">스왑</h3>
-            <p class="card-desc">자산 간 즉시 교환 및 유동성 라우팅</p>
+            <div class="net-num">07</div>
+            <div class="net-name">스왑</div>
+            <div class="net-desc">자산 간 즉시 교환 및 유동성 라우팅</div>
           </div>
-          <div class="input-group">
-            <input type="text" placeholder="지역 주소 입력" />
-          </div>
+          <input type="text" class="net-input" placeholder="지역 주소 입력" />
         </div>
 
-        <div class="network-card">
+        <div class="net-card">
           <div>
-            <div class="card-top">
-              <span class="card-num">08</span>
-              <span class="card-badge">DEX</span>
-            </div>
-            <h3 class="card-title">DEX 스왑</h3>
-            <p class="card-desc">탈중앙 풀 기반 온체인 스왑</p>
+            <div class="net-num">08</div>
+            <div class="net-name">DEX 스왑</div>
+            <div class="net-desc">탈중앙 풀 기반 온체인 스왑</div>
           </div>
-          <div class="input-group">
-            <input type="text" placeholder="지역 주소 입력" />
-          </div>
+          <input type="text" class="net-input" placeholder="지역 주소 입력" />
         </div>
 
-        <div class="network-card">
+        <div class="net-card">
           <div>
-            <div class="card-top">
-              <span class="card-num">09</span>
-              <span class="card-badge">STAKE</span>
-            </div>
-            <h3 class="card-title">LP 스테이킹</h3>
-            <p class="card-desc">유동성 공급 스테이킹 및 수익 적립</p>
+            <div class="net-num">09</div>
+            <div class="net-name">LP 스테이킹</div>
+            <div class="net-desc">유동성 공급 스테이킹 및 수익 적립</div>
           </div>
-          <div class="input-group">
-            <input type="text" placeholder="지역 주소 입력" />
-          </div>
+          <input type="text" class="net-input" placeholder="지역 주소 입력" />
         </div>
 
-        <div class="network-card">
+        <div class="net-card">
           <div>
-            <div class="card-top">
-              <span class="card-num">10</span>
-              <span class="card-badge">PI</span>
-            </div>
-            <h3 class="card-title">PI 수량</h3>
-            <p class="card-desc">수량 현황 및 정산 내역 확인</p>
+            <div class="net-num">10</div>
+            <div class="net-name">PI 수량</div>
+            <div class="net-desc">수량 현황 및 정산 내역 확인</div>
           </div>
-          <div class="input-group">
-            <input type="text" placeholder="지역 주소 입력" />
+          <input type="text" class="net-input" placeholder="지역 주소 입력" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sec-rate">
+      <div class="section-title">
+        <span>기간별 이율 및 UBI</span>
+      </div>
+      <table class="rate-table">
+        <thead>
+          <tr>
+            <th>기간</th>
+            <th>변동 확률 이율</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>6개월</td>
+            <td>4 ~ 7% (변동 확률)</td>
+          </tr>
+          <tr>
+            <td>1년</td>
+            <td>6 ~ 10% (변동 확률)</td>
+          </tr>
+          <tr>
+            <td>2년</td>
+            <td>8 ~ 14% (변동 확률)</td>
+          </tr>
+          <tr>
+            <td>3년</td>
+            <td>10 ~ 18% (변동 확률)</td>
+          </tr>
+          <tr>
+            <td>5년</td>
+            <td>12 ~ 22% (변동 확률)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="ubi-box">
+        UBI: 참여율에 따라 진행됩니다.
+      </div>
+    </section>
+
+    <section class="section" id="sec-whitepaper">
+      <div class="section-title">
+        <span>백서 100선</span>
+        <button type="button" class="toggle-btn" onclick="toggleDoc('whitepaperList', this)">열기</button>
+      </div>
+      <div class="doc-list" id="whitepaperList"></div>
+    </section>
+
+    <section class="section" id="sec-faq">
+      <div class="section-title">
+        <span>FAQ 20선</span>
+        <button type="button" class="toggle-btn" onclick="toggleDoc('faqList', this)">열기</button>
+      </div>
+      <div class="doc-list" id="faqList"></div>
+    </section>
+
+    <section class="section" id="sec-support">
+      <div class="support-row">
+        <div class="info-box">
+          <div class="info-heading">ASI 삐니 고객센터</div>
+          <div class="info-text">플랫폼 이용 및 연동 지원 · support@hkwb.world</div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-heading">유튜브 · 틱톡</div>
+          <div class="info-text">@Hyekong2026 공식 채널</div>
+          <div class="channel-links">
+            <a class="channel-btn" href="https://www.youtube.com/@Hyekong2026" target="_blank" rel="noopener">유튜브</a>
+            <a class="channel-btn tiktok" href="https://www.tiktok.com/@Hyekong2026" target="_blank" rel="noopener">틱톡</a>
           </div>
         </div>
       </div>
     </section>
   </div>
+
+  <nav class="bottom-nav" aria-label="하단 내비게이션">
+    <button type="button" class="nav-btn" onclick="onNavClick(this, 'withdraw')">
+      <span>출금</span>
+    </button>
+    <button type="button" class="nav-btn active" onclick="onNavClick(this, 'home')">
+      <span>홈</span>
+    </button>
+    <button type="button" class="nav-btn" onclick="onNavClick(this, 'rate')">
+      <span>이율</span>
+    </button>
+    <button type="button" class="nav-btn" onclick="onNavClick(this, 'bank')">
+      <span>은행</span>
+    </button>
+    <button type="button" class="nav-btn" onclick="onNavClick(this, 'glasses')">
+      <span>안경폰</span>
+    </button>
+  </nav>
+
+  <script>
+    const languages = [
+      "1. 한국어", "2. English (영어)", "3. 简体中文 (중국어 간체)", "4. 繁體中文 (중국어 번체)",
+      "5. 日本語 (일본어)", "6. Tiếng Việt (베트남어)", "7. ไทย (태국어)", "8. Bahasa Indonesia (인도네시아어)",
+      "9. Bahasa Melayu (말레이어)", "10. Filipino (필리핀어)", "11. हिन्दी (힌디어)", "12. বাংলা (벵골어)",
+      "13. اردو (우르두어)", "14. தமிழ் (타밀어)", "15. తెలుగు (텔루구어)", "16. मराठी (마라티어)",
+      "17. ગુજરાતી (구자라트어)", "18. ಕನ್ನಡ (칸나다어)", "19. മലയാളം (말라얄람어)", "20. ਪੰਜਾਬੀ (펀자브어)",
+      "21. नेपाली (네팔어)", "22. සිංහල (싱할라어)", "23. ខ្មែរ (크메르어)", "24. ລາວ (라오어)",
+      "25. မြန်မာ (미얀마어)", "26. Монгол (몽골어)", "27. Қазақ тілі (카자흐어)", "28. O‘zbek (우즈베크어)",
+      "29. Кыргызча (키르기스어)", "30. فارسی (페르시아어)", "31. עברית (히브리어)", "32. Türkçe (튀르키예어)",
+      "33. Русский (러시아어)", "34. Українська (우크라이나어)", "35. Polski (폴란드어)", "36. Deutsch (독일어)",
+      "37. Français (프랑스어)", "38. Español (스페인어)", "39. Português (포르투갈어)", "40. Italiano (이탈리아어)",
+      "41. Nederlands (네덜란드어)", "42. Svenska (스웨덴어)", "43. Norsk (노르웨이어)", "44. Dansk (덴마크어)",
+      "45. Suomi (핀란드어)", "46. Ελληνικά (그리스어)", "47. Čeština (체코어)", "48. Slovenčina (슬로바키아어)",
+      "49. Magyar (헝가리어)", "50. Română (루마니아어)", "51. Български (불가리아어)", "52. Hrvatski (크로아티아어)",
+      "53. Srpski (세르비아어)", "54. Slovenščina (슬로베니아어)", "55. Eesti (에스토니아어)", "56. Latviešu (라트비아어)",
+      "57. Lietuvių (리투아니아어)", "58. Kiswahili (스와힐리어)", "59. አማርኛ (암하라어)", "60. Afrikaans (아프리칸스어)"
+    ];
+
+    const langMenu = document.getElementById("langMenu");
+    const currentLangLabel = document.getElementById("currentLangLabel");
+
+    languages.forEach((label, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "lang-item" + (idx === 0 ? " active" : "");
+      btn.textContent = label;
+      btn.title = label;
+      btn.onclick = () => {
+        currentLangLabel.textContent = label;
+        document.querySelectorAll(".lang-item").forEach((el) => el.classList.remove("active"));
+        btn.classList.add("active");
+        langMenu.classList.remove("open");
+      };
+      langMenu.appendChild(btn);
+    });
+
+    function toggleLangMenu() {
+      langMenu.classList.toggle("open");
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".lang-box")) {
+        langMenu.classList.remove("open");
+      }
+    });
+
+    const whitepaperSections = [
+      {
+        subTitle: "1. 디지털 금융 비전과 생태계 철학",
+        items: [
+          "인류와 기술이 공존하는 차세대 디지털 금융 혁신을 추구합니다.",
+          "HKWB는 디지털 자산과 실물 금융을 잇는 개방형 생태계를 지향합니다.",
+          "추천인 코드 ljw2358 기반으로 투명한 커뮤니티 연결 구조를 만듭니다.",
+          "불필요한 장벽을 낮춰 누구나 디지털 금융에 참여하게 합니다.",
+          "신뢰와 투명성을 바탕으로 지속 가능한 금융 모델을 구축합니다.",
+          "전통 금융의 안정성과 웹3의 확장성을 함께 담았습니다.",
+          "이용자 중심의 직관적인 자산 관리 환경을 제공합니다.",
+          "기술 발전과 함께 금융 서비스의 활용 폭을 넓힙니다.",
+          "핵심 정보와 조건을 명확히 공개해 혼란을 줄입니다.",
+          "개인과 커뮤니티가 함께 성장하는 선순환을 지향합니다.",
+          "디지털 자산의 일상적 결제와 활용 가능성을 높입니다.",
+          "복잡한 절차 대신 한눈에 파악되는 구조를 채택했습니다.",
+          "생태계 참여자의 기여가 가치로 이어지는 구조를 만듭니다.",
+          "단기 유행이 아닌 장기 운영을 고려해 설계했습니다.",
+          "보안과 안정성을 기본 전제로 서비스를 발전시킵니다.",
+          "누구나 쉽게 이해할 수 있는 언어로 안내합니다.",
+          "미래형 금융 플랫폼의 기준을 단계적으로 만들어 갑니다."
+        ]
+      },
+      {
+        subTitle: "2. 파이코인 연동과 개인자산 대시보드",
+        items: [
+          "개인자산 대시보드에서 통합 추정 자산을 한눈에 확인합니다.",
+          "파이코인 메인넷 연동 잔고를 실시간으로 반영합니다.",
+          "실시간 누적 이자는 초단위 흐름으로 투명하게 안내합니다.",
+          "보유 자산과 연동 현황을 깔끔한 카드로 구분했습니다.",
+          "주요 수치를 빠르게 읽을 수 있도록 색상과 크기를 정리했습니다.",
+          "모바일과 PC에서 자산 현황이 겹치지 않도록 정렬했습니다.",
+          "실시간 숫자 변화에도 레이아웃이 흔들리지 않게 구성했습니다.",
+          "자산 가치 흐름을 직관적으로 파악할 수 있게 돕습니다.",
+          "연동 지갑 기준 잔고를 명확히 구분해 표기합니다.",
+          "초보자도 첫 화면에서 자신의 현황을 쉽게 보게 합니다.",
+          "핵심 요약 정보를 상단에 배치해 접근성을 높였습니다.",
+          "불필요한 요소를 덜어내어 숫자 가독성을 살렸습니다.",
+          "개인자산 기준 정보를 일관된 형식으로 제공합니다.",
+          "다양한 자산 정보를 한 화면에서 통합 관리합니다.",
+          "실시간 반영 지표로 활동 체감도를 높였습니다.",
+          "화면 크기 변화에 맞춰 카드 배치를 자동 조절합니다.",
+          "명확한 항목명으로 각 지표의 의미를 쉽게 알립니다."
+        ]
+      },
+      {
+        subTitle: "3. 10대 분산 연동망 구조",
+        items: [
+          "10대 분산 연동망은 지갑연결부터 PI 수량까지 하나로 연결됩니다.",
+          "지갑연결은 노드 지갑 프로토콜과 자산을 안전하게 잇습니다.",
+          "송금은 대량·초고속 전송과 온체인 정산을 지원합니다.",
+          "결제는 현금·카드·디지털자산의 실시간 결제를 목표로 합니다.",
+          "예치는 기간별 변동 이율 조건에 맞춰 운용됩니다.",
+          "보상은 생태계 참여와 기여도에 따라 산정됩니다.",
+          "기본소득은 참여율 기반 UBI 분배와 연동됩니다.",
+          "스왑은 지원 자산 간 빠르고 직관적인 교환을 돕습니다.",
+          "DEX 스왑은 탈중앙 풀 기반 온체인 교환 환경을 제공합니다.",
+          "LP 스테이킹은 유동성 공급 참여자에게 수익 기회를 제공합니다.",
+          "PI 수량은 수량 현황과 정산 내역을 명확히 보여줍니다.",
+          "지역 주소 입력을 통해 지역별 네트워크 연동을 지원합니다.",
+          "모바일에서는 2열 그리드로 깔끔하게 정렬됩니다.",
+          "PC에서는 가로 5열 그리드로 한눈에 넓게 배치됩니다.",
+          "각 연동 항목의 역할을 짧은 설명으로 쉽게 이해할 수 있습니다.",
+          "10개 핵심 기능을 번호순으로 체계화했습니다.",
+          "연동망 카드 간 간격을 맞춰 시각적 균형을 잡았습니다."
+        ]
+      },
+      {
+        subTitle: "4. 기간별 이율, UBI 및 스왑·스테이킹",
+        items: [
+          "6개월 예치는 4 ~ 7% 변동 확률 이율 구간을 갖습니다.",
+          "1년 예치는 6 ~ 10% 변동 확률 이율 구간을 갖습니다.",
+          "2년 예치는 8 ~ 14% 변동 확률 이율 구간을 갖습니다.",
+          "3년 예치는 10 ~ 18% 변동 확률 이율 구간을 갖습니다.",
+          "5년 예치는 12 ~ 22% 변동 확률 이율 구간을 갖습니다.",
+          "기간별 이율은 변동 확률 기준으로 안내됩니다.",
+          "UBI는 참여율에 따라 진행됩니다.",
+          "참여율이 높아질수록 UBI 생태계의 활력이 커집니다.",
+          "스왑 대상 자산에는 Pi, Tether, XRP, Solana, ETH, BTC가 포함됩니다.",
+          "자산 간 스왑으로 포트폴리오 조정을 유연하게 지원합니다.",
+          "DEX 스왑을 통해 탈중앙 유동성 환경을 활용합니다.",
+          "LP 스테이킹은 유동성 참여에 따른 보상을 제공합니다.",
+          "LP 스테이킹 중도 해지 시 4% 패널티가 적용됩니다.",
+          "이율 표를 통해 기간별 차이를 한눈에 비교할 수 있습니다.",
+          "UBI 안내를 별도 박스로 강조해 명확히 전달합니다.",
+          "예치 기간 선택 시 변동 이율 범위를 기준으로 삼습니다.",
+          "투명한 조건 안내로 예측 가능성을 높입니다."
+        ]
+      },
+      {
+        subTitle: "5. HK-BANK, HK-NEXUS 및 글로벌 확장",
+        items: [
+          "HKWB는 디지털 자산 금융과 인터넷 뱅킹 생태계를 연결합니다.",
+          "하단 은행 메뉴에서 HK-BANK 페이지로 빠르게 이동합니다.",
+          "하단 안경폰 메뉴에서 HK-NEXUS 페이지로 빠르게 이동합니다.",
+          "60개국 언어 지원을 통해 글로벌 접근성을 넓힙니다.",
+          "언어 선택 드롭다운을 컴팩트하게 만들어 한눈에 고르기 쉽게 했습니다.",
+          "각국 이용자가 자국어로 주요 화면을 확인할 수 있게 합니다.",
+          "모바일과 PC 환경 모두에서 다국어 UI가 깨지지 않게 유지합니다.",
+          "지역과 국경을 넘어 연결되는 디지털 네트워크를 지향합니다.",
+          "차세대 개인 디바이스와 금융 서비스의 연계를 모색합니다.",
+          "일상 금융과 미래 기술이 만나는 접점을 넓혀 갑니다.",
+          "글로벌 사용자 경험을 고려한 반응형 구조를 적용했습니다.",
+          "언어 목록 항목이 한 줄로 깔끔하게 보이도록 정리했습니다.",
+          "해외 커뮤니티와도 원활하게 소통할 수 있는 기반을 마련합니다.",
+          "플랫폼 간 이동을 하단 바에서 즉시 연결합니다.",
+          "단일 페이지 흐름 속에서 주요 생태계로 이어집니다.",
+          "글로벌 확장성을 염두에 둔 메뉴 구조를 갖췄습니다."
+        ]
+      },
+      {
+        subTitle: "6. 고객 지원, 화면 구성 및 운영 원칙",
+        items: [
+          "ASI 삐니 고객센터에서 플랫폼 이용 및 연동 지원을 안내합니다.",
+          "공식 문의 이메일은 support@hkwb.world로 통합 운영합니다.",
+          "유튜브와 틱톡 공식 채널(@Hyekong2026)로 소식을 공유합니다.",
+          "백서 100선은 플랫폼 철학과 구조를 100개 항목으로 정리한 가이드입니다.",
+          "FAQ 20선은 자주 묻는 핵심 질문을 20가지로 요약한 안내서입니다.",
+          "하단 바는 출금, 홈, 이율, 은행, 안경폰으로 구성됩니다.",
+          "출금 메뉴는 연동 및 출금 영역으로 바로 이동합니다.",
+          "홈 메뉴는 개인자산 대시보드 위치로 안내합니다.",
+          "이율 메뉴는 기간별 이율 및 UBI 섹션으로 이동합니다.",
+          "단일 HTML 파일 구조로 간편한 저장과 배포를 지원합니다.",
+          "어두운 배경에 골드와 퍼플 포인트로 시인성을 높였습니다.",
+          "글자 잘림과 겹침을 줄여 읽기 편한 화면을 유지합니다.",
+          "이용자 의견을 반영해 화면과 문구를 꾸준히 다듬습니다.",
+          "핵심 정보 위주로 배치해 불필요한 스크롤을 줄였습니다.",
+          "일관된 버튼과 카드 스타일로 통일감을 주었습니다.",
+          "제100선까지 담은 본 백서 요약은 HKWB의 운영 방향을 담고 있습니다."
+        ]
+      }
+    ];
+
+    const wpContainer = document.getElementById("whitepaperList");
+    let wpCounter = 1;
+    whitepaperSections.forEach((group) => {
+      const heading = document.createElement("div");
+      heading.className = "sub-heading";
+      heading.textContent = group.subTitle;
+      wpContainer.appendChild(heading);
+
+      group.items.forEach((text) => {
+        const div = document.createElement("div");
+        div.className = "doc-item";
+        div.innerHTML = `<strong>백서 ${wpCounter}선</strong><span>${text}</span>`;
+        wpContainer.appendChild(div);
+        wpCounter++;
+      });
+    });
+
+    const faqs = [
+      ["추천인 코드는 무엇인가요?", "기본 추천인 코드는 ljw2358입니다."],
+      ["지원 언어는 몇 개인가요?", "총 60개국 언어를 지원합니다."],
+      ["10대 분산 연동망은 어떻게 구성되나요?", "지갑연결, 송금, 결제, 예치, 보상, 기본소득, 스왑, DEX 스왑, LP 스테이킹, PI 수량으로 구성됩니다."],
+      ["6개월 예치 변동 이율은 어떻게 되나요?", "4 ~ 7% 변동 확률로 안내됩니다."],
+      ["1년 예치 변동 이율은 어떻게 되나요?", "6 ~ 10% 변동 확률로 안내됩니다."],
+      ["2년 예치 변동 이율은 어떻게 되나요?", "8 ~ 14% 변동 확률로 안내됩니다."],
+      ["3년 예치 변동 이율은 어떻게 되나요?", "10 ~ 18% 변동 확률로 안내됩니다."],
+      ["5년 예치 변동 이율은 어떻게 되나요?", "12 ~ 22% 변동 확률로 안내됩니다."],
+      ["UBI는 어떻게 진행되나요?", "참여율에 따라 진행됩니다."],
+      ["LP 스테이킹 중도 해지 조건은 무엇인가요?", "중도 해지 시 4% 패널티가 적용됩니다."],
+      ["스왑 가능 자산에는 어떤 것이 있나요?", "Pi, Tether, XRP, Solana, ETH, BTC 스왑을 지원합니다."],
+      ["고객센터는 어디로 연결되나요?", "ASI 삐니 고객센터(support@hkwb.world)로 문의할 수 있습니다."],
+      ["공식 유튜브와 틱톡 채널은 무엇인가요?", "@Hyekong2026 채널을 통해 안내합니다."],
+      ["모바일과 PC 화면 배치는 어떻게 다릅니까?", "모바일은 2열 반응형 그리드, PC는 가로 5열 그리드로 정렬됩니다."],
+      ["하단 바 메뉴는 어떻게 구성되나요?", "출금, 홈, 이율, 은행, 안경폰으로 구성됩니다."],
+      ["실시간 누적 이자는 어떻게 표시되나요?", "초단위 누적 금액으로 대시보드에 표시됩니다."],
+      ["파이코인 잔고는 어디서 확인하나요?", "개인자산 대시보드의 파이코인 연동 잔고 카드에서 확인합니다."],
+      ["HK-BANK는 어디로 연결되나요?", "하단 은행 메뉴에서 HK-BANK 페이지로 연결됩니다."],
+      ["HK-NEXUS 안경폰은 어디서 보나요?", "하단 안경폰 메뉴에서 HK-NEXUS 페이지로 연결됩니다."],
+      ["추가 문의는 어떻게 하나요?", "ASI 삐니 고객센터 또는 공식 채널을 이용해 주세요."]
+    ];
+    const faqContainer = document.getElementById("faqList");
+    faqs.forEach(([q, a], idx) => {
+      const div = document.createElement("div");
+      div.className = "doc-item";
+      div.innerHTML = `<strong>FAQ ${idx + 1}. ${q}</strong><span>${a}</span>`;
+      faqContainer.appendChild(div);
+    });
+
+    function toggleDoc(id, btn) {
+      const el = document.getElementById(id);
+      const opened = el.classList.toggle("open");
+      btn.textContent = opened ? "닫기" : "열기";
+    }
+
+    let baseInterest = 482502.0;
+    const liveEl = document.getElementById("liveInterest");
+    setInterval(() => {
+      baseInterest += 0.0142;
+      liveEl.textContent = "₩ " + baseInterest.toLocaleString("ko-KR", {
+        minimumFractionDigits: 4,
+        maximumFractionDigits: 4
+      });
+    }, 1000);
+
+    function onNavClick(el, target) {
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+      el.classList.add("active");
+
+      if (target === "home") {
+        document.getElementById("sec-home").scrollIntoView({ behavior: "smooth" });
+      } else if (target === "rate") {
+        document.getElementById("sec-rate").scrollIntoView({ behavior: "smooth" });
+      } else if (target === "bank") {
+        window.open("https://ljw2358.github.io/HK-BANK/", "_blank", "noopener");
+      } else if (target === "glasses") {
+        window.open("https://ljw2358.github.io/hk-nexus/", "_blank", "noopener");
+      } else if (target === "withdraw") {
+        document.getElementById("sec-network").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  </script>
 </body>
 </html>
