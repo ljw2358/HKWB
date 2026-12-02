@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040714" />
-  <title>HKWB — 테스트 파이 &amp; 진짜 파이 듀얼 엔진 글로벌 디지털 뱅킹</title>
+  <title>HKWB — 진짜 파이(Pi Mainnet) 글로벌 디지털 뱅킹 · 2800 엔터프라이즈 에디션</title>
   <!-- Pi Network SDK (Pi 브라우저 환경 자동 연동, 일반 브라우저 폴백 내장) -->
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
@@ -16,21 +16,26 @@
       --bg-1: #09102b;
       --bg-2: #1c0b47;
       --bg-3: #2e1065;
+      --bg-4: #3b0764;
       --surface-1: #0e173a;
       --surface-2: #152254;
       --surface-3: #1e2f73;
+      --surface-4: #27175c;
+
       --line-subtle: rgba(148, 163, 184, 0.18);
-      --line-purple: rgba(168, 85, 247, 0.42);
-      --line-gold: rgba(255, 212, 59, 0.42);
-      --line-cyan: rgba(56, 189, 248, 0.42);
+      --line-purple: rgba(168, 85, 247, 0.44);
+      --line-gold: rgba(255, 212, 59, 0.44);
+      --line-cyan: rgba(56, 189, 248, 0.44);
 
       --gold: #ffd43b;
       --gold-neon: #ffe066;
       --gold-amber: #f59e0b;
       --gold-glow: rgba(255, 212, 59, 0.16);
+      --gold-shadow: rgba(255, 212, 59, 0.28);
 
       --purple: #a855f7;
       --purple-bright: #c084fc;
+      --purple-deep: #6b21a8;
       --purple-glow: rgba(168, 85, 247, 0.22);
 
       --cyan: #38bdf8;
@@ -54,8 +59,8 @@
 
       --bottom-h: 70px;
       --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.42);
-      --shadow-gold: 0 0 18px rgba(255, 212, 59, 0.28);
-      --shadow-purple: 0 0 20px rgba(168, 85, 247, 0.32);
+      --shadow-gold: 0 0 18px var(--gold-shadow);
+      --shadow-purple: 0 0 22px rgba(168, 85, 247, 0.34);
     }
 
     *,
@@ -75,7 +80,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Malgun Gothic", sans-serif;
       background:
         radial-gradient(circle at 12% 0%, rgba(168, 85, 247, 0.34), transparent 44%),
-        radial-gradient(circle at 88% 6%, rgba(56, 189, 248, 0.18), transparent 42%),
+        radial-gradient(circle at 88% 6%, rgba(255, 212, 59, 0.16), transparent 42%),
         radial-gradient(circle at 50% 100%, rgba(126, 34, 206, 0.22), transparent 55%),
         linear-gradient(180deg, var(--bg-2) 0%, var(--bg-1) 24%, var(--bg-0) 100%);
       color: var(--text-main);
@@ -86,24 +91,23 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* 스크롤바 커스텀 */
     ::-webkit-scrollbar {
       width: 7px;
       height: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: rgba(4, 7, 20, 0.7);
+      background: rgba(4, 7, 20, 0.72);
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(168, 85, 247, 0.45);
+      background: rgba(168, 85, 247, 0.48);
       border-radius: 999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 212, 59, 0.65);
+      background: rgba(255, 212, 59, 0.68);
     }
 
     /* =========================================================================
-       2. 상단 고정 내비게이션 바 & 모드 스위치
+       2. 상단 고정 내비게이션 바
        ========================================================================= */
     .topbar {
       position: sticky;
@@ -161,7 +165,7 @@
     .brand-status {
       font-size: 11px;
       font-weight: 800;
-      color: var(--cyan);
+      color: var(--gold);
     }
 
     .topbar-right {
@@ -171,39 +175,17 @@
       flex-wrap: wrap;
     }
 
-    .mode-pill-wrap {
+    .mainnet-pill {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 13px;
-      background: var(--surface-1);
-      border: 1px solid var(--line-purple);
-    }
-
-    .mode-switch-btn {
-      padding: 7px 12px;
-      border-radius: 10px;
-      border: none;
-      background: transparent;
-      color: var(--text-sub);
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(255, 224, 102, 0.18));
+      border: 1px solid var(--line-gold);
+      color: var(--gold-neon);
       font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .mode-switch-btn.is-test {
-      background: linear-gradient(135deg, #0284c7, #38bdf8);
-      color: #03101e;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.42);
-    }
-
-    .mode-switch-btn.is-real {
-      background: linear-gradient(135deg, #f59e0b, #ffe066);
-      color: #190b33;
-      box-shadow: 0 0 14px rgba(255, 212, 59, 0.45);
+      font-weight: 900;
     }
 
     .lang-select {
@@ -349,7 +331,7 @@
       padding: 24px 22px;
       border-radius: var(--radius-xl);
       background:
-        radial-gradient(circle at 90% 15%, rgba(255, 212, 59, 0.16), transparent 40%),
+        radial-gradient(circle at 90% 15%, rgba(255, 212, 59, 0.18), transparent 40%),
         linear-gradient(135deg, rgba(88, 28, 135, 0.88), rgba(23, 37, 84, 0.94) 56%, rgba(14, 23, 58, 0.98));
       border: 1px solid var(--line-gold);
       box-shadow: var(--shadow-card);
@@ -373,11 +355,6 @@
       font-size: 12px;
       font-weight: 800;
       border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-    .pill-test {
-      background: rgba(56, 189, 248, 0.18);
-      color: var(--cyan-bright);
-      border-color: rgba(56, 189, 248, 0.45);
     }
     .pill-real {
       background: rgba(255, 212, 59, 0.2);
@@ -442,22 +419,22 @@
     }
 
     /* =========================================================================
-       5. 테스트 파이 & 진짜 파이 듀얼 대시보드
+       5. 진짜 파이(Pi Mainnet) 자산 대시보드
        ========================================================================= */
-    .dual-grid {
+    .pi-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
     }
     @media (max-width: 780px) {
-      .dual-grid {
+      .pi-grid {
         grid-template-columns: 1fr;
       }
     }
 
     .wallet-card {
       background: linear-gradient(160deg, var(--surface-2), var(--surface-1));
-      border: 1px solid var(--line-purple);
+      border: 1px solid var(--line-gold);
       border-radius: var(--radius-lg);
       padding: 18px;
       box-shadow: var(--shadow-card);
@@ -466,14 +443,6 @@
       gap: 7px;
       position: relative;
       overflow: hidden;
-    }
-
-    .wallet-card.real-card {
-      border-color: var(--line-gold);
-    }
-
-    .wallet-card.active-chain {
-      box-shadow: 0 0 0 1.5px var(--gold), var(--shadow-card);
     }
 
     .wallet-top-row {
@@ -494,20 +463,8 @@
       font-weight: 900;
       padding: 3px 9px;
       border-radius: var(--radius-pill);
-    }
-    .chain-chip.test {
-      background: rgba(56, 189, 248, 0.18);
-      color: var(--cyan-bright);
-    }
-    .chain-chip.real {
       background: rgba(255, 212, 59, 0.2);
       color: var(--gold-neon);
-    }
-
-    .wallet-bal-test {
-      font-size: clamp(22px, 3.3vw, 30px);
-      font-weight: 900;
-      color: var(--cyan-bright);
     }
 
     .wallet-bal-real {
@@ -557,7 +514,7 @@
     }
     .node-tile:hover {
       transform: translateY(-2px);
-      border-color: var(--cyan);
+      border-color: var(--gold);
     }
     .node-tile.selected {
       border-color: var(--gold);
@@ -823,9 +780,6 @@
       gap: 8px;
       font-weight: 800;
     }
-    .tag-test {
-      color: var(--cyan-bright);
-    }
     .tag-real {
       color: var(--gold-neon);
     }
@@ -998,19 +952,12 @@
       <button id="openDrawerBtn" class="ham-btn" type="button" aria-label="메뉴 열기">☰</button>
       <div class="brand-group">
         <span class="brand-name">HKWB</span>
-        <span id="topChainStatus" class="brand-status">🧪 테스트 파이(Test-Pi) 구동 중</span>
+        <span id="topChainStatus" class="brand-status">💛 진짜 파이(Pi Mainnet) 구동 중</span>
       </div>
     </div>
 
     <div class="topbar-right">
-      <div class="mode-pill-wrap" role="group" aria-label="파이 네트워크 모드 전환">
-        <button id="switchTestBtn" class="mode-switch-btn is-test" type="button" onclick="selectChainMode('test')">
-          🧪 테스트 파이
-        </button>
-        <button id="switchRealBtn" class="mode-switch-btn" type="button" onclick="selectChainMode('real')">
-          💛 진짜 파이
-        </button>
-      </div>
+      <span class="mainnet-pill">💛 진짜 파이 (π)</span>
       <select id="langSelect" class="lang-select" aria-label="60개국 언어 선택"></select>
     </div>
   </header>
@@ -1041,13 +988,13 @@
     <!-- 히어로 배너 -->
     <section id="secHero" class="hero-box">
       <div class="hero-badges">
-        <span id="heroModeBadge" class="pill pill-test">🧪 현재 구동: 테스트 파이 (Test-Pi)</span>
-        <span id="heroSdkBadge" class="pill pill-engine">⚡ 듀얼 원장 &amp; Pi SDK 브릿지 준비됨</span>
+        <span class="pill pill-real">💛 진짜 파이 (Pi Mainnet) 전용 원장</span>
+        <span id="heroSdkBadge" class="pill pill-engine">⚡ 파이 원장 &amp; Pi SDK 브릿지 준비됨</span>
       </div>
       <h1 class="hero-title">인류와 기술이 공존하는 차세대 디지털 금융</h1>
-      <p id="heroSummaryText" class="hero-desc">
-        HKWB는 <strong>테스트 파이(Test-Pi)</strong>와 <strong>진짜 파이(Pi Mainnet)</strong>를 독립 원장으로 구동합니다.
-        상단에서 [테스트 파이]와 [진짜 파이]를 전환해 잔고, 송금, 결제, 예치, 보상, 기본소득, 스왑, DEX 스왑, LP 스테이킹, PI 수량을 각각 실행할 수 있습니다.
+      <p class="hero-desc">
+        HKWB는 <strong>진짜 파이(Pi Mainnet, π)</strong> 기준으로 송금, 결제, 예치, 보상, 기본소득, 스왑, DEX 스왑, LP 스테이킹, PI 수량 관리를 수행합니다.
+        양파까듯이 3겹 패널로 단계별 계산과 거래 실행을 깔끔하게 처리합니다.
       </p>
       <div class="hero-meta-bar">
         <span>🌐 hkwb.world · ljw2358.github.io/HKWB</span>
@@ -1056,32 +1003,32 @@
       </div>
     </section>
 
-    <!-- 테스트 파이 & 진짜 파이 듀얼 잔고 대시보드 -->
+    <!-- 진짜 파이(Pi Mainnet) 잔고 대시보드 -->
     <section id="secDualWallet" class="section">
       <div class="section-head">
-        <h2 class="section-title">테스트 파이 · 진짜 파이 듀얼 잔고 현황</h2>
+        <h2 class="section-title">진짜 파이 (Pi Mainnet) 잔고 및 운용 현황</h2>
         <span id="walletConnectionText" class="section-sub">연결 상태 확인 중...</span>
       </div>
 
-      <div class="dual-grid">
-        <div id="cardTestPi" class="wallet-card active-chain">
+      <div class="pi-grid">
+        <div class="wallet-card">
           <div class="wallet-top-row">
-            <span class="wallet-label">🧪 테스트 파이 (Test-Pi) 보유 잔고</span>
-            <span class="chain-chip test">TESTNET · Test-π</span>
-          </div>
-          <div id="displayTestBalance" class="wallet-bal-test">10,000.0000 Test-π</div>
-          <div id="displayTestInterest" class="wallet-interest">누적 테스트 이자: + 125.0000 Test-π</div>
-          <div id="displayTestMeta" class="wallet-meta">예치 원금: 500.0000 Test-π · 주소: GTEST-PI-HKWB-LJ2358-001</div>
-        </div>
-
-        <div id="cardRealPi" class="wallet-card real-card">
-          <div class="wallet-top-row">
-            <span class="wallet-label">💛 진짜 파이 (Pi Mainnet) 보유 잔고</span>
-            <span class="chain-chip real">MAINNET · π</span>
+            <span class="wallet-label">💛 진짜 파이 (π) 보유 잔고</span>
+            <span class="chain-chip">MAINNET · π</span>
           </div>
           <div id="displayRealBalance" class="wallet-bal-real">11,778.8954 π</div>
           <div id="displayRealInterest" class="wallet-interest">실시간 누적 이자: + 142.3810 π</div>
           <div id="displayRealMeta" class="wallet-meta">예치 원금: 100.0000 π · 주소: GMAIN-PI-HKWB-LJ2358-999</div>
+        </div>
+
+        <div class="wallet-card">
+          <div class="wallet-top-row">
+            <span class="wallet-label">🏦 예치 운용 &amp; 기본소득(UBI) 상태</span>
+            <span class="chain-chip">HKWB VAULT</span>
+          </div>
+          <div id="displayDepositPrincipal" class="wallet-bal-real">100.0000 π</div>
+          <div id="displayDepositTerm" class="wallet-interest">선택 예치 기간: 1년 (6~10%)</div>
+          <div class="wallet-meta">순이익 배분: UBI · 회사 경영비 · HK 사회재단</div>
         </div>
       </div>
     </section>
@@ -1089,8 +1036,8 @@
     <!-- 10대 분산 연동망 & 양파까듯이 3겹 패널 -->
     <section id="secTenNodes" class="section">
       <div class="section-head">
-        <h2 class="section-title">10대 분산 연동망 (선택 모드 즉시 반영)</h2>
-        <span id="tenTargetLabel" class="section-sub">현재 대상: 테스트 파이(Test-Pi)</span>
+        <h2 class="section-title">10대 분산 연동망 (진짜 파이 π 기준)</h2>
+        <span class="section-sub">현재 원장: 진짜 파이 (π)</span>
       </div>
       <div id="tenNodesGrid" class="ten-grid"></div>
       <div id="onionWorkspace" class="onion-container"></div>
@@ -1114,19 +1061,19 @@
       <div class="dual-panel-grid">
         <div class="panel-box">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <strong style="font-size:14.5px; color:var(--gold-neon);">📒 테스트 파이 · 진짜 파이 거래 원장</strong>
-            <button class="btn-cyan" type="button" onclick="resetDualLedger()">초기화</button>
+            <strong style="font-size:14.5px; color:var(--gold-neon);">📒 진짜 파이 (π) 거래 원장</strong>
+            <button class="btn-cyan" type="button" onclick="resetPiLedger()">초기화</button>
           </div>
-          <div id="ledgerSummaryText" class="panel-caption">총 0건 (🧪 테스트 파이 0건 · 💛 진짜 파이 0건)</div>
+          <div id="ledgerSummaryText" class="panel-caption">총 0건 (진짜 파이 π 원장 기록)</div>
           <div id="ledgerList" class="ledger-scroll"></div>
         </div>
 
         <div class="panel-box">
           <strong style="font-size:14.5px; color:var(--cyan-bright);">🤖 ASI 컨설팅 · 삐니</strong>
-          <div class="panel-caption">테스트 파이 / 진짜 파이 잔고 조회 · 백서 100선 · FAQ 20선 · 21개국 법령 안내</div>
+          <div class="panel-caption">진짜 파이 잔고 조회 · 백서 100선 · FAQ 20선 · 21개국 법령 안내</div>
           <div id="asiChatScroll" class="chat-scroll"></div>
           <form id="asiChatForm" class="chat-form">
-            <input id="asiChatInput" class="field-input" type="text" placeholder="삐니에게 테스트 파이, 진짜 파이, 백서, 법령 문의" />
+            <input id="asiChatInput" class="field-input" type="text" placeholder="삐니에게 진짜 파이, 이율, 백서, 법령 문의" />
             <button class="btn-gold" type="submit">전송</button>
           </form>
         </div>
@@ -1198,103 +1145,103 @@
        ========================================================================= */
     const WHITEPAPER_100 = [
       "001. HKWB는 파이코인(Pi) 디지털 자산 생태계와 결합하는 차세대 웹3 디지털 뱅킹 플랫폼입니다.",
-      "002. HKWB는 테스트 파이(Test-Pi)와 진짜 파이(Pi Mainnet)를 분리된 독립 원장으로 안전하게 구동합니다.",
-      "003. 사용자는 상단 모드 스위치를 통해 테스트 파이 환경과 진짜 파이 환경을 즉시 전환할 수 있습니다.",
-      "004. 테스트 파이 모드는 수수료·자산 부담 없이 지갑 연결, 송금, 결제, 예치, 스왑, 스테이킹을 검증합니다.",
-      "005. 진짜 파이 모드는 메인넷 π 자산 기준으로 실제 원장 잔고, 이자 적립, 트랜잭션 기록을 관리합니다.",
-      "006. Pi 브라우저에서 접속 시 Pi SDK 인증 및 결제 흐름과 연동되며 일반 브라우저에서도 즉시 시뮬레이션됩니다.",
-      "007. HKWB의 10대 분산 연동망은 지갑연결, 송금, 결제, 예치, 보상, 기본소득, 스왑, DEX 스왑, LP 스테이킹, PI 수량으로 구성됩니다.",
-      "008. 모든 분산 연동망은 '양파까듯이 3겹(1겹 조건 설정 → 2겹 내역 확인 → 3겹 실행·결과)' 구조로 설계되었습니다.",
-      "009. 3겹 구조는 초보자도 한눈에 흐름을 파악하고 실수를 줄이도록 직관적 단계로 분리되어 있습니다.",
-      "010. HKWB는 무점포 인터넷 은행인 HK-BANK(ljw2358.github.io/HK-BANK)와 유기적으로 연결됩니다.",
-      "011. HKWB는 단독 구동 안경폰 플랫폼인 HK-NEXUS(ljw2358.github.io/HK-NEXUS)와 에코시스템을 공유합니다.",
-      "012. HKWB는 60개국 언어 선택과 아랍어·히브리어·페르시아어·우르두어 등 RTL 방향 전환을 지원합니다.",
-      "013. 기간별 예치 이율은 6개월 4~7%, 1년 6~10%, 2년 8~17%, 3년 10~18% 기준으로 운용됩니다.",
-      "014. 예치 중도 해지 시 투명한 기준에 따라 2% 이자 적용 규칙이 계산기에 즉시 반영됩니다.",
-      "015. 기본소득(UBI) 노드는 이자 수익과 별도로 생태계 기여 및 순이익 환원 구조와 연계됩니다.",
-      "016. HKWB 순이익 배분 철학은 UBI 환원, 회사 경영비, 그리고 전략적 투자·인수용 HK 사회재단으로 구성됩니다.",
-      "017. HK 사회재단은 투명한 거버넌스 아래 공익 환원과 핵심 기술 기업 인수·투자 자본으로 활용됩니다.",
-      "018. HKWB는 인도주의 구호 파트너로 국경없는의사회, 세이브더칠드런, 유엔난민기구를 지지합니다.",
-      "019. T165 초특급 랜드마크 허브 구상에서는 국제 구호단체의 입주 우선권을 고려하는 공익 비전을 담습니다.",
-      "020. ASI 컨설팅 에이전트 '삐니'는 잔고 상태, 이율 계산, 백서 및 규제 안내를 실시간으로 지원합니다.",
-      "021. 테스트 파이 원장(Test-π)은 개발자·개척자·가맹점이 시나리오 테스트를 반복할 수 있는 샌드박스입니다.",
-      "022. 진짜 파이 원장(π)은 실제 커뮤니티 가치와 실물·디지털 결제 연계를 염두에 둔 메인 원장입니다.",
-      "023. 두 원장은 서로 섞이지 않도록 태그와 단위(Test-π vs π)를 명확히 분리해 오작동을 예방합니다.",
-      "024. 1번 노드 '지갑연결'은 Pi Browser 지갑 및 다중서명 금고 주소 연동 상태를 관리합니다.",
-      "025. 2번 노드 '송금'은 수신 지갑 주소와 메모를 입력해 선택된 파이 원장에서 즉시 전송을 처리합니다.",
-      "026. 3번 노드 '결제'는 온·오프라인 상거래 및 디지털 서비스 결제를 신속하게 승인·기록합니다.",
-      "027. 4번 노드 '예치'는 기간별 이율 선택, 만기 예상 수익 계산, 중도 해지(2%) 정산을 통합 제공합니다.",
-      "028. 5번 노드 '보상'은 생태계 참여 리워드를 수령하고 잔고 및 원장에 즉시 반영합니다.",
-      "029. 6번 노드 '기본소득'은 UBI 보상을 통해 구성원의 기본 디지털 자산 수량을 증대하는 목적을 가집니다.",
-      "030. 7번 노드 '스왑'은 디지털 자산 간 교환 비율과 예상 수령량을 미리 확인한 뒤 실행합니다.",
-      "031. 8번 노드 'DEX 스왑'은 탈중앙 유동성 풀 기반 스왑 시뮬레이션 및 체결 기록을 제공합니다.",
-      "032. 9번 노드 'LP 스테이킹'은 유동성 공급(LP) 수량 예치 및 예상 수익 누적을 지원합니다.",
-      "033. 10번 노드 'PI 수량'은 현재 모드 기준 보유 파이 수량, 누적 이자, 예치 원금을 한눈에 동기화합니다.",
-      "034. 모든 트랜잭션은 고유 TX 해시와 시각을 부여해 실시간 거래 원장에 기록됩니다.",
-      "035. 원장 초기화 기능을 통해 테스트 파이 및 진짜 파이 시뮬레이션 데이터를 언제든 새 상태로 되돌릴 수 있습니다.",
-      "036. 모바일 환경에서는 10대 연동망이 2×5 그리드로 배치되어 엄지손가락 조작이 편리합니다.",
-      "037. 데스크톱 넓은 화면에서는 10대 연동망이 5×2 그리드로 펼쳐져 전체 노드를 한눈에 조망합니다.",
-      "038. 화면 하단 고정 4탭 바(홈·이율·은행·안경폰)로 주요 화면과 연계 플랫폼에 빠르게 접근합니다.",
-      "039. 좌측 상단 삼선(☰) 드로어에서는 백서 100선, FAQ 20선, 3대 POLICIES, 21개국 법령, FATF 기준을 열람합니다.",
-      "040. 9대 에코시스템 허브는 로봇, 스마트 글래스, 도심항공교통, 인공태양, 퀀텀바이오, 우주모빌리티, 부품뱅크, 국방기술, T165 허브를 연결합니다.",
-      "041. HKWB는 사용자 주권과 투명성을 최우선 가치로 삼아 불투명한 중개 수수료를 최소화합니다.",
-      "042. AML(자금세탁방지) 정책은 불법 자금 유입을 차단하고 건전한 디지털 금융 질서를 유지합니다.",
-      "043. KYC/KYB 정책은 개인 및 법인 계정의 신원·사업자 검증 기준을 명확히 해 신뢰도를 높입니다.",
-      "044. 다중서명 보안 정책은 고액 자산 및 핵심 금고 이동 시 복수 승인을 요구해 보안을 강화합니다.",
-      "045. FATF 트래블룰 기준에 따라 송·수신 주체 식별 정보와 제재 대상 여부를 검증합니다.",
-      "046. 글로벌 제재 리스트 대조 절차는 국제 규제 준수를 위한 필수 컴플라이언스 관문입니다.",
-      "047. 21개국 디지털 자산법 가이드는 각국 규제 환경 차이를 이해하고 현지화 전략을 세우는 기준이 됩니다.",
-      "048. 디지털 금융은 국경을 넘어 연결되지만 현지 법령 존중이 지속 가능한 성장의 전제입니다.",
-      "049. HKWB는 개척자(Pioneer) 커뮤니티의 참여와 신뢰 위에서 성장하는 개방형 금융 인프라를 지향합니다.",
-      "050. 소액 결제부터 장기 예치까지 다양한 사용 시나리오를 단일 웹앱에서 매끄럽게 연결합니다.",
-      "051. 테스트 파이 환경은 새로운 스마트 기능이나 UI 흐름을 안전하게 검증하는 실험실 역할을 합니다.",
-      "052. 진짜 파이 환경은 검증된 기능을 실사용 자산 원장에 적용해 실질적 가치를 기록합니다.",
-      "053. 실시간 초당 이자 시뮬레이션은 예치 및 보유 자산이 시간 흐름에 따라 누적되는 감각을 직관적으로 보여줍니다.",
-      "054. 중도 해지 2% 계산기는 갑작스러운 유동성 필요 시 예상 수령액을 미리 확인할 수 있게 돕습니다.",
-      "055. UBI(기본소득) 모듈은 기술 발전의 과실이 소수에게만 집중되지 않도록 나누는 철학을 구현합니다.",
-      "056. LP 스테이킹과 DEX 스왑은 탈중앙 금융(DeFi)의 유동성 순환 구조를 쉽게 체험하도록 구성됩니다.",
-      "057. 지갑 연결 상태는 모드별로 저장되어 테스트 파이와 진짜 파이 지갑 주소를 혼동하지 않게 합니다.",
-      "058. 로컬 스토리지 저장 기능은 브라우저를 새로 열어도 최근 모드와 거래 원장을 유지합니다.",
-      "059. Pi SDK가 감지되면 실제 Pi 플랫폼 인증 및 결제 API 호출 경로가 활성화됩니다.",
-      "060. Pi SDK가 없는 일반 PC·모바일 브라우저에서도 오류 없이 즉시 동작하도록 폴백 엔진이 내장되어 있습니다.",
-      "061. 고대비 찐보라·다크네이비·골드-옐로우 색상은 어두운 환경과 야간 작업에서도 가독성을 높입니다.",
-      "062. 명확한 시각 계층과 넉넉한 여백은 복잡한 금융 데이터도 피로감 없이 읽히도록 돕습니다.",
-      "063. HKWB의 '은행' 탭은 무점포 인터넷 뱅킹 서비스 HK-BANK로 이어지는 관문입니다.",
-      "064. HKWB의 '안경폰' 탭은 30g 이하·36시간 배터리 목표의 단독 구동 스마트 글래스 HK-NEXUS와 연결됩니다.",
-      "065. HK-NEXUS는 다초점 및 변색 렌즈, 1인칭·3인칭 촬영, 피로 건강 체크, SK·KT·LG 대리점 A/S 구상을 포함합니다.",
-      "066. 로봇(HK-ROBOT) 허브는 지능형 로봇과 디지털 결제·로봇 운영 경제의 접점을 탐색합니다.",
-      "067. 도심항공교통(HK-UAM) 허브는 미래 도심 이동 수단과 스마트 티켓·정산 인프라를 연결합니다.",
-      "068. 인공태양(HK-FUSION) 허브는 청정 에너지 기술과 장기 인프라 투자의 비전을 담습니다.",
-      "069. 퀀텀바이오(HK-QUANTUMBIO) 허브는 양자 연산과 바이오·헬스케어 혁신의 융합을 다룹니다.",
-      "070. 우주모빌리티(HK-SPACE) 허브는 궤도 수송 및 우주 통신·모빌리티 미래를 조망합니다.",
-      "071. 부품뱅크(HK-PARTSBANK) 허브는 하드웨어 핵심 부품 공급망 안정화와 국산화·협력을 지원합니다.",
-      "072. 국방기술(HK-DEFENCE-HUB) 허브는 첨단 센서·보안·무인 시스템 기술 역량을 결집합니다.",
-      "073. T165 초특급 랜드마크 허브는 미래형 복합 거점과 글로벌 교류·구호 협력의 상징을 뜻합니다.",
-      "074. 디지털 자산 교육과 정보 접근성을 높이기 위해 백서 100선과 FAQ 20선을 앱 내부에 직접 수록했습니다.",
-      "075. 사용자는 별도 외부 문서 없이도 좌측 메뉴에서 모든 핵심 규정을 즉시 찾아볼 수 있습니다.",
-      "076. 삐니(ASI) 채팅창은 사용자의 질문 의도를 파악해 잔고, 이율, 백서, 법령 정보를 요약 제공합니다.",
-      "077. 거래 원장에는 최신 기록이 상단에 표시되어 방금 실행한 트랜잭션을 즉시 확인할 수 있습니다.",
-      "078. 각 거래 항목에는 모드(테스트 파이 / 진짜 파이), 액션명, 금액, 상세 내역, TX 해시, 시각이 함께 기록됩니다.",
-      "079. 테스트 파이 건수와 진짜 파이 건수가 상단에 집계되어 활동 내역을 쉽게 구분할 수 있습니다.",
-      "080. 보안상 민감한 개인 비밀번호나 시드 구문은 웹페이지에 저장하거나 요구하지 않습니다.",
-      "081. 지갑 주소는 공개 식별용 주소 형태로 다루며 안전한 연결 흐름을 지향합니다.",
-      "082. 금융 시뮬레이션과 실제 메인넷 연동은 명확히 구분되어 사용자 혼란을 방지합니다.",
-      "083. 기간별 이율 카드(6개월·1년·2년·3년)를 누르면 4번 예치 노드로 자동 이동하며 기간이 선택됩니다.",
-      "084. 예치 금액을 바꾸면 만기 예상 이자와 중도 해지(2%) 수령액이 실시간으로 재계산됩니다.",
-      "085. 스왑 및 DEX 스왑 화면에서는 교환 수량과 대상 자산을 확인한 뒤 원장에 반영할 수 있습니다.",
-      "086. LP 스테이킹 실행 시 예상 스테이킹 수익률이 누적 이자 항목에 반영됩니다.",
-      "087. 보상 및 기본소득 수령 시 해당 파이 원장의 보유 잔고가 증가하고 원장에 기록됩니다.",
-      "088. 송금 및 결제 실행 시 보유 잔고 한도 내에서 차감되며 잔고 부족 시 안전하게 안내합니다.",
-      "089. 모든 수치 계산은 소수점 4자리까지 정밀하게 포맷팅하여 가독성과 일관성을 유지합니다.",
-      "090. 다국어 선택기에서 언어를 변경하면 선택 상태가 유지되며 RTL 언어 선택 시 문서 방향이 자동 전환됩니다.",
-      "091. HKWB는 단일 HTML 구조로 설계되어 빠른 로딩과 손쉬운 배포·유지보수가 가능합니다.",
-      "092. GitHub Pages 및 커스텀 도메인(hkwb.world) 환경에서 안정적으로 서비스되도록 구성되었습니다.",
-      "093. 고객 문의 및 공식 지원 채널은 support@hkwb.world를 통해 안내됩니다.",
-      "094. HKWB는 기술 혁신과 인도적 가치의 균형을 추구합니다.",
-      "095. 위기 지역의 의료·아동·난민 지원 활동에 대한 연대 의지를 플랫폼 철학에 담았습니다.",
-      "096. 지속 가능한 기업 운영과 사회 환원의 선순환 구조를 통해 장기 신뢰를 구축합니다.",
-      "097. 사용자 피드백을 반영해 인터페이스와 기능을 점진적으로 고도화해 나갑니다.",
-      "098. 테스트 파이로 충분히 검증한 뒤 진짜 파이 환경에서 신중하게 거래하는 습관을 권장합니다.",
+      "002. HKWB는 진짜 파이(Pi Mainnet, π) 기준으로 잔고, 송금, 결제, 예치, 보상, 기본소득, 스왑을 통합 제공합니다.",
+      "003. Pi 브라우저에서 접속 시 Pi SDK 인증 및 결제 흐름과 연동되며 일반 브라우저에서도 즉시 구동됩니다.",
+      "004. HKWB의 10대 분산 연동망은 지갑연결, 송금, 결제, 예치, 보상, 기본소득, 스왑, DEX 스왑, LP 스테이킹, PI 수량으로 구성됩니다.",
+      "005. 모든 분산 연동망은 '양파까듯이 3겹(1겹 조건 설정 → 2겹 내역 확인 → 3겹 실행·결과)' 구조로 설계되었습니다.",
+      "006. 3겹 구조는 초보자도 한눈에 흐름을 파악하고 실수를 줄이도록 직관적 단계로 분리되어 있습니다.",
+      "007. HKWB는 무점포 인터넷 은행인 HK-BANK(ljw2358.github.io/HK-BANK)와 유기적으로 연결됩니다.",
+      "008. HKWB는 단독 구동 안경폰 플랫폼인 HK-NEXUS(ljw2358.github.io/HK-NEXUS)와 에코시스템을 공유합니다.",
+      "009. HKWB는 60개국 언어 선택과 아랍어·히브리어·페르시아어·우르두어 등 RTL 방향 전환을 지원합니다.",
+      "010. 기간별 예치 이율은 6개월 4~7%, 1년 6~10%, 2년 8~17%, 3년 10~18% 기준으로 운용됩니다.",
+      "011. 예치 중도 해지 시 투명한 기준에 따라 2% 이자 적용 규칙이 계산기에 즉시 반영됩니다.",
+      "012. 기본소득(UBI) 노드는 이자 수익과 별도로 생태계 기여 및 순이익 환원 구조와 연계됩니다.",
+      "013. HKWB 순이익 배분 철학은 UBI 환원, 회사 경영비, 그리고 전략적 투자·인수용 HK 사회재단으로 구성됩니다.",
+      "014. HK 사회재단은 투명한 거버넌스 아래 공익 환원과 핵심 기술 기업 인수·투자 자본으로 활용됩니다.",
+      "015. HKWB는 인도주의 구호 파트너로 국경없는의사회, 세이브더칠드런, 유엔난민기구를 지지합니다.",
+      "016. T165 초특급 랜드마크 허브 구상에서는 국제 구호단체의 입주 우선권을 고려하는 공익 비전을 담습니다.",
+      "017. ASI 컨설팅 에이전트 '삐니'는 잔고 상태, 이율 계산, 백서 및 규제 안내를 실시간으로 지원합니다.",
+      "018. 1번 노드 '지갑연결'은 Pi Browser 지갑 및 다중서명 금고 주소 연동 상태를 관리합니다.",
+      "019. 2번 노드 '송금'은 수신 지갑 주소와 메모를 입력해 π 원장에서 즉시 전송을 처리합니다.",
+      "020. 3번 노드 '결제'는 온·오프라인 상거래 및 디지털 서비스 결제를 신속하게 승인·기록합니다.",
+      "021. 4번 노드 '예치'는 기간별 이율 선택, 만기 예상 수익 계산, 중도 해지(2%) 정산을 통합 제공합니다.",
+      "022. 5번 노드 '보상'은 생태계 참여 리워드를 수령하고 잔고 및 원장에 즉시 반영합니다.",
+      "023. 6번 노드 '기본소득'은 UBI 보상을 통해 구성원의 기본 디지털 자산 수량을 증대하는 목적을 가집니다.",
+      "024. 7번 노드 '스왑'은 디지털 자산 간 교환 비율과 예상 수령량을 미리 확인한 뒤 실행합니다.",
+      "025. 8번 노드 'DEX 스왑'은 탈중앙 유동성 풀 기반 스왑 시뮬레이션 및 체결 기록을 제공합니다.",
+      "026. 9번 노드 'LP 스테이킹'은 유동성 공급(LP) 수량 예치 및 예상 수익 누적을 지원합니다.",
+      "027. 10번 노드 'PI 수량'은 현재 보유 π 수량, 누적 이자, 예치 원금을 한눈에 동기화합니다.",
+      "028. 모든 트랜잭션은 고유 TX 해시와 시각을 부여해 실시간 거래 원장에 기록됩니다.",
+      "029. 원장 초기화 기능을 통해 시뮬레이션 기록과 잔고를 언제든 초기 상태로 되돌릴 수 있습니다.",
+      "030. 모바일 환경에서는 10대 연동망이 2×5 그리드로 배치되어 엄지손가락 조작이 편리합니다.",
+      "031. 데스크톱 넓은 화면에서는 10대 연동망이 5×2 그리드로 펼쳐져 전체 노드를 한눈에 조망합니다.",
+      "032. 화면 하단 고정 4탭 바(홈·이율·은행·안경폰)로 주요 화면과 연계 플랫폼에 빠르게 접근합니다.",
+      "033. 좌측 상단 삼선(☰) 드로어에서는 백서 100선, FAQ 20선, 3대 POLICIES, 21개국 법령, FATF 기준을 열람합니다.",
+      "034. 9대 에코시스템 허브는 로봇, 스마트 글래스, 도심항공교통, 인공태양, 퀀텀바이오, 우주모빌리티, 부품뱅크, 국방기술, T165 허브를 연결합니다.",
+      "035. HKWB는 사용자 주권과 투명성을 최우선 가치로 삼아 불투명한 중개 수수료를 최소화합니다.",
+      "036. AML(자금세탁방지) 정책은 불법 자금 유입을 차단하고 건전한 디지털 금융 질서를 유지합니다.",
+      "037. KYC/KYB 정책은 개인 및 법인 계정의 신원·사업자 검증 기준을 명확히 해 신뢰도를 높입니다.",
+      "038. 다중서명 보안 정책은 고액 자산 및 핵심 금고 이동 시 복수 승인을 요구해 보안을 강화합니다.",
+      "039. FATF 트래블룰 기준에 따라 송·수신 주체 식별 정보와 제재 대상 여부를 검증합니다.",
+      "040. 글로벌 제재 리스트 대조 절차는 국제 규제 준수를 위한 필수 컴플라이언스 관문입니다.",
+      "041. 21개국 디지털 자산법 가이드는 각국 규제 환경 차이를 이해하고 현지화 전략을 세우는 기준이 됩니다.",
+      "042. 디지털 금융은 국경을 넘어 연결되지만 현지 법령 존중이 지속 가능한 성장의 전제입니다.",
+      "043. HKWB는 개척자(Pioneer) 커뮤니티의 참여와 신뢰 위에서 성장하는 개방형 금융 인프라를 지향합니다.",
+      "044. 소액 결제부터 장기 예치까지 다양한 사용 시나리오를 단일 웹앱에서 매끄럽게 연결합니다.",
+      "045. 실시간 초당 이자 시뮬레이션은 예치 및 보유 자산이 시간 흐름에 따라 누적되는 감각을 직관적으로 보여줍니다.",
+      "046. 중도 해지 2% 계산기는 갑작스러운 유동성 필요 시 예상 수령액을 미리 확인할 수 있게 돕습니다.",
+      "047. UBI(기본소득) 모듈은 기술 발전의 과실이 소수에게만 집중되지 않도록 나누는 철학을 구현합니다.",
+      "048. LP 스테이킹과 DEX 스왑은 탈중앙 금융(DeFi)의 유동성 순환 구조를 쉽게 체험하도록 구성됩니다.",
+      "049. 로컬 스토리지 저장 기능은 브라우저를 새로 열어도 잔고와 거래 원장을 유지합니다.",
+      "050. Pi SDK가 감지되면 실제 Pi 플랫폼 인증 및 결제 API 호출 경로가 활성화됩니다.",
+      "051. Pi SDK가 없는 일반 PC·모바일 브라우저에서도 오류 없이 즉시 동작하도록 폴백 엔진이 내장되어 있습니다.",
+      "052. 고대비 찐보라·다크네이비·골드-옐로우 색상은 어두운 환경과 야간 작업에서도 가독성을 높입니다.",
+      "053. 명확한 시각 계층과 넉넉한 여백은 복잡한 금융 데이터도 피로감 없이 읽히도록 돕습니다.",
+      "054. HKWB의 '은행' 탭은 무점포 인터넷 뱅킹 서비스 HK-BANK로 이어지는 관문입니다.",
+      "055. HKWB의 '안경폰' 탭은 30g 이하·36시간 배터리 목표의 단독 구동 스마트 글래스 HK-NEXUS와 연결됩니다.",
+      "056. HK-NEXUS는 다초점 및 변색 렌즈, 1인칭·3인칭 촬영, 피로 건강 체크, SK·KT·LG 대리점 A/S 구상을 포함합니다.",
+      "057. 로봇(HK-ROBOT) 허브는 지능형 로봇과 디지털 결제·로봇 운영 경제의 접점을 탐색합니다.",
+      "058. 도심항공교통(HK-UAM) 허브는 미래 도심 이동 수단과 스마트 티켓·정산 인프라를 연결합니다.",
+      "059. 인공태양(HK-FUSION) 허브는 청정 에너지 기술과 장기 인프라 투자의 비전을 담습니다.",
+      "060. 퀀텀바이오(HK-QUANTUMBIO) 허브는 양자 연산과 바이오·헬스케어 혁신의 융합을 다룹니다.",
+      "061. 우주모빌리티(HK-SPACE) 허브는 궤도 수송 및 우주 통신·모빌리티 미래를 조망합니다.",
+      "062. 부품뱅크(HK-PARTSBANK) 허브는 하드웨어 핵심 부품 공급망 안정화와 국산화·협력을 지원합니다.",
+      "063. 국방기술(HK-DEFENCE-HUB) 허브는 첨단 센서·보안·무인 시스템 기술 역량을 결집합니다.",
+      "064. T165 초특급 랜드마크 허브는 미래형 복합 거점과 글로벌 교류·구호 협력의 상징을 뜻합니다.",
+      "065. 디지털 자산 교육과 정보 접근성을 높이기 위해 백서 100선과 FAQ 20선을 앱 내부에 직접 수록했습니다.",
+      "066. 사용자는 별도 외부 문서 없이도 좌측 메뉴에서 모든 핵심 규정을 즉시 찾아볼 수 있습니다.",
+      "067. 삐니(ASI) 채팅창은 사용자의 질문 의도를 파악해 잔고, 이율, 백서, 법령 정보를 요약 제공합니다.",
+      "068. 거래 원장에는 최신 기록이 상단에 표시되어 방금 실행한 트랜잭션을 즉시 확인할 수 있습니다.",
+      "069. 각 거래 항목에는 액션명, 수량(π), 상세 내역, TX 해시, 시각이 함께 기록됩니다.",
+      "070. 보안상 민감한 개인 비밀번호나 시드 구문은 웹페이지에 저장하거나 요구하지 않습니다.",
+      "071. 지갑 주소는 공개 식별용 주소 형태로 다루며 안전한 연결 흐름을 지향합니다.",
+      "072. 기간별 이율 카드(6개월·1년·2년·3년)를 누르면 4번 예치 노드로 자동 이동하며 기간이 선택됩니다.",
+      "073. 예치 금액을 바꾸면 만기 예상 이자와 중도 해지(2%) 수령액이 실시간으로 재계산됩니다.",
+      "074. 스왑 및 DEX 스왑 화면에서는 교환 수량과 대상 자산을 확인한 뒤 원장에 반영할 수 있습니다.",
+      "075. LP 스테이킹 실행 시 예상 스테이킹 수익률이 누적 이자 항목에 반영됩니다.",
+      "076. 보상 및 기본소득 수령 시 π 보유 잔고가 증가하고 원장에 기록됩니다.",
+      "077. 송금 및 결제 실행 시 보유 잔고 한도 내에서 차감되며 잔고 부족 시 안전하게 안내합니다.",
+      "078. 모든 수치 계산은 소수점 4자리까지 정밀하게 포맷팅하여 가독성과 일관성을 유지합니다.",
+      "079. 다국어 선택기에서 언어를 변경하면 선택 상태가 유지되며 RTL 언어 선택 시 문서 방향이 자동 전환됩니다.",
+      "080. HKWB는 단일 HTML 구조로 설계되어 빠른 로딩과 손쉬운 배포·유지보수가 가능합니다.",
+      "081. GitHub Pages 및 커스텀 도메인(hkwb.world) 환경에서 안정적으로 서비스되도록 구성되었습니다.",
+      "082. 고객 문의 및 공식 지원 채널은 support@hkwb.world를 통해 안내됩니다.",
+      "083. HKWB는 기술 혁신과 인도적 가치의 균형을 추구합니다.",
+      "084. 위기 지역의 의료·아동·난민 지원 활동에 대한 연대 의지를 플랫폼 철학에 담았습니다.",
+      "085. 지속 가능한 기업 운영과 사회 환원의 선순환 구조를 통해 장기 신뢰를 구축합니다.",
+      "086. 사용자 피드백을 반영해 인터페이스와 기능을 점진적으로 고도화해 나갑니다.",
+      "087. 개방형 디지털 금융 생태계로서 투명한 기록과 직관적 사용자 경험을 제공합니다.",
+      "088. 10대 분산 연동망은 하나의 화면에서 금융·보상·스왑·스테이킹을 아우릅니다.",
+      "089. 양파까듯이 3겹 인터페이스는 화면 복잡도를 낮추고 핵심 작업에 집중하게 합니다.",
+      "090. 예치 중도 해지 시 2% 규칙이 명확히 안내되어 예측 가능한 자산 관리를 돕습니다.",
+      "091. UBI 기본소득 보상은 생태계 참여 가치와 연결됩니다.",
+      "092. HK 사회재단 기조는 전략적 투자와 기업 인수 여력을 확보하는 데 기여합니다.",
+      "093. 국경없는의사회, 세이브더칠드런, 유엔난민기구와의 연대 가치를 존중합니다.",
+      "094. 글로벌 규범(AML, KYC/KYB, FATF 트래블룰, 21개국 법령)을 존중하는 컴플라이언스 체계를 지향합니다.",
+      "095. 스마트 글래스 HK-NEXUS와 무점포 인터넷 은행 HK-BANK가 함께 미래 라이프스타일을 그립니다.",
+      "096. 차세대 산업 허브들과의 연결은 디지털 금융이 실물 산업과 만나는 지점을 넓힙니다.",
+      "097. 누구나 쉽게 이해하고 조작할 수 있는 디지털 뱅킹 인터페이스를 지향합니다.",
+      "098. 안정적인 데이터 저장과 즉각적인 피드백으로 신뢰할 수 있는 사용 경험을 제공합니다.",
       "099. HKWB는 파이 생태계와 미래 산업 허브를 잇는 글로벌 디지털 금융 게이트웨이입니다.",
       "100. 혜공 이재완 총재의 비전 아래 HKWB는 인류와 기술이 공존하는 새로운 금융 표준을 만들어 갑니다."
     ];
@@ -1303,25 +1250,25 @@
        C. FAQ 20선 전체 수록
        ========================================================================= */
     const FAQ_20 = [
-      { q: "Q1. 테스트 파이(Test-Pi)와 진짜 파이(Pi Mainnet)는 어떻게 다른가요?", a: "테스트 파이(Test-π)는 모의·테스트 원장으로 안전하게 기능을 검증하는 모드이고, 진짜 파이(π)는 메인넷 π 기준 원장으로 분리 관리됩니다. 상단 버튼으로 언제든 전환할 수 있습니다." },
-      { q: "Q2. Pi 브라우저가 아닌 일반 PC나 스마트폰 브라우저에서도 작동하나요?", a: "네. Pi SDK(window.Pi)가 있으면 실제 SDK 인증·결제 흐름과 연결되고, 없는 일반 브라우저에서도 내장 듀얼 원장 엔진으로 잔고·예치·송금·스왑·원장 기록이 그대로 구동됩니다." },
-      { q: "Q3. 테스트 파이와 진짜 파이 잔고는 따로 계산되나요?", a: "네. 각각 독립된 잔고, 누적 이자, 예치 원금, 지갑 주소를 가지며 거래 원장에서도 테스트 파이와 진짜 파이로 구분되어 기록됩니다." },
-      { q: "Q4. 10대 분산 연동망에는 어떤 기능들이 있나요?", a: "1.지갑연결, 2.송금, 3.결제, 4.예치, 5.보상, 6.기본소득, 7.스왑, 8.DEX 스왑, 9.LP 스테이킹, 10.PI 수량 총 10가지 핵심 모듈이 있습니다." },
-      { q: "Q5. '양파까듯이 3겹' 구조는 무엇인가요?", a: "각 노드를 선택하면 1겹(수량·기간·주소 설정), 2겹(예상 계산·내역 확인), 3겹(실행 버튼·결과 로그)이 순서대로 펼쳐져 단계별로 깔끔하게 조작할 수 있습니다." },
-      { q: "Q6. 기간별 이율은 어떻게 설정되어 있나요?", a: "6개월 4~7%, 1년 6~10%, 2년 8~17%, 3년 10~18% 기준으로 구성되어 있으며, 이율 카드를 누르면 4번 예치 노드에 해당 기간이 자동 반영됩니다." },
-      { q: "Q7. 예치를 중도 해지하면 어떻게 계산되나요?", a: "4번 예치 노드의 2겹 계산기와 3겹 '중도 해지 (2% 적용)' 버튼을 통해 예치 원금 기준 2% 이자가 반영된 반환 수량을 계산하고 실행할 수 있습니다." },
-      { q: "Q8. 6번 '기본소득(UBI)'은 무엇을 의미하나요?", a: "이자 수익 외에 기본소득(UBI) 보상을 수령하고 순이익 환원 철학을 반영하는 모듈입니다." },
-      { q: "Q9. 순이익은 어떤 방향으로 배분되나요?", a: "UBI 사회환원, 회사 경영비, 그리고 전략적 투자 및 기업 인수 등에 활용할 수 있는 HK 사회재단 기조로 구성됩니다." },
-      { q: "Q10. 인도주의 구호 파트너는 어디인가요?", a: "국경없는의사회, 세이브더칠드런, 유엔난민기구 3곳을 핵심 구호 파트너로 지지합니다." },
-      { q: "Q11. 3대 POLICIES는 무엇인가요?", a: "AML(자금세탁방지), KYC/KYB(신원·법인 확인), 다중서명(Multi-Sig) 보안 정책을 뜻합니다." },
-      { q: "Q12. 21개국 디지털 자산법과 FATF 트래블룰은 왜 중요한가요?", a: "국경 간 디지털 자산 이동 시 자금세탁 방지, 제재 리스트 검증, 각국 규제 기준 준수를 위해 필수적입니다." },
-      { q: "Q13. 하단 '은행' 탭을 누르면 어디로 연결되나요?", a: "무점포 인터넷 은행 HK-BANK(https://ljw2358.github.io/HK-BANK) 안내 모달 및 이동 링크로 연결됩니다." },
-      { q: "Q14. 하단 '안경폰' 탭을 누르면 어떤 기기 정보를 볼 수 있나요?", a: "단독 구동 스마트 글래스 HK-NEXUS(https://ljw2358.github.io/HK-NEXUS)의 주요 사양과 이동 링크를 확인할 수 있습니다." },
-      { q: "Q15. 9대 글로벌 에코시스템 허브에는 어떤 분야가 포함되나요?", a: "로봇, 스마트 글래스, 도심항공교통, 인공태양, 퀀텀바이오, 우주모빌리티, 부품뱅크, 국방기술, T165 초특급 랜드마크 허브가 포함됩니다." },
-      { q: "Q16. 거래 원장에 기록된 TX 해시는 무엇인가요?", a: "각 거래가 실행될 때 생성되는 고유 식별 코드로, 언제 어떤 모드에서 어떤 작업이 처리되었는지 추적할 수 있게 해줍니다." },
-      { q: "Q17. 원장 데이터를 처음 상태로 되돌릴 수 있나요?", a: "거래 원장 상단의 '초기화' 버튼을 누르면 테스트 파이·진짜 파이 초기 잔고와 기록으로 복원됩니다." },
-      { q: "Q18. 60개국 언어 선택은 어떻게 동작하나요?", a: "상단 언어 선택기에서 60개 언어를 고를 수 있으며, 아랍어·히브리어·페르시아어·우르두어 선택 시 우측-좌측(RTL) 레이아웃이 적용됩니다." },
-      { q: "Q19. ASI 컨설팅 '삐니'에게 무엇을 물어볼 수 있나요?", a: "현재 테스트 파이·진짜 파이 잔고, 기간별 이율, 백서 100선, FAQ 20선, 21개국 법령, FATF 규정 등을 간편하게 질문할 수 있습니다." },
+      { q: "Q1. HKWB는 어떤 기준으로 구동되나요?", a: "진짜 파이(Pi Mainnet, π) 기준으로 잔고, 이자, 예치, 송금, 결제, 보상, 기본소득, 스왑, DEX 스왑, LP 스테이킹, PI 수량 관리를 수행합니다." },
+      { q: "Q2. Pi 브라우저가 아닌 일반 PC나 스마트폰 브라우저에서도 작동하나요?", a: "네. Pi SDK(window.Pi)가 있으면 실제 SDK 인증·결제 흐름과 연결되고, 없는 일반 브라우저에서도 내장 원장 엔진으로 잔고·예치·송금·스왑·원장 기록이 그대로 구동됩니다." },
+      { q: "Q3. 10대 분산 연동망에는 어떤 기능들이 있나요?", a: "1.지갑연결, 2.송금, 3.결제, 4.예치, 5.보상, 6.기본소득, 7.스왑, 8.DEX 스왑, 9.LP 스테이킹, 10.PI 수량 총 10가지 핵심 모듈이 있습니다." },
+      { q: "Q4. '양파까듯이 3겹' 구조는 무엇인가요?", a: "각 노드를 선택하면 1겹(수량·기간·주소 설정), 2겹(예상 계산·내역 확인), 3겹(실행 버튼·결과 로그)이 순서대로 펼쳐져 단계별로 깔끔하게 조작할 수 있습니다." },
+      { q: "Q5. 기간별 이율은 어떻게 설정되어 있나요?", a: "6개월 4~7%, 1년 6~10%, 2년 8~17%, 3년 10~18% 기준으로 구성되어 있으며, 이율 카드를 누르면 4번 예치 노드에 해당 기간이 자동 반영됩니다." },
+      { q: "Q6. 예치를 중도 해지하면 어떻게 계산되나요?", a: "4번 예치 노드의 2겹 계산기와 3겹 '중도 해지 (2% 적용)' 버튼을 통해 예치 원금 기준 2% 이자가 반영된 반환 수량을 계산하고 실행할 수 있습니다." },
+      { q: "Q7. 6번 '기본소득(UBI)'은 무엇을 의미하나요?", a: "이자 수익 외에 기본소득(UBI) 보상을 수령하고 순이익 환원 철학을 반영하는 모듈입니다." },
+      { q: "Q8. 순이익은 어떤 방향으로 배분되나요?", a: "UBI 사회환원, 회사 경영비, 그리고 전략적 투자 및 기업 인수 등에 활용할 수 있는 HK 사회재단 기조로 구성됩니다." },
+      { q: "Q9. 인도주의 구호 파트너는 어디인가요?", a: "국경없는의사회, 세이브더칠드런, 유엔난민기구 3곳을 핵심 구호 파트너로 지지합니다." },
+      { q: "Q10. 3대 POLICIES는 무엇인가요?", a: "AML(자금세탁방지), KYC/KYB(신원·법인 확인), 다중서명(Multi-Sig) 보안 정책을 뜻합니다." },
+      { q: "Q11. 21개국 디지털 자산법과 FATF 트래블룰은 왜 중요한가요?", a: "국경 간 디지털 자산 이동 시 자금세탁 방지, 제재 리스트 검증, 각국 규제 기준 준수를 위해 필수적입니다." },
+      { q: "Q12. 하단 '은행' 탭을 누르면 어디로 연결되나요?", a: "무점포 인터넷 은행 HK-BANK(https://ljw2358.github.io/HK-BANK) 안내 모달 및 이동 링크로 연결됩니다." },
+      { q: "Q13. 하단 '안경폰' 탭을 누르면 어떤 기기 정보를 볼 수 있나요?", a: "단독 구동 스마트 글래스 HK-NEXUS(https://ljw2358.github.io/HK-NEXUS)의 주요 사양과 이동 링크를 확인할 수 있습니다." },
+      { q: "Q14. 9대 글로벌 에코시스템 허브에는 어떤 분야가 포함되나요?", a: "로봇, 스마트 글래스, 도심항공교통, 인공태양, 퀀텀바이오, 우주모빌리티, 부품뱅크, 국방기술, T165 초특급 랜드마크 허브가 포함됩니다." },
+      { q: "Q15. 거래 원장에 기록된 TX 해시는 무엇인가요?", a: "각 거래가 실행될 때 생성되는 고유 식별 코드로, 언제 어떤 작업이 처리되었는지 추적할 수 있게 해줍니다." },
+      { q: "Q16. 원장 데이터를 처음 상태로 되돌릴 수 있나요?", a: "거래 원장 상단의 '초기화' 버튼을 누르면 초기 잔고와 기록으로 복원됩니다." },
+      { q: "Q17. 60개국 언어 선택은 어떻게 동작하나요?", a: "상단 언어 선택기에서 60개 언어를 고를 수 있으며, 아랍어·히브리어·페르시아어·우르두어 선택 시 우측-좌측(RTL) 레이아웃이 적용됩니다." },
+      { q: "Q18. ASI 컨설팅 '삐니'에게 무엇을 물어볼 수 있나요?", a: "현재 진짜 파이 잔고, 기간별 이율, 백서 100선, FAQ 20선, 21개국 법령, FATF 규정 등을 간편하게 질문할 수 있습니다." },
+      { q: "Q19. 실시간 누적 이자는 어떻게 표시되나요?", a: "진짜 파이 대시보드에서 실시간 누적 이자 수치가 초 단위로 갱신되며 예치·스테이킹·중도 해지 결과와 함께 표시됩니다." },
       { q: "Q20. 공식 지원 이메일과 도메인은 어떻게 되나요?", a: "공식 도메인은 hkwb.world(GitHub Pages: ljw2358.github.io/HKWB), 지원 이메일은 support@hkwb.world입니다." }
     ];
 
@@ -1358,12 +1305,12 @@
     const DRAWER_REGULATIONS = [
       {
         title: "1. 백서 100선 (001~100선)",
-        summary: "• 테스트 파이 & 진짜 파이 듀얼 원장 철학\n• 10대 연동망 · 3겹 구조 · UBI · 구호 파트너",
+        summary: "• 진짜 파이(π) 원장 및 10대 연동망 철학\n• 3겹 구조 · UBI · 구호 파트너 · HK 사회재단",
         fullText: "HKWB 백서 100선 전문\n\n" + WHITEPAPER_100.join("\n")
       },
       {
         title: "2. FAQ 20선 (Q1~Q20)",
-        summary: "• Test-Pi vs Pi Mainnet 차이 및 브라우저 구동\n• 기간별 이율 · 중도 해지 2% · 원장 초기화",
+        summary: "• 진짜 파이 구동 · 브라우저 및 Pi SDK 연동\n• 기간별 이율 · 중도 해지 2% · 원장 초기화",
         fullText: "HKWB FAQ 20선 전문\n\n" + FAQ_20.map((item) => item.q + "\n" + item.a).join("\n\n")
       },
       {
@@ -1390,7 +1337,7 @@
           "FATF 트래블룰 & 글로벌 제재 검증\n\n" +
           "• FATF(국제자금세탁방지기구) 권고 기준에 따라 가상자산 이전 시 발신·수신 측 식별 정보를 검증합니다.\n" +
           "• UN·OFAC·EU 등 주요 국제 제재 리스트 및 고위험 주소와의 연계 여부를 대조합니다.\n" +
-          "• 테스트 파이(Test-Pi) 환경에서는 검증 규칙 시뮬레이션을, 진짜 파이(π) 환경에서는 엄격한 컴플라이언스 기준을 지향합니다."
+          "• 메인넷 π 거래 시 글로벌 컴플라이언스 기준을 지향합니다."
       }
     ];
 
@@ -1482,41 +1429,25 @@
     ];
 
     /* =========================================================================
-       G. 테스트 파이 & 진짜 파이 상태 저장소
+       G. 진짜 파이(Pi Mainnet) 상태 저장소
        ========================================================================= */
-    const STORAGE_KEY_HKWB = "hkwb_dual_chain_state_v2800";
+    const STORAGE_KEY_HKWB = "hkwb_mainnet_pi_state_v2800";
 
     function createInitialState() {
       return {
-        activeChain: "test", // "test" | "real"
         language: "ko",
         selectedNodeId: 4,
         layersOpen: { l1: true, l2: true, l3: true },
-        wallets: {
-          test: {
-            connected: true,
-            address: "GTEST-PI-HKWB-LJ2358-001",
-            provider: "Pi Browser Testnet Wallet"
-          },
-          real: {
-            connected: false,
-            address: "GMAIN-PI-HKWB-LJ2358-999",
-            provider: "Pi Mainnet Wallet"
-          }
+        wallet: {
+          connected: true,
+          address: "GMAIN-PI-HKWB-LJ2358-999",
+          provider: "Pi Mainnet Wallet"
         },
-        ledgers: {
-          test: {
-            balance: 10000.0000,
-            interest: 125.0000,
-            depositPrincipal: 500.0000,
-            depositTerm: "1년 (6~10%)"
-          },
-          real: {
-            balance: 11778.8954,
-            interest: 142.3810,
-            depositPrincipal: 100.0000,
-            depositTerm: "1년 (6~10%)"
-          }
+        ledger: {
+          balance: 11778.8954,
+          interest: 142.3810,
+          depositPrincipal: 100.0000,
+          depositTerm: "1년 (6~10%)"
         },
         transactions: []
       };
@@ -1532,14 +1463,8 @@
           ...base,
           ...parsed,
           layersOpen: { ...base.layersOpen, ...(parsed.layersOpen || {}) },
-          wallets: {
-            test: { ...base.wallets.test, ...(parsed.wallets?.test || {}) },
-            real: { ...base.wallets.real, ...(parsed.wallets?.real || {}) }
-          },
-          ledgers: {
-            test: { ...base.ledgers.test, ...(parsed.ledgers?.test || {}) },
-            real: { ...base.ledgers.real, ...(parsed.ledgers?.real || {}) }
-          },
+          wallet: { ...base.wallet, ...(parsed.wallet || {}) },
+          ledger: { ...base.ledger, ...(parsed.ledger || {}) },
           transactions: Array.isArray(parsed.transactions) ? parsed.transactions : []
         };
       } catch {
@@ -1555,18 +1480,6 @@
       } catch {}
     }
 
-    function isTestChain() {
-      return appState.activeChain === "test";
-    }
-
-    function getCoinUnit(chain = appState.activeChain) {
-      return chain === "test" ? "Test-π" : "π";
-    }
-
-    function getChainNameKo(chain = appState.activeChain) {
-      return chain === "test" ? "테스트 파이(Test-Pi)" : "진짜 파이(Pi Mainnet)";
-    }
-
     function formatPi(val) {
       return Number(val || 0).toLocaleString("en-US", {
         minimumFractionDigits: 4,
@@ -1574,20 +1487,18 @@
       });
     }
 
-    function createTxHash(chain) {
-      const prefix = chain === "test" ? "TESTPI" : "MAINPI";
+    function createTxHash() {
       const randomHex = Math.random().toString(16).slice(2, 10).toUpperCase();
-      return `${prefix}-${Date.now().toString(36).toUpperCase()}-${randomHex}`;
+      return `MAINPI-${Date.now().toString(36).toUpperCase()}-${randomHex}`;
     }
 
-    function appendTransaction(actionLabel, amountValue, description, chain = appState.activeChain) {
+    function appendTransaction(actionLabel, amountValue, description) {
       const txItem = {
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        chain,
         actionLabel,
         amountValue: Number(amountValue || 0),
         description,
-        txHash: createTxHash(chain),
+        txHash: createTxHash(),
         timestamp: new Date().toLocaleTimeString("ko-KR")
       };
       appState.transactions.unshift(txItem);
@@ -1601,26 +1512,19 @@
     /* =========================================================================
        H. Pi SDK 브릿지 (Pi 브라우저 연동 + 일반 브라우저 안전 폴백)
        ========================================================================= */
-    let piSdkDetected = false;
-
     function bootPiSdkBridge() {
       const sdkBadge = document.getElementById("heroSdkBadge");
       if (window.Pi && typeof window.Pi.init === "function") {
         try {
-          window.Pi.init({ version: "2.0", sandbox: isTestChain() });
-          piSdkDetected = true;
+          window.Pi.init({ version: "2.0", sandbox: false });
           if (sdkBadge) {
-            sdkBadge.textContent = isTestChain()
-              ? "🟢 Pi SDK 샌드박스(Test-Pi) 연결됨"
-              : "💛 Pi SDK 메인넷(π) 연결됨";
+            sdkBadge.textContent = "💛 Pi SDK 메인넷(π) 연결됨";
           }
           return;
-        } catch {
-          piSdkDetected = false;
-        }
+        } catch {}
       }
       if (sdkBadge) {
-        sdkBadge.textContent = "⚡ 듀얼 원장 시뮬레이션 & Pi SDK 대기";
+        sdkBadge.textContent = "💛 진짜 파이 원장 & Pi SDK 대기";
       }
     }
 
@@ -1628,7 +1532,7 @@
       if (!window.Pi || typeof window.Pi.authenticate !== "function") {
         return {
           sdkUsed: false,
-          note: `${getChainNameKo()} 듀얼 원장 즉시 처리`
+          note: "진짜 파이(π) 원장 즉시 처리"
         };
       }
       try {
@@ -1638,8 +1542,8 @@
           await window.Pi.createPayment(
             {
               amount: Number(amountNum),
-              memo: memoText || `HKWB ${getChainNameKo()}`,
-              metadata: { chain: appState.activeChain, app: "HKWB" }
+              memo: memoText || "HKWB 진짜 파이(π)",
+              metadata: { network: "mainnet", app: "HKWB" }
             },
             {
               onReadyForServerApproval: () => {},
@@ -1662,7 +1566,7 @@
     }
 
     /* =========================================================================
-       I. 모드 전환 & 60개국 언어 초기화
+       I. 60개국 언어 초기화
        ========================================================================= */
     function initLanguageSelector() {
       const selectEl = document.getElementById("langSelect");
@@ -1689,66 +1593,18 @@
       document.documentElement.dir = RTL_LANG_CODES.has(langCode) ? "rtl" : "ltr";
     }
 
-    function selectChainMode(nextChain) {
-      if (nextChain !== "test" && nextChain !== "real") return;
-      appState.activeChain = nextChain;
-      bootPiSdkBridge();
-      persistState();
-      refreshEntireUI();
-      pushAsiMessage(
-        "msg-asi",
-        `삐니: [${getChainNameKo()}] 모드로 전환했습니다.\n현재 ${getCoinUnit()} 잔고(${formatPi(appState.ledgers[nextChain].balance)} ${getCoinUnit()}) 기준으로 모든 연동망이 동작합니다.`
-      );
-    }
-
     /* =========================================================================
        J. 화면 렌더링 함수들
        ========================================================================= */
     function refreshEntireUI() {
-      const isTest = isTestChain();
-      const testBtn = document.getElementById("switchTestBtn");
-      const realBtn = document.getElementById("switchRealBtn");
-      const topStatus = document.getElementById("topChainStatus");
-      const heroBadge = document.getElementById("heroModeBadge");
-      const tenTarget = document.getElementById("tenTargetLabel");
-      const cardTest = document.getElementById("cardTestPi");
-      const cardReal = document.getElementById("cardRealPi");
       const connText = document.getElementById("walletConnectionText");
-
-      if (testBtn) testBtn.className = "mode-switch-btn" + (isTest ? " is-test" : "");
-      if (realBtn) realBtn.className = "mode-switch-btn" + (!isTest ? " is-real" : "");
-
-      if (topStatus) {
-        topStatus.textContent = isTest
-          ? "🧪 테스트 파이(Test-Pi) 구동 중"
-          : "💛 진짜 파이(Pi Mainnet) 구동 중";
-      }
-
-      if (heroBadge) {
-        if (isTest) {
-          heroBadge.className = "pill pill-test";
-          heroBadge.textContent = "🧪 현재 구동: 테스트 파이 (Test-Pi)";
-        } else {
-          heroBadge.className = "pill pill-real";
-          heroBadge.textContent = "💛 현재 구동: 진짜 파이 (Pi Mainnet)";
-        }
-      }
-
-      if (tenTarget) {
-        tenTarget.textContent = `현재 실행 대상: ${getChainNameKo()}`;
-      }
-
-      if (cardTest) cardTest.classList.toggle("active-chain", isTest);
-      if (cardReal) cardReal.classList.toggle("active-chain", !isTest);
-
-      const curWallet = appState.wallets[appState.activeChain];
       if (connText) {
-        connText.textContent = curWallet.connected
-          ? `${getChainNameKo()} 연결됨 · ${curWallet.address}`
-          : `${getChainNameKo()} 지갑 미연결 (원장 즉시 실행 가능)`;
+        connText.textContent = appState.wallet.connected
+          ? `진짜 파이 지갑 연결됨 · ${appState.wallet.address}`
+          : "진짜 파이 지갑 미연결 (원장 즉시 실행 가능)";
       }
 
-      renderDualWallets();
+      renderPiWallet();
       renderDrawerMenus();
       renderTenNodesGrid();
       renderOnionThreeLayers();
@@ -1756,29 +1612,24 @@
       renderTransactionLedger();
     }
 
-    function renderDualWallets() {
-      const tLedger = appState.ledgers.test;
-      const rLedger = appState.ledgers.real;
-      const tWallet = appState.wallets.test;
-      const rWallet = appState.wallets.real;
+    function renderPiWallet() {
+      const ledger = appState.ledger;
+      const wallet = appState.wallet;
 
-      document.getElementById("displayTestBalance").textContent = `${formatPi(tLedger.balance)} Test-π`;
-      document.getElementById("displayTestInterest").textContent = `누적 테스트 이자: + ${formatPi(tLedger.interest)} Test-π`;
-      document.getElementById("displayTestMeta").textContent =
-        `예치 원금: ${formatPi(tLedger.depositPrincipal)} Test-π · 주소: ${tWallet.address}`;
-
-      document.getElementById("displayRealBalance").textContent = `${formatPi(rLedger.balance)} π`;
-      document.getElementById("displayRealInterest").textContent = `실시간 누적 이자: + ${formatPi(rLedger.interest)} π`;
+      document.getElementById("displayRealBalance").textContent = `${formatPi(ledger.balance)} π`;
+      document.getElementById("displayRealInterest").textContent = `실시간 누적 이자: + ${formatPi(ledger.interest)} π`;
       document.getElementById("displayRealMeta").textContent =
-        `예치 원금: ${formatPi(rLedger.depositPrincipal)} π · 주소: ${rWallet.address}`;
+        `예치 원금: ${formatPi(ledger.depositPrincipal)} π · 주소: ${wallet.address}`;
+
+      document.getElementById("displayDepositPrincipal").textContent = `${formatPi(ledger.depositPrincipal)} π`;
+      document.getElementById("displayDepositTerm").textContent = `선택 예치 기간: ${ledger.depositTerm}`;
     }
 
-    /* 1초마다 현재 활성 원장 누적 이자 반영 */
+    /* 1초마다 진짜 파이 누적 이자 반영 */
     setInterval(() => {
-      const target = appState.ledgers[appState.activeChain];
-      target.interest = Number((target.interest + 0.0004).toFixed(4));
+      appState.ledger.interest = Number((appState.ledger.interest + 0.0004).toFixed(4));
       persistState();
-      renderDualWallets();
+      renderPiWallet();
     }, 1000);
 
     /* =========================================================================
@@ -1918,13 +1769,11 @@
       const workspace = document.getElementById("onionWorkspace");
       workspace.innerHTML = "";
 
-      const chain = appState.activeChain;
-      const unit = getCoinUnit(chain);
-      const chainKo = getChainNameKo(chain);
-      const ledger = appState.ledgers[chain];
-      const wallet = appState.wallets[chain];
+      const unit = "π";
+      const ledger = appState.ledger;
+      const wallet = appState.wallet;
       const node = TEN_DISTRIBUTED_NODES.find((n) => n.id === appState.selectedNodeId) || TEN_DISTRIBUTED_NODES[3];
-      const headerLabel = `${node.id}. ${node.name} [${chainKo}]`;
+      const headerLabel = `${node.id}. ${node.name} [진짜 파이 π]`;
 
       /* 4번 예치 노드 전용 3겹 */
       if (node.id === 4) {
@@ -1948,7 +1797,7 @@
         workspace.appendChild(
           createOnionLayerElement(
             "l2",
-            `🧅 2겹 · ${chainKo} 만기 예상 이자 & 중도 해지(2% 적용) 계산`,
+            "🧅 2겹 · 만기 예상 이자 & 중도 해지(2% 적용) 계산",
             `<div id="depositCalcResult" class="info-box"></div>`
           )
         );
@@ -1956,10 +1805,10 @@
         workspace.appendChild(
           createOnionLayerElement(
             "l3",
-            `🧅 3겹 · ${chainKo} 예치 실행 / 중도 해지(2%) 실행 (${unit})`,
+            `🧅 3겹 · 예치 실행 / 중도 해지(2%) 실행 (${unit})`,
             `
             <div class="input-row">
-              <button id="btnExecuteDeposit" class="btn-gold" type="button">${chainKo} 예치 실행</button>
+              <button id="btnExecuteDeposit" class="btn-gold" type="button">예치 실행 (π)</button>
               <button id="btnExecuteEarlyCancel" class="btn-danger" type="button">중도 해지 (2% 적용)</button>
             </div>
             <div id="depositActionLog" class="info-box">현재 예치 원금: ${formatPi(ledger.depositPrincipal)} ${unit} (${ledger.depositTerm})</div>
@@ -1974,7 +1823,7 @@
           const earlyInterest = (amt * 0.02).toFixed(4);
           const earlyTotal = (amt + Number(earlyInterest)).toFixed(4);
           document.getElementById("depositCalcResult").textContent =
-            `대상 원장: ${chainKo}\n선택 기간: ${termText}\n예상 만기 이자(기준): +${expectedInterest} ${unit}\n중도 해지 시(2% 적용): +${earlyInterest} ${unit} (총 수령 ${earlyTotal} ${unit})`;
+            `대상 원장: 진짜 파이 (π)\n선택 기간: ${termText}\n예상 만기 이자(기준): +${expectedInterest} ${unit}\n중도 해지 시(2% 적용): +${earlyInterest} ${unit} (총 수령 ${earlyTotal} ${unit})`;
         };
 
         document.getElementById("depositInputAmount").addEventListener("input", updateDepositPreview);
@@ -1989,20 +1838,20 @@
             return;
           }
           const [, termText] = document.getElementById("depositInputTerm").value.split("|");
-          const sdkInfo = await invokePiSdkIfPresent(`${chainKo} 예치 ${amt} ${unit}`, amt);
+          const sdkInfo = await invokePiSdkIfPresent(`HKWB 예치 ${amt} ${unit}`, amt);
           ledger.balance = Number((ledger.balance - amt).toFixed(4));
           ledger.depositPrincipal = Number((ledger.depositPrincipal + amt).toFixed(4));
           ledger.depositTerm = termText;
           persistState();
-          renderDualWallets();
-          appendTransaction("예치 실행", amt, `${termText} · 총 예치 ${formatPi(ledger.depositPrincipal)} ${unit} (${sdkInfo.note})`, chain);
+          renderPiWallet();
+          appendTransaction("예치 실행", amt, `${termText} · 총 예치 ${formatPi(ledger.depositPrincipal)} ${unit} (${sdkInfo.note})`);
           document.getElementById("depositActionLog").textContent =
-            `예치 완료 [${chainKo}]: ${formatPi(amt)} ${unit} (${termText}) · 총 예치 원금 ${formatPi(ledger.depositPrincipal)} ${unit}`;
+            `예치 완료: ${formatPi(amt)} ${unit} (${termText}) · 총 예치 원금 ${formatPi(ledger.depositPrincipal)} ${unit}`;
         });
 
         document.getElementById("btnExecuteEarlyCancel").addEventListener("click", () => {
           if (ledger.depositPrincipal <= 0) {
-            document.getElementById("depositActionLog").textContent = `해지 가능한 예치 원금이 없습니다 (${chainKo}).`;
+            document.getElementById("depositActionLog").textContent = "해지 가능한 예치 원금이 없습니다.";
             return;
           }
           const prevPrincipal = ledger.depositPrincipal;
@@ -2012,10 +1861,10 @@
           ledger.interest = Number((ledger.interest + twoPctBonus).toFixed(4));
           ledger.depositPrincipal = 0;
           persistState();
-          renderDualWallets();
-          appendTransaction("중도 해지(2%)", payout, `원금 ${formatPi(prevPrincipal)} ${unit} + 2% 이자 ${formatPi(twoPctBonus)} ${unit}`, chain);
+          renderPiWallet();
+          appendTransaction("중도 해지(2%)", payout, `원금 ${formatPi(prevPrincipal)} ${unit} + 2% 이자 ${formatPi(twoPctBonus)} ${unit}`);
           document.getElementById("depositActionLog").textContent =
-            `중도 해지(2% 적용) 완료 [${chainKo}]: 원금 ${formatPi(prevPrincipal)} ${unit} + 2% 이자 ${formatPi(twoPctBonus)} ${unit} = ${formatPi(payout)} ${unit} 반환`;
+            `중도 해지(2% 적용) 완료: 원금 ${formatPi(prevPrincipal)} ${unit} + 2% 이자 ${formatPi(twoPctBonus)} ${unit} = ${formatPi(payout)} ${unit} 반환`;
         });
         return;
       }
@@ -2031,23 +1880,23 @@
       if (node.id === 1) {
         firstLayerHtml = `
           <div class="input-row">
-            <input id="nodeAddressInput" class="field-input" type="text" value="${wallet.address}" placeholder="${chainKo} 지갑 주소" />
+            <input id="nodeAddressInput" class="field-input" type="text" value="${wallet.address}" placeholder="진짜 파이 지갑 주소" />
             <select id="nodeWalletProvider" class="field-select">
-              <option value="Pi Browser Wallet">Pi Browser 지갑</option>
+              <option value="Pi Mainnet Wallet">Pi Mainnet 지갑</option>
               <option value="HK Multi-Sig Vault">HK 다중서명 금고</option>
             </select>
           </div>
         `;
       } else if (node.id === 6) {
         firstLayerHtml = `
-          <div class="ubi-highlight">이자 외 UBI 기본소득 보상으로 ${unit} 수량이 적립됩니다 (${chainKo}).</div>
+          <div class="ubi-highlight">이자 외 UBI 기본소득 보상으로 ${unit} 수량이 적립됩니다.</div>
           <div class="input-row">
             <input id="nodeAmountInput" class="field-input" type="number" step="0.0001" min="0" value="12.5" />
           </div>
         `;
       } else if (node.id === 10) {
         firstLayerHtml = `
-          <div class="info-box">${chainKo} 원장 잔고: ${formatPi(ledger.balance)} ${unit} · 누적 이자: +${formatPi(ledger.interest)} ${unit} · 예치 원금: ${formatPi(ledger.depositPrincipal)} ${unit}</div>
+          <div class="info-box">진짜 파이 잔고: ${formatPi(ledger.balance)} ${unit} · 누적 이자: +${formatPi(ledger.interest)} ${unit} · 예치 원금: ${formatPi(ledger.depositPrincipal)} ${unit}</div>
         `;
       }
 
@@ -2058,20 +1907,20 @@
       workspace.appendChild(
         createOnionLayerElement(
           "l2",
-          `🧅 2겹 · ${chainKo} 실행 전 내역 확인`,
-          `<div class="info-box">선택 원장: ${chainKo} (${unit})\n지갑 상태: ${wallet.connected ? `연결됨 (${wallet.address})` : "미연결"}</div>`
+          "🧅 2겹 · 실행 전 내역 확인",
+          `<div class="info-box">원장 기준: 진짜 파이 (${unit})\n지갑 상태: ${wallet.connected ? `연결됨 (${wallet.address})` : "미연결"}</div>`
         )
       );
 
       workspace.appendChild(
         createOnionLayerElement(
           "l3",
-          `🧅 3겹 · ${chainKo} ${node.name} 실행`,
+          `🧅 3겹 · ${node.name} 실행`,
           `
           <div class="input-row">
             <button id="btnRunNodeAction" class="btn-gold" type="button">${node.name} 실행 (${unit})</button>
           </div>
-          <div id="nodeActionResult" class="info-box">대기 중 (${chainKo})</div>
+          <div id="nodeActionResult" class="info-box">대기 중</div>
           `
         )
       );
@@ -2080,22 +1929,22 @@
         if (node.id === 1) {
           const nextAddr = (document.getElementById("nodeAddressInput")?.value || wallet.address).trim();
           wallet.address = nextAddr || wallet.address;
-          const sdkInfo = await invokePiSdkIfPresent(`${chainKo} 지갑 연결`, 0);
+          const sdkInfo = await invokePiSdkIfPresent("HKWB 지갑 연결", 0);
           wallet.connected = !wallet.connected;
           persistState();
           refreshEntireUI();
-          appendTransaction("지갑연결", 0, `${wallet.connected ? "연결됨" : "해제됨"} · ${wallet.address} (${sdkInfo.note})`, chain);
+          appendTransaction("지갑연결", 0, `${wallet.connected ? "연결됨" : "해제됨"} · ${wallet.address} (${sdkInfo.note})`);
           document.getElementById("nodeActionResult").textContent = wallet.connected
-            ? `${chainKo} 지갑이 연결되었습니다: ${wallet.address}`
-            : `${chainKo} 지갑 연결이 해제되었습니다.`;
+            ? `지갑이 연결되었습니다: ${wallet.address}`
+            : "지갑 연결이 해제되었습니다.";
           return;
         }
 
         if (node.id === 10) {
-          renderDualWallets();
-          appendTransaction("PI 수량 동기화", ledger.balance, `${chainKo} 원장 동기화 완료`, chain);
+          renderPiWallet();
+          appendTransaction("PI 수량 동기화", ledger.balance, "진짜 파이 원장 동기화 완료");
           document.getElementById("nodeActionResult").textContent =
-            `${chainKo} 동기화 완료 · 보유 잔고 ${formatPi(ledger.balance)} ${unit} · 누적 이자 +${formatPi(ledger.interest)} ${unit}`;
+            `동기화 완료 · 보유 잔고 ${formatPi(ledger.balance)} ${unit} · 누적 이자 +${formatPi(ledger.interest)} ${unit}`;
           return;
         }
 
@@ -2108,28 +1957,27 @@
             document.getElementById("nodeActionResult").textContent = `잔고 부족: 현재 ${formatPi(ledger.balance)} ${unit}`;
             return;
           }
-          const sdkInfo = await invokePiSdkIfPresent(`${chainKo} ${node.name} ${amt} ${unit}`, amt);
+          const sdkInfo = await invokePiSdkIfPresent(`HKWB ${node.name} ${amt} ${unit}`, amt);
           ledger.balance = Number((ledger.balance - amt).toFixed(4));
           if (node.id === 9) {
             ledger.interest = Number((ledger.interest + amt * 0.08).toFixed(4));
           }
           persistState();
-          renderDualWallets();
+          renderPiWallet();
           appendTransaction(
             node.name,
             amt,
-            `${memo ? "대상/메모: " + memo + " · " : ""}잔고 ${formatPi(ledger.balance)} ${unit} (${sdkInfo.note})`,
-            chain
+            `${memo ? "대상/메모: " + memo + " · " : ""}잔고 ${formatPi(ledger.balance)} ${unit} (${sdkInfo.note})`
           );
           document.getElementById("nodeActionResult").textContent =
-            `${node.name} 실행 완료 [${chainKo}]: ${formatPi(amt)} ${unit} · 남은 잔고 ${formatPi(ledger.balance)} ${unit}`;
+            `${node.name} 실행 완료: ${formatPi(amt)} ${unit} · 남은 잔고 ${formatPi(ledger.balance)} ${unit}`;
         } else if ([5, 6].includes(node.id)) {
           ledger.balance = Number((ledger.balance + amt).toFixed(4));
           persistState();
-          renderDualWallets();
-          appendTransaction(node.name, amt, `수령 완료 · 총 잔고 ${formatPi(ledger.balance)} ${unit}`, chain);
+          renderPiWallet();
+          appendTransaction(node.name, amt, `수령 완료 · 총 잔고 ${formatPi(ledger.balance)} ${unit}`);
           document.getElementById("nodeActionResult").textContent =
-            `${node.name} 수령 완료 [${chainKo}]: +${formatPi(amt)} ${unit} · 총 잔고 ${formatPi(ledger.balance)} ${unit}`;
+            `${node.name} 수령 완료: +${formatPi(amt)} ${unit} · 총 잔고 ${formatPi(ledger.balance)} ${unit}`;
         }
       });
     }
@@ -2169,26 +2017,22 @@
     function renderTransactionLedger() {
       const listEl = document.getElementById("ledgerList");
       const summaryEl = document.getElementById("ledgerSummaryText");
-      const testCount = appState.transactions.filter((tx) => tx.chain === "test").length;
-      const realCount = appState.transactions.filter((tx) => tx.chain === "real").length;
 
-      summaryEl.textContent = `총 ${appState.transactions.length}건 (🧪 테스트 파이 ${testCount}건 · 💛 진짜 파이 ${realCount}건)`;
+      summaryEl.textContent = `총 ${appState.transactions.length}건 (진짜 파이 π 원장 기록)`;
       listEl.innerHTML = "";
 
       if (appState.transactions.length === 0) {
-        listEl.innerHTML = `<div class="ledger-entry"><span style="color:var(--text-dim);">아직 거래 내역이 없습니다. 상단에서 테스트 파이 또는 진짜 파이를 선택하고 10대 연동망에서 실행해 보세요.</span></div>`;
+        listEl.innerHTML = `<div class="ledger-entry"><span style="color:var(--text-dim);">아직 거래 내역이 없습니다. 10대 분산 연동망에서 송금, 결제, 예치, 보상, 스왑 등을 실행해 보세요.</span></div>`;
         return;
       }
 
       appState.transactions.slice(0, 20).forEach((tx) => {
-        const isT = tx.chain === "test";
-        const unit = getCoinUnit(tx.chain);
         const row = document.createElement("div");
         row.className = "ledger-entry";
         row.innerHTML = `
           <div class="ledger-row-top">
-            <span class="${isT ? "tag-test" : "tag-real"}">${isT ? "🧪 테스트 파이" : "💛 진짜 파이"} · ${tx.actionLabel}</span>
-            <span>${tx.amountValue > 0 ? formatPi(tx.amountValue) + " " + unit : "상태"} · ${tx.timestamp}</span>
+            <span class="tag-real">💛 진짜 파이 · ${tx.actionLabel}</span>
+            <span>${tx.amountValue > 0 ? formatPi(tx.amountValue) + " π" : "상태"} · ${tx.timestamp}</span>
           </div>
           <div style="color:var(--text-main);">${tx.description}</div>
           <div class="ledger-hash">TX: ${tx.txHash}</div>
@@ -2197,7 +2041,7 @@
       });
     }
 
-    function resetDualLedger() {
+    function resetPiLedger() {
       const keepLang = appState.language;
       appState = createInitialState();
       appState.language = keepLang;
@@ -2231,12 +2075,12 @@
     }
 
     function resetAsiGreeting() {
-      const tBal = formatPi(appState.ledgers.test.balance);
-      const rBal = formatPi(appState.ledgers.real.balance);
+      const rBal = formatPi(appState.ledger.balance);
+      const rInt = formatPi(appState.ledger.interest);
       asiMessages = [
         {
           cssClass: "msg-asi",
-          text: `삐니: 안녕하세요 혜공 형님! 현재 [${getChainNameKo()}]로 구동 중입니다.\n🧪 테스트 파이: ${tBal} Test-π · 💛 진짜 파이: ${rBal} π`
+          text: `삐니: 안녕하세요 혜공 형님! 현재 진짜 파이(π) 원장으로 구동 중입니다.\n💛 보유 잔고: ${rBal} π · 누적 이자: +${rInt} π`
         }
       ];
       drawAsiMessages();
@@ -2244,14 +2088,13 @@
 
     function buildAsiReply(userQuery) {
       const q = userQuery.toLowerCase();
-      const t = appState.ledgers.test;
-      const r = appState.ledgers.real;
+      const r = appState.ledger;
 
       if (q.includes("백서")) {
         return "삐니: 좌측 ☰ 메뉴의 '1. 백서 100선'에서 001번부터 100번까지 전체 내용을 바로 확인하실 수 있습니다.";
       }
       if (q.includes("faq") || q.includes("질문")) {
-        return "삐니: 좌측 ☰ 메뉴의 '2. FAQ 20선'에서 테스트 파이, 진짜 파이, 기간별 이율, 중도 해지(2%) 등 주요 질문 20개를 확인하실 수 있습니다.";
+        return "삐니: 좌측 ☰ 메뉴의 '2. FAQ 20선'에서 기간별 이율, 중도 해지(2%), 10대 연동망 등 주요 질문 20개를 확인하실 수 있습니다.";
       }
       if (q.includes("법") || q.includes("21개국") || q.includes("fatf") || q.includes("aml")) {
         return "삐니: 좌측 ☰ 메뉴에서 3대 POLICIES(AML·KYC/KYB·다중서명), 21개국 디지털 자산법, FATF 트래블룰 & 제재 검증을 열람하실 수 있습니다.";
@@ -2259,7 +2102,7 @@
       if (q.includes("이율") || q.includes("예치")) {
         return "삐니: 기간별 이율은 6개월 4~7%, 1년 6~10%, 2년 8~17%, 3년 10~18%이며, 4번 예치 노드에서 중도 해지(2% 적용) 계산과 실행이 가능합니다.";
       }
-      return `삐니: 현재 활성 모드는 [${getChainNameKo()}]입니다.\n🧪 테스트 파이: ${formatPi(t.balance)} Test-π (이자 +${formatPi(t.interest)})\n💛 진짜 파이: ${formatPi(r.balance)} π (이자 +${formatPi(r.interest)})`;
+      return `삐니: 현재 진짜 파이(π) 보유 잔고는 ${formatPi(r.balance)} π이며, 누적 이자는 +${formatPi(r.interest)} π입니다.`;
     }
 
     asiChatFormEl.addEventListener("submit", (e) => {
@@ -2307,7 +2150,352 @@
     }
 
     /* =========================================================================
-       P. 초기 부팅
+       P. HKWB 백서 100선 심화 해설 & 에코시스템 아키텍처 확장 데이터
+       ========================================================================= */
+    const HKWB_PLATFORM_SPEC = {
+      brandName: "HKWB",
+      founderTitle: "혜공 이재완 총재",
+      groupName: "HK 그룹",
+      domain: "https://hkwb.world",
+      githubPages: "https://ljw2358.github.io/HKWB",
+      supportEmail: "support@hkwb.world",
+      bankUrl: "https://ljw2358.github.io/HK-BANK",
+      nexusUrl: "https://ljw2358.github.io/HK-NEXUS",
+      humanitarianPartners: [
+        "국경없는의사회 (MSF)",
+        "세이브더칠드런 (Save the Children)",
+        "유엔난민기구 (UNHCR)"
+      ],
+      profitPillars: [
+        "기본소득 (UBI) 사회환원",
+        "회사 경영비 (운영·기술·인프라)",
+        "HK 사회재단 (전략적 투자 및 기업 인수 자본)"
+      ],
+      interestTable: [
+        { term: "6개월", range: "4~7%", earlyCancel: "2% 적용" },
+        { term: "1년", range: "6~10%", earlyCancel: "2% 적용" },
+        { term: "2년", range: "8~17%", earlyCancel: "2% 적용" },
+        { term: "3년", range: "10~18%", earlyCancel: "2% 적용" }
+      ],
+      nodeDescriptions: {
+        1: "지갑연결 — Pi Mainnet 지갑 및 HK 다중서명 금고 주소 연동 상태 관리",
+        2: "송금 — 수신 π 주소 및 메모 입력 후 즉시 전송 및 원장 기록",
+        3: "결제 — 가맹점·디지털 서비스 π 결제 승인 및 실시간 원장 반영",
+        4: "예치 — 6개월·1년·2년·3년 기간별 이율 선택, 만기 예상 수익 및 중도 해지(2%) 정산",
+        5: "보상 — 생태계 기여·참여 리워드 π 수령 및 보유 잔고 합산",
+        6: "기본소득 — UBI 기본소득 π 보상 수령 및 순이익 환원 철학 반영",
+        7: "스왑 — 디지털 자산 교환 비율 확인 및 실행 기록",
+        8: "DEX 스왑 — 탈중앙 유동성 풀 기반 스왑 시뮬레이션 및 체결",
+        9: "LP 스테이킹 — 유동성 공급(LP) 수량 예치 및 예상 수익 누적",
+        10: "PI 수량 — 보유 π 잔고, 누적 이자, 예치 원금 실시간 동기화"
+      },
+      ecosystemNotes: {
+        robot: "HK-ROBOT: 지능형 로봇 제어, 자율 서비스, 로봇 경제 정산 연계 허브",
+        nexus: "HK-NEXUS: 30g 이하, 36시간 배터리, 단독 구동 안경폰, 다초점·변색 렌즈, 1인칭·3인칭 촬영, 피로 건강 체크, SK·KT·LG 대리점 A/S",
+        uam: "HK-UAM: 도심 항공 모빌리티 이동 네트워크 및 스마트 결제·예약 연계",
+        fusion: "HK-FUSION: 인공태양(핵융합) 청정 에너지 기술 및 전력 인프라 비전",
+        quantumbio: "HK-QUANTUMBIO: 양자 연산 기반 바이오·헬스케어·생명공학 융합 허브",
+        space: "HK-SPACE: 궤도 수송, 위성 통신, 우주 모빌리티 미래 경제 허브",
+        partsbank: "HK-PARTSBANK: 핵심 하드웨어 부품 공급망 안정화 및 협력 허브",
+        defence: "HK-DEFENCE-HUB: 첨단 보안, 무인·자율 시스템, 정밀 센서 기술 허브",
+        t165: "T165 초특급 랜드마크 허브: 165층 상징 랜드마크 및 국제 구호단체 우선 입주 가치"
+      }
+    };
+
+    function getWhitepaperEntryByNumber(num) {
+      const idx = Number(num) - 1;
+      if (idx < 0 || idx >= WHITEPAPER_100.length) {
+        return "해당 백서 항목을 찾을 수 없습니다. (001 ~ 100번 지원)";
+      }
+      return WHITEPAPER_100[idx];
+    }
+
+    function getFaqEntryByIndex(idx) {
+      if (idx < 0 || idx >= FAQ_20.length) {
+        return null;
+      }
+      return FAQ_20[idx];
+    }
+
+    function getCountryLawByIndex(idx) {
+      if (idx < 0 || idx >= COUNTRIES_21_LAW.length) {
+        return null;
+      }
+      return COUNTRIES_21_LAW[idx];
+    }
+
+    function summarizePlatformSnapshot() {
+      const bal = formatPi(appState.ledger.balance);
+      const intr = formatPi(appState.ledger.interest);
+      const dep = formatPi(appState.ledger.depositPrincipal);
+      return [
+        `브랜드: ${HKWB_PLATFORM_SPEC.brandName} (${HKWB_PLATFORM_SPEC.founderTitle})`,
+        `원장 기준: 진짜 파이 (Pi Mainnet, π)`,
+        `보유 잔고: ${bal} π`,
+        `누적 이자: +${intr} π`,
+        `예치 원금: ${dep} π (${appState.ledger.depositTerm})`,
+        `거래 건수: ${appState.transactions.length}건`
+      ].join("\n");
+    }
+
+    /* =========================================================================
+       Q. 백서 100선 · FAQ 20선 · 21개국 법령 · 에코시스템 상세 카탈로그 빌더
+       ========================================================================= */
+    function buildExtendedWhitepaperCatalog() {
+      return WHITEPAPER_100.map((line, index) => {
+        const orderNo = String(index + 1).padStart(3, "0");
+        let category = "비전 및 생태계";
+        if (index < 20) category = "진짜 파이 원장 & 기본 아키텍처";
+        else if (index < 40) category = "10대 분산 연동망 & UI/UX";
+        else if (index < 60) category = "컴플라이언스 · 보안 · 산업 허브";
+        else if (index < 80) category = "운영 원장 · 계산기 · 다국어";
+        return {
+          no: orderNo,
+          category,
+          statement: line
+        };
+      });
+    }
+
+    function buildExtendedFaqCatalog() {
+      return FAQ_20.map((item, index) => ({
+        index: index + 1,
+        question: item.q,
+        answer: item.a,
+        topic: index < 6 ? "원장·연동망·이율" : index < 12 ? "UBI·구호·정책·법령" : "연계앱·원장·언어·지원"
+      }));
+    }
+
+    function buildExtendedLawCatalog() {
+      return COUNTRIES_21_LAW.map((entry, index) => {
+        const parts = entry.split("—");
+        return {
+          code: String(index + 1).padStart(2, "0"),
+          country: (parts[0] || "").trim(),
+          framework: (parts[1] || "").trim()
+        };
+      });
+    }
+
+    function buildEcosystemCatalog() {
+      return DRAWER_ECOSYSTEM_HUBS.map((hub, index) => ({
+        hubNo: index + 1,
+        title: hub.title,
+        summary: hub.summary,
+        detail: hub.detail,
+        url: hub.url || ""
+      }));
+    }
+
+    const EXTENDED_WHITEPAPER_CATALOG = buildExtendedWhitepaperCatalog();
+    const EXTENDED_FAQ_CATALOG = buildExtendedFaqCatalog();
+    const EXTENDED_LAW_CATALOG = buildExtendedLawCatalog();
+    const EXTENDED_ECOSYSTEM_CATALOG = buildEcosystemCatalog();
+
+    function findWhitepaperByKeyword(keyword) {
+      const kw = String(keyword || "").trim().toLowerCase();
+      if (!kw) return [];
+      return EXTENDED_WHITEPAPER_CATALOG.filter(
+        (item) =>
+          item.statement.toLowerCase().includes(kw) ||
+          item.category.toLowerCase().includes(kw) ||
+          item.no.includes(kw)
+      );
+    }
+
+    function findFaqByKeyword(keyword) {
+      const kw = String(keyword || "").trim().toLowerCase();
+      if (!kw) return [];
+      return EXTENDED_FAQ_CATALOG.filter(
+        (item) =>
+          item.question.toLowerCase().includes(kw) ||
+          item.answer.toLowerCase().includes(kw) ||
+          item.topic.toLowerCase().includes(kw)
+      );
+    }
+
+    function findLawByKeyword(keyword) {
+      const kw = String(keyword || "").trim().toLowerCase();
+      if (!kw) return [];
+      return EXTENDED_LAW_CATALOG.filter(
+        (item) =>
+          item.country.toLowerCase().includes(kw) ||
+          item.framework.toLowerCase().includes(kw)
+      );
+    }
+
+    /* =========================================================================
+       R. 실시간 이자·예치·중도해지(2%) 정밀 계산 유틸리티
+       ========================================================================= */
+    function computeDepositProjection(principalAmount, tierIndex = 1) {
+      const amt = Math.max(0, Number(principalAmount) || 0);
+      const safeTier = DEPOSIT_RATE_TIERS[tierIndex] || DEPOSIT_RATE_TIERS[1];
+      const expectedInterest = Number((amt * safeTier.calcRate).toFixed(4));
+      const expectedMaturityTotal = Number((amt + expectedInterest).toFixed(4));
+      const earlyCancelInterest = Number((amt * 0.02).toFixed(4));
+      const earlyCancelTotal = Number((amt + earlyCancelInterest).toFixed(4));
+
+      return {
+        principal: amt,
+        periodLabel: safeTier.periodLabel,
+        rateText: safeTier.rateText,
+        calcRate: safeTier.calcRate,
+        expectedInterest,
+        expectedMaturityTotal,
+        earlyCancelInterest,
+        earlyCancelTotal
+      };
+    }
+
+    function formatProjectionReport(principalAmount, tierIndex = 1) {
+      const p = computeDepositProjection(principalAmount, tierIndex);
+      return [
+        `예치 원금: ${formatPi(p.principal)} π`,
+        `선택 기간: ${p.periodLabel} (${p.rateText})`,
+        `예상 만기 이자: +${formatPi(p.expectedInterest)} π (만기 예상 총액 ${formatPi(p.expectedMaturityTotal)} π)`,
+        `중도 해지(2% 적용): +${formatPi(p.earlyCancelInterest)} π (중도 해지 수령액 ${formatPi(p.earlyCancelTotal)} π)`
+      ].join("\n");
+    }
+
+    function validateTransferAmount(amount) {
+      const num = Number(amount);
+      if (!Number.isFinite(num) || num <= 0) {
+        return { ok: false, reason: "0보다 큰 π 수량을 입력해 주세요." };
+      }
+      if (appState.ledger.balance < num) {
+        return {
+          ok: false,
+          reason: `잔고 부족: 현재 보유 잔고는 ${formatPi(appState.ledger.balance)} π입니다.`
+        };
+      }
+      return { ok: true, amount: Number(num.toFixed(4)) };
+    }
+
+    function validateRewardAmount(amount) {
+      const num = Number(amount);
+      if (!Number.isFinite(num) || num <= 0) {
+        return { ok: false, reason: "0보다 큰 보상/기본소득 π 수량을 입력해 주세요." };
+      }
+      return { ok: true, amount: Number(num.toFixed(4)) };
+    }
+
+    /* =========================================================================
+       S. 삐니(ASI) 확장 질의응답 핸들러 & 플랫폼 유틸리티
+       ========================================================================= */
+    function buildExtendedAsiAnswer(rawText) {
+      const clean = String(rawText || "").trim();
+      const lower = clean.toLowerCase();
+
+      if (!clean) {
+        return "삐니: 궁금하신 내용을 입력해 주세요. 잔고, 이율, 중도 해지(2%), 백서 100선, FAQ 20선, 21개국 법령, HK-NEXUS 안경폰 등을 안내해 드립니다.";
+      }
+      if (lower.includes("잔고") || lower.includes("얼마") || lower.includes("파이")) {
+        return `삐니: 현재 진짜 파이(π) 보유 잔고는 ${formatPi(appState.ledger.balance)} π, 누적 이자는 +${formatPi(appState.ledger.interest)} π, 예치 원금은 ${formatPi(appState.ledger.depositPrincipal)} π입니다.`;
+      }
+      if (lower.includes("중도") || lower.includes("해지") || lower.includes("2%")) {
+        return "삐니: 4번 예치 노드에서 예치 원금 기준 2% 이자가 반영된 중도 해지 예상 수령액을 실시간 계산하고 실행하실 수 있습니다.";
+      }
+      if (lower.includes("nexus") || lower.includes("안경폰") || lower.includes("글래스")) {
+        return "삐니: HK-NEXUS는 30g 이하·36시간 배터리·단독 구동 안경폰 비전을 담고 있으며, 다초점/변색 렌즈, 1인칭·3인칭 촬영, 피로 건강 체크, SK·KT·LG 대리점 A/S 구상을 포함합니다.";
+      }
+      if (lower.includes("bank") || lower.includes("은행")) {
+        return "삐니: 하단 '은행' 탭 또는 HK-BANK(ljw2358.github.io/HK-BANK) 안내 모달에서 무점포 인터넷 뱅킹 연계 정보를 확인하실 수 있습니다.";
+      }
+      if (lower.includes("구호") || lower.includes("재단") || lower.includes("ubi") || lower.includes("기본소득")) {
+        return "삐니: HKWB는 UBI 기본소득 환원 철학과 함께 국경없는의사회, 세이브더칠드런, 유엔난민기구 등 인도주의 구호 파트너 가치를 존중합니다.";
+      }
+      return buildAsiReply(clean);
+    }
+
+    function getPlatformDiagnosticSummary() {
+      return {
+        app: "HKWB",
+        mode: "Pi Mainnet (π)",
+        language: appState.language,
+        selectedNode: appState.selectedNodeId,
+        balance: appState.ledger.balance,
+        interest: appState.ledger.interest,
+        depositPrincipal: appState.ledger.depositPrincipal,
+        txCount: appState.transactions.length,
+        whitepaperCount: WHITEPAPER_100.length,
+        faqCount: FAQ_20.length,
+        lawCountriesCount: COUNTRIES_21_LAW.length,
+        ecosystemHubsCount: DRAWER_ECOSYSTEM_HUBS.length
+      };
+    }
+
+    function exportStateJsonSnapshot() {
+      try {
+        return JSON.stringify(getPlatformDiagnosticSummary(), null, 2);
+      } catch {
+        return "{}";
+      }
+    }
+
+    function focusNodeById(nodeId) {
+      const found = TEN_DISTRIBUTED_NODES.find((n) => n.id === Number(nodeId));
+      if (!found) return false;
+      appState.selectedNodeId = found.id;
+      appState.layersOpen = { l1: true, l2: true, l3: true };
+      persistState();
+      renderTenNodesGrid();
+      renderOnionThreeLayers();
+      document.getElementById("secTenNodes").scrollIntoView({ behavior: "smooth" });
+      return true;
+    }
+
+    function expandAllOnionLayers() {
+      appState.layersOpen = { l1: true, l2: true, l3: true };
+      persistState();
+      renderOnionThreeLayers();
+    }
+
+    function collapseAllOnionLayers() {
+      appState.layersOpen = { l1: false, l2: false, l3: false };
+      persistState();
+      renderOnionThreeLayers();
+    }
+
+    function openWhitepaperModalDirect() {
+      openDetailModal(
+        "1. 백서 100선 (001~100선)",
+        "HKWB 백서 100선 전문\n\n" + WHITEPAPER_100.join("\n"),
+        ""
+      );
+    }
+
+    function openFaqModalDirect() {
+      openDetailModal(
+        "2. FAQ 20선 (Q1~Q20)",
+        "HKWB FAQ 20선 전문\n\n" + FAQ_20.map((item) => item.q + "\n" + item.a).join("\n\n"),
+        ""
+      );
+    }
+
+    function openPoliciesModalDirect() {
+      const policyReg = DRAWER_REGULATIONS.find((r) => r.title.includes("3대 POLICIES"));
+      if (policyReg) {
+        openDetailModal(policyReg.title, policyReg.fullText, "");
+      }
+    }
+
+    function openLawsModalDirect() {
+      openDetailModal(
+        "4. 21개국 디지털 자산법",
+        "주요 21개국 디지털 자산법 가이드\n\n" + COUNTRIES_21_LAW.join("\n"),
+        ""
+      );
+    }
+
+    function openFatfModalDirect() {
+      const fatfReg = DRAWER_REGULATIONS.find((r) => r.title.includes("FATF"));
+      if (fatfReg) {
+        openDetailModal(fatfReg.title, fatfReg.fullText, "");
+      }
+    }
+
+    /* =========================================================================
+       T. 초기 부팅
        ========================================================================= */
     initLanguageSelector();
     bootPiSdkBridge();
