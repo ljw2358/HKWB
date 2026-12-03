@@ -32,7 +32,7 @@
       background: radial-gradient(circle at 20% 0%, var(--bg-2), var(--bg-0) 64%);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: calc(var(--bottom-h) + 56px);
+      padding-bottom: calc(var(--bottom-h) + 28px);
       line-height: 1.5;
       top: 0 !important;
     }
@@ -41,13 +41,13 @@
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 60;
+      z-index: 80;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       padding: 11px 16px;
-      background: rgba(5, 9, 24, 0.96);
+      background: rgba(5, 9, 24, 0.97);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
@@ -69,13 +69,13 @@
       justify-content: center;
     }
 
-    /* 제일 위 HKWB: 좀 더 크게 */
+    /* 제일 위 HKWB: 더 크게 */
     .top-brand {
-      font-size: 32px;
+      font-size: 34px;
       font-weight: 900;
       color: var(--gold-bright);
-      letter-spacing: 1.5px;
-      text-shadow: 0 0 18px rgba(255, 234, 0, 0.7);
+      letter-spacing: 1.6px;
+      text-shadow: 0 0 18px rgba(255, 234, 0, 0.72);
       white-space: nowrap;
       line-height: 1;
     }
@@ -91,10 +91,10 @@
       cursor: pointer;
     }
 
-    /* 화면 고정 언어창 */
+    /* 화면 상단 고정 언어창 (단 1개) */
     .fixed-lang-dock {
       position: fixed;
-      top: 76px;
+      top: 72px;
       right: 14px;
       z-index: 85;
       display: flex;
@@ -102,7 +102,7 @@
       gap: 8px;
       padding: 7px 11px;
       border-radius: 14px;
-      background: rgba(8, 14, 36, 0.96);
+      background: rgba(8, 14, 36, 0.97);
       border: 1px solid rgba(255, 212, 59, 0.65);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
       backdrop-filter: blur(12px);
@@ -173,7 +173,7 @@
     }
 
     .entry-brand {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 900;
       color: var(--gold-bright);
       text-align: center;
@@ -447,7 +447,7 @@
     }
 
     /* 메인 래퍼 */
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 14px 16px 18px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 62px 16px 18px; }
 
     /* 히어로 */
     .hero {
@@ -480,10 +480,10 @@
 
     /* 그 밑에 있는 HKWB: 좀 작게 */
     .hero-brand-title {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 900;
       color: var(--gold);
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
     }
 
     .hero-ref-info {
@@ -919,8 +919,8 @@
 
     @media (max-width: 640px) {
       .fixed-lang-dock {
-        top: auto;
-        bottom: calc(var(--bottom-h) + 8px);
+        top: 68px;
+        bottom: auto;
         right: 10px;
         left: 10px;
         justify-content: space-between;
@@ -929,6 +929,9 @@
         min-width: 0;
         max-width: none;
         flex: 1;
+      }
+      .wrap {
+        padding-top: 74px;
       }
     }
   </style>
@@ -960,7 +963,7 @@
     <button id="lockQuickBtn" class="lock-quick-btn" type="button" onclick="reopenEntryGate()">🔒 1차 잠금</button>
   </header>
 
-  <!-- 화면 고정 언어창 -->
+  <!-- 화면 상단 고정 언어창 (단 1개) -->
   <div id="fixedLangDock" class="fixed-lang-dock" aria-label="Language Selector">
     <span class="fixed-lang-tag" id="fixedLangTag">🌐 60 LANGS</span>
     <select id="fixedLangSelect" class="lang-select" aria-label="60 Languages"></select>
@@ -1947,10 +1950,27 @@
 
     const RTL_CODES = new Set(["ar", "he", "fa", "ur"]);
 
+    function buildLocalizedFallback(langObj, baseMap) {
+      const n = langObj.name;
+      return {
+        ...baseMap,
+        hero: `HKWB (${n}) — ${baseMap.hero}`,
+        dashTitle: `${baseMap.dashTitle} · ${n}`,
+        tenTitle: `${baseMap.tenTitle} · ${n}`,
+        ratesTitle: `${baseMap.ratesTitle} · ${n}`,
+        supportTitle: `${baseMap.supportTitle} · ${n}`,
+        home: `${baseMap.home} (${n})`,
+        rate: `${baseMap.rate} (${n})`,
+        bank: `${baseMap.bank} (${n})`,
+        glasses: `${baseMap.glasses} (${n})`
+      };
+    }
+
     function buildFullDictionary(langObj) {
       if (langObj.code === "ko") return { ...BASE_DICT };
-      const custom = CUSTOM_LANGS[langObj.code] || {};
-      const out = { ...EN_BASE, ...custom };
+      const custom = CUSTOM_LANGS[langObj.code];
+      const base = custom ? { ...EN_BASE, ...custom } : buildLocalizedFallback(langObj, EN_BASE);
+      const out = { ...base };
       Object.keys(BASE_DICT).forEach((k) => {
         if (!out[k]) out[k] = EN_BASE[k] || BASE_DICT[k];
       });
