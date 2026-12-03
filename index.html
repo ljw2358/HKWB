@@ -32,17 +32,9 @@
       background: radial-gradient(circle at 20% 0%, var(--bg-2), var(--bg-0) 64%);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: calc(var(--bottom-h) + 44px);
+      padding-bottom: calc(var(--bottom-h) + 56px);
       line-height: 1.5;
       top: 0 !important;
-    }
-
-    .goog-te-banner-frame,
-    .skiptranslate,
-    body > .skiptranslate,
-    #goog-gt-tt,
-    .goog-te-balloon-frame {
-      display: none !important;
     }
 
     /* 상단 헤더 */
@@ -77,12 +69,13 @@
       justify-content: center;
     }
 
+    /* 제일 위 HKWB: 좀 더 크게 */
     .top-brand {
-      font-size: 27px;
+      font-size: 32px;
       font-weight: 900;
       color: var(--gold-bright);
-      letter-spacing: 1.2px;
-      text-shadow: 0 0 16px rgba(255, 234, 0, 0.65);
+      letter-spacing: 1.5px;
+      text-shadow: 0 0 18px rgba(255, 234, 0, 0.7);
       white-space: nowrap;
       line-height: 1;
     }
@@ -98,20 +91,20 @@
       cursor: pointer;
     }
 
-    /* 화면 고정 언어 탭 */
+    /* 화면 고정 언어창 */
     .fixed-lang-dock {
       position: fixed;
-      top: 74px;
+      top: 76px;
       right: 14px;
-      z-index: 80;
+      z-index: 85;
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 10px;
+      padding: 7px 11px;
       border-radius: 14px;
-      background: rgba(8, 14, 36, 0.94);
-      border: 1px solid rgba(255, 212, 59, 0.55);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      background: rgba(8, 14, 36, 0.96);
+      border: 1px solid rgba(255, 212, 59, 0.65);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
       backdrop-filter: blur(12px);
     }
 
@@ -123,22 +116,12 @@
       white-space: nowrap;
     }
 
-    .lang-row {
-      max-width: 1180px;
-      margin: 12px auto 0;
-      padding: 0 16px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
     .lang-select {
-      min-width: 190px;
-      max-width: 260px;
+      min-width: 185px;
+      max-width: 250px;
       padding: 8px 12px;
       border-radius: 11px;
-      border: 1px solid rgba(255, 212, 59, 0.45);
+      border: 1px solid rgba(255, 212, 59, 0.5);
       background: linear-gradient(135deg, #1b153d, #0f1b3d);
       color: #fde68a;
       font-size: 12.5px;
@@ -488,22 +471,23 @@
       background: rgba(5, 9, 24, 0.72);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 13px 16px;
       margin-bottom: 14px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
+    /* 그 밑에 있는 HKWB: 좀 작게 */
     .hero-brand-title {
-      font-size: 26px;
+      font-size: 20px;
       font-weight: 900;
-      color: var(--gold-bright);
-      text-shadow: 0 0 12px rgba(255, 234, 0, 0.5);
+      color: var(--gold);
+      letter-spacing: 0.8px;
     }
 
     .hero-ref-info {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--muted);
       font-weight: 700;
     }
@@ -936,7 +920,7 @@
     @media (max-width: 640px) {
       .fixed-lang-dock {
         top: auto;
-        bottom: calc(var(--bottom-h) + 10px);
+        bottom: calc(var(--bottom-h) + 8px);
         right: 10px;
         left: 10px;
         justify-content: space-between;
@@ -950,8 +934,6 @@
   </style>
 </head>
 <body>
-  <div id="google_translate_element" style="display:none;"></div>
-
   <!-- 1차 진입 인증 게이트: 패턴 / 지문 / 숫자 택1 -->
   <div id="entryGate" class="entry-gate open" role="dialog" aria-modal="true">
     <div class="entry-card">
@@ -978,20 +960,16 @@
     <button id="lockQuickBtn" class="lock-quick-btn" type="button" onclick="reopenEntryGate()">🔒 1차 잠금</button>
   </header>
 
-  <!-- 고정 위치 언어 탭 -->
-  <div id="fixedLangDock" class="fixed-lang-dock" aria-label="Fixed Language Tab">
-    <span class="fixed-lang-tag" id="fixedLangTag">60 LANGS</span>
-    <select id="fixedLangSelect" class="lang-select" aria-label="Fixed 60 Languages"></select>
-  </div>
-
-  <div class="lang-row">
-    <select id="langSelect" class="lang-select" aria-label="60 Languages"></select>
+  <!-- 화면 고정 언어창 -->
+  <div id="fixedLangDock" class="fixed-lang-dock" aria-label="Language Selector">
+    <span class="fixed-lang-tag" id="fixedLangTag">🌐 60 LANGS</span>
+    <select id="fixedLangSelect" class="lang-select" aria-label="60 Languages"></select>
   </div>
 
   <div id="drawerBg" class="drawer-bg"></div>
   <aside id="drawer" class="drawer" aria-label="HKWB Navigator">
     <div class="drawer-top">
-      <span class="drawer-title" translate="no">HKWB NAVIGATOR</span>
+      <span class="drawer-title" id="drawerNavTitle">HKWB 네비게이터</span>
       <button id="closeDrawerBtn" class="close-btn" type="button" aria-label="Close">✕</button>
     </div>
     <div class="drawer-sec" id="drawerFaceTitle">10대 분산 연동망 — 얼굴 등록</div>
@@ -1273,7 +1251,7 @@
       "Q08. 양파까기식 3겹 패널은 어떻게 작동하나요? — 1겹 조건 설정, 2겹 반영 내역 확인, 3겹 즉시 실행으로 단계별 확인이 가능합니다.",
       "Q09. 10대 분산 연동망에는 어떤 기능이 있나요? — 지갑연결, 송금, 결제, 예치, 보상, 기본소득, 스왑, DEX 스왑, LP 스테이킹, PI 수량 10가지입니다.",
       "Q10. 기본소득(UBI) 탭에서는 무엇을 하나요? — 이자 외 UBI 보상으로 파이가 늘어나는 구조를 확인하고 수령을 진행합니다.",
-      "Q11. 60개국어 번역은 어떻게 전환하나요? — 언어 선택 드롭다운에서 1번 한국어부터 60번 시할라어까지 즉시 선택할 수 있습니다.",
+      "Q11. 60개국어 번역은 어떻게 전환하나요? — 고정 언어 드롭다운에서 1번 한국어부터 60번 시할라어까지 즉시 선택할 수 있습니다.",
       "Q12. ASI 컨설팅 '삐니'는 어떤 역할을 하나요? — 자산 운용 안내, 이율 고시 흐름, 연동 상태 안내를 지원합니다.",
       "Q13. 공식 유튜브와 틱톡 채널은 어디인가요? — @Hyekong2026 채널을 통해 안내됩니다.",
       "Q14. 고객 지원 이메일은 무엇인가요? — support@hkwb.world 입니다.",
@@ -1338,6 +1316,7 @@
       hero: "인류와 기술이 공존하는 차세대 디지털 금융",
       refCodeLabel: "추천인 코드 (기본값):",
       domainLabel: "공식 도메인:",
+      drawerNavTitle: "HKWB 네비게이터",
       drawerFaceTitle: "10대 분산 연동망 — 얼굴 등록",
       coreTitle: "5대 핵심 규정 & 정책",
       hubTitle: "9대 글로벌 에코시스템 허브",
@@ -1465,6 +1444,7 @@
       hero: "Next-Gen Digital Finance Where Humanity & Tech Coexist",
       refCodeLabel: "Referral Code (Default):",
       domainLabel: "Official Domain:",
+      drawerNavTitle: "HKWB NAVIGATOR",
       drawerFaceTitle: "10-Node Interconnect — Face ID",
       coreTitle: "5 Core Rules & Policies",
       hubTitle: "9 Global Ecosystem Hubs",
@@ -1595,6 +1575,7 @@
         hero: "人類と技術が共存する次世代デジタル金融",
         refCodeLabel: "紹介コード（既定値）:",
         domainLabel: "公式ドメイン:",
+        drawerNavTitle: "HKWB ナビゲーター",
         drawerFaceTitle: "10大分散連動 — 顔登録",
         coreTitle: "5大コア規定・ポリシー",
         hubTitle: "9大グローバル・エコシステム・ハブ",
@@ -1637,6 +1618,7 @@
         hero: "人类与科技共生的下一代数字金融",
         refCodeLabel: "推荐码（默认）:",
         domainLabel: "官方网站:",
+        drawerNavTitle: "HKWB 导航器",
         drawerFaceTitle: "十大联动网络 — 人脸注册",
         coreTitle: "五大核心规范与政策",
         hubTitle: "九大全球生态枢纽",
@@ -1679,6 +1661,7 @@
         hero: "人類與科技共生的下一代數位金融",
         refCodeLabel: "推薦碼（預設）:",
         domainLabel: "官方網域:",
+        drawerNavTitle: "HKWB 導覽器",
         drawerFaceTitle: "十大連動網路 — 人臉註冊",
         coreTitle: "五大核心規範與政策",
         hubTitle: "九大全球生態樞紐",
@@ -1719,6 +1702,7 @@
       },
       es: {
         hero: "Finanzas Digitales de Próxima Generación Donde Conviven Humanidad y Tecnología",
+        drawerNavTitle: "NAVEGADOR HKWB",
         drawerFaceTitle: "Red de 10 Nodos — Registro Facial",
         dashTitle: "Panel de Activos Personales",
         tenTitle: "Red Distribuida de 10 Nodos",
@@ -1745,6 +1729,7 @@
       },
       fr: {
         hero: "Finance Numérique Nouvelle Génération Où Humanité et Technologie Coexistent",
+        drawerNavTitle: "NAVIGATEUR HKWB",
         drawerFaceTitle: "Réseau à 10 Nœuds — Visage",
         dashTitle: "Tableau de Bord des Actifs",
         tenTitle: "Réseau Distribué à 10 Nœuds",
@@ -1771,6 +1756,7 @@
       },
       de: {
         hero: "Digitale Finanzwelt der nächsten Generation im Einklang von Mensch und Technik",
+        drawerNavTitle: "HKWB NAVIGATOR",
         drawerFaceTitle: "10-Knoten-Netzwerk — Gesicht",
         dashTitle: "Persönliches Vermögens-Dashboard",
         tenTitle: "10-Knoten-Verbundnetzwerk",
@@ -1797,6 +1783,7 @@
       },
       vi: {
         hero: "Tài Chính Số Thế Hệ Mới Nơi Con Người và Công Nghệ Cùng Phát Triển",
+        drawerNavTitle: "ĐIỀU HƯỚNG HKWB",
         drawerFaceTitle: "Mạng 10 Thành Phần — Khuôn Mặt",
         dashTitle: "Bảng Điều Khiển Tài Sản Cá Nhân",
         tenTitle: "Mạng Liên Kết Phân Tán 10 Thành Phần",
@@ -1823,6 +1810,7 @@
       },
       th: {
         hero: "การเงินดิจิทัลยุคใหม่ที่มนุษย์และเทคโนโลยีอยู่ร่วมกัน",
+        drawerNavTitle: "ตัวนำทาง HKWB",
         drawerFaceTitle: "เครือข่าย 10 ด้าน — ใบหน้า",
         dashTitle: "แดชบอร์ดสินทรัพย์ส่วนบุคคล",
         tenTitle: "เครือข่ายเชื่อมโยงแบบกระจาย 10 ด้าน",
@@ -1849,6 +1837,7 @@
       },
       id: {
         hero: "Keuangan Digital Generasi Baru Tempat Manusia & Teknologi Hidup Berdampingan",
+        drawerNavTitle: "NAVIGATOR HKWB",
         drawerFaceTitle: "Jaringan 10 Modul — Wajah",
         dashTitle: "Dasbor Aset Pribadi",
         tenTitle: "Jaringan Terdistribusi 10 Modul",
@@ -1875,6 +1864,7 @@
       },
       ru: {
         hero: "Цифровые финансы нового поколения на стыке человека и технологий",
+        drawerNavTitle: "НАВИГАТОР HKWB",
         drawerFaceTitle: "Сеть из 10 модулей — Лицо",
         dashTitle: "Личный кабинет активов",
         tenTitle: "Распределённая сеть из 10 модулей",
@@ -1901,6 +1891,7 @@
       },
       ar: {
         hero: "التمويل الرقمي للجيل القادم حيث تتعايش البشرية والتقنية",
+        drawerNavTitle: "مستكشف HKWB",
         drawerFaceTitle: "شبكة 10 وحدات — الوجه",
         dashTitle: "لوحة الأصول الشخصية",
         tenTitle: "شبكة الربط الموزعة من 10 وحدات",
@@ -1927,6 +1918,7 @@
       },
       hi: {
         hero: "अगली पीढ़ी का डिजिटल वित्त जहाँ मानवता और तकनीक साथ चलते हैं",
+        drawerNavTitle: "HKWB नेविगेटर",
         drawerFaceTitle: "10-मॉड्यूल नेटवर्क — चेहरा",
         dashTitle: "व्यक्तिगत संपत्ति डैशबोर्ड",
         tenTitle: "10-मॉड्यूल वितरित इंटरकनेक्ट नेटवर्क",
@@ -2003,7 +1995,6 @@
     let activeDepositPrincipal = 100.0;
     let activeDepositTerm = "1년 (6~10%)";
     let chatMessages = [];
-    let gtTimer = null;
 
     function curLang() {
       return LANGS_60[langIdx] || LANGS_60[0];
@@ -2207,80 +2198,22 @@
       `;
     }
 
-    function applyGoogleTranslate(targetCode) {
-      if (window.location.protocol === "file:") return;
-      clearTimeout(gtTimer);
-      const cleanCode = targetCode === "ko" ? "ko" : targetCode;
-      const domain = window.location.hostname || "";
-      if (cleanCode === "ko") {
-        document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-        if (domain && domain !== "localhost") {
-          document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; domain=.${domain}; path=/;`;
-        }
-      } else {
-        document.cookie = `googtrans=/ko/${cleanCode}; path=/;`;
-        if (domain && domain !== "localhost") {
-          document.cookie = `googtrans=/ko/${cleanCode}; domain=.${domain}; path=/;`;
-        }
-      }
-
-      const tryApply = (attempt = 0) => {
-        const combo = document.querySelector(".goog-te-combo");
-        if (combo) {
-          const nextVal = cleanCode === "ko" ? "" : cleanCode;
-          if (combo.value !== nextVal) {
-            combo.value = nextVal;
-            combo.dispatchEvent(new Event("change"));
-          }
-          return;
-        }
-        if (attempt < 5) {
-          gtTimer = setTimeout(() => tryApply(attempt + 1), 350);
-        }
-      };
-
-      tryApply(0);
-    }
-
-    function googleTranslateElementInit() {
-      if (window.location.protocol === "file:") return;
-      new google.translate.TranslateElement(
-        {
-          pageLanguage: "ko",
-          includedLanguages: LANGS_60.map((l) => l.code).join(","),
-          autoDisplay: false
-        },
-        "google_translate_element"
-      );
-      if (langIdx > 0) {
-        applyGoogleTranslate(curLang().code);
-      }
-    }
-
-    const langSelect = document.getElementById("langSelect");
     const fixedLangSelect = document.getElementById("fixedLangSelect");
 
     LANGS_60.forEach((item, idx) => {
-      const opt1 = document.createElement("option");
-      opt1.value = idx;
-      opt1.textContent = item.label;
-      langSelect.appendChild(opt1);
-
-      const opt2 = document.createElement("option");
-      opt2.value = idx;
-      opt2.textContent = item.label;
-      fixedLangSelect.appendChild(opt2);
+      const opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = item.label;
+      fixedLangSelect.appendChild(opt);
     });
 
     function handleLanguageChange(nextIdx) {
       langIdx = Number(nextIdx) || 0;
-      langSelect.value = String(langIdx);
       fixedLangSelect.value = String(langIdx);
       rebuildChatWithLang();
       applyAll();
     }
 
-    langSelect.addEventListener("change", (e) => handleLanguageChange(e.target.value));
     fixedLangSelect.addEventListener("change", (e) => handleLanguageChange(e.target.value));
 
     function rebuildChatWithLang() {
@@ -2311,7 +2244,6 @@
       document.documentElement.lang = l.code;
       document.documentElement.dir = RTL_CODES.has(l.code) ? "rtl" : "ltr";
       document.title = `HKWB — ${d.hero}`;
-      langSelect.value = String(langIdx);
       fixedLangSelect.value = String(langIdx);
       document.getElementById("langBadge").textContent = l.label;
       document.getElementById("heroTitle").textContent = d.hero;
@@ -2323,6 +2255,7 @@
       document.getElementById("tabFingerprint").textContent = t("tabFingerprint");
       document.getElementById("tabPin").textContent = t("tabPin");
       document.getElementById("unlockEntryBtn").textContent = t("unlockEntryBtn");
+      document.getElementById("drawerNavTitle").textContent = d.drawerNavTitle;
       document.getElementById("drawerFaceTitle").textContent = t("drawerFaceTitle");
       document.getElementById("drawerCoreTitle").textContent = d.coreTitle;
       document.getElementById("drawerHubTitle").textContent = d.hubTitle;
@@ -2362,8 +2295,6 @@
       renderOnionLayers();
       renderTermRates();
       renderChat();
-
-      applyGoogleTranslate(l.code);
     }
 
     function renderBalances() {
@@ -2738,6 +2669,5 @@
 
     applyAll();
   </script>
-  <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
