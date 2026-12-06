@@ -1225,8 +1225,6 @@
         <button type="button" class="menu-btn" id="openDrawerBtn" aria-label="Menu">≡</button>
         <div class="brand-title" id="brandTitle">HKWB</div>
       </div>
-   style="display:inline-block !important; visibility:visible !important; opacity:1 !important; width:165px !important; min-width:130px !important; height:36px !important; background:#1e3a8a !important; color:#ffffff !important; border:1px solid #93c5fd !important; border-radius:8px !important; position:relative !important; z-index:9999 !important;"
- 
       <select class="header-lang-select" id="headerLangSelect" aria-label="Language"></select>
     </header>
 
@@ -3839,161 +3837,20 @@
       document.getElementById("qrCardHome").addEventListener("click", () => {
         showToast("HKWB QR코드 · https://hkwb.world (추천인: ljw2358)");
       });
-   // 3841번 줄 부근부터 적용하는 번역 연동 코드 (네비게이트 · 패턴 · 삐니)
-    const TRANSLATION_OVERRIDES = {
-      ko: {
-        navHome: "홈",
-        navRates: "이율",
-        navBank: "은행",
-        navGlasses: "안경폰",
-        patternTitle: "✍️ 신분증 등록 연계 · 패턴 그리기 (마우스·손가락 드래그)",
-        patternDesc: "얼굴인식(6포즈)과 신분증 사진·성함 등록 후 이어서 3x3 점을 드래그해 패턴을 그리고 저장하세요.",
-        patternNone: "경로: 없음",
-        patternSavedPrefix: "저장",
-        patternSave: "패턴 저장",
-        patternClear: "초기화",
-        bbiniGreeting: "안녕하세요 혜공 형님, ASI 고객센터 삐니입니다. 프로모션 31.4%(1년) 및 가변 이율·배당 재투자를 안내해 드립니다.",
-        bbiniPlaceholder: "ASI 컨설팅 · 삐니에게 물어보세요"
-      },
-      en: {
-        navHome: "Home",
-        navRates: "Rates",
-        navBank: "Bank",
-        navGlasses: "Smart Glass",
-        patternTitle: "✍️ ID Linked · Pattern Drawing (Mouse / Touch Drag)",
-        patternDesc: "Complete 6-pose face scan and ID/name registration, then drag across the 3x3 dots to save your pattern.",
-        patternNone: "Path: None",
-        patternSavedPrefix: "Saved",
-        patternSave: "Save Pattern",
-        patternClear: "Reset",
-        bbiniGreeting: "Hello, I am ASI Support Bbini. Ask me about the 31.4% 1-year promo, variable rates, or instant reinvest.",
-        bbiniPlaceholder: "Ask ASI Consulting · Bbini"
-      },
-      fi: {
-        navHome: "Koti",
-        navRates: "Korot",
-        navBank: "Pankki",
-        navGlasses: "Älylasit",
-        patternTitle: "✍️ Henkilöllisyys · Piirrä kuvio (Hiiri / Kosketus)",
-        patternDesc: "Suorita 6 asennon kasvojentunnistus sekä henkilöllisyystodistus ja piirrä sitten kuvio 3x3-pisteisiin.",
-        patternNone: "Polku: Ei mitään",
-        patternSavedPrefix: "Tallennettu",
-        patternSave: "Tallenna kuvio",
-        patternClear: "Nollaa",
-        bbiniGreeting: "Hei, olen ASI-asiakaspalvelu Bbini. Autan sinua 31,4 %:n kampanjassa, koroissa ja uudelleensijoituksessa.",
-        bbiniPlaceholder: "Kysy ASI Consulting · Bbini"
+
+      function handleLangChange() {
+        const idx = parseInt(headerLangSelect.value, 10) || 0;
+        applyLanguage(idx);
+        showToast(`언어 전환: ${LANG_OPTIONS[idx]}`);
       }
-    };
+      headerLangSelect.addEventListener("change", handleLangChange);
+      headerLangSelect.addEventListener("input", handleLangChange);
 
-    function getCurrentLangCode(idx) {
-      const opt = (typeof LANG_OPTIONS !== "undefined" && LANG_OPTIONS[idx]) ? LANG_OPTIONS[idx] : null;
-      const raw = (opt && (opt.code || opt.lang || opt.label || "")).toString().toLowerCase();
-      if (raw.startsWith("ko") || raw.includes("한국")) return "ko";
-      if (raw.startsWith("fi") || raw.includes("suomi") || raw.includes("핀란드")) return "fi";
-      if (raw.startsWith("en") || raw.includes("english")) return "en";
-      return "en";
-    }
-
-    function applyFullSectionTranslations(idx) {
-      const code = getCurrentLangCode(idx);
-      const t = TRANSLATION_OVERRIDES[code] || TRANSLATION_OVERRIDES.en;
-
-      const setText = (id, val) => {
-        const el = document.getElementById(id);
-        if (el && val) el.textContent = val;
-      };
-
-      // 1. 네비게이션 (하단 4탭)
-      setText("navTabHome", t.navHome);
-      setText("navTabRates", t.navRates);
-      setText("navTabBank", t.navBank);
-      setText("navTabGlasses", t.navGlasses);
-
-      // 2. 새로 생긴 패턴 영역
-      setText("patternTitle", t.patternTitle);
-      setText("patternDesc", t.patternDesc);
-      setText("btnPatternSave", t.patternSave);
-      setText("btnPatternClear", t.patternClear);
-
-      const statusEl = document.getElementById("patternStatusText");
-      if (statusEl) {
-        const savedList = Array.isArray(window.savedPattern) && window.savedPattern.length
-          ? `[${window.savedPattern.join(" → ")}]`
-          : "[1 → 2 → 5 → 8]";
-        const curList = Array.isArray(window.currentPattern) && window.currentPattern.length
-          ? window.currentPattern.join(" → ")
-          : t.patternNone.replace(/^[^:]+:\s*/, "");
-        const pathLabel = code === "ko" ? "경로" : (code === "fi" ? "Polku" : "Path");
-        statusEl.textContent = `${pathLabel}: ${curList} · ${t.patternSavedPrefix} ${savedList}`;
-      }
-
-      // 3. 삐니(Bbini) 안내 및 채팅 입력창
-      ["chatInputHome", "chatInputRates"].forEach((inputId) => {
-        const inp = document.getElementById(inputId);
-        if (inp) inp.placeholder = t.bbiniPlaceholder;
-      });
-      ["chatHistoryHome", "chatHistoryRates"].forEach((histId) => {
-        const box = document.getElementById(histId);
-        if (box && box.children.length === 0) {
-          const msg = document.createElement("div");
-          msg.className = "chat-msg bbini";
-          msg.textContent = t.bbiniGreeting;
-          box.appendChild(msg);
-        }
-      });
-    }
-
-    function handleLangChange() {
-      const idx = parseInt(headerLangSelect.value, 10) || 0;
-      if (typeof applyLanguage === "function") applyLanguage(idx);
-      applyFullSectionTranslations(idx);
-      if (typeof updatePatternVisuals === "function") updatePatternVisuals();
-      if (typeof renderChatHistories === "function") renderChatHistories();
-      const langLabel = (typeof LANG_OPTIONS !== "undefined" && LANG_OPTIONS[idx])
-        ? (LANG_OPTIONS[idx].label || LANG_OPTIONS[idx].name || LANG_OPTIONS[idx])
-        : idx;
-      showToast(`언어 변경: ${langLabel}`);
-    }
-
-    headerLangSelect.addEventListener("change", handleLangChange);
-    headerLangSelect.addEventListener("input", handleLangChange);
-
-    if (typeof renderDrawerWhitepaper === "function") renderDrawerWhitepaper("");
-    if (typeof renderHundredItems === "function") renderHundredItems("");
-    if (typeof updatePatternVisuals === "function") updatePatternVisuals();
-    if (typeof applyLanguage === "function") applyLanguage(0);
-    applyFullSectionTranslations(0);
- function ensureHeaderLangOptions() {
-      const sel = document.getElementById("headerLangSelect");
-      if (!sel) return;
-      if (sel.options.length === 0) {
-        const fallbackList = (typeof LANG_OPTIONS !== "undefined" && Array.isArray(LANG_OPTIONS) && LANG_OPTIONS.length > 0)
-          ? LANG_OPTIONS
-          : [
-              { code: "ko", label: "한국어 (KO)" },
-              { code: "en", label: "English (EN)" },
-              { code: "fi", label: "Suomi (FI)" }
-            ];
-        fallbackList.forEach((item, idx) => {
-          const opt = document.createElement("option");
-          opt.value = String(idx);
-          if (typeof item === "string") {
-            opt.textContent = item;
-          } else {
-            opt.textContent = item.label || item.name || item.code || String(idx);
-          }
-          sel.appendChild(opt);
-        });
-      }
-      sel.style.display = "inline-block";
-      sel.style.visibility = "visible";
-      sel.style.opacity = "1";
-    }
-
-    ensureHeaderLangOptions();
-
-
-    
+      renderDrawerWhitepaper("");
+      renderHundredItems("");
+      updatePatternVisuals();
+      applyLanguage(0);
+    })();
   </script>
 </body>
 </html>
