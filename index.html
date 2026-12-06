@@ -3961,6 +3961,34 @@
     if (typeof updatePatternVisuals === "function") updatePatternVisuals();
     if (typeof applyLanguage === "function") applyLanguage(0);
     applyFullSectionTranslations(0);
+ function ensureHeaderLangOptions() {
+      const sel = document.getElementById("headerLangSelect");
+      if (!sel) return;
+      if (sel.options.length === 0) {
+        const fallbackList = (typeof LANG_OPTIONS !== "undefined" && Array.isArray(LANG_OPTIONS) && LANG_OPTIONS.length > 0)
+          ? LANG_OPTIONS
+          : [
+              { code: "ko", label: "한국어 (KO)" },
+              { code: "en", label: "English (EN)" },
+              { code: "fi", label: "Suomi (FI)" }
+            ];
+        fallbackList.forEach((item, idx) => {
+          const opt = document.createElement("option");
+          opt.value = String(idx);
+          if (typeof item === "string") {
+            opt.textContent = item;
+          } else {
+            opt.textContent = item.label || item.name || item.code || String(idx);
+          }
+          sel.appendChild(opt);
+        });
+      }
+      sel.style.display = "inline-block";
+      sel.style.visibility = "visible";
+      sel.style.opacity = "1";
+    }
+
+    ensureHeaderLangOptions();
 
 
     
