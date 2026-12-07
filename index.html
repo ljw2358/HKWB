@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -78,6 +77,7 @@
       background: rgba(9, 8, 26, 0.9);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(138, 162, 255, 0.18);
+      gap: 12px;
     }
 
     .header-left {
@@ -124,7 +124,7 @@
       font-weight: 800;
       color: #f8fafc;
       outline: none;
-      max-width: 240px;
+      max-width: 260px;
     }
 
     .main-content {
@@ -1289,61 +1289,61 @@
           <button type="button" class="node-tile" data-node-key="wallet">
             <div class="node-icon-box">🔗</div>
             <div class="node-title" id="nodeTitleWallet">지갑연결</div>
-            <div class="node-sub" id="nodeSubWallet">연동 · 상태</div>
+            <div class="node-sub" id="nodeSubWallet">10대 분산 연동망</div>
           </button>
 
           <button type="button" class="node-tile" data-node-key="transfer">
             <div class="node-icon-box">➤</div>
             <div class="node-title" id="nodeTitleTransfer">송금</div>
-            <div class="node-sub" id="nodeSubTransfer">주소 · 전송</div>
+            <div class="node-sub" id="nodeSubTransfer">10대 분산 연동망</div>
           </button>
 
           <button type="button" class="node-tile" data-node-key="payment">
             <div class="node-icon-box">💳</div>
-            <div class="node-title" id="nodeTitlePayment">결제</div>
-            <div class="node-sub" id="nodeSubPayment">수단 · 승인</div>
+            <div class="node-title" id="nodeTitlePayment">결재</div>
+            <div class="node-sub" id="nodeSubPayment">10대 분산 연동망</div>
           </button>
 
           <button type="button" class="node-tile highlight-gold" data-node-key="deposit">
             <div class="node-icon-box">🏛️</div>
             <div class="node-title" id="nodeTitleDeposit">예치</div>
-            <div class="node-sub" id="nodeSubDeposit">기간이율 · 중도2%</div>
+            <div class="node-sub" id="nodeSubDeposit">7:3 · 중도 2%</div>
           </button>
 
           <button type="button" class="node-tile" data-node-key="reward">
             <div class="node-icon-box">🎁</div>
             <div class="node-title" id="nodeTitleReward">보상</div>
-            <div class="node-sub" id="nodeSubReward">활동 · 수령</div>
+            <div class="node-sub" id="nodeSubReward">10대 분산 연동망</div>
           </button>
 
           <button type="button" class="node-tile" data-node-key="ubi">
             <div class="node-icon-box">🌱</div>
             <div class="node-title" id="nodeTitleUbi">기본소득</div>
-            <div class="node-sub" id="nodeSubUbi">UBI · 수령</div>
+            <div class="node-sub" id="nodeSubUbi">UBI 30%</div>
           </button>
 
           <button type="button" class="node-tile" data-node-key="swap">
             <div class="node-icon-box">⇄</div>
             <div class="node-title" id="nodeTitleSwap">스왑</div>
-            <div class="node-sub" id="nodeSubSwap">자산 · 교환</div>
+            <div class="node-sub" id="nodeSubSwap">10대 분산 연동망</div>
           </button>
 
           <button type="button" class="node-tile" data-node-key="dex">
             <div class="node-icon-box">⚡</div>
-            <div class="node-title" id="nodeTitleDex">DEX 스왑</div>
-            <div class="node-sub" id="nodeSubDex">풀 · 체결</div>
+            <div class="node-title" id="nodeTitleDex">DEX스왑</div>
+            <div class="node-sub" id="nodeSubDex">10대 분산 연동망</div>
           </button>
 
           <button type="button" class="node-tile" data-node-key="lp">
             <div class="node-icon-box">❖</div>
-            <div class="node-title" id="nodeTitleLp">LP 스테이킹</div>
-            <div class="node-sub" id="nodeSubLp">유동성 · 예치</div>
+            <div class="node-title" id="nodeTitleLp">LP스테이킹</div>
+            <div class="node-sub" id="nodeSubLp">유동성 풀 7</div>
           </button>
 
           <button type="button" class="node-tile" data-node-key="piQty">
             <div class="node-icon-box">π</div>
-            <div class="node-title" id="nodeTitlePiQty">PI 수량</div>
-            <div class="node-sub" id="nodeSubPiQty">원장 · 검증</div>
+            <div class="node-title" id="nodeTitlePiQty">PI수량</div>
+            <div class="node-sub" id="nodeSubPiQty">10대 분산 연동망</div>
           </button>
         </div>
 
@@ -1378,7 +1378,6 @@
           </div>
         </div>
 
-        <!-- 신분증 사진 촬영/등록 후 이어지는 3x3 패턴 그리기 보드 (1~9 숫자 표시, 1일 1회 변경 제한) -->
         <div class="pattern-draw-card" id="patternDrawCard">
           <div class="pattern-board-wrap" id="patternBoardWrap" aria-label="3x3 Pattern Grid">
             <svg class="pattern-svg-overlay" id="patternSvg" viewBox="0 0 228 228">
@@ -1684,7 +1683,8 @@
       const STORAGE_KEYS = {
         pattern: "hkwb_saved_pattern_v1",
         patternDate: "hkwb_pattern_last_date_v1",
-        memberName: "hkwb_verified_member_name_v1"
+        memberName: "hkwb_verified_member_name_v1",
+        langIndex: "hkwb_selected_lang_idx_v1"
       };
 
       function getTodayDateKey() {
@@ -1705,8 +1705,16 @@
         return [0, 1, 4, 7];
       }
 
+      function loadInitialLangIndex() {
+        try {
+          const saved = parseInt(localStorage.getItem(STORAGE_KEYS.langIndex), 10);
+          if (!Number.isNaN(saved) && saved >= 0) return saved;
+        } catch (e) {}
+        return 0;
+      }
+
       const state = {
-        langIndex: 0,
+        langIndex: loadInitialLangIndex(),
         baseKrw: 12840000,
         piBalance: 11778.8954,
         liveInterestKrw: 482658.1952,
@@ -1824,17 +1832,25 @@
         drawerMenu: "HKWB 메뉴",
         close: "✕ 닫기",
         view: "보기",
+        patternTitle: "✍️ 신분증 등록 연계 · 패턴 그리기 (1~9 · 1일 1패턴)",
+        patternDesc: "얼굴인식(6포즈)과 신분증 사진·성함 등록 후 1~9 점을 드래그해 저장하세요. 패턴 변경은 하루 1회만 가능합니다.",
+        btnPatternSave: "패턴 저장 (1일 1회)",
+        btnPatternClear: "초기화",
+        bankTabTitle: "HKWB 인터넷 뱅킹 · HK-BANK",
+        bankTabDesc: "HKWB Web3 코어와 연동되는 인터넷 뱅킹 서비스가 준비 중입니다. (ljw2358.github.io/HK-BANK)",
+        glassesTabTitle: "HK-NEXUS 스마트 안경폰",
+        glassesTabDesc: "독립형 스마트 글라스 폰 플랫폼이 준비 중입니다. (lzw2358.github.io/hk-nexus)",
         nodes: {
-          wallet: ["지갑연결", "연동 · 상태"],
-          transfer: ["송금", "주소 · 전송"],
-          payment: ["결제", "수단 · 승인"],
-          deposit: ["예치", "기간이율 · 중도2%"],
-          reward: ["보상", "활동 · 수령"],
-          ubi: ["기본소득", "UBI · 수령"],
-          swap: ["스왑", "자산 · 교환"],
-          dex: ["DEX 스왑", "풀 · 체결"],
-          lp: ["LP 스테이킹", "유동성 · 예치"],
-          piQty: ["PI 수량", "원장 · 검증"]
+          wallet: ["지갑연결", "10대 분산 연동망"],
+          transfer: ["송금", "10대 분산 연동망"],
+          payment: ["결재", "10대 분산 연동망"],
+          deposit: ["예치", "7:3 · 중도 2%"],
+          reward: ["보상", "10대 분산 연동망"],
+          ubi: ["기본소득", "UBI 30%"],
+          swap: ["스왑", "10대 분산 연동망"],
+          dex: ["DEX스왑", "10대 분산 연동망"],
+          lp: ["LP스테이킹", "유동성 풀 7"],
+          piQty: ["PI수량", "10대 분산 연동망"]
         }
       };
 
@@ -1893,17 +1909,25 @@
           drawerMenu: "HKWB Menu",
           close: "✕ Close",
           view: "View",
+          patternTitle: "✍️ ID Linked Pattern Draw (1~9 · 1/Day)",
+          patternDesc: "After 6-pose face scan & ID photo/name, drag 1~9 dots to save. Pattern change is once per day.",
+          btnPatternSave: "Save Pattern (1/Day)",
+          btnPatternClear: "Clear",
+          bankTabTitle: "HKWB Internet Banking · HK-BANK",
+          bankTabDesc: "Internet banking linked to HKWB Web3 core is coming soon. (ljw2358.github.io/HK-BANK)",
+          glassesTabTitle: "HK-NEXUS Smart Glasses Phone",
+          glassesTabDesc: "Standalone smart glass phone platform is coming soon. (lzw2358.github.io/hk-nexus)",
           nodes: {
-            wallet: ["Wallet Link", "Connect · Status"],
-            transfer: ["Transfer", "Address · Send"],
-            payment: ["Payment", "Method · Approve"],
-            deposit: ["Deposit", "Term Rate · 2% Exit"],
-            reward: ["Reward", "Activity · Claim"],
-            ubi: ["Basic Income", "UBI · Claim"],
-            swap: ["Swap", "Asset · Exchange"],
-            dex: ["DEX Swap", "Pool · Settle"],
-            lp: ["LP Staking", "Liquidity · Stake"],
-            piQty: ["PI Quantity", "Ledger · Verify"]
+            wallet: ["지갑연결", "10 Mesh Network"],
+            transfer: ["송금", "10 Mesh Network"],
+            payment: ["결재", "10 Mesh Network"],
+            deposit: ["예치", "7:3 · Exit 2%"],
+            reward: ["보상", "10 Mesh Network"],
+            ubi: ["기본소득", "UBI 30%"],
+            swap: ["스왑", "10 Mesh Network"],
+            dex: ["DEX스왑", "10 Mesh Network"],
+            lp: ["LP스테이킹", "LP Pool 7"],
+            piQty: ["PI수량", "10 Mesh Network"]
           }
         },
         zh: {
@@ -1959,17 +1983,25 @@
           drawerMenu: "HKWB 菜单",
           close: "✕ 关闭",
           view: "查看",
+          patternTitle: "✍️ 证件关联 · 绘制图案 (1~9 · 每日1次)",
+          patternDesc: "完成6姿人脸识别与证件照片·姓名登记后，拖动连接1~9点保存。每天仅可修改1次。",
+          btnPatternSave: "保存图案 (每日1次)",
+          btnPatternClear: "重置",
+          bankTabTitle: "HKWB 网上银行 · HK-BANK",
+          bankTabDesc: "与 HKWB Web3 核心联动的网上银行服务即将上线。(ljw2358.github.io/HK-BANK)",
+          glassesTabTitle: "HK-NEXUS 智能眼镜手机",
+          glassesTabDesc: "独立智能眼镜手机平台即将上线。(lzw2358.github.io/hk-nexus)",
           nodes: {
-            wallet: ["钱包连接", "联动 · 状态"],
-            transfer: ["转账", "地址 · 发送"],
-            payment: ["支付", "方式 · 确认"],
-            deposit: ["存入", "期限利率 · 2%"],
-            reward: ["奖励", "活动 · 领取"],
-            ubi: ["基本收入", "UBI · 领取"],
-            swap: ["兑换", "资产 · 互换"],
-            dex: ["DEX 兑换", "资金池 · 成交"],
-            lp: ["LP 质押", "流动性 · 质押"],
-            piQty: ["PI 数量", "账本 · 验证"]
+            wallet: ["지갑연결", "十大分布式联动"],
+            transfer: ["송금", "十大分布式联动"],
+            payment: ["결재", "十大分布式联动"],
+            deposit: ["예치", "7:3 · 退出 2%"],
+            reward: ["보상", "十大分布式联动"],
+            ubi: ["기본소득", "UBI 30%"],
+            swap: ["스왑", "十大分布式联动"],
+            dex: ["DEX스왑", "十大分布式联动"],
+            lp: ["LP스테이킹", "流动性池 7"],
+            piQty: ["PI수량", "十大分布式联动"]
           }
         },
         ja: {
@@ -1998,7 +2030,7 @@
           activeDepositPrefix: "現在預入元本",
           activeDepositSuffix: "配当即時再投資有効",
           termPromo1y: "プロモ (31.4%)", termPromo1yOpt: "★ プロモ · 31.4% (配当即時再投資)",
-          term6m: "6개월 (6~9%)", term6mOpt: "6ヶ月 · 6~9%",
+          term6m: "6ヶ月 (6~9%)", term6mOpt: "6ヶ月 · 6~9%",
           term1y: "1年 (8~12%)", term1yOpt: "1年 · 8~12%",
           term2y: "2年 (10~16%)", term2yOpt: "2年 · 10~16%",
           term3y: "3年 (12~20%)", term3yOpt: "3年 · 12~20%",
@@ -2025,46 +2057,292 @@
           drawerMenu: "HKWB メニュー",
           close: "✕ 閉じる",
           view: "見る",
+          patternTitle: "✍️ 本人確認連携 · パターン描画 (1~9 · 1日1回)",
+          patternDesc: "6ポーズ顔認証と本人確認書類の写真・氏名登録後、1~9の点をなぞって保存してください。変更は1日1回です。",
+          btnPatternSave: "パターン保存 (1日1回)",
+          btnPatternClear: "リセット",
+          bankTabTitle: "HKWB インターネットバンキング · HK-BANK",
+          bankTabDesc: "HKWB Web3コアと連携するインターネットバンキングは準備中です。(ljw2358.github.io/HK-BANK)",
+          glassesTabTitle: "HK-NEXUS スマートグラスフォン",
+          glassesTabDesc: "独立型スマートグラスフォンプラットフォームは準備中です。(lzw2358.github.io/hk-nexus)",
           nodes: {
-            wallet: ["ウォレット連携", "接続 · 状態"],
-            transfer: ["送金", "アドレス · 送信"],
-            payment: ["決済", "手段 · 承認"],
-            deposit: ["預入", "期間金利 · 2%"],
-            reward: ["報酬", "活動 · 受取"],
-            ubi: ["ベーシックインカム", "UBI · 受取"],
-            swap: ["スワップ", "資産 · 交換"],
-            dex: ["DEXスワップ", "プール · 約定"],
-            lp: ["LPステーキング", "流動性 · 預入"],
-            piQty: ["PI数量", "台帳 · 検証"]
+            wallet: ["지갑연결", "10大分散連動網"],
+            transfer: ["송금", "10大分散連動網"],
+            payment: ["결재", "10大分散連動網"],
+            deposit: ["예치", "7:3 · 解約 2%"],
+            reward: ["보상", "10大分散連動網"],
+            ubi: ["기본소득", "UBI 30%"],
+            swap: ["스왑", "10大分散連動網"],
+            dex: ["DEX스왑", "10大分散連動網"],
+            lp: ["LP스테이킹", "流動性プール 7"],
+            piQty: ["PI수량", "10大分散連動網"]
           }
+        },
+        es: {
+          ...BASE_KO,
+          heroHeadline: "Finanzas Digitales de Próxima Generación Donde Humanidad y Tecnología Coexisten",
+          heroMeta: "Referido: ljw2358 · Dominio Oficial: hkwb.world (ljw2358.github.io/HKWB)",
+          secDashboard: "Panel de Activos Personales",
+          profitSplit: "Utilidad Neta: UBI 30% · Operaciones 30% · Fundación HK 30% · Reinversión Inmediata · Reasignación",
+          totalAssetLabel: "Activos Totales Estimados",
+          totalAssetDesc: "Estrategia Fija Única · Reasignación Automática",
+          piAssetLabel: "Activos Vinculados a Pi Network",
+          piAssetDesc: "Saldo Conectado en Mainnet",
+          liveInterestLabel: "Interés Acumulado en Tiempo Real",
+          liveInterestDesc: "Acumulación por Segundo · Reinversión Inmediata",
+          secNodes: "10 Redes Malla Distribuidas",
+          reliefPill: "Socios Humanitarios: MSF · Save the Children · ACNUR",
+          navHome: "Inicio", navRates: "Tasas", navBank: "Banco", navGlasses: "Gafas",
+          layer1: "🧅 Capa 1 · Monto de Depósito y Tasa por Plazo",
+          layer2: "🧅 Capa 2 · Interés al Vencimiento y Salida Anticipada (2%)",
+          layer3: "🧅 Capa 3 · Ejecutar Depósito / Salida Anticipada (2%)",
+          btnDepositExec: "Depositar", btnEarlyCancel: "Salida Anticipada (2%)",
+          calcSelectedTerm: "Plazo Elegido",
+          calcExpectedInterest: "Interés Estimado (Reinversión Inmediata)",
+          calcEarlyExit: "Salida Anticipada (2%)",
+          calcTotalReceive: "Total a Recibir",
+          activeDepositPrefix: "Principal Activo",
+          activeDepositSuffix: "Reinversión Inmediata Activa",
+          termPromo1y: "Promo (31.4%)", termPromo1yOpt: "★ Promo · 31.4% (Reinversión Inmediata)",
+          term6m: "6 Meses (6~9%)", term6mOpt: "6 Meses · 6~9%",
+          term1y: "1 Año (8~12%)", term1yOpt: "1 Año · 8~12%",
+          term2y: "2 Años (10~16%)", term2yOpt: "2 Años · 10~16%",
+          term3y: "3 Años (12~20%)", term3yOpt: "3 Años · 12~20%",
+          term5y: "5 Años (14~25%)", term5yOpt: "5 Años · 14~25%",
+          secRates: "Tasas por Plazo y Promoción 31.4%",
+          ratesPill: "Promo 31.4% · Reinversión Inmediata · Salida 2%",
+          secAsiRates: "Consultoría ASI y Centro Bbini",
+          asiTitle: "🤖 Consultoría ASI · Bbini",
+          asiSub: "Promo 31.4% · Reinversión Inmediata · Reasignación",
+          asiGreeting: "Bbini: Guía de promoción 31.4%, tasas por plazo, reinversión inmediata y reasignación.",
+          asiReplyPrefix: "Bbini",
+          asiReplyBody: "Consulta recibida. Aplican promo 31.4%, reinversión inmediata y reasignación.",
+          asiStatusPrefix: "Bbini",
+          asiStatusBody: "Promo 31.4% · Saldo {pi} π · Interés +₩ {int} · Reinversión Inmediata",
+          socialTitle: "📺 YouTube y TikTok",
+          socialSub: "Consultoría ASI · @Hyekong2026",
+          supportEmail: "Soporte: support@hkwb.world",
+          referralFooter: "Referido: ljw2358",
+          qrTitle: "📱 Código QR HKWB (PC y Móvil)",
+          qrCaption: "hkwb.world · Ref ljw2358",
+          qrDesc: "Compatible con PC y Teléfono Móvil",
+          send: "Enviar",
+          chatPlaceholder: "Consultar a ASI · Bbini",
+          drawerMenu: "Menú HKWB",
+          close: "✕ Cerrar",
+          view: "Ver"
+        },
+        fr: {
+          ...BASE_KO,
+          heroHeadline: "Finance Numérique Nouvelle Génération Où Humanité et Technologie Coexistent",
+          heroMeta: "Parrainage : ljw2358 · Domaine Officiel : hkwb.world (ljw2358.github.io/HKWB)",
+          secDashboard: "Tableau de Bord des Actifs",
+          profitSplit: "Bénéfice Net : UBI 30% · Gestion 30% · Fondation HK 30% · Réinvestissement Immédiat · Réaffectation",
+          totalAssetLabel: "Actifs Totaux Estimés",
+          totalAssetDesc: "Stratégie Fixe Unique · Réaffectation Auto",
+          piAssetLabel: "Actifs Liés à Pi Network",
+          piAssetDesc: "Solde Connecté au Mainnet",
+          liveInterestLabel: "Intérêts Cumulés en Temps Réel",
+          liveInterestDesc: "Cumul par Seconde · Réinvestissement Immédiat",
+          secNodes: "10 Réseaux Maillés Distribués",
+          reliefPill: "Partenaires Humanitaires : MSF · Save the Children · HCR",
+          navHome: "Accueil", navRates: "Taux", navBank: "Banque", navGlasses: "Lunettes",
+          layer1: "🧅 Niveau 1 · Montant du Dépôt et Taux par Durée",
+          layer2: "🧅 Niveau 2 · Intérêts à l'Échéance et Sortie Anticipée (2%)",
+          layer3: "🧅 Niveau 3 · Exécuter Dépôt / Sortie Anticipée (2%)",
+          btnDepositExec: "Déposer", btnEarlyCancel: "Sortie Anticipée (2%)",
+          calcSelectedTerm: "Durée Choisie",
+          calcExpectedInterest: "Intérêt Prévu (Réinvestissement Immédiat)",
+          calcEarlyExit: "Sortie Anticipée (2%)",
+          calcTotalReceive: "Total à Recevoir",
+          activeDepositPrefix: "Capital Actif",
+          activeDepositSuffix: "Réinvestissement Immédiat Actif",
+          termPromo1y: "Promo (31.4%)", termPromo1yOpt: "★ Promo · 31.4% (Réinvestissement Immédiat)",
+          term6m: "6 Mois (6~9%)", term6mOpt: "6 Mois · 6~9%",
+          term1y: "1 An (8~12%)", term1yOpt: "1 An · 8~12%",
+          term2y: "2 Ans (10~16%)", term2yOpt: "2 Ans · 10~16%",
+          term3y: "3 Ans (12~20%)", term3yOpt: "3 Ans · 12~20%",
+          term5y: "5 Ans (14~25%)", term5yOpt: "5 Ans · 14~25%",
+          secRates: "Taux par Durée et Promotion 31.4%",
+          ratesPill: "Promo 31.4% · Réinvestissement Immédiat · Sortie 2%",
+          secAsiRates: "Conseil ASI et Centre Bbini",
+          asiTitle: "🤖 Conseil ASI · Bbini",
+          asiSub: "Promo 31.4% · Réinvestissement Immédiat · Réaffectation",
+          asiGreeting: "Bbini : Guide sur la promo 31.4%, les taux par durée, le réinvestissement immédiat et la réaffectation.",
+          asiReplyPrefix: "Bbini",
+          asiReplyBody: "Demande reçue. Promo 31.4%, réinvestissement immédiat et réaffectation appliqués.",
+          asiStatusPrefix: "Bbini",
+          asiStatusBody: "Promo 31.4% · Solde {pi} π · Intérêt +₩ {int} · Réinvestissement Immédiat",
+          socialTitle: "📺 YouTube & TikTok",
+          socialSub: "Conseil ASI · @Hyekong2026",
+          supportEmail: "Support : support@hkwb.world",
+          referralFooter: "Parrainage : ljw2358",
+          qrTitle: "📱 QR Code HKWB (PC & Mobile)",
+          qrCaption: "hkwb.world · Réf ljw2358",
+          qrDesc: "Compatible Écran PC & Téléphone",
+          send: "Envoyer",
+          chatPlaceholder: "Demander à ASI · Bbini",
+          drawerMenu: "Menu HKWB",
+          close: "✕ Fermer",
+          view: "Voir"
+        },
+        de: {
+          ...BASE_KO,
+          heroHeadline: "Digitale Finanzwelt der Nächsten Generation mit Mensch und Technologie",
+          heroMeta: "Empfehlung: ljw2358 · Offizielle Domain: hkwb.world (ljw2358.github.io/HKWB)",
+          secDashboard: "Persönliches Vermögens-Dashboard",
+          profitSplit: "Reingewinn: UBI 30% · Betrieb 30% · HK Stiftung 30% · Sofort-Reinvestition · Umschichtung",
+          totalAssetLabel: "Geschätztes Gesamtvermögen",
+          totalAssetDesc: "Feste Einzelstrategie · Auto-Umschichtung",
+          piAssetLabel: "Pi-Network-Vermögen",
+          piAssetDesc: "Mainnet-Ledger-Guthaben",
+          liveInterestLabel: "Echtzeit-Zinsen",
+          liveInterestDesc: "Sekundengenau · Sofort-Reinvestition",
+          secNodes: "10 Verteilte Mesh-Netzwerke",
+          reliefPill: "Hilfspartner: Ärzte ohne Grenzen · Save the Children · UNHCR",
+          navHome: "Start", navRates: "Zinsen", navBank: "Bank", navGlasses: "Brille",
+          layer1: "🧅 Ebene 1 · Einlagebetrag & Laufzeitzins",
+          layer2: "🧅 Ebene 2 · Laufzeitzins & Vorzeitige Kündigung (2%)",
+          layer3: "🧅 Ebene 3 · Einlage Ausführen / Kündigung (2%)",
+          btnDepositExec: "Einzahlen", btnEarlyCancel: "Vorzeitig (2%)",
+          calcSelectedTerm: "Laufzeit",
+          calcExpectedInterest: "Erwarteter Zins (Sofort-Reinvestition)",
+          calcEarlyExit: "Vorzeitige Kündigung (2%)",
+          calcTotalReceive: "Gesamtauszahlung",
+          activeDepositPrefix: "Aktives Kapital",
+          activeDepositSuffix: "Sofort-Reinvestition Aktiv",
+          termPromo1y: "Promo (31.4%)", termPromo1yOpt: "★ Promo · 31.4% (Sofort-Reinvestition)",
+          term6m: "6 Monate (6~9%)", term6mOpt: "6 Monate · 6~9%",
+          term1y: "1 Jahr (8~12%)", term1yOpt: "1 Jahr · 8~12%",
+          term2y: "2 Jahre (10~16%)", term2yOpt: "2 Jahre · 10~16%",
+          term3y: "3 Jahre (12~20%)", term3yOpt: "3 Jahre · 12~20%",
+          term5y: "5 Jahre (14~25%)", term5yOpt: "5 Jahre · 14~25%",
+          secRates: "Laufzeitzinsen & 31.4% Promo",
+          ratesPill: "31.4% Promo · Sofort-Reinvestition · 2% Kündigung",
+          secAsiRates: "ASI Beratung & Center Bbini",
+          asiTitle: "🤖 ASI Beratung · Bbini",
+          asiSub: "31.4% Promo · Sofort-Reinvestition · Umschichtung",
+          asiGreeting: "Bbini: Informationen zu 31.4% Promo, Laufzeitzinsen, Sofort-Reinvestition und Umschichtung.",
+          asiReplyPrefix: "Bbini",
+          asiReplyBody: "Anfrage erhalten. 31.4% Promo, Sofort-Reinvestition und Umschichtung gelten.",
+          asiStatusPrefix: "Bbini",
+          asiStatusBody: "31.4% Promo · Guthaben {pi} π · Zins +₩ {int} · Sofort-Reinvestition",
+          socialTitle: "📺 YouTube & TikTok",
+          socialSub: "ASI Beratung · @Hyekong2026",
+          supportEmail: "Kontakt: support@hkwb.world",
+          referralFooter: "Empfehlung: ljw2358",
+          qrTitle: "📱 HKWB QR-Code (PC & Handy)",
+          qrCaption: "hkwb.world · Ref ljw2358",
+          qrDesc: "Für PC-Monitor & Smartphone",
+          send: "Senden",
+          chatPlaceholder: "ASI Beratung · Bbini fragen",
+          drawerMenu: "HKWB Menü",
+          close: "✕ Schließen",
+          view: "Ansehen"
+        },
+        ar: {
+          ...BASE_KO,
+          heroHeadline: "التمويل الرقمي للجيل القادم حيث تتعايش الإنسانية والتقنية",
+          heroMeta: "رمز الإحالة: ljw2358 · النطاق الرسمي: hkwb.world (ljw2358.github.io/HKWB)",
+          secDashboard: "لوحة الأصول الشخصية",
+          profitSplit: "توزيع صافي الربح: الدخل الأساسي 30% · التشغيل 30% · مؤسسة HK 30% · إعادة استثمار فورية",
+          totalAssetLabel: "إجمالي الأصول التقديرية",
+          totalAssetDesc: "استراتيجية ثابتة · إعادة تخصيص تلقائية",
+          piAssetLabel: "أصول شبكة Pi المرتبطة",
+          piAssetDesc: "رصيد مرتبط بسجل الشبكة الرئيسية",
+          liveInterestLabel: "الفوائد المتراكمة لحظياً",
+          liveInterestDesc: "تراكم كل ثانية · إعادة استثمار فورية",
+          secNodes: "10 شبكات موزعة مترابطة",
+          reliefPill: "شركاء الإغاثة: أطباء بلا حدود · أنقذوا الأطفال · المفوضية",
+          navHome: "الرئيسية", navRates: "الفوائد", navBank: "البنك", navGlasses: "النظارات",
+          layer1: "🧅 الطبقة 1 · مبلغ الإيداع ومعدل المدة",
+          layer2: "🧅 الطبقة 2 · فائدة الاستحقاق والإنهاء المبكر (2%)",
+          layer3: "🧅 الطبقة 3 · تنفيذ الإيداع / الإنهاء المبكر (2%)",
+          btnDepositExec: "إيداع", btnEarlyCancel: "إنهاء مبكر (2%)",
+          calcSelectedTerm: "المدة المختارة",
+          calcExpectedInterest: "الفائدة المتوقعة (إعادة استثمار فورية)",
+          calcEarlyExit: "الإنهاء المبكر (2%)",
+          calcTotalReceive: "الإجمالي المستحق",
+          activeDepositPrefix: "الأصل النشط",
+          activeDepositSuffix: "إعادة الاستثمار الفورية نشطة",
+          termPromo1y: "عرض (31.4%)", termPromo1yOpt: "★ عرض · 31.4% (إعادة استثمار فورية)",
+          term6m: "6 أشهر (6~9%)", term6mOpt: "6 أشهر · 6~9%",
+          term1y: "سنة واحدة (8~12%)", term1yOpt: "سنة واحدة · 8~12%",
+          term2y: "سنتان (10~16%)", term2yOpt: "سنتان · 10~16%",
+          term3y: "3 سنوات (12~20%)", term3yOpt: "3 سنوات · 12~20%",
+          term5y: "5 سنوات (14~25%)", term5yOpt: "5 سنوات · 14~25%",
+          secRates: "أسعار الفائدة وعرض 31.4%",
+          ratesPill: "عرض 31.4% · إعادة استثمار فورية · إنهاء مبكر 2%",
+          secAsiRates: "استشارات ASI ومركز العملاء 삐니",
+          asiTitle: "🤖 استشارات ASI · 삐니",
+          asiSub: "عرض 31.4% · إعادة استثمار فورية · إعادة التخصيص",
+          asiGreeting: "삐니: إرشادات عرض 31.4% ومعدلات المدد وإعادة الاستثمار الفوري.",
+          asiReplyPrefix: "삐니",
+          asiReplyBody: "تم استلام سؤالك. تطبق قواعد عرض 31.4% وإعادة الاستثمار الفوري.",
+          asiStatusPrefix: "삐니",
+          asiStatusBody: "عرض 31.4% · الرصيد {pi} π · الفائدة +₩ {int} · إعادة استثمار فورية",
+          socialTitle: "📺 يوتيوب وتيك توك",
+          socialSub: "استشارات ASI · @Hyekong2026",
+          supportEmail: "الدعم: support@hkwb.world",
+          referralFooter: "الإحالة: ljw2358",
+          qrTitle: "📱 رمز QR لـ HKWB (كمبيوتر وهاتف)",
+          qrCaption: "hkwb.world · إحالة ljw2358",
+          qrDesc: "يدعم شاشة الكمبيوتر والهاتف",
+          send: "إرسال",
+          chatPlaceholder: "اسأل استشارات ASI · 삐니",
+          drawerMenu: "قائمة HKWB",
+          close: "✕ إغلاق",
+          view: "عرض"
         }
       };
 
-      const INDEX_TO_LOCALE = {
-        0: "ko", 1: "en", 2: "zh", 3: "ja"
-      };
+      function resolveLocaleKey(idx) {
+        if (idx === 0) return "ko";
+        if (idx === 1) return "en";
+        if (idx === 2 || idx === 10) return "zh";
+        if (idx === 3) return "ja";
+        if (idx === 4) return "es";
+        if (idx === 5) return "fr";
+        if (idx === 6) return "de";
+        if (idx === 7) return "ar";
+        return null;
+      }
 
       function getCurrentPack() {
         const idx = state.langIndex;
         const rawLabel = LANG_OPTIONS[idx] || LANG_OPTIONS[0];
-        const key = INDEX_TO_LOCALE[idx];
-        if (key && TRANSLATIONS[key]) {
-          return { pack: TRANSLATIONS[key], langCode: key, rtl: false, name: rawLabel };
-        }
-        const en = TRANSLATIONS.en;
         const cleanLang = rawLabel.replace(/^\d+\.\s*/, "");
+        const key = resolveLocaleKey(idx);
+        const isRtl = idx === 7 || idx === 23 || idx === 24 || idx === 25 || idx === 109 || idx === 116 || idx === 125 || idx === 127;
+
+        if (key && TRANSLATIONS[key]) {
+          return {
+            pack: { ...BASE_KO, ...TRANSLATIONS[key] },
+            langCode: key,
+            rtl: isRtl,
+            name: rawLabel
+          };
+        }
+
+        const en = TRANSLATIONS.en;
         return {
           langCode: "en",
-          rtl: false,
+          rtl: isRtl,
           name: rawLabel,
           pack: {
             ...en,
-            heroHeadline: `${en.heroHeadline} (${cleanLang})`,
+            heroHeadline: `${en.heroHeadline} · ${cleanLang}`,
+            heroMeta: `${en.heroMeta} · Lang: ${cleanLang}`,
             secDashboard: `${en.secDashboard} · ${cleanLang}`,
             secNodes: `${en.secNodes} · ${cleanLang}`,
             secRates: `${en.secRates} · ${cleanLang}`,
             asiTitle: `🤖 ASI · Bbini (${cleanLang})`,
-            drawerMenu: `HKWB (${cleanLang})`
+            socialTitle: `📺 YouTube & TikTok · ${cleanLang}`,
+            qrTitle: `📱 HKWB QR · ${cleanLang}`,
+            drawerMenu: `HKWB (${cleanLang})`,
+            patternTitle: `✍️ ${en.patternTitle} · ${cleanLang}`,
+            bankTabTitle: `${en.bankTabTitle} · ${cleanLang}`,
+            glassesTabTitle: `${en.glassesTabTitle} · ${cleanLang}`
           }
         };
       }
@@ -2320,7 +2598,6 @@
         const opt = document.createElement("option");
         opt.value = String(idx);
         opt.textContent = label;
-        if (idx === 0) opt.selected = true;
         headerLangSelect.appendChild(opt);
       });
 
@@ -2445,8 +2722,13 @@
       }
 
       function applyLanguage(idx) {
-        state.langIndex = idx;
-        headerLangSelect.value = String(idx);
+        const safeIdx = idx >= 0 && idx < LANG_OPTIONS.length ? idx : 0;
+        state.langIndex = safeIdx;
+        headerLangSelect.value = String(safeIdx);
+        try {
+          localStorage.setItem(STORAGE_KEYS.langIndex, String(safeIdx));
+        } catch (e) {}
+
         const { pack, langCode, rtl } = getCurrentPack();
         document.documentElement.lang = langCode;
         document.documentElement.dir = rtl ? "rtl" : "ltr";
@@ -2479,6 +2761,16 @@
         setText("layer3Title", pack.layer3);
         setText("btnDepositExec", pack.btnDepositExec);
         setText("btnEarlyCancel", pack.btnEarlyCancel);
+
+        setText("patternTitle", pack.patternTitle);
+        setText("patternDesc", pack.patternDesc);
+        setText("btnPatternSave", pack.btnPatternSave);
+        setText("btnPatternClear", pack.btnPatternClear);
+
+        setText("bankTabTitle", pack.bankTabTitle);
+        setText("bankTabDesc", pack.bankTabDesc);
+        setText("glassesTabTitle", pack.glassesTabTitle);
+        setText("glassesTabDesc", pack.glassesTabDesc);
 
         setText("secRatesTitle", pack.secRates);
         setText("ratesPill", pack.ratesPill);
@@ -2549,11 +2841,13 @@
       const docModalContent = document.getElementById("docModalContent");
 
       function renderDocModal() {
+        const { name: langName } = getCurrentPack();
+        const langSuffix = state.langIndex === 0 ? "" : ` (${langName})`;
         docModalContent.innerHTML = "";
         docTopicTabs.innerHTML = "";
 
         if (state.activeDocType === "terms") {
-          docModalTitle.textContent = "📜 HKWB 이용약관";
+          docModalTitle.textContent = `📜 HKWB 이용약관${langSuffix}`;
           docTopicTabs.style.display = "none";
           TERMS_SECTIONS.forEach((sec) => {
             const box = document.createElement("div");
@@ -2565,7 +2859,7 @@
         }
 
         if (state.activeDocType === "privacy") {
-          docModalTitle.textContent = "🔒 HKWB 개인정보 처리 방침";
+          docModalTitle.textContent = `🔒 HKWB 개인정보 처리 방침${langSuffix}`;
           docTopicTabs.style.display = "none";
           PRIVACY_SECTIONS.forEach((sec) => {
             const box = document.createElement("div");
@@ -2577,7 +2871,7 @@
         }
 
         if (state.activeDocType === "aml") {
-          docModalTitle.textContent = "🛡️ HKWB AML/KYC 관련 설명 페이지";
+          docModalTitle.textContent = `🛡️ HKWB AML/KYC 관련 설명 페이지${langSuffix}`;
           docTopicTabs.style.display = "none";
           AML_KYC_SECTIONS.forEach((sec) => {
             const box = document.createElement("div");
@@ -2589,7 +2883,7 @@
         }
 
         if (state.activeDocType === "faq") {
-          docModalTitle.textContent = "❓ HKWB FAQ 20선 (자주 묻는 질문)";
+          docModalTitle.textContent = `❓ HKWB FAQ 20선 (자주 묻는 질문)${langSuffix}`;
           docTopicTabs.style.display = "none";
           FAQ_20.forEach((item) => {
             const box = document.createElement("div");
@@ -2600,7 +2894,7 @@
           return;
         }
 
-        docModalTitle.textContent = "📘 HKWB 백서 100선 (6대 소주제별)";
+        docModalTitle.textContent = `📘 HKWB 백서 100선 (6대 소주제별)${langSuffix}`;
         docTopicTabs.style.display = "flex";
 
         const allBtn = document.createElement("button");
@@ -2686,8 +2980,8 @@
       hundredFilterInput.placeholder = "1~100 항목 검색...";
 
       const CORE_TOPICS = [
-        "지갑연결 노드", "송금 노드", "결제 노드", "예치 노드(중도2%)", "보상 노드",
-        "기본소득(UBI) 노드", "스왑 노드", "DEX 스왑 노드", "LP 스테이킹 노드", "PI 수량 검증 노드",
+        "지갑연결 노드", "송금 노드", "결재 노드", "예치 노드(중도2%)", "보상 노드",
+        "기본소득(UBI) 노드", "스왑 노드", "DEX스왑 노드", "LP스테이킹 노드", "PI수량 검증 노드",
         "프로모션 31.4%", "배당 즉시 재투자", "부실 항목 자동 재배치", "6개월 가변이율(6~9%)", "1년 가변이율(8~12%)",
         "2년 가변이율(10~16%)", "3년 가변이율(12~20%)", "5년 가변이율(14~25%)", "순이익 UBI 30%", "순이익 경영비 30%",
         "HK 사회재단 30%", "유동성풀:예치 (7:3)", "ASI 고객센터 삐니", "6포즈 얼굴인식",
@@ -3008,18 +3302,25 @@
         showToast("HKWB QR코드 · https://hkwb.world (추천인: ljw2358)");
       });
 
-      function handleLangChange() {
-        const idx = parseInt(headerLangSelect.value, 10) || 0;
-        applyLanguage(idx);
-        showToast(`언어 전환: ${LANG_OPTIONS[idx]}`);
+      function handleLangChange(e) {
+        const rawVal = e && e.target ? e.target.value : headerLangSelect.value;
+        const idx = parseInt(rawVal, 10);
+        applyLanguage(Number.isNaN(idx) ? 0 : idx);
+        showToast(`언어 전환: ${LANG_OPTIONS[state.langIndex]}`);
       }
       headerLangSelect.addEventListener("change", handleLangChange);
       headerLangSelect.addEventListener("input", handleLangChange);
+      headerLangSelect.addEventListener("click", () => {
+        const idx = parseInt(headerLangSelect.value, 10);
+        if (!Number.isNaN(idx) && idx !== state.langIndex) {
+          applyLanguage(idx);
+        }
+      });
 
       renderDrawerWhitepaper("");
       renderHundredItems("");
       updatePatternVisuals();
-      applyLanguage(0);
+      applyLanguage(state.langIndex);
     })();
   </script>
 </body>
