@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>HKWB — 인류와 기술이 공존하는 차세대 디지털 금융</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
@@ -33,7 +33,7 @@
       background: radial-gradient(circle at 15% 10%, #241854 0%, #0e1129 45%, #070915 100%);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 92px;
+      padding-bottom: calc(108px + env(safe-area-inset-bottom));
       overflow-x: hidden;
       line-height: 1.5;
     }
@@ -103,7 +103,7 @@
       font-size: 13px;
       font-weight: 700;
       outline: none;
-      max-width: 175px;
+      max-width: 185px;
       cursor: pointer;
     }
 
@@ -124,7 +124,7 @@
       }
 
       .lang-select {
-        max-width: 220px;
+        max-width: 230px;
         padding: 8px 16px;
         font-size: 14px;
         border-radius: 22px;
@@ -219,7 +219,7 @@
       color: var(--gold-soft);
     }
 
-    /* 햄버거 메뉴용 백서 / FAQ 모달 */
+    /* 모달 */
     .doc-modal-overlay {
       position: fixed;
       inset: 0;
@@ -278,6 +278,26 @@
     .doc-modal-body {
       overflow-y: auto;
       padding-right: 4px;
+    }
+
+    .policy-box {
+      background: #0c0f26;
+      border: 1px solid rgba(255, 215, 0, 0.22);
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 13.5px;
+      color: var(--text-main);
+      line-height: 1.75;
+    }
+
+    .policy-box h3 {
+      color: var(--gold);
+      font-size: 15px;
+      margin: 14px 0 6px;
+    }
+
+    .policy-box h3:first-child {
+      margin-top: 0;
     }
 
     /* 메인 컨테이너 */
@@ -719,6 +739,31 @@
       cursor: pointer;
     }
 
+    /* 약관·개인정보·AML/KYC 빠른 버튼 행 */
+    .policy-quick-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .policy-mini-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 215, 0, 0.28);
+      border-radius: 10px;
+      padding: 9px 6px;
+      color: var(--gold-soft);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .policy-mini-btn:hover {
+      border-color: var(--gold);
+      background: rgba(255, 215, 0, 0.12);
+    }
+
     /* 유튜브(왼쪽) & 틱톡(오른쪽) */
     .social-grid {
       display: grid;
@@ -761,35 +806,53 @@
       font-weight: 700;
     }
 
-    /* 하단 3대 생태계 네비게이션 */
+    /* 하단 3대 생태계 네비게이션 (잘림 방지 강화) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 1200;
-      background: rgba(9, 11, 26, 0.96);
-      border-top: 1px solid rgba(255, 215, 0, 0.3);
+      background: rgba(9, 11, 26, 0.98);
+      border-top: 1px solid rgba(255, 215, 0, 0.35);
+      padding-bottom: max(8px, env(safe-area-inset-bottom));
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.65);
     }
 
     .bottom-nav-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 8px 10px;
+      padding: 8px 10px 4px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
+      align-items: center;
     }
 
     .nav-pill {
-      padding: 10px 6px;
+      min-height: 44px;
+      padding: 8px 6px;
       border-radius: 12px;
-      border: none;
-      font-size: 12.5px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 11.5px;
+      line-height: 1.25;
       font-weight: 900;
       color: #ffffff;
       cursor: pointer;
       text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      word-break: keep-all;
+      text-decoration: none;
+    }
+
+    @media (min-width: 768px) {
+      .nav-pill {
+        min-height: 46px;
+        font-size: 13px;
+        padding: 10px 12px;
+      }
     }
 
     .nav-hkwb {
@@ -807,7 +870,7 @@
     /* 알림 토스트 */
     .toast {
       position: fixed;
-      bottom: 78px;
+      bottom: calc(88px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
       background: rgba(255, 215, 0, 0.96);
@@ -849,11 +912,14 @@
     <button class="drawer-item" onclick="scrollToSection('sec-deposit')">🏦 <span data-i18n="nav_deposit"></span></button>
     <button class="drawer-item highlight" onclick="openDocModal('whitepaper')">📜 <span data-i18n="nav_whitepaper"></span></button>
     <button class="drawer-item highlight" onclick="openDocModal('faq')">❓ <span data-i18n="nav_faq"></span></button>
+    <button class="drawer-item" onclick="openDocModal('terms')">📄 <span data-i18n="nav_terms"></span></button>
+    <button class="drawer-item" onclick="openDocModal('privacy')">🔒 <span data-i18n="nav_privacy"></span></button>
+    <button class="drawer-item" onclick="openDocModal('aml')">🛡️ <span data-i18n="nav_aml"></span></button>
     <button class="drawer-item" onclick="scrollToSection('sec-asi')">🤖 <span data-i18n="nav_asi"></span></button>
     <button class="drawer-item" onclick="connectPiWallet()">π <span data-i18n="nav_pi_connect"></span></button>
   </aside>
 
-  <!-- 햄버거 메뉴에서 여는 백서 100선 / FAQ 20선 전용 모달 -->
+  <!-- 모달 (백서 / FAQ / 이용약관 / 개인정보 처리방침 / AML·KYC) -->
   <div id="docModalOverlay" class="doc-modal-overlay" onclick="closeDocModal(event)">
     <div class="doc-modal-card" onclick="event.stopPropagation()">
       <div class="doc-modal-head">
@@ -873,7 +939,8 @@
         <div class="hero-brand-tag">HKWB</div>
         <div class="hero-meta">
           <span data-i18n="ref_label"></span>: <strong>ljw2358</strong> ·
-          <span data-i18n="domain_label"></span>: <strong>hkwb.world</strong> (ljw2358.github.io/HKWB)
+          <span data-i18n="domain_label"></span>: <strong>hkwb.world</strong> (ljw2358.github.io/HKWB) ·
+          NEXUS: <strong>ljw2358.github.io/HK-NEXUS</strong>
         </div>
       </div>
     </section>
@@ -1045,7 +1112,7 @@
       </div>
     </section>
 
-    <!-- 7. 유튜브(왼쪽) & 틱톡(오른쪽) 공식 채널 -->
+    <!-- 7. 유튜브(왼쪽) & 틱톡(오른쪽) 공식 채널 + 약관/개인정보/AML·KYC -->
     <section class="asi-box">
       <div style="font-size:17px; font-weight:900; color:#ffffff; margin-bottom:4px;">
         📺 <span data-i18n="social_title"></span>
@@ -1065,6 +1132,12 @@
         </a>
       </div>
 
+      <div class="policy-quick-row">
+        <button type="button" class="policy-mini-btn" onclick="openDocModal('terms')"><span data-i18n="nav_terms"></span></button>
+        <button type="button" class="policy-mini-btn" onclick="openDocModal('privacy')"><span data-i18n="nav_privacy"></span></button>
+        <button type="button" class="policy-mini-btn" onclick="openDocModal('aml')"><span data-i18n="nav_aml"></span></button>
+      </div>
+
       <div style="display:flex; justify-content:space-between; margin-top:14px; font-size:12.5px; color:var(--text-sub);">
         <span><span data-i18n="contact_label"></span>: support@hkwb.world</span>
         <span><span data-i18n="ref_short"></span>: ljw2358</span>
@@ -1073,12 +1146,12 @@
 
   </main>
 
-  <!-- 하단 3대 플랫폼 스위처 -->
-  <nav class="bottom-nav">
+  <!-- 하단 3대 플랫폼 스위처 (NEXUS 바로 연결) -->
+  <nav class="bottom-nav" aria-label="Bottom Navigation">
     <div class="bottom-nav-inner">
-      <button class="nav-pill nav-hkwb" onclick="window.scrollTo({top:0, behavior:'smooth'})">HKWB</button>
-      <button class="nav-pill nav-bank" onclick="triggerBottomNav('bank')"><span data-i18n="nav_bank_btn"></span></button>
-      <button class="nav-pill nav-nexus" onclick="triggerBottomNav('nexus')">NEXUS</button>
+      <button type="button" class="nav-pill nav-hkwb" onclick="window.scrollTo({top:0, behavior:'smooth'})">HKWB</button>
+      <button type="button" class="nav-pill nav-bank" onclick="triggerBottomNav('bank')"><span data-i18n="nav_bank_btn"></span></button>
+      <a href="https://ljw2358.github.io/HK-NEXUS/" target="_blank" rel="noopener" class="nav-pill nav-nexus">NEXUS</a>
     </div>
   </nav>
 
@@ -1188,6 +1261,9 @@
         btn_cancel_deposit: "중도 해지 (2% 적용)",
         wp_section_title: "HKWB 공식 백서 100선",
         faq_section_title: "핵심 질문과 답변 (FAQ 20선)",
+        terms_title: "이용약관 (Terms of Service)",
+        privacy_title: "개인정보 처리방침 (Privacy Policy)",
+        aml_title: "AML / KYC 자금세탁방지 및 고객확인",
         close_btn: "닫기 ✕",
         asi_title: "ASI 컨설팅 · 삐니",
         asi_subtitle: "기간별 이율(2×3) · 배당 즉시 재투자 · 부실 재배치 안내",
@@ -1202,6 +1278,9 @@
         nav_deposit: "3겹 예치 시뮬레이터",
         nav_whitepaper: "HKWB 백서 100선",
         nav_faq: "자주 묻는 질문 (FAQ 20선)",
+        nav_terms: "이용약관",
+        nav_privacy: "개인정보 처리방침",
+        nav_aml: "AML / KYC",
         nav_asi: "ASI 컨설팅 · 삐니",
         nav_pi_connect: "Pi 지갑 인증 연동",
         nav_bank_btn: "은행 (COMING SOON)",
@@ -1230,7 +1309,6 @@
         toast_exec_dep: "예치 실행 요청 완료",
         toast_cancel_dep: "중도 해지(2% 이율 적용) 시뮬레이션 완료",
         toast_bank_soon: "HK-BANK (ljw2358.github.io/HK-BANK) 준비 중",
-        toast_nexus: "HK-NEXUS 30g 스마트 글래스 (ljw2358.github.io/HK-NEXUS)",
         toast_pi_auth: "Pi 인증 완료",
         toast_pi_browser: "Pi 브라우저에서 실행 시 지갑이 자동 연결됩니다.",
         toast_pi_ready: "Pi SDK 연결 준비 완료",
@@ -1277,6 +1355,9 @@
         btn_cancel_deposit: "Early Cancel (2% Rate)",
         wp_section_title: "HKWB Official Whitepaper 100 Clauses",
         faq_section_title: "Frequently Asked Questions (20 Q&A)",
+        terms_title: "Terms of Service",
+        privacy_title: "Privacy Policy",
+        aml_title: "AML / KYC Compliance Policy",
         close_btn: "Close ✕",
         asi_title: "ASI Consulting · Ppini",
         asi_subtitle: "Term Rates (2×3) · Instant Reinvestment · Asset Reallocation",
@@ -1291,6 +1372,9 @@
         nav_deposit: "3-Layer Deposit Simulator",
         nav_whitepaper: "HKWB Whitepaper 100",
         nav_faq: "FAQ 20 Items",
+        nav_terms: "Terms of Service",
+        nav_privacy: "Privacy Policy",
+        nav_aml: "AML / KYC",
         nav_asi: "ASI Consulting · Ppini",
         nav_pi_connect: "Pi Wallet Authentication",
         nav_bank_btn: "BANK (COMING SOON)",
@@ -1319,7 +1403,6 @@
         toast_exec_dep: "Deposit Execution Requested",
         toast_cancel_dep: "Early Termination (2% Rate) Simulated",
         toast_bank_soon: "HK-BANK (ljw2358.github.io/HK-BANK) Coming Soon",
-        toast_nexus: "HK-NEXUS 30g Smart Glasses (ljw2358.github.io/HK-NEXUS)",
         toast_pi_auth: "Pi Authenticated",
         toast_pi_browser: "Open inside Pi Browser for automatic wallet sync.",
         toast_pi_ready: "Pi SDK Ready",
@@ -1353,12 +1436,14 @@
         layer2_title: "第2層 · 満期利息 & 中途解約(2%適用)計算",
         layer3_title: "第3層 · 預入実行 / 中途解約(2%適用)実行",
         btn_exec_deposit: "預入実行", btn_cancel_deposit: "中途解約 (2%適用)",
-        wp_section_title: "HKWB 公式ホワイトペーパー100選", faq_section_title: "よくある質問 (FAQ 20選)", close_btn: "閉じる ✕",
+        wp_section_title: "HKWB 公式ホワイトペーパー100選", faq_section_title: "よくある質問 (FAQ 20選)",
+        terms_title: "利用規約", privacy_title: "プライバシーポリシー", aml_title: "AML / KYC ポリシー", close_btn: "閉じる ✕",
         asi_title: "ASIコンサルティング · ピニ", asi_subtitle: "期間別利率(2×3) · 配当即時再投資 · 不良再配置案内",
         asi_placeholder: "ASIコンサルティング · ピニに質問", asi_send: "送信",
         social_title: "YouTube & TikTok", social_sub: "ASIコンサルティング案内", contact_label: "お問い合わせ", ref_short: "紹介者",
         nav_dashboard: "個人資産ダッシュボード", nav_network: "10大分散連動網", nav_deposit: "3層預入シミュレーター",
         nav_whitepaper: "HKWB ホワイトペーパー100選", nav_faq: "よくある質問 (FAQ 20選)",
+        nav_terms: "利用規約", nav_privacy: "プライバシーポリシー", nav_aml: "AML / KYC",
         nav_asi: "ASIコンサルティング · ピニ", nav_pi_connect: "Piウォレット認証連動", nav_bank_btn: "銀行 (COMING SOON)",
         term_1m: "1ヶ月 · 3~4%", term_3m: "3ヶ月 · 4~5%", term_6m: "6ヶ月 · 4~7%",
         term_12m: "12ヶ月 · 7~10%", term_24m: "24ヶ月 · 10~13%", term_36m: "36ヶ月 · 13~16%",
@@ -1394,12 +1479,14 @@
         layer2_title: "第2层 · 到期利息与提前解约(适用2%)计算",
         layer3_title: "第3层 · 执行存入 / 提前解约(适用2%)",
         btn_exec_deposit: "执行存入", btn_cancel_deposit: "提前解约 (适用2%)",
-        wp_section_title: "HKWB 官方白皮书100条", faq_section_title: "常见问题解答 (FAQ 20条)", close_btn: "关闭 ✕",
+        wp_section_title: "HKWB 官方白皮书100条", faq_section_title: "常见问题解答 (FAQ 20条)",
+        terms_title: "服务条款", privacy_title: "隐私政策", aml_title: "AML / KYC 合规政策", close_btn: "关闭 ✕",
         asi_title: "ASI 咨询 · 삐니", asi_subtitle: "期限利率(2×3) · 股息即时再投资 · 不良资产重配指南",
         asi_placeholder: "向 ASI 咨询 · 삐니 提问", asi_send: "发送",
         social_title: "YouTube & TikTok", social_sub: "ASI 咨询频道", contact_label: "联系邮箱", ref_short: "推荐人",
         nav_dashboard: "个人资产仪表板", nav_network: "十大分布式网络", nav_deposit: "三层存款模拟器",
         nav_whitepaper: "HKWB 白皮书100条", nav_faq: "常见问题 (FAQ 20条)",
+        nav_terms: "服务条款", nav_privacy: "隐私政策", nav_aml: "AML / KYC",
         nav_asi: "ASI 咨询 · 삐니", nav_pi_connect: "Pi 钱包认证连接", nav_bank_btn: "银行 (COMING SOON)",
         term_1m: "1个月 · 3~4%", term_3m: "3个月 · 4~5%", term_6m: "6个月 · 4~7%",
         term_12m: "12个月 · 7~10%", term_24m: "24个月 · 10~13%", term_36m: "36个月 · 13~16%",
@@ -1435,12 +1522,14 @@
         layer2_title: "第2層 · 到期利息與提前解約(適用2%)計算",
         layer3_title: "第3層 · 執行存入 / 提前解約(適用2%)",
         btn_exec_deposit: "執行存入", btn_cancel_deposit: "提前解約 (適用2%)",
-        wp_section_title: "HKWB 官方白皮書100條", faq_section_title: "常見問題解答 (FAQ 20條)", close_btn: "關閉 ✕",
+        wp_section_title: "HKWB 官方白皮書100條", faq_section_title: "常見問題解答 (FAQ 20條)",
+        terms_title: "服務條款", privacy_title: "隱私權政策", aml_title: "AML / KYC 合規政策", close_btn: "關閉 ✕",
         asi_title: "ASI 諮詢 · 삐니", asi_subtitle: "期限利率(2×3) · 股息即時再投資 · 不良資產重配指南",
         asi_placeholder: "向 ASI 諮詢 · 삐니 提問", asi_send: "傳送",
         social_title: "YouTube & TikTok", social_sub: "ASI 諮詢頻道", contact_label: "聯絡信箱", ref_short: "推薦人",
         nav_dashboard: "個人資產儀表板", nav_network: "十大分散式網路", nav_deposit: "三層存款模擬器",
         nav_whitepaper: "HKWB 白皮書100條", nav_faq: "常見問題 (FAQ 20條)",
+        nav_terms: "服務條款", nav_privacy: "隱私權政策", nav_aml: "AML / KYC",
         nav_asi: "ASI 諮詢 · 삐니", nav_pi_connect: "Pi 錢包認證連線", nav_bank_btn: "銀行 (COMING SOON)",
         term_1m: "1個月 · 3~4%", term_3m: "3個月 · 4~5%", term_6m: "6個月 · 4~7%",
         term_12m: "12個月 · 7~10%", term_24m: "24個月 · 10~13%", term_36m: "36個月 · 13~16%",
@@ -1452,502 +1541,23 @@
         toast_pat_ok: "圖案驗證成功", toast_nodes: "已連接節點", toast_exec_dep: "存款執行請求完成",
         toast_cancel_dep: "提前解約(2%)模擬完成", asi_user_prefix: "會員", asi_reply_prefix: "삐니",
         asi_reply_body: "已完成分析。目前 UBI 30% · 社會基金會 30% · 營運資金 30% 及股息即時再投資正常運作。"
-      },
-      "vi": {
-        hero_title: "Tài chính Kỹ thuật số Thế hệ Mới Nơi Nhân loại & Công nghệ Cùng Tồn tại",
-        ref_label: "Mã giới thiệu (Mặc định)", domain_label: "Tên miền chính thức",
-        qr_btn_title: "Mã QR HKWB", pat_btn_title: "Khóa Mẫu Hình",
-        qr_desc: "Người giới thiệu ljw2358 · Mã truy cập QR hkwb.world", qr_copy_btn: "Sao chép liên kết QR",
-        pat_guide: "Nối ít nhất 3 điểm bằng một đường liền nét.", pat_status_ready: "Sẵn sàng (Kéo để vẽ đường nối)",
-        pat_confirm: "Xác nhận mẫu", pat_reset: "Đặt lại",
-        dash_title: "Bảng Điều Khiển Tài Sản Cá Nhân",
-        profit_banner: "Phân bổ lợi nhuận ròng: UBI 30% · Vận hành 30% · Quỹ Xã hội HK 30% · Tái đầu tư tức thì",
-        asset_total_label: "Tổng Tài Sản Ước Tính", asset_total_sub: "Chiến lược cố định · Tự động tái phân bổ",
-        asset_pi_label: "Tài Sản Liên Kết Pi Coin", asset_pi_sub: "Số dư đồng bộ sổ cái Mainnet",
-        asset_interest_label: "Lãi Tích Lũy Thời Gian Thực", asset_interest_sub: "Tích lũy từng giây · Tái đầu tư cổ tức tức thì",
-        net_section_title: "10 Mạng Lưới Liên Kết Phân Tán",
-        relief_banner: "Đối tác cứu trợ: Bác sĩ Không Biên giới · Save the Children · UNHCR",
-        net_1_t: "Kết nối ví", net_1_s: "Liên kết · Trạng thái", net_2_t: "Chuyển tiền", net_2_s: "Địa chỉ · Gửi",
-        net_3_t: "Thanh toán", net_3_s: "Phương thức · Duyệt", net_4_t: "Gửi tiền", net_4_s: "Lãi kỳ hạn · Hủy sớm 2%",
-        net_5_t: "Phần thưởng", net_5_s: "Hoạt động · Nhận", net_6_t: "Thu nhập cơ bản", net_6_s: "UBI · Nhận",
-        net_7_t: "Hoán đổi", net_7_s: "Tài sản · Đổi", net_8_t: "DEX Swap", net_8_s: "Bể thanh khoản · Khớp",
-        net_9_t: "LP Staking", net_9_s: "Thanh khoản · Gửi", net_10_t: "Số lượng PI", net_10_s: "Sổ cái · Xác minh",
-        layer1_title: "Lớp 1 · Chọn Số Lượng Gửi & Lãi Suất Kỳ Hạn",
-        layer2_title: "Lớp 2 · Tính Lãi Đáo Hạn & Hủy Trước Hạn (2%)",
-        layer3_title: "Lớp 3 · Thực Hiện Gửi Tiền / Hủy Trước Hạn (2%)",
-        btn_exec_deposit: "Thực hiện gửi", btn_cancel_deposit: "Hủy trước hạn (2%)",
-        wp_section_title: "100 Điều Khoản Sách Trắng Chính Thức HKWB", faq_section_title: "Câu Hỏi Thường Gặp (20 FAQ)", close_btn: "Đóng ✕",
-        asi_title: "Tư vấn ASI · Ppini", asi_subtitle: "Lãi suất kỳ hạn (2×3) · Tái đầu tư tức thì · Tái phân bổ",
-        asi_placeholder: "Hỏi Tư vấn ASI · Ppini", asi_send: "Gửi",
-        social_title: "YouTube & TikTok", social_sub: "Kênh tư vấn ASI", contact_label: "Liên hệ", ref_short: "Người giới thiệu",
-        nav_dashboard: "Bảng Điều Khiển Tài Sản", nav_network: "10 Mạng Lưới Phân Tán", nav_deposit: "Mô Phỏng Gửi Tiền 3 Lớp",
-        nav_whitepaper: "Sách Trắng HKWB 100", nav_faq: "Câu Hỏi Thường Gặp (20)",
-        nav_asi: "Tư vấn ASI · Ppini", nav_pi_connect: "Xác Thực Ví Pi", nav_bank_btn: "NGÂN HÀNG (COMING SOON)",
-        term_1m: "1 Tháng · 3~4%", term_3m: "3 Tháng · 4~5%", term_6m: "6 Tháng · 4~7%",
-        term_12m: "12 Tháng · 7~10%", term_24m: "24 Tháng · 10~13%", term_36m: "36 Tháng · 13~16%",
-        sel_term: "Kỳ hạn đã chọn", exp_int: "Lãi dự kiến (Tái đầu tư tức thì)", early_int: "Khi hủy trước hạn (Áp dụng 2%)", tot_recv: "Tổng nhận", months: "Tháng",
-        asi_welcome_1: "Ppini: Hướng dẫn theo nguyên tắc lãi suất kỳ hạn (2×3), tái đầu tư tức thì & tái phân bổ.",
-        asi_welcome_2: "Ppini: Số dư 11778.8954 π · Lãi tích lũy +₩ 482658.3827 · Tái đầu tư tức thì",
-        wp_search_ph: "Tìm 100 điều khoản sách trắng (1-100)...", wp_clause_prefix: "Điều ", wp_clause_suffix: "", wp_std_suffix: "(Tiêu chuẩn giao thức HKWB)",
-        toast_lang_done: "Đã đổi ngôn ngữ", toast_copied: "Đã sao chép", toast_pat_short: "Nối ít nhất 3 điểm bằng một đường.",
-        toast_pat_ok: "Đã xác thực mẫu", toast_nodes: "Số điểm đã nối", toast_exec_dep: "Đã gửi yêu cầu gửi tiền",
-        toast_cancel_dep: "Đã mô phỏng hủy trước hạn (2%)", asi_user_prefix: "Thành viên", asi_reply_prefix: "Ppini",
-        asi_reply_body: "đã được phân tích. Cơ chế UBI 30% · Quỹ Xã hội 30% · Vận hành 30% và tái đầu tư tức thì đang hoạt động."
-      },
-      "es": {
-        hero_title: "Finanzas Digitales de Próxima Generación Donde Coexisten Humanidad y Tecnología",
-        ref_label: "Código de referido (Predeterminado)", domain_label: "Dominio oficial",
-        qr_btn_title: "Código QR HKWB", pat_btn_title: "Bloqueo de patrón",
-        qr_desc: "Referido ljw2358 · Código QR hkwb.world", qr_copy_btn: "Copiar enlace QR",
-        pat_guide: "Conecta al menos 3 puntos con una línea continua.", pat_status_ready: "Listo (Arrastra para trazar)",
-        pat_confirm: "Confirmar patrón", pat_reset: "Reiniciar",
-        dash_title: "Panel de Activos Personales",
-        profit_banner: "Utilidad neta: UBI 30% · Operación 30% · Fundación Social HK 30% · Reinversión inmediata",
-        asset_total_label: "Activos Estimados Totales", asset_total_sub: "Estrategia fija · Reasignación automática",
-        asset_pi_label: "Activos Vinculados a Pi Coin", asset_pi_sub: "Saldo sincronizado en Mainnet",
-        asset_interest_label: "Interés Acumulado en Tiempo Real", asset_interest_sub: "Acumulación por segundo · Reinversión automática",
-        net_section_title: "10 Redes Distribuidas Vinculadas",
-        relief_banner: "Socios humanitarios: Médicos Sin Fronteras · Save the Children · ACNUR",
-        net_1_t: "Conectar billetera", net_1_s: "Enlace · Estado", net_2_t: "Transferir", net_2_s: "Dirección · Enviar",
-        net_3_t: "Pagar", net_3_s: "Método · Aprobar", net_4_t: "Depósito", net_4_s: "Plazo · Anticipado 2%",
-        net_5_t: "Recompensas", net_5_s: "Actividad · Reclamar", net_6_t: "Renta básica", net_6_s: "UBI · Reclamar",
-        net_7_t: "Swap", net_7_s: "Activo · Cambiar", net_8_t: "DEX Swap", net_8_s: "Pool · Ejecutar",
-        net_9_t: "Staking LP", net_9_s: "Liquidez · Depositar", net_10_t: "Saldo PI", net_10_s: "Libro · Verificar",
-        layer1_title: "Capa 1 · Monto de Depósito y Tasa por Plazo",
-        layer2_title: "Capa 2 · Interés al Vencimiento y Cancelación Anticipada (2%)",
-        layer3_title: "Capa 3 · Ejecutar Depósito / Cancelación Anticipada (2%)",
-        btn_exec_deposit: "Ejecutar depósito", btn_cancel_deposit: "Cancelación anticipada (2%)",
-        wp_section_title: "Libro Blanco Oficial HKWB · 100 Cláusulas", faq_section_title: "Preguntas Frecuentes (20 FAQ)", close_btn: "Cerrar ✕",
-        asi_title: "Consultoría ASI · Ppini", asi_subtitle: "Tasas por plazo (2×3) · Reinversión inmediata · Reasignación",
-        asi_placeholder: "Consultar a ASI · Ppini", asi_send: "Enviar",
-        social_title: "YouTube & TikTok", social_sub: "Canal de consultoría ASI", contact_label: "Contacto", ref_short: "Referido",
-        nav_dashboard: "Panel de Activos", nav_network: "10 Redes Distribuidas", nav_deposit: "Simulador de Depósito (3 Capas)",
-        nav_whitepaper: "Libro Blanco HKWB 100", nav_faq: "Preguntas Frecuentes (20)",
-        nav_asi: "Consultoría ASI · Ppini", nav_pi_connect: "Autenticación de Billetera Pi", nav_bank_btn: "BANCO (PRÓXIMAMENTE)",
-        term_1m: "1 Mes · 3~4%", term_3m: "3 Meses · 4~5%", term_6m: "6 Meses · 4~7%",
-        term_12m: "12 Meses · 7~10%", term_24m: "24 Meses · 10~13%", term_36m: "36 Meses · 13~16%",
-        sel_term: "Plazo elegido", exp_int: "Interés estimado (Reinversión inmediata)", early_int: "Cancelación anticipada (2%)", tot_recv: "Total a recibir", months: "Meses",
-        asi_welcome_1: "Ppini: Asesoría con tasas por plazo (2×3), reinversión inmediata y reasignación de activos.",
-        asi_welcome_2: "Ppini: Saldo 11778.8954 π · Interés acumulado +₩ 482658.3827 · Reinversión activa",
-        wp_search_ph: "Buscar entre 100 cláusulas (1-100)...", wp_clause_prefix: "Cláusula ", wp_clause_suffix: "", wp_std_suffix: "(Estándar del protocolo HKWB)",
-        toast_lang_done: "Idioma actualizado", toast_copied: "Copiado", toast_pat_short: "Conecta al menos 3 puntos con una línea.",
-        toast_pat_ok: "Patrón verificado", toast_nodes: "Puntos conectados", toast_exec_dep: "Solicitud de depósito enviada",
-        toast_cancel_dep: "Simulación anticipada (2%) completada", asi_user_prefix: "Usuario", asi_reply_prefix: "Ppini",
-        asi_reply_body: "analizado. UBI 30% · Fundación Social 30% · Operación 30% y reinversión inmediata activos."
-      },
-      "fr": {
-        hero_title: "Finance Numérique de Nouvelle Génération où Coexistent Humanité et Technologie",
-        ref_label: "Code parrain (Par défaut)", domain_label: "Domaine officiel",
-        qr_btn_title: "Code QR HKWB", pat_btn_title: "Verrouillage motif",
-        qr_desc: "Parrain ljw2358 · Code QR hkwb.world", qr_copy_btn: "Copier le lien QR",
-        pat_guide: "Reliez au moins 3 points par un trait continu.", pat_status_ready: "Prêt (Glissez pour tracer)",
-        pat_confirm: "Valider le motif", pat_reset: "Réinitialiser",
-        dash_title: "Tableau de Bord des Actifs",
-        profit_banner: "Bénéfice net : UBI 30% · Gestion 30% · Fondation Sociale HK 30% · Réinvestissement immédiat",
-        asset_total_label: "Actifs Estimés Totaux", asset_total_sub: "Stratégie fixe · Réallocation automatique",
-        asset_pi_label: "Actifs Liés à Pi Coin", asset_pi_sub: "Solde synchronisé Mainnet",
-        asset_interest_label: "Intérêts Cumulés en Temps Réel", asset_interest_sub: "Cumul par seconde · Réinvestissement auto",
-        net_section_title: "10 Réseaux Distribués Connectés",
-        relief_banner: "Partenaires humanitaires : Médecins Sans Frontières · Save the Children · HCR",
-        net_1_t: "Lier portefeuille", net_1_s: "Lien · État", net_2_t: "Transfert", net_2_s: "Adresse · Envoi",
-        net_3_t: "Paiement", net_3_s: "Moyen · Validation", net_4_t: "Dépôt", net_4_s: "Durée · Anticipé 2%",
-        net_5_t: "Récompenses", net_5_s: "Activité · Réclamer", net_6_t: "Revenu de base", net_6_s: "UBI · Réclamer",
-        net_7_t: "Swap", net_7_s: "Actif · Échanger", net_8_t: "DEX Swap", net_8_s: "Pool · Exécuter",
-        net_9_t: "Staking LP", net_9_s: "Liquidité · Dépôt", net_10_t: "Solde PI", net_10_s: "Registre · Vérifier",
-        layer1_title: "Niveau 1 · Montant du Dépôt et Taux par Durée",
-        layer2_title: "Niveau 2 · Intérêts à l'Échéance et Clôture Anticipée (2%)",
-        layer3_title: "Niveau 3 · Exécuter le Dépôt / Clôture Anticipée (2%)",
-        btn_exec_deposit: "Exécuter le dépôt", btn_cancel_deposit: "Clôture anticipée (2%)",
-        wp_section_title: "Livre Blanc Officiel HKWB · 100 Articles", faq_section_title: "Questions Fréquentes (20 FAQ)", close_btn: "Fermer ✕",
-        asi_title: "Conseil ASI · Ppini", asi_subtitle: "Taux par durée (2×3) · Réinvestissement · Réallocation",
-        asi_placeholder: "Demander à ASI · Ppini", asi_send: "Envoyer",
-        social_title: "YouTube & TikTok", social_sub: "Chaîne conseil ASI", contact_label: "Contact", ref_short: "Parrain",
-        nav_dashboard: "Tableau de Bord", nav_network: "10 Réseaux Distribués", nav_deposit: "Simulateur Dépôt (3 Niveaux)",
-        nav_whitepaper: "Livre Blanc HKWB 100", nav_faq: "Questions Fréquentes (20)",
-        nav_asi: "Conseil ASI · Ppini", nav_pi_connect: "Authentification Portefeuille Pi", nav_bank_btn: "BANQUE (BIENTÔT)",
-        term_1m: "1 Mois · 3~4%", term_3m: "3 Mois · 4~5%", term_6m: "6 Mois · 4~7%",
-        term_12m: "12 Mois · 7~10%", term_24m: "24 Mois · 10~13%", term_36m: "36 Mois · 13~16%",
-        sel_term: "Durée choisie", exp_int: "Intérêts estimés (Réinvestissement)", early_int: "Clôture anticipée (2%)", tot_recv: "Total perçu", months: "Mois",
-        asi_welcome_1: "Ppini : Accompagnement selon les taux par durée (2×3), le réinvestissement et la réallocation.",
-        asi_welcome_2: "Ppini : Solde 11778.8954 π · Intérêts +₩ 482658.3827 · Réinvestissement actif",
-        wp_search_ph: "Rechercher parmi 100 articles (1-100)...", wp_clause_prefix: "Article ", wp_clause_suffix: "", wp_std_suffix: "(Norme protocole HKWB)",
-        toast_lang_done: "Langue modifiée", toast_copied: "Copié", toast_pat_short: "Reliez au moins 3 points par un trait.",
-        toast_pat_ok: "Motif validé", toast_nodes: "Points reliés", toast_exec_dep: "Demande de dépôt envoyée",
-        toast_cancel_dep: "Simulation anticipée (2%) terminée", asi_user_prefix: "Membre", asi_reply_prefix: "Ppini",
-        asi_reply_body: "analysé. UBI 30% · Fondation Sociale 30% · Gestion 30% et réinvestissement actifs."
-      },
-      "de": {
-        hero_title: "Digitale Finanzwelt der Nächsten Generation für Menschheit und Technologie",
-        ref_label: "Empfehlungscode (Standard)", domain_label: "Offizielle Domain",
-        qr_btn_title: "HKWB QR-Code", pat_btn_title: "Mustersperre",
-        qr_desc: "Empfehlung ljw2358 · hkwb.world QR-Zugang", qr_copy_btn: "QR-Link kopieren",
-        pat_guide: "Verbinden Sie mindestens 3 Punkte mit einer durchgehenden Linie.", pat_status_ready: "Bereit (Zum Ziehen berühren)",
-        pat_confirm: "Muster bestätigen", pat_reset: "Zurücksetzen",
-        dash_title: "Persönliches Vermögens-Dashboard",
-        profit_banner: "Nettogewinn: UBI 30% · Betrieb 30% · HK Sozialstiftung 30% · Sofortige Reinvestition",
-        asset_total_label: "Geschätztes Gesamtvermögen", asset_total_sub: "Feste Strategie · Automatische Umschichtung",
-        asset_pi_label: "Pi-Coin-Vermögen", asset_pi_sub: "Mainnet-Ledger-Saldo",
-        asset_interest_label: "Echtzeit-Zinsertrag", asset_interest_sub: "Sekündlicher Aufbau · Sofortige Reinvestition",
-        net_section_title: "10 Verteilte Netzwerke",
-        relief_banner: "Hilfspartner: Ärzte ohne Grenzen · Save the Children · UNHCR",
-        net_1_t: "Wallet verbinden", net_1_s: "Link · Status", net_2_t: "Überweisen", net_2_s: "Adresse · Senden",
-        net_3_t: "Bezahlen", net_3_s: "Methode · Freigabe", net_4_t: "Einlage", net_4_s: "Laufzeit · Vorzeitig 2%",
-        net_5_t: "Prämien", net_5_s: "Aktivität · Erhalten", net_6_t: "Grundeinkommen", net_6_s: "UBI · Erhalten",
-        net_7_t: "Swap", net_7_s: "Asset · Tauschen", net_8_t: "DEX Swap", net_8_s: "Pool · Ausführen",
-        net_9_t: "LP Staking", net_9_s: "Liquidität · Anlegen", net_10_t: "PI-Bestand", net_10_s: "Ledger · Prüfen",
-        layer1_title: "Ebene 1 · Einlagebetrag & Laufzeitzins wählen",
-        layer2_title: "Ebene 2 · Laufzeitzins & Vorzeitige Kündigung (2%) berechnen",
-        layer3_title: "Ebene 3 · Einlage ausführen / Vorzeitige Kündigung (2%)",
-        btn_exec_deposit: "Einlage ausführen", btn_cancel_deposit: "Vorzeitig kündigen (2%)",
-        wp_section_title: "HKWB Offizielles Whitepaper · 100 Punkte", faq_section_title: "Häufige Fragen (20 FAQ)", close_btn: "Schließen ✕",
-        asi_title: "ASI Beratung · Ppini", asi_subtitle: "Laufzeitzins (2×3) · Sofortige Reinvestition · Umschichtung",
-        asi_placeholder: "ASI Beratung · Ppini fragen", asi_send: "Senden",
-        social_title: "YouTube & TikTok", social_sub: "ASI Beratungskanal", contact_label: "Kontakt", ref_short: "Empfehlung",
-        nav_dashboard: "Vermögens-Dashboard", nav_network: "10 Verteilte Netzwerke", nav_deposit: "3-Ebenen-Einlagerechner",
-        nav_whitepaper: "HKWB Whitepaper 100", nav_faq: "Häufige Fragen (20)",
-        nav_asi: "ASI Beratung · Ppini", nav_pi_connect: "Pi-Wallet-Authentifizierung", nav_bank_btn: "BANK (DEMNÄCHST)",
-        term_1m: "1 Monat · 3~4%", term_3m: "3 Monate · 4~5%", term_6m: "6 Monate · 4~7%",
-        term_12m: "12 Monate · 7~10%", term_24m: "24 Monate · 10~13%", term_36m: "36 Monate · 13~16%",
-        sel_term: "Laufzeit", exp_int: "Erwarteter Zins (Reinvestition)", early_int: "Vorzeitig (2% angewendet)", tot_recv: "Gesamtauszahlung", months: "Monate",
-        asi_welcome_1: "Ppini: Beratung zu Laufzeitzinsen (2×3), sofortiger Reinvestition und Umschichtung.",
-        asi_welcome_2: "Ppini: Bestand 11778.8954 π · Zinsen +₩ 482658.3827 · Reinvestition aktiv",
-        wp_search_ph: "100 Punkte durchsuchen (1-100)...", wp_clause_prefix: "Punkt ", wp_clause_suffix: "", wp_std_suffix: "(HKWB Protokollstandard)",
-        toast_lang_done: "Sprache geändert", toast_copied: "Kopiert", toast_pat_short: "Verbinden Sie mindestens 3 Punkte.",
-        toast_pat_ok: "Muster bestätigt", toast_nodes: "Verbundene Punkte", toast_exec_dep: "Einlageauftrag gesendet",
-        toast_cancel_dep: "Vorzeitige Kündigung (2%) simuliert", asi_user_prefix: "Nutzer", asi_reply_prefix: "Ppini",
-        asi_reply_body: "analysiert. UBI 30% · Sozialstiftung 30% · Betrieb 30% und Reinvestition laufen aktiv."
-      },
-      "ru": {
-        hero_title: "Цифровые финансы нового поколения, где сосуществуют человечество и технологии",
-        ref_label: "Реферальный код (по умолчанию)", domain_label: "Официальный домен",
-        qr_btn_title: "QR-код HKWB", pat_btn_title: "Графический ключ",
-        qr_desc: "Реферал ljw2358 · QR-доступ hkwb.world", qr_copy_btn: "Копировать QR-ссылку",
-        pat_guide: "Соедините линией не менее 3 точек.", pat_status_ready: "Ожидание (проведите для соединения)",
-        pat_confirm: "Подтвердить ключ", pat_reset: "Сбросить",
-        dash_title: "Личный кабинет активов",
-        profit_banner: "Чистая прибыль: UBI 30% · Развитие 30% · Фонд HK 30% · Реинвестирование дивидендов",
-        asset_total_label: "Общая оценка активов", asset_total_sub: "Фиксированная стратегия · Автоперераспределение",
-        asset_pi_label: "Активы в сети Pi Coin", asset_pi_sub: "Баланс реестра Mainnet",
-        asset_interest_label: "Накопленные проценты в реальном времени", asset_interest_sub: "Посекундный рост · Мгновенный реинвест",
-        net_section_title: "10 распределенных сетей",
-        relief_banner: "Гуманитарные партнеры: Врачи без границ · Save the Children · УВКБ ООН",
-        net_1_t: "Кошелек", net_1_s: "Связь · Статус", net_2_t: "Перевод", net_2_s: "Адрес · Отправка",
-        net_3_t: "Оплата", net_3_s: "Способ · Подтверждение", net_4_t: "Депозит", net_4_s: "Срок · Досрочно 2%",
-        net_5_t: "Награды", net_5_s: "Активность · Получение", net_6_t: "Базовый доход", net_6_s: "UBI · Получение",
-        net_7_t: "Своп", net_7_s: "Актив · Обмен", net_8_t: "DEX Своп", net_8_s: "Пул · Исполнение",
-        net_9_t: "LP Стейкинг", net_9_s: "Ликвидность · Вклад", net_10_t: "Баланс PI", net_10_s: "Реестр · Проверка",
-        layer1_title: "Уровень 1 · Сумма депозита и ставка по сроку",
-        layer2_title: "Уровень 2 · Доход в конце срока и досрочный выход (2%)",
-        layer3_title: "Уровень 3 · Открыть депозит / Досрочный выход (2%)",
-        btn_exec_deposit: "Открыть депозит", btn_cancel_deposit: "Досрочно (ставка 2%)",
-        wp_section_title: "Официальный Whitepaper HKWB · 100 пунктов", faq_section_title: "Частые вопросы (20 FAQ)", close_btn: "Закрыть ✕",
-        asi_title: "Консалтинг ASI · Ppini", asi_subtitle: "Ставки по сроку (2×3) · Реинвест · Перераспределение",
-        asi_placeholder: "Спросить ASI Консалтинг · Ppini", asi_send: "Отправить",
-        social_title: "YouTube & TikTok", social_sub: "Канал консалтинга ASI", contact_label: "Контакт", ref_short: "Реферал",
-        nav_dashboard: "Кабинет активов", nav_network: "10 распределенных сетей", nav_deposit: "Калькулятор депозита (3 ур.)",
-        nav_whitepaper: "Whitepaper HKWB 100", nav_faq: "Частые вопросы (20)",
-        nav_asi: "Консалтинг ASI · Ppini", nav_pi_connect: "Авторизация кошелька Pi", nav_bank_btn: "БАНК (СКОРО)",
-        term_1m: "1 месяц · 3~4%", term_3m: "3 месяца · 4~5%", term_6m: "6 месяцев · 4~7%",
-        term_12m: "12 месяцев · 7~10%", term_24m: "24 месяца · 10~13%", term_36m: "36 месяцев · 13~16%",
-        sel_term: "Срок", exp_int: "Ожидаемый доход (реинвест)", early_int: "Досрочно (2%)", tot_recv: "Итого к получению", months: " мес.",
-        asi_welcome_1: "Ppini: Консультация по ставкам (2×3), мгновенному реинвесту и перераспределению.",
-        asi_welcome_2: "Ppini: Баланс 11778.8954 π · Проценты +₩ 482658.3827 · Реинвест активен",
-        wp_search_ph: "Поиск по 100 пунктам (1-100)...", wp_clause_prefix: "Пункт ", wp_clause_suffix: "", wp_std_suffix: "(Стандарт протокола HKWB)",
-        toast_lang_done: "Язык изменен", toast_copied: "Скопировано", toast_pat_short: "Соедините минимум 3 точки.",
-        toast_pat_ok: "Ключ подтвержден", toast_nodes: "Соединено точек", toast_exec_dep: "Заявка на депозит отправлена",
-        toast_cancel_dep: "Расчет досрочного выхода (2%) выполнен", asi_user_prefix: "Участник", asi_reply_prefix: "Ppini",
-        asi_reply_body: "проанализирован. UBI 30% · Соцфонд 30% · Развитие 30% и реинвест работают."
-      },
-      "pt": {
-        hero_title: "Finanças Digitais de Nova Geração Onde Humanidade e Tecnologia Coexistem",
-        ref_label: "Código de indicação (Padrão)", domain_label: "Domínio oficial",
-        qr_btn_title: "Código QR HKWB", pat_btn_title: "Bloqueio por padrão",
-        qr_desc: "Indicação ljw2358 · Acesso QR hkwb.world", qr_copy_btn: "Copiar link QR",
-        pat_guide: "Ligue pelo menos 3 pontos com um traço contínuo.", pat_status_ready: "Pronto (Arraste para ligar)",
-        pat_confirm: "Confirmar padrão", pat_reset: "Limpar",
-        dash_title: "Painel de Ativos Pessoais",
-        profit_banner: "Lucro líquido: Renda Básica 30% · Operação 30% · Fundação Social HK 30% · Reinvestimento imediato",
-        asset_total_label: "Ativos Estimados Totais", asset_total_sub: "Estratégia fixa · Realocação automática",
-        asset_pi_label: "Ativos Vinculados ao Pi Coin", asset_pi_sub: "Saldo sincronizado na Mainnet",
-        asset_interest_label: "Juros Acumulados em Tempo Real", asset_interest_sub: "Acumulação por segundo · Reinvestimento auto",
-        net_section_title: "10 Redes Distribuídas Integradas",
-        relief_banner: "Parceiros humanitários: Médicos Sem Fronteiras · Save the Children · ACNUR",
-        net_1_t: "Conectar carteira", net_1_s: "Vínculo · Status", net_2_t: "Transferir", net_2_s: "Endereço · Enviar",
-        net_3_t: "Pagamento", net_3_s: "Meio · Aprovar", net_4_t: "Depósito", net_4_s: "Prazo · Antecipado 2%",
-        net_5_t: "Recompensas", net_5_s: "Atividade · Resgatar", net_6_t: "Renda Básica", net_6_s: "UBI · Resgatar",
-        net_7_t: "Swap", net_7_s: "Ativo · Trocar", net_8_t: "DEX Swap", net_8_s: "Pool · Executar",
-        net_9_t: "Staking LP", net_9_s: "Liquidez · Aportar", net_10_t: "Saldo PI", net_10_s: "Razão · Verificar",
-        layer1_title: "Camada 1 · Valor do Depósito e Taxa por Prazo",
-        layer2_title: "Camada 2 · Juros no Vencimento e Resgate Antecipado (2%)",
-        layer3_title: "Camada 3 · Executar Depósito / Resgate Antecipado (2%)",
-        btn_exec_deposit: "Executar depósito", btn_cancel_deposit: "Resgate antecipado (2%)",
-        wp_section_title: "Whitepaper Oficial HKWB · 100 Cláusulas", faq_section_title: "Perguntas Frequentes (20 FAQ)", close_btn: "Fechar ✕",
-        asi_title: "Consultoria ASI · Ppini", asi_subtitle: "Taxas por prazo (2×3) · Reinvestimento imediato · Realocação",
-        asi_placeholder: "Perguntar à ASI · Ppini", asi_send: "Enviar",
-        social_title: "YouTube & TikTok", social_sub: "Canal de consultoria ASI", contact_label: "Contato", ref_short: "Indicação",
-        nav_dashboard: "Painel de Ativos", nav_network: "10 Redes Distribuídas", nav_deposit: "Simulador de Depósito (3 Camadas)",
-        nav_whitepaper: "Whitepaper HKWB 100", nav_faq: "Perguntas Frequentes (20)",
-        nav_asi: "Consultoria ASI · Ppini", nav_pi_connect: "Autenticação da Carteira Pi", nav_bank_btn: "BANCO (EM BREVE)",
-        term_1m: "1 Mês · 3~4%", term_3m: "3 Meses · 4~5%", term_6m: "6 Meses · 4~7%",
-        term_12m: "12 Meses · 7~10%", term_24m: "24 Meses · 10~13%", term_36m: "36 Meses · 13~16%",
-        sel_term: "Prazo escolhido", exp_int: "Juros previstos (Reinvestimento)", early_int: "Resgate antecipado (2%)", tot_recv: "Total a receber", months: " Meses",
-        asi_welcome_1: "Ppini: Orientação com taxas por prazo (2×3), reinvestimento imediato e realocação.",
-        asi_welcome_2: "Ppini: Saldo 11778.8954 π · Juros acumulados +₩ 482658.3827 · Reinvestimento ativo",
-        wp_search_ph: "Buscar entre 100 cláusulas (1-100)...", wp_clause_prefix: "Cláusula ", wp_clause_suffix: "", wp_std_suffix: "(Padrão do protocolo HKWB)",
-        toast_lang_done: "Idioma atualizado", toast_copied: "Copiado", toast_pat_short: "Ligue pelo menos 3 pontos.",
-        toast_pat_ok: "Padrão verificado", toast_nodes: "Pontos ligados", toast_exec_dep: "Solicitação de depósito enviada",
-        toast_cancel_dep: "Simulação antecipada (2%) concluída", asi_user_prefix: "Membro", asi_reply_prefix: "Ppini",
-        asi_reply_body: "analisado. Renda Básica 30% · Fundação Social 30% · Operação 30% e reinvestimento ativos."
-      },
-      "th": {
-        hero_title: "การเงินดิจิทัลยุคใหม่ที่มนุษยชาติและเทคโนโลยีอยู่ร่วมกัน",
-        ref_label: "รหัสผู้แนะนำ (ค่าเริ่มต้น)", domain_label: "โดเมนอย่างเป็นทางการ",
-        qr_btn_title: "คิวอาร์โค้ด HKWB", pat_btn_title: "ล็อกรูปแบบลายเส้น",
-        qr_desc: "ผู้แนะนำ ljw2358 · รหัส QR hkwb.world", qr_copy_btn: "คัดลอกลิงก์ QR",
-        pat_guide: "ลากเส้นเชื่อมจุดอย่างน้อย 3 จุดต่อเนื่องกัน", pat_status_ready: "พร้อมใช้งาน (ลากเพื่อเชื่อมเส้น)",
-        pat_confirm: "ยืนยันรูปแบบ", pat_reset: "รีเซ็ต",
-        dash_title: "แดชบอร์ดสินทรัพย์ส่วนบุคคล",
-        profit_banner: "จัดสรรกำไรสุทธิ: UBI 30% · ดำเนินงาน 30% · มูลนิธิสังคม HK 30% · นำผลตอบแทนทบต้นทันที",
-        asset_total_label: "สินทรัพย์ประเมินรวม", asset_total_sub: "กลยุทธ์คงที่ · ปรับสัดส่วนอัตโนมัติ",
-        asset_pi_label: "สินทรัพย์เชื่อมโยง Pi Coin", asset_pi_sub: "ยอดคงเหลือบนเมนเน็ต",
-        asset_interest_label: "ดอกเบี้ยสะสมเรียลไทม์", asset_interest_sub: "สะสมรายวินาที · นำปันผลทบต้นทันที",
-        net_section_title: "10 เครือข่ายกระจายศูนย์ที่เชื่อมต่อ",
-        relief_banner: "พันธมิตรบรรเทาทุกข์: แพทย์ไร้พรมแดน · เซฟเดอะชิลเดรน · UNHCR",
-        net_1_t: "เชื่อมกระเป๋า", net_1_s: "เชื่อมต่อ · สถานะ", net_2_t: "โอนเงิน", net_2_s: "ที่อยู่ · ส่ง",
-        net_3_t: "ชำระเงิน", net_3_s: "ช่องทาง · อนุมัติ", net_4_t: "เงินฝาก", net_4_s: "ตามงวด · ถอนก่อน 2%",
-        net_5_t: "รางวัล", net_5_s: "กิจกรรม · รับสิทธิ์", net_6_t: "รายได้พื้นฐาน", net_6_s: "UBI · รับสิทธิ์",
-        net_7_t: "สวอป", net_7_s: "สินทรัพย์ · แลกเปลี่ยน", net_8_t: "DEX สวอป", net_8_s: "พูล · จับคู่",
-        net_9_t: "LP สเตกกิ้ง", net_9_s: "สภาพคล่อง · ฝาก", net_10_t: "ยอด PI", net_10_s: "บัญชี · ตรวจสอบ",
-        layer1_title: "ชั้นที่ 1 · เลือกจำนวนฝากและอัตราดอกเบี้ยตามงวด",
-        layer2_title: "ชั้นที่ 2 · คำนวณดอกเบี้ยครบกำหนดและปิดก่อนกำหนด (2%)",
-        layer3_title: "ชั้นที่ 3 · ดำเนินการฝาก / ปิดก่อนกำหนด (2%)",
-        btn_exec_deposit: "ยืนยันฝากเงิน", btn_cancel_deposit: "ปิดก่อนกำหนด (2%)",
-        wp_section_title: "ไวท์เปเปอร์อย่างเป็นทางการ HKWB · 100 ข้อ", faq_section_title: "คำถามที่พบบ่อย (20 FAQ)", close_btn: "ปิด ✕",
-        asi_title: "ที่ปรึกษา ASI · Ppini", asi_subtitle: "อัตรางวด (2×3) · นำปันผลทบต้นทันที · ปรับสัดส่วน",
-        asi_placeholder: "สอบถาม ASI · Ppini", asi_send: "ส่ง",
-        social_title: "YouTube & TikTok", social_sub: "ช่องที่ปรึกษา ASI", contact_label: "ติดต่อ", ref_short: "ผู้แนะนำ",
-        nav_dashboard: "แดชบอร์ดสินทรัพย์", nav_network: "10 เครือข่ายกระจายศูนย์", nav_deposit: "จำลองเงินฝาก 3 ชั้น",
-        nav_whitepaper: "ไวท์เปเปอร์ HKWB 100", nav_faq: "คำถามที่พบบ่อย (20)",
-        nav_asi: "ที่ปรึกษา ASI · Ppini", nav_pi_connect: "ยืนยันตัวตนกระเป๋า Pi", nav_bank_btn: "ธนาคาร (เร็วๆ นี้)",
-        term_1m: "1 เดือน · 3~4%", term_3m: "3 เดือน · 4~5%", term_6m: "6 เดือน · 4~7%",
-        term_12m: "12 เดือน · 7~10%", term_24m: "24 เดือน · 10~13%", term_36m: "36 เดือน · 13~16%",
-        sel_term: "งวดที่เลือก", exp_int: "ดอกเบี้ยคาดการณ์ (ทบต้นทันที)", early_int: "ปิดก่อนกำหนด (2%)", tot_recv: "ยอดรับรวม", months: " เดือน",
-        asi_welcome_1: "Ppini: ให้คำแนะนำตามอัตรางวด (2×3) การทบต้นทันที และการปรับสัดส่วนสินทรัพย์",
-        asi_welcome_2: "Ppini: ยอด 11778.8954 π · ดอกเบี้ยสะสม +₩ 482658.3827 · ทบต้นทำงานอยู่",
-        wp_search_ph: "ค้นหา 100 ข้อ (1-100)...", wp_clause_prefix: "ข้อที่ ", wp_clause_suffix: "", wp_std_suffix: "(มาตรฐานโปรโตคอล HKWB)",
-        toast_lang_done: "เปลี่ยนภาษาแล้ว", toast_copied: "คัดลอกแล้ว", toast_pat_short: "เชื่อมอย่างน้อย 3 จุด",
-        toast_pat_ok: "ยืนยันรูปแบบสำเร็จ", toast_nodes: "จุดที่เชื่อม", toast_exec_dep: "ส่งคำขอฝากเงินแล้ว",
-        toast_cancel_dep: "จำลองปิดก่อนกำหนด (2%) แล้ว", asi_user_prefix: "สมาชิก", asi_reply_prefix: "Ppini",
-        asi_reply_body: "วิเคราะห์เรียบร้อย ระบบ UBI 30% · มูลนิธิสังคม 30% · ดำเนินงาน 30% และการทบต้นทำงานปกติ"
-      },
-      "id": {
-        hero_title: "Keuangan Digital Generasi Berikutnya Tempat Kemanusiaan & Teknologi Hidup Berdampingan",
-        ref_label: "Kode referral (Default)", domain_label: "Domain resmi",
-        qr_btn_title: "Kode QR HKWB", pat_btn_title: "Kunci pola garis",
-        qr_desc: "Referral ljw2358 · Kode QR hkwb.world", qr_copy_btn: "Salin tautan QR",
-        pat_guide: "Hubungkan minimal 3 titik dengan satu garis.", pat_status_ready: "Siap (Geser untuk menggambar garis)",
-        pat_confirm: "Konfirmasi pola", pat_reset: "Reset",
-        dash_title: "Dasbor Aset Pribadi",
-        profit_banner: "Laba bersih: UBI 30% · Operasional 30% · Yayasan Sosial HK 30% · Reinvestasi instan",
-        asset_total_label: "Estimasi Total Aset", asset_total_sub: "Strategi tetap · Realokasi otomatis",
-        asset_pi_label: "Aset Terhubung Pi Coin", asset_pi_sub: "Saldo tersinkronisasi Mainnet",
-        asset_interest_label: "Bunga Terakumulasi Real-Time", asset_interest_sub: "Akumulasi per detik · Reinvestasi instan",
-        net_section_title: "10 Jaringan Terdistribusi Terhubung",
-        relief_banner: "Mitra kemanusiaan: Doctors Without Borders · Save the Children · UNHCR",
-        net_1_t: "Hubungkan dompet", net_1_s: "Tautan · Status", net_2_t: "Transfer", net_2_s: "Alamat · Kirim",
-        net_3_t: "Pembayaran", net_3_s: "Metode · Setujui", net_4_t: "Deposit", net_4_s: "Tenor · Dini 2%",
-        net_5_t: "Hadiah", net_5_s: "Aktivitas · Klaim", net_6_t: "Pendapatan dasar", net_6_s: "UBI · Klaim",
-        net_7_t: "Swap", net_7_s: "Aset · Tukar", net_8_t: "DEX Swap", net_8_s: "Pool · Eksekusi",
-        net_9_t: "Staking LP", net_9_s: "Likuiditas · Setor", net_10_t: "Saldo PI", net_10_s: "Buku besar · Verifikasi",
-        layer1_title: "Lapis 1 · Pilih Jumlah Deposit & Bunga Tenor",
-        layer2_title: "Lapis 2 · Hitung Bunga Jatuh Tempo & Pencairan Dini (2%)",
-        layer3_title: "Lapis 3 · Eksekusi Deposit / Pencairan Dini (2%)",
-        btn_exec_deposit: "Eksekusi deposit", btn_cancel_deposit: "Pencairan dini (2%)",
-        wp_section_title: "Whitepaper Resmi HKWB · 100 Pasal", faq_section_title: "Pertanyaan Umum (20 FAQ)", close_btn: "Tutup ✕",
-        asi_title: "Konsultasi ASI · Ppini", asi_subtitle: "Bunga tenor (2×3) · Reinvestasi instan · Realokasi",
-        asi_placeholder: "Tanya ASI · Ppini", asi_send: "Kirim",
-        social_title: "YouTube & TikTok", social_sub: "Kanal konsultasi ASI", contact_label: "Kontak", ref_short: "Referral",
-        nav_dashboard: "Dasbor Aset", nav_network: "10 Jaringan Terdistribusi", nav_deposit: "Simulator Deposit (3 Lapis)",
-        nav_whitepaper: "Whitepaper HKWB 100", nav_faq: "Pertanyaan Umum (20)",
-        nav_asi: "Konsultasi ASI · Ppini", nav_pi_connect: "Autentikasi Dompet Pi", nav_bank_btn: "BANK (SEGERA HADIR)",
-        term_1m: "1 Bulan · 3~4%", term_3m: "3 Bulan · 4~5%", term_6m: "6 Bulan · 4~7%",
-        term_12m: "12 Bulan · 7~10%", term_24m: "24 Bulan · 10~13%", term_36m: "36 Bulan · 13~16%",
-        sel_term: "Tenor dipilih", exp_int: "Estimasi bunga (Reinvestasi)", early_int: "Pencairan dini (2%)", tot_recv: "Total diterima", months: " Bulan",
-        asi_welcome_1: "Ppini: Panduan bunga tenor (2×3), reinvestasi instan & realokasi aset.",
-        asi_welcome_2: "Ppini: Saldo 11778.8954 π · Bunga +₩ 482658.3827 · Reinvestasi aktif",
-        wp_search_ph: "Cari 100 pasal (1-100)...", wp_clause_prefix: "Pasal ", wp_clause_suffix: "", wp_std_suffix: "(Standar protokol HKWB)",
-        toast_lang_done: "Bahasa diperbarui", toast_copied: "Tersalin", toast_pat_short: "Hubungkan minimal 3 titik.",
-        toast_pat_ok: "Pola terverifikasi", toast_nodes: "Titik terhubung", toast_exec_dep: "Permintaan deposit dikirim",
-        toast_cancel_dep: "Simulasi pencairan dini (2%) selesai", asi_user_prefix: "Anggota", asi_reply_prefix: "Ppini",
-        asi_reply_body: "dianalisis. UBI 30% · Yayasan Sosial 30% · Operasional 30% dan reinvestasi aktif."
-      },
-      "ms": {
-        hero_title: "Kewangan Digital Generasi Baharu Tempat Kemanusiaan & Teknologi Wujud Bersama",
-        ref_label: "Kod rujukan (Lalai)", domain_label: "Domain rasmi",
-        qr_btn_title: "Kod QR HKWB", pat_btn_title: "Kunci corak garisan",
-        qr_desc: "Rujukan ljw2358 · Kod QR hkwb.world", qr_copy_btn: "Salin pautan QR",
-        pat_guide: "Sambungkan sekurang-kurangnya 3 titik dengan satu garisan.", pat_status_ready: "Sedia (Seret untuk melukis)",
-        pat_confirm: "Sahkan corak", pat_reset: "Set semula",
-        dash_title: "Papan Pemuka Aset Peribadi",
-        profit_banner: "Untung bersih: UBI 30% · Operasi 30% · Yayasan Sosial HK 30% · Pelaburan semula segera",
-        asset_total_label: "Anggaran Jumlah Aset", asset_total_sub: "Strategi tetap · Penjajaran semula automatik",
-        asset_pi_label: "Aset Terhubung Pi Coin", asset_pi_sub: "Baki diselaraskan Mainnet",
-        asset_interest_label: "Faedah Terkumpul Masa Nyata", asset_interest_sub: "Terkumpul sesaat · Pelaburan semula segera",
-        net_section_title: "10 Rangkaian Teragih Terhubung",
-        relief_banner: "Rakan bantuan: Doctors Without Borders · Save the Children · UNHCR",
-        net_1_t: "Sambung dompet", net_1_s: "Pautan · Status", net_2_t: "Pindahan", net_2_s: "Alamat · Hantar",
-        net_3_t: "Pembayaran", net_3_s: "Kaedah · Lulus", net_4_t: "Deposit", net_4_s: "Tempoh · Awal 2%",
-        net_5_t: "Ganjaran", net_5_s: "Aktiviti · Tuntut", net_6_t: "Pendapatan asas", net_6_s: "UBI · Tuntut",
-        net_7_t: "Swap", net_7_s: "Aset · Tukar", net_8_t: "DEX Swap", net_8_s: "Pool · Laksana",
-        net_9_t: "Staking LP", net_9_s: "Kecairan · Deposit", net_10_t: "Baki PI", net_10_s: "Lejar · Sahkan",
-        layer1_title: "Lapisan 1 · Pilih Amaun Deposit & Kadar Tempoh",
-        layer2_title: "Lapisan 2 · Kira Faedah Matang & Penamatan Awal (2%)",
-        layer3_title: "Lapisan 3 · Laksana Deposit / Penamatan Awal (2%)",
-        btn_exec_deposit: "Laksana deposit", btn_cancel_deposit: "Penamatan awal (2%)",
-        wp_section_title: "Kertas Putih Rasmi HKWB · 100 Fasal", faq_section_title: "Soalan Lazim (20 FAQ)", close_btn: "Tutup ✕",
-        asi_title: "Khidmat Nasihat ASI · Ppini", asi_subtitle: "Kadar tempoh (2×3) · Pelaburan semula · Penjajaran semula",
-        asi_placeholder: "Tanya ASI · Ppini", asi_send: "Hantar",
-        social_title: "YouTube & TikTok", social_sub: "Saluran nasihat ASI", contact_label: "Hubungi", ref_short: "Rujukan",
-        nav_dashboard: "Papan Pemuka Aset", nav_network: "10 Rangkaian Teragih", nav_deposit: "Simulator Deposit (3 Lapisan)",
-        nav_whitepaper: "Kertas Putih HKWB 100", nav_faq: "Soalan Lazim (20)",
-        nav_asi: "Khidmat Nasihat ASI · Ppini", nav_pi_connect: "Pengesahan Dompet Pi", nav_bank_btn: "BANK (AKAN DATANG)",
-        term_1m: "1 Bulan · 3~4%", term_3m: "3 Bulan · 4~5%", term_6m: "6 Bulan · 4~7%",
-        term_12m: "12 Bulan · 7~10%", term_24m: "24 Bulan · 10~13%", term_36m: "36 Bulan · 13~16%",
-        sel_term: "Tempoh dipilih", exp_int: "Anggaran faedah (Pelaburan semula)", early_int: "Penamatan awal (2%)", tot_recv: "Jumlah diterima", months: " Bulan",
-        asi_welcome_1: "Ppini: Panduan kadar tempoh (2×3), pelaburan semula segera & penjajaran semula aset.",
-        asi_welcome_2: "Ppini: Baki 11778.8954 π · Faedah +₩ 482658.3827 · Pelaburan semula aktif",
-        wp_search_ph: "Cari 100 fasal (1-100)...", wp_clause_prefix: "Fasal ", wp_clause_suffix: "", wp_std_suffix: "(Piawaian protokol HKWB)",
-        toast_lang_done: "Bahasa dikemas kini", toast_copied: "Disalin", toast_pat_short: "Sambungkan sekurang-kurangnya 3 titik.",
-        toast_pat_ok: "Corak disahkan", toast_nodes: "Titik bersambung", toast_exec_dep: "Permintaan deposit dihantar",
-        toast_cancel_dep: "Simulasi penamatan awal (2%) selesai", asi_user_prefix: "Ahli", asi_reply_prefix: "Ppini",
-        asi_reply_body: "dianalisis. UBI 30% · Yayasan Sosial 30% · Operasi 30% dan pelaburan semula aktif."
-      },
-      "hi": {
-        hero_title: "अगली पीढ़ी का डिजिटल वित्त जहाँ मानवता और तकनीक सह-अस्तित्व में हैं",
-        ref_label: "रेफ़रल कोड (डिफ़ॉल्ट)", domain_label: "आधिकारिक डोमेन",
-        qr_btn_title: "HKWB QR कोड", pat_btn_title: "पैटर्न लॉक",
-        qr_desc: "रेफ़रल ljw2358 · hkwb.world QR एक्सेस", qr_copy_btn: "QR लिंक कॉपी करें",
-        pat_guide: "कम से कम 3 बिंदुओं को एक रेखा से जोड़ें।", pat_status_ready: "तैयार (रेखा खींचने के लिए ड्रैग करें)",
-        pat_confirm: "पैटर्न पुष्टि करें", pat_reset: "रीसेट करें",
-        dash_title: "व्यक्तिगत संपत्ति डैशबोर्ड",
-        profit_banner: "शुद्ध लाभ: UBI 30% · संचालन 30% · HK सोशल फ़ाउंडेशन 30% · तुरंत पुनर्निवेश",
-        asset_total_label: "अनुमानित कुल संपत्ति", asset_total_sub: "निश्चित रणनीति · स्वतः पुनर्वितरण",
-        asset_pi_label: "Pi Coin जुड़ी संपत्ति", asset_pi_sub: "मेननेट लेज़र शेष",
-        asset_interest_label: "रीयल-टाइम संचित ब्याज", asset_interest_sub: "प्रति सेकंड वृद्धि · तुरंत पुनर्निवेश",
-        net_section_title: "10 वितरित नेटवर्क मॉड्यूल",
-        relief_banner: "राहत साझेदार: डॉक्टर्स विदाउट बॉर्डर्स · सेव द चिल्ड्रन · UNHCR",
-        net_1_t: "वॉलेट जोड़ें", net_1_s: "लिंक · स्थिति", net_2_t: "अंतरण", net_2_s: "पता · भेजें",
-        net_3_t: "भुगतान", net_3_s: "माध्यम · स्वीकृति", net_4_t: "जमा", net_4_s: "अवधि दर · जल्दी 2%",
-        net_5_t: "पुरस्कार", net_5_s: "गतिविधि · प्राप्त करें", net_6_t: "मूलभूत आय", net_6_s: "UBI · प्राप्त करें",
-        net_7_t: "स्वैप", net_7_s: "संपत्ति · बदलें", net_8_t: "DEX स्वैप", net_8_s: "पूल · निष्पादन",
-        net_9_t: "LP स्टेकिंग", net_9_s: "तरलता · जमा", net_10_t: "PI मात्रा", net_10_s: "लेज़र · सत्यापन",
-        layer1_title: "स्तर 1 · जमा राशि और अवधि दर चुनें",
-        layer2_title: "स्तर 2 · परिपक्वता ब्याज और समयपूर्व निकासी (2%) गणना",
-        layer3_title: "स्तर 3 · जमा निष्पादित करें / समयपूर्व निकासी (2%)",
-        btn_exec_deposit: "जमा निष्पादित करें", btn_cancel_deposit: "समयपूर्व निकासी (2%)",
-        wp_section_title: "HKWB आधिकारिक श्वेतपत्र · 100 खंड", faq_section_title: "अक्सर पूछे जाने वाले प्रश्न (20 FAQ)", close_btn: "बंद करें ✕",
-        asi_title: "ASI परामर्श · Ppini", asi_subtitle: "अवधि दरें (2×3) · तुरंत पुनर्निवेश · पुनर्वितरण",
-        asi_placeholder: "ASI परामर्श · Ppini से पूछें", asi_send: "भेजें",
-        social_title: "YouTube & TikTok", social_sub: "ASI परामर्श चैनल", contact_label: "संपर्क", ref_short: "रेफ़रल",
-        nav_dashboard: "संपत्ति डैशबोर्ड", nav_network: "10 वितरित नेटवर्क", nav_deposit: "3-स्तरीय जमा सिम्युलेटर",
-        nav_whitepaper: "HKWB श्वेतपत्र 100", nav_faq: "अक्सर पूछे जाने वाले प्रश्न (20)",
-        nav_asi: "ASI परामर्श · Ppini", nav_pi_connect: "Pi वॉलेट प्रमाणीकरण", nav_bank_btn: "बैंक (जल्द आ रहा है)",
-        term_1m: "1 माह · 3~4%", term_3m: "3 माह · 4~5%", term_6m: "6 माह · 4~7%",
-        term_12m: "12 माह · 7~10%", term_24m: "24 माह · 10~13%", term_36m: "36 माह · 13~16%",
-        sel_term: "चुनी गई अवधि", exp_int: "अनुमानित ब्याज (पुनर्निवेश)", early_int: "समयपूर्व निकासी (2%)", tot_recv: "कुल प्राप्ति", months: " माह",
-        asi_welcome_1: "Ppini: अवधि दरों (2×3), तुरंत पुनर्निवेश और संपत्ति पुनर्वितरण का मार्गदर्शन।",
-        asi_welcome_2: "Ppini: शेष 11778.8954 π · संचित ब्याज +₩ 482658.3827 · पुनर्निवेश सक्रिय",
-        wp_search_ph: "100 खंड खोजें (1-100)...", wp_clause_prefix: "खंड ", wp_clause_suffix: "", wp_std_suffix: "(HKWB प्रोटोकॉल मानक)",
-        toast_lang_done: "भाषा बदली गई", toast_copied: "कॉपी किया गया", toast_pat_short: "कम से कम 3 बिंदु जोड़ें।",
-        toast_pat_ok: "पैटर्न सत्यापित", toast_nodes: "जुड़े बिंदु", toast_exec_dep: "जमा अनुरोध भेजा गया",
-        toast_cancel_dep: "समयपूर्व निकासी (2%) सिम्युलेशन पूर्ण", asi_user_prefix: "सदस्य", asi_reply_prefix: "Ppini",
-        asi_reply_body: "का विश्लेषण किया गया। UBI 30% · सोशल फ़ाउंडेशन 30% · संचालन 30% और पुनर्निवेश सक्रिय हैं।"
-      },
-      "ar": {
-        hero_title: "التمويل الرقمي للجيل القادم حيث تتعايش الإنسانية والتكنولوجيا",
-        ref_label: "رمز الإحالة (الافتراضي)", domain_label: "النطاق الرسمي",
-        qr_btn_title: "رمز QR لـ HKWB", pat_btn_title: "قفل النمط",
-        qr_desc: "الإحالة ljw2358 · رمز QR لـ hkwb.world", qr_copy_btn: "نسخ رابط QR",
-        pat_guide: "صِل 3 نقاط على الأقل بخط متصل.", pat_status_ready: "جاهز (اسحب لرسم الخط)",
-        pat_confirm: "تأكيد النمط", pat_reset: "إعادة ضبط",
-        dash_title: "لوحة الأصول الشخصية",
-        profit_banner: "صافي الربح: الدخل الأساسي 30% · التشغيل 30% · مؤسسة HK الاجتماعية 30% · إعادة استثمار فورية",
-        asset_total_label: "إجمالي الأصول التقديرية", asset_total_sub: "استراتيجية ثابتة · إعادة توزيع تلقائية",
-        asset_pi_label: "أصول Pi Coin المرتبطة", asset_pi_sub: "رصيد متزامن مع الشبكة الرئيسية",
-        asset_interest_label: "الفائدة التراكمية الفورية", asset_interest_sub: "تراكم كل ثانية · إعادة استثمار فورية",
-        net_section_title: "10 شبكات موزعة مترابطة",
-        relief_banner: "شركاء الإغاثة: أطباء بلا حدود · منظمة إنقاذ الطفل · مفوضية اللاجئين",
-        net_1_t: "ربط المحفظة", net_1_s: "ربط · الحالة", net_2_t: "تحويل", net_2_s: "العنوان · إرسال",
-        net_3_t: "دفع", net_3_s: "الوسيلة · اعتماد", net_4_t: "إيداع", net_4_s: "المدة · مبكر 2%",
-        net_5_t: "مكافآت", net_5_s: "النشاط · استلام", net_6_t: "الدخل الأساسي", net_6_s: "UBI · استلام",
-        net_7_t: "مبادلة", net_7_s: "أصل · تبديل", net_8_t: "مبادلة DEX", net_8_s: "مجمع · تنفيذ",
-        net_9_t: "تخزين LP", net_9_s: "سيولة · إيداع", net_10_t: "رصيد PI", net_10_s: "السجل · تحقق",
-        layer1_title: "الطبقة 1 · اختيار مبلغ الإيداع وفائدة المدة",
-        layer2_title: "الطبقة 2 · حساب فائدة الاستحقاق والإنهاء المبكر (2%)",
-        layer3_title: "الطبقة 3 · تنفيذ الإيداع / الإنهاء المبكر (2%)",
-        btn_exec_deposit: "تنفيذ الإيداع", btn_cancel_deposit: "إنهاء مبكر (2%)",
-        wp_section_title: "الورقة البيضاء الرسمية لـ HKWB · 100 بند", faq_section_title: "الأسئلة الشائعة (20 سؤالاً)", close_btn: "إغلاق ✕",
-        asi_title: "استشارات ASI · Ppini", asi_subtitle: "فوائد المدة (2×3) · إعادة استثمار فورية · إعادة توزيع",
-        asi_placeholder: "اسأل استشارات ASI · Ppini", asi_send: "إرسال",
-        social_title: "YouTube & TikTok", social_sub: "قناة استشارات ASI", contact_label: "التواصل", ref_short: "الإحالة",
-        nav_dashboard: "لوحة الأصول", nav_network: "10 شبكات موزعة", nav_deposit: "محاكي الإيداع (3 طبقات)",
-        nav_whitepaper: "الورقة البيضاء HKWB 100", nav_faq: "الأسئلة الشائعة (20)",
-        nav_asi: "استشارات ASI · Ppini", nav_pi_connect: "مصادقة محفظة Pi", nav_bank_btn: "البنك (قريباً)",
-        term_1m: "شهر واحد · 3~4%", term_3m: "3 أشهر · 4~5%", term_6m: "6 أشهر · 4~7%",
-        term_12m: "12 شهراً · 7~10%", term_24m: "24 شهراً · 10~13%", term_36m: "36 شهراً · 13~16%",
-        sel_term: "المدة المختارة", exp_int: "الفائدة المتوقعة (إعادة استثمار)", early_int: "إنهاء مبكر (2%)", tot_recv: "الإجمالي المستحق", months: " أشهر",
-        asi_welcome_1: "Ppini: إرشاد وفق فوائد المدة (2×3) وإعادة الاستثمار الفوري وإعادة التوزيع.",
-        asi_welcome_2: "Ppini: الرصيد 11778.8954 π · الفائدة +₩ 482658.3827 · إعادة الاستثمار نشطة",
-        wp_search_ph: "ابحث في 100 بند (1-100)...", wp_clause_prefix: "البند ", wp_clause_suffix: "", wp_std_suffix: "(معيار بروتوكول HKWB)",
-        toast_lang_done: "تم تغيير اللغة", toast_copied: "تم النسخ", toast_pat_short: "صِل 3 نقاط على الأقل.",
-        toast_pat_ok: "تم التحقق من النمط", toast_nodes: "النقاط المتصلة", toast_exec_dep: "تم إرسال طلب الإيداع",
-        toast_cancel_dep: "تمت محاكاة الإنهاء المبكر (2%)", asi_user_prefix: "عضو", asi_reply_prefix: "Ppini",
-        asi_reply_body: "تم التحليل. الدخل الأساسي 30% · المؤسسة الاجتماعية 30% · التشغيل 30% وإعادة الاستثمار فعالة."
-      },
-      "tr": {
-        hero_title: "İnsanlık ve Teknolojinin Birlikte Var Olduğu Yeni Nesil Dijital Finans",
-        ref_label: "Referans kodu (Varsayılan)", domain_label: "Resmi alan adı",
-        qr_btn_title: "HKWB QR Kodu", pat_btn_title: "Desen kilidi",
-        qr_desc: "Referans ljw2358 · hkwb.world QR erişimi", qr_copy_btn: "QR bağlantısını kopyala",
-        pat_guide: "En az 3 noktayı tek bir çizgiyle birleştirin.", pat_status_ready: "Hazır (Çizmek için sürükleyin)",
-        pat_confirm: "Deseni onayla", pat_reset: "Sıfırla",
-        dash_title: "Kişisel Varlık Paneli",
-        profit_banner: "Net kâr: Temel Gelir 30% · İşletme 30% · HK Sosyal Vakfı 30% · Anında yeniden yatırım",
-        asset_total_label: "Tahmini Toplam Varlık", asset_total_sub: "Sabit strateji · Otomatik yeniden dengeleme",
-        asset_pi_label: "Pi Coin Bağlı Varlıklar", asset_pi_sub: "Mainnet defter bakiyesi",
-        asset_interest_label: "Anlık Biriken Faiz", asset_interest_sub: "Saniyelik birikim · Anında yeniden yatırım",
-        net_section_title: "10 Dağıtık Ağ Modülü",
-        relief_banner: "İnsani ortaklar: Sınır Tanımayan Doktorlar · Save the Children · UNHCR",
-        net_1_t: "Cüzdan bağla", net_1_s: "Bağlantı · Durum", net_2_t: "Transfer", net_2_s: "Adres · Gönder",
-        net_3_t: "Ödeme", net_3_s: "Yöntem · Onay", net_4_t: "Yatırım", net_4_s: "Vade · Erken 2%",
-        net_5_t: "Ödüller", net_5_s: "Aktivite · Talep", net_6_t: "Temel Gelir", net_6_s: "UBI · Talep",
-        net_7_t: "Takas", net_7_s: "Varlık · Değiştir", net_8_t: "DEX Takas", net_8_s: "Havuz · Gerçekleşti",
-        net_9_t: "LP Stake", net_9_s: "Likidite · Yatır", net_10_t: "PI Bakiyesi", net_10_s: "Defter · Doğrula",
-        layer1_title: "Katman 1 · Yatırım Tutarı ve Vade Faizi Seçimi",
-        layer2_title: "Katman 2 · Vade Sonu Faizi ve Erken Çıkış (2%) Hesabı",
-        layer3_title: "Katman 3 · Yatırımı Gerçekleştir / Erken Çıkış (2%)",
-        btn_exec_deposit: "Yatırımı başlat", btn_cancel_deposit: "Erken çıkış (2%)",
-        wp_section_title: "HKWB Resmi Teknik Rapor · 100 Madde", faq_section_title: "Sıkça Sorulan Sorular (20 SSS)", close_btn: "Kapat ✕",
-        asi_title: "ASI Danışmanlık · Ppini", asi_subtitle: "Vade oranları (2×3) · Anında yeniden yatırım · Dengeleme",
-        asi_placeholder: "ASI · Ppini'ye sor", asi_send: "Gönder",
-        social_title: "YouTube & TikTok", social_sub: "ASI danışmanlık kanalı", contact_label: "İletişim", ref_short: "Referans",
-        nav_dashboard: "Varlık Paneli", nav_network: "10 Dağıtık Ağ", nav_deposit: "3 Katmanlı Yatırım Simülatörü",
-        nav_whitepaper: "HKWB Teknik Rapor 100", nav_faq: "Sıkça Sorulan Sorular (20)",
-        nav_asi: "ASI Danışmanlık · Ppini", nav_pi_connect: "Pi Cüzdan Doğrulama", nav_bank_btn: "BANKA (YAKINDA)",
-        term_1m: "1 Ay · 3~4%", term_3m: "3 Ay · 4~5%", term_6m: "6 Ay · 4~7%",
-        term_12m: "12 Ay · 7~10%", term_24m: "24 Ay · 10~13%", term_36m: "36 Ay · 13~16%",
-        sel_term: "Seçilen vade", exp_int: "Beklenen faiz (Yeniden yatırım)", early_int: "Erken çıkış (2%)", tot_recv: "Toplam tutar", months: " Ay",
-        asi_welcome_1: "Ppini: Vade oranları (2×3), anında yeniden yatırım ve dengeleme rehberliği.",
-        asi_welcome_2: "Ppini: Bakiye 11778.8954 π · Faiz +₩ 482658.3827 · Yeniden yatırım aktif",
-        wp_search_ph: "100 maddeyi ara (1-100)...", wp_clause_prefix: "Madde ", wp_clause_suffix: "", wp_std_suffix: "(HKWB protokol standardı)",
-        toast_lang_done: "Dil değiştirildi", toast_copied: "Kopyalandı", toast_pat_short: "En az 3 nokta birleştirin.",
-        toast_pat_ok: "Desen doğrulandı", toast_nodes: "Bağlı noktalar", toast_exec_dep: "Yatırım talebi gönderildi",
-        toast_cancel_dep: "Erken çıkış (2%) simüle edildi", asi_user_prefix: "Üye", asi_reply_prefix: "Ppini",
-        asi_reply_body: "analiz edildi. Temel Gelir 30% · Sosyal Vakıf 30% · İşletme 30% ve yeniden yatırım aktif."
       }
     };
 
     const OTHER_LANG_TITLES = {
+      "vi": ["Tài chính Kỹ thuật số Thế hệ Mới Nơi Nhân loại & Công nghệ Cùng Tồn tại", "100 Điều Khoản Sách Trắng Chính Thức HKWB", "Câu Hỏi Thường Gặp (20 FAQ)", "Đóng ✕", "Tư vấn ASI · Ppini"],
+      "es": ["Finanzas Digitales de Próxima Generación Donde Coexisten Humanidad y Tecnología", "Libro Blanco Oficial HKWB · 100 Cláusulas", "Preguntas Frecuentes (20 FAQ)", "Cerrar ✕", "Consultoría ASI · Ppini"],
+      "fr": ["Finance Numérique de Nouvelle Génération où Coexistent Humanité et Technologie", "Livre Blanc Officiel HKWB · 100 Articles", "Questions Fréquentes (20 FAQ)", "Fermer ✕", "Conseil ASI · Ppini"],
+      "de": ["Digitale Finanzwelt der Nächsten Generation für Menschheit und Technologie", "HKWB Offizielles Whitepaper · 100 Punkte", "Häufige Fragen (20 FAQ)", "Schließen ✕", "ASI Beratung · Ppini"],
+      "ru": ["Цифровые финансы нового поколения, где сосуществуют человечество и технологии", "Официальный Whitepaper HKWB · 100 пунктов", "Частые вопросы (20 FAQ)", "Закрыть ✕", "Консалтинг ASI · Ppini"],
+      "pt": ["Finanças Digitais de Nova Geração Onde Humanidade e Tecnologia Coexistem", "Whitepaper Oficial HKWB · 100 Cláusulas", "Perguntas Frequentes (20 FAQ)", "Fechar ✕", "Consultoria ASI · Ppini"],
+      "th": ["การเงินดิจิทัลยุคใหม่ที่มนุษยชาติและเทคโนโลยีอยู่ร่วมกัน", "ไวท์เปเปอร์อย่างเป็นทางการ HKWB · 100 ข้อ", "คำถามที่พบบ่อย (20 FAQ)", "ปิด ✕", "ที่ปรึกษา ASI · Ppini"],
+      "id": ["Keuangan Digital Generasi Berikutnya Tempat Kemanusiaan & Teknologi Hidup Berdampingan", "Whitepaper Resmi HKWB · 100 Pasal", "Pertanyaan Umum (20 FAQ)", "Tutup ✕", "Konsultasi ASI · Ppini"],
+      "ms": ["Kewangan Digital Generasi Baharu Tempat Kemanusiaan & Teknologi Wujud Bersama", "Kertas Putih Rasmi HKWB · 100 Fasal", "Soalan Lazim (20 FAQ)", "Tutup ✕", "Khidmat Nasihat ASI · Ppini"],
+      "hi": ["अगली पीढ़ी का डिजिटल वित्त जहाँ मानवता और तकनीक सह-अस्तित्व में हैं", "HKWB आधिकारिक श्वेतपत्र · 100 खंड", "अक्सर पूछे जाने वाले प्रश्न (20 FAQ)", "बंद करें ✕", "ASI परामर्श · Ppini"],
+      "bn": ["পরবর্তী প্রজন্মের ডিজিটাল ফাইন্যান্স যেখানে মানবতা ও প্রযুক্তি সহাবস্থান করে", "HKWB অফিসিয়াল হোয়াইটপেপার · ১০০ ধারা", "সচরাচর জিজ্ঞাস্য (২০ FAQ)", "বন্ধ করুন ✕", "ASI পরামর্শ · Ppini"],
+      "ar": ["التمويل الرقمي للجيل القادم حيث تتعايش الإنسانية والتكنولوجيا", "الورقة البيضاء الرسمية لـ HKWB · 100 بند", "الأسئلة الشائعة (20 سؤالاً)", "إغلاق ✕", "استشارات ASI · Ppini"],
+      "tr": ["İnsanlık ve Teknolojinin Birlikte Var Olduğu Yeni Nesil Dijital Finans", "HKWB Resmi Teknik Rapor · 100 Madde", "Sıkça Sorulan Sorular (20 SSS)", "Kapat ✕", "ASI Danışmanlık · Ppini"],
       "it": ["Finanza Digitale di Nuova Generazione Dove Coesistono Umanità e Tecnologia", "Libro Bianco Ufficiale HKWB · 100 Clausole", "Domande Frequenti (20 FAQ)", "Chiudi ✕", "Consulenza ASI · Ppini"],
       "nl": ["Digitale Financiën van de Volgende Generatie Waar Mensheid & Technologie Samenkomen", "HKWB Officieel Whitepaper · 100 Artikelen", "Veelgestelde Vragen (20 FAQ)", "Sluiten ✕", "ASI Advies · Ppini"],
       "pl": ["Finanse Cyfrowe Nowej Generacji, w Których Współistnieją Ludzkość i Technologia", "Oficjalna Biała Księga HKWB · 100 Punktów", "Często Zadawane Pytania (20 FAQ)", "Zamknij ✕", "Doradztwo ASI · Ppini"],
@@ -1975,7 +1585,7 @@
       "te": ["మానవత్వం మరియు సాంకేతికత సహజీవనం చేసే తదుపరి తరం డిజిటల్ ఫైనాన్స్", "HKWB అధికారిక శ్వేతపత్రం · 100 నిబంధనలు", "తరచుగా అడిగే ప్రశ్నలు (20 FAQ)", "మూసివేయి ✕", "ASI కన్సల్టింగ్ · Ppini"],
       "mr": ["मानवता आणि तंत्रज्ञान एकत्र नांदणारे पुढील पिढीचे डिजिटल फायनान्स", "HKWB अधिकृत श्वेतपत्रिका · 100 कलमे", "वारंवार विचारले जाणारे प्रश्न (20 FAQ)", "बंद करा ✕", "ASI सल्लामसलत · Ppini"],
       "gu": ["માનવતા અને ટેકનોલોજી સહઅસ્તિત્વ ધરાવતી આગામી પેઢીની ડિજિટલ ફાઇનાન્સ", "HKWB સત્તાવાર શ્વેતપત્ર · 100 કલમો", "વારંવાર પૂછાતા પ્રશ્નો (20 FAQ)", "બંધ કરો ✕", "ASI કન્સલ્ટિંગ · Ppini"],
-      "kn": ["ಮಾನವೀಯತೆ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಸಹಬಾಳ್ವೆ ನಡೆಸುವ ಮುಂದಿನ ಪೀಳಿಗೆಯ ಡಿಜಿಟಲ್ ಹಣಕಾಸು", "HKWB ಅಧಿಕೃತ ಶ್ವೇತಪತ್ರ · 100 ವಿಧಿಗಳು", "ಪದೇ ಪದೇ ಕೇಳಲಾಗುವ ಪ್ರಶ್ನೆಗಳು (20 FAQ)", "ಮುಚ್ಚಿ ✕", "ASI ಕನ್ಸಲ್ಟಿಂಗ್ · Ppini"],
+      "kn": ["ಮಾನವೀಯತೆ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಸಹಬಾಳ್ವೆ ನಡೆಸುವ ಮುಂದಿನ ಪೀಳಿಗೆಯ ಡಿಜಿಟಲ್ ಹಣಕಾಸು", "HKWB ಅಧಿಕೃತ ಶ್ವೇತಪತ್ರ · 100 ವಿಧಿಗಳು", "ಪದೇ ಪದೇ ಕೇಳಲಾಗುವ ಪ್ರશ્ನೆಗಳು (20 FAQ)", "ಮುಚ್ಚಿ ✕", "ASI ಕನ್ಸಲ್ಟಿಂಗ್ · Ppini"],
       "ml": ["മനുഷ്യത്വവും സാങ്കേതികവിദ്യയും ഒത്തുചേരുന്ന അടുത്ത തലമുറ ഡിജിറ്റൽ ഫിനാൻസ്", "HKWB ഔദ്യോഗിക ധവളപത്രം · 100 വകുപ്പുകൾ", "പതിവായി ചോദിക്കുന്ന ചോദ്യങ്ങൾ (20 FAQ)", "അടയ്ക്കുക ✕", "ASI കൺസൾട്ടിംഗ് · Ppini"],
       "pa": ["ਅਗਲੀ ਪੀੜ੍ਹੀ ਦਾ ਡਿਜੀਟਲ ਵਿੱਤ ਜਿੱਥੇ ਮਨੁੱਖਤਾ ਅਤੇ ਤਕਨਾਲੋਜੀ ਇਕੱਠੇ ਰਹਿੰਦੇ ਹਨ", "HKWB ਅਧਿਕਾਰਤ ਵ੍ਹਾਈਟਪੇਪਰ · 100 ਧਾਰਾਵਾਂ", "ਅਕਸਰ ਪੁੱਛੇ ਜਾਂਦੇ ਸਵਾਲ (20 FAQ)", "ਬੰਦ ਕਰੋ ✕", "ASI ਸਲਾਹ · Ppini"],
       "tl": ["Susunod na Henerasyong Digital Finance Kung Saan Magkasama ang Sangkatauhan at Teknolohiya", "Opisyal na Whitepaper ng HKWB · 100 Artikulo", "Mga Madalas Itanong (20 FAQ)", "Isara ✕", "Konsultasyon ASI · Ppini"],
@@ -1995,6 +1605,7 @@
     Object.keys(OTHER_LANG_TITLES).forEach(code => {
       const arr = OTHER_LANG_TITLES[code];
       TRANSLATED_60_PATCH[code] = {
+        ...BASE_DICT.en,
         hero_title: arr[0],
         wp_section_title: arr[1],
         faq_section_title: arr[2],
@@ -2007,13 +1618,12 @@
     let activeDocMode = "whitepaper";
 
     function getDict(lang) {
-      const fallback = BASE_DICT.en;
-      const base = BASE_DICT[lang] ? { ...BASE_DICT[lang] } : { ...fallback };
-      const patch = TRANSLATED_60_PATCH[lang];
-      if (patch) {
-        Object.keys(patch).forEach(k => {
-          base[k] = patch[k];
-        });
+      const base = { ...BASE_DICT.en };
+      if (BASE_DICT[lang]) {
+        Object.assign(base, BASE_DICT[lang]);
+      }
+      if (TRANSLATED_60_PATCH[lang]) {
+        Object.assign(base, TRANSLATED_60_PATCH[lang]);
       }
       return base;
     }
@@ -2026,6 +1636,9 @@
 
     function changeLanguage(lang) {
       currentLang = lang;
+      const sel = document.getElementById("languageSelector");
+      if (sel && sel.value !== lang) sel.value = lang;
+
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === "ar" || lang === "fa" || lang === "he" || lang === "ur" ? "rtl" : "ltr";
 
@@ -2033,7 +1646,7 @@
 
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
-        if (dict[key]) {
+        if (dict[key] !== undefined) {
           el.textContent = dict[key];
         }
       });
@@ -2082,10 +1695,46 @@
           <div id="whitepaperList" class="wp-list"></div>
         `;
         renderWhitepaperList();
-      } else {
+      } else if (activeDocMode === "faq") {
         titleEl.textContent = `❓ ${dict.faq_section_title}`;
         bodyEl.innerHTML = `<div id="faqList"></div>`;
         renderFAQList();
+      } else if (activeDocMode === "terms") {
+        titleEl.textContent = `📄 ${dict.terms_title}`;
+        bodyEl.innerHTML = `
+          <div class="policy-box">
+            <h3>제1조 (목적)</h3>
+            <p>본 약관은 HKWB(hkwb.world, ljw2358.github.io/HKWB) 및 연동 생태계(HK-NEXUS, HK-BANK) 서비스의 이용 조건과 절차를 정합니다.</p>
+            <h3>제2조 (추천인 및 서비스 이용)</h3>
+            <p>기본 추천인 코드는 ljw2358이며, 이용자는 서비스의 정상 운영을 해치는 행위를 하지 않고 관련 안내에 따라 이용합니다.</p>
+            <h3>제3조 (순이익 배분 및 면책)</h3>
+            <p>순이익 배분 원칙(기본소득 30%, HK 사회재단 30%, 경영 자금 30%) 및 시뮬레이션 수치는 안내 기준이며, 외부 네트워크 변동에 대한 최종 판단과 책임은 이용자에게 있습니다. 문의: support@hkwb.world</p>
+          </div>
+        `;
+      } else if (activeDocMode === "privacy") {
+        titleEl.textContent = `🔒 ${dict.privacy_title}`;
+        bodyEl.innerHTML = `
+          <div class="policy-box">
+            <h3>1. 개인정보 수집 및 이용 목적</h3>
+            <p>문의 대응(support@hkwb.world), 지갑·계정 연동 확인, 보안 유지 및 다국어 환경 제공을 위해 필요한 범위에서 정보를 처리합니다.</p>
+            <h3>2. 보유 및 파기</h3>
+            <p>수집된 정보는 서비스 제공 및 법령·보안 목적 달성 시까지 보관하며, 목적 달성 또는 요청 시 지체 없이 파기합니다.</p>
+            <h3>3. 보호 조치 및 문의처</h3>
+            <p>패턴 잠금 및 접근 통제를 통해 안전성을 확보하며, 열람·정정·삭제 요청은 support@hkwb.world로 접수할 수 있습니다.</p>
+          </div>
+        `;
+      } else if (activeDocMode === "aml") {
+        titleEl.textContent = `🛡️ ${dict.aml_title}`;
+        bodyEl.innerHTML = `
+          <div class="policy-box">
+            <h3>1. AML (자금세탁방지)</h3>
+            <p>불법 자금 유입, 자금세탁, 테러자금조달 및 비정상 거래 패턴을 예방하기 위해 이상 거래 점검 및 모니터링 기준을 적용합니다.</p>
+            <h3>2. KYC (고객확인)</h3>
+            <p>계정 무결성 및 본인 확인을 위해 필요한 범위에서 신원 확인, 지갑·계정 소유 확인 및 추가 증빙 절차를 진행할 수 있습니다.</p>
+            <h3>3. 협조 및 제한</h3>
+            <p>이상 징후가 확인되거나 검증 절차에 협조하지 않을 경우 관련 서비스 이용이나 연동이 일시 제한될 수 있습니다.</p>
+          </div>
+        `;
       }
     }
 
@@ -2499,8 +2148,6 @@
       const dict = getDict(currentLang);
       if (target === "bank") {
         showToast(dict.toast_bank_soon || "HK-BANK (ljw2358.github.io/HK-BANK) · COMING SOON");
-      } else if (target === "nexus") {
-        showToast(dict.toast_nexus || "HK-NEXUS 30g Smart Glasses (ljw2358.github.io/HK-NEXUS)");
       }
     }
 
