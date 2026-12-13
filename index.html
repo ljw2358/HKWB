@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko" dir="ltr">
 <head>
@@ -22,6 +21,7 @@
       --green: #15803d;
       --purple: #8b5cf6;
       --radius: 18px;
+      --container-max: 540px;
     }
 
     * {
@@ -35,7 +35,7 @@
       background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 92px;
+      padding-bottom: 96px;
       line-height: 1.45;
     }
 
@@ -51,7 +51,7 @@
     }
 
     .topbar-inner {
-      max-width: 540px;
+      max-width: var(--container-max);
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -111,7 +111,7 @@
     }
 
     .drawer-panel {
-      width: 304px;
+      width: 312px;
       max-width: 86vw;
       height: 100%;
       background: #150b30;
@@ -142,22 +142,14 @@
       cursor: pointer;
     }
 
-    .drawer-info {
+    .drawer-info,
+    .drawer-sub-card {
       background: var(--card-inner);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 11px 12px;
       font-size: 12px;
       color: var(--muted);
-    }
-
-    .drawer-sub-card {
-      background: var(--card-inner);
-      border: 1px solid rgba(138, 92, 230, 0.28);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12px;
-      color: #e6e0fa;
     }
 
     .drawer-link {
@@ -175,7 +167,7 @@
 
     /* 메인 영역 */
     .main-container {
-      max-width: 540px;
+      max-width: var(--container-max);
       margin: 0 auto;
       padding: 14px;
       display: flex;
@@ -594,7 +586,7 @@
     }
 
     .dock-grid {
-      max-width: 540px;
+      max-width: var(--container-max);
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr 1.15fr 1fr;
@@ -668,6 +660,29 @@
       max-width: 460px;
       width: 100%;
       padding: 18px;
+    }
+
+    /* PC 화면 레이아웃 유지 (전과 동일한 와이드 컬럼 비율) */
+    @media (min-width: 900px) {
+      :root {
+        --container-max: 860px;
+      }
+
+      .hero-heading {
+        font-size: 26px;
+      }
+
+      .grid-10 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .dock-btn-blue,
+      .dock-btn-green,
+      .dock-btn-purple {
+        padding: 12px 10px;
+        font-size: 14px;
+      }
     }
   </style>
 </head>
@@ -779,15 +794,19 @@
       <div id="nodeBanner" class="inner-box" style="margin-top: 12px;"></div>
     </section>
 
-    <!-- 5. 1겹 · 2겹 · 3겹 예치 계산기 -->
+    <!-- 5. 1겹 · 2겹 · 3겹 예치 계산기 (1·3·6·12·24·36·60개월 지원) -->
     <section id="secCalc" class="card-box" style="display: flex; flex-direction: column; gap: 12px;">
       <div class="layer-card">
         <div class="layer-title">🧅 <span data-i18n="l1Title"></span></div>
         <input type="number" id="amtInput" class="input-box" value="1000" min="0" step="any" />
         <select id="termSelect" class="input-box" style="margin-bottom: 0;">
+          <option value="1" data-i18n="t1"></option>
           <option value="3" data-i18n="t3"></option>
           <option value="6" selected data-i18n="t6"></option>
           <option value="12" data-i18n="t12"></option>
+          <option value="24" data-i18n="t24"></option>
+          <option value="36" data-i18n="t36"></option>
+          <option value="60" data-i18n="t60"></option>
         </select>
       </div>
 
@@ -994,9 +1013,13 @@
           l1Title: d.l1Title,
           l2Title: d.l2Title,
           l3Title: d.l3Title,
+          t1: d.t1,
           t3: d.t3,
           t6: d.t6,
           t12: d.t12,
+          t24: d.t24,
+          t36: d.t36,
+          t60: d.t60,
           cTerm: d.cTerm,
           cEst: d.cEst,
           cEarly: d.cEarly,
@@ -1063,9 +1086,13 @@
           l1Title: "1겹 · 예치 수량 & 기간별 이율 선택",
           l2Title: "2겹 · 만기 이자 & 중도 해지(2% 적용) 계산",
           l3Title: "3겹 · 예치 실행 / 중도 해지(2% 적용) 실행",
+          t1: "1개월 · 2~4%",
           t3: "3개월 · 3~5%",
           t6: "6개월 · 4~7%",
           t12: "12개월 · 6~9%",
+          t24: "24개월 · 8~12%",
+          t36: "36개월 · 10~15%",
+          t60: "60개월 · 12~20%",
           cTerm: "선택 기간: {months}개월",
           cEst: "예상 이자(배당 즉시 재투자): +{est} π",
           cEarly: "중도 해지 시(2% 적용): +{early} π (총 수령 {totalEarly} π)",
@@ -1074,8 +1101,8 @@
           depMsg: "{amt} π ({months}개월) 예치가 등록되었습니다.",
           earlyMsg: "중도 해지(2% 적용) 시 총 {totalEarly} π 수령 예정입니다.",
           pinniTitle: "ASI 컨설팅 · 삐니",
-          pinniSub: "기간별 이율(2×3) · 배당 즉시 재투자 · 부실 재배치 안내",
-          pinniB1: "삐니: 기간별 이율(2×3), 배당 즉시 재투자 · 부실 재배치 원칙으로 안내해 드립니다.",
+          pinniSub: "기간별 이율(1·3·6·12·24·36·60개월) · 배당 즉시 재투자 · 부실 재배치 안내",
+          pinniB1: "삐니: 기간별 이율(1~60개월), 배당 즉시 재투자 · 부실 재배치 원칙으로 안내해 드립니다.",
           pinniB2: "삐니: 잔고 11778.8954 π · 누적 이자 +₩ 482658.3827 · 배당 즉시 재투자",
           pinniPh: "ASI 컨설팅 · 삐니에게 문의",
           sendBtn: "전송",
@@ -1128,9 +1155,13 @@
           l1Title: "Layer 1 · Deposit Amount & Term Rate",
           l2Title: "Layer 2 · Maturity Interest & Early Exit (2%)",
           l3Title: "Layer 3 · Execute Deposit / Early Exit (2%)",
+          t1: "1 Month · 2~4%",
           t3: "3 Months · 3~5%",
           t6: "6 Months · 4~7%",
           t12: "12 Months · 6~9%",
+          t24: "24 Months · 8~12%",
+          t36: "36 Months · 10~15%",
+          t60: "60 Months · 12~20%",
           cTerm: "Selected Term: {months} Months",
           cEst: "Est. Interest (Auto Dividend Reinvest): +{est} π",
           cEarly: "Early Exit (2%): +{early} π (Total {totalEarly} π)",
@@ -1139,8 +1170,8 @@
           depMsg: "Deposit of {amt} π ({months}M) registered.",
           earlyMsg: "Early exit (2%) gives {totalEarly} π total.",
           pinniTitle: "ASI Consulting · Pinni",
-          pinniSub: "Term rates (2×3) · Auto dividend reinvest · Deficit reallocation",
-          pinniB1: "Pinni: Guided by term rates (2×3), instant dividend reinvest & deficit reallocation.",
+          pinniSub: "Term rates (1·3·6·12·24·36·60M) · Auto dividend reinvest · Deficit reallocation",
+          pinniB1: "Pinni: Guided by term rates (1~60M), instant dividend reinvest & deficit reallocation.",
           pinniB2: "Pinni: Balance 11778.8954 π · Accrued +₩ 482658.3827 · Auto reinvest",
           pinniPh: "Ask ASI Consulting · Pinni",
           sendBtn: "Send",
@@ -1193,9 +1224,13 @@
           l1Title: "1層 · 預置数量＆期間別金利選択",
           l2Title: "2層 · 満期利息＆中途解約(2%適用)計算",
           l3Title: "3層 · 預置実行 / 中途解約(2%適用)実行",
+          t1: "1ヶ月 · 2~4%",
           t3: "3ヶ月 · 3~5%",
           t6: "6ヶ月 · 4~7%",
           t12: "12ヶ月 · 6~9%",
+          t24: "24ヶ月 · 8~12%",
+          t36: "36ヶ月 · 10~15%",
+          t60: "60ヶ月 · 12~20%",
           cTerm: "選択期間: {months}ヶ月",
           cEst: "予想利息(配当即時再投資): +{est} π",
           cEarly: "中途解約時(2%適用): +{early} π (合計 {totalEarly} π)",
@@ -1204,8 +1239,8 @@
           depMsg: "{amt} π ({months}ヶ月) の預置を登録しました。",
           earlyMsg: "中途解約(2%適用)で合計 {totalEarly} π 受領予定です。",
           pinniTitle: "ASIコンサルティング · ピニ",
-          pinniSub: "期間別金利(2×3) · 配当即時再投資 · 不良再配分案内",
-          pinniB1: "ピニ: 期間別金利(2×3)、配当即時再投資・不良再配分原則でご案内します。",
+          pinniSub: "期間別金利(1~60ヶ月) · 配当即時再投資 · 不良再配分案内",
+          pinniB1: "ピニ: 期間別金利(1~60ヶ月)、配当即時再投資・不良再配分原則でご案内します。",
           pinniB2: "ピニ: 残高 11778.8954 π · 累計利息 +₩ 482658.3827 · 配当即時再投資",
           pinniPh: "ASIコンサルティング · ピニに質問",
           sendBtn: "送信",
@@ -1258,9 +1293,13 @@
           l1Title: "第1层 · 存入数量与期限利率选择",
           l2Title: "第2层 · 到期利息与提前支取(2%)计算",
           l3Title: "第3层 · 执行存入 / 执行提前支取(2%)",
+          t1: "1个月 · 2~4%",
           t3: "3个月 · 3~5%",
           t6: "6个月 · 4~7%",
           t12: "12个月 · 6~9%",
+          t24: "24个月 · 8~12%",
+          t36: "36个月 · 10~15%",
+          t60: "60个月 · 12~20%",
           cTerm: "所选期限: {months}个月",
           cEst: "预计利息(股息即时再投资): +{est} π",
           cEarly: "提前支取(2%): +{early} π (合计 {totalEarly} π)",
@@ -1269,8 +1308,8 @@
           depMsg: "已登记存入 {amt} π（{months}个月）。",
           earlyMsg: "提前支取(2%)预计共领取 {totalEarly} π。",
           pinniTitle: "ASI 咨询 · 频尼",
-          pinniSub: "期限利率(2×3) · 股息即时再投资 · 亏损再配置说明",
-          pinniB1: "频尼: 按期限利率(2×3)、股息即时再投资与亏损再配置原则为您服务。",
+          pinniSub: "期限利率(1~60个月) · 股息即时再投资 · 亏损再配置说明",
+          pinniB1: "频尼: 按期限利率(1~60个月)、股息即时再投资与亏损再配置原则为您服务。",
           pinniB2: "频尼: 余额 11778.8954 π · 累计利息 +₩ 482658.3827 · 股息即时再投资",
           pinniPh: "向 ASI 咨询 · 频尼提问",
           sendBtn: "发送",
@@ -1323,9 +1362,13 @@
           l1Title: "第1層 · 存入數量與期限利率選擇",
           l2Title: "第2層 · 到期利息與提前解約(2%)計算",
           l3Title: "第3層 · 執行存入 / 執行提前解約(2%)",
+          t1: "1個月 · 2~4%",
           t3: "3個月 · 3~5%",
           t6: "6個月 · 4~7%",
           t12: "12個月 · 6~9%",
+          t24: "24個月 · 8~12%",
+          t36: "36個月 · 10~15%",
+          t60: "60個月 · 12~20%",
           cTerm: "所選期限: {months}個月",
           cEst: "預計利息(股息即時再投資): +{est} π",
           cEarly: "提前解約(2%): +{early} π (合計 {totalEarly} π)",
@@ -1334,8 +1377,8 @@
           depMsg: "已登記存入 {amt} π（{months}個月）。",
           earlyMsg: "提前解約(2%)預計共領取 {totalEarly} π。",
           pinniTitle: "ASI 諮詢 · 頻尼",
-          pinniSub: "期限利率(2×3) · 股息即時再投資 · 虧損再配置說明",
-          pinniB1: "頻尼: 按期限利率(2×3)、股息即時再投資與虧損再配置原則為您服務。",
+          pinniSub: "期限利率(1~60個月) · 股息即時再投資 · 虧損再配置說明",
+          pinniB1: "頻尼: 按期限利率(1~60個月)、股息即時再投資與虧損再配置原則為您服務。",
           pinniB2: "頻尼: 餘額 11778.8954 π · 累計利息 +₩ 482658.3827 · 股息即時再投資",
           pinniPh: "向 ASI 諮詢 · 頻尼提問",
           sendBtn: "傳送",
@@ -1388,9 +1431,13 @@
           l1Title: "Capa 1 · Monto de Depósito y Tasa por Plazo",
           l2Title: "Capa 2 · Interés al Vencimiento y Retiro Anticipado (2%)",
           l3Title: "Capa 3 · Ejecutar Depósito / Retiro Anticipado (2%)",
+          t1: "1 Mes · 2~4%",
           t3: "3 Meses · 3~5%",
           t6: "6 Meses · 4~7%",
           t12: "12 Meses · 6~9%",
+          t24: "24 Meses · 8~12%",
+          t36: "36 Meses · 10~15%",
+          t60: "60 Meses · 12~20%",
           cTerm: "Plazo Elegido: {months} Meses",
           cEst: "Interés Est. (Reinversión Automática): +{est} π",
           cEarly: "Retiro Anticipado (2%): +{early} π (Total {totalEarly} π)",
@@ -1399,8 +1446,8 @@
           depMsg: "Depósito de {amt} π ({months}M) registrado.",
           earlyMsg: "Retiro anticipado (2%) entrega {totalEarly} π en total.",
           pinniTitle: "Consultoría ASI · Pinni",
-          pinniSub: "Tasas por plazo (2×3) · Reinversión automática · Reasignación",
-          pinniB1: "Pinni: Guía bajo tasas por plazo (2×3), reinversión automática y reasignación.",
+          pinniSub: "Tasas por plazo (1~60M) · Reinversión automática · Reasignación",
+          pinniB1: "Pinni: Guía bajo tasas por plazo (1~60M), reinversión automática y reasignación.",
           pinniB2: "Pinni: Saldo 11778.8954 π · Interés +₩ 482658.3827 · Reinversión automática",
           pinniPh: "Consultar a ASI · Pinni",
           sendBtn: "Enviar",
@@ -1453,9 +1500,13 @@
           l1Title: "Couche 1 · Montant du Dépôt et Taux par Durée",
           l2Title: "Couche 2 · Intérêts à l'Échéance et Retrait Anticipé (2%)",
           l3Title: "Couche 3 · Exécuter Dépôt / Retrait Anticipé (2%)",
+          t1: "1 Mois · 2~4%",
           t3: "3 Mois · 3~5%",
           t6: "6 Mois · 4~7%",
           t12: "12 Mois · 6~9%",
+          t24: "24 Mois · 8~12%",
+          t36: "36 Mois · 10~15%",
+          t60: "60 Mois · 12~20%",
           cTerm: "Durée Choisie : {months} Mois",
           cEst: "Intérêt Est. (Réinvestissement Auto) : +{est} π",
           cEarly: "Retrait Anticipé (2%) : +{early} π (Total {totalEarly} π)",
@@ -1464,8 +1515,8 @@
           depMsg: "Dépôt de {amt} π ({months}M) enregistré.",
           earlyMsg: "Retrait anticipé (2%) : {totalEarly} π au total.",
           pinniTitle: "Conseil ASI · Pinni",
-          pinniSub: "Taux par durée (2×3) · Réinvestissement auto · Réaffectation",
-          pinniB1: "Pinni : Accompagnement selon taux par durée (2×3), réinvestissement auto et réaffectation.",
+          pinniSub: "Taux par durée (1~60M) · Réinvestissement auto · Réaffectation",
+          pinniB1: "Pinni : Accompagnement selon taux par durée (1~60M), réinvestissement auto et réaffectation.",
           pinniB2: "Pinni : Solde 11778.8954 π · Intérêts +₩ 482658.3827 · Réinvestissement auto",
           pinniPh: "Demander à ASI · Pinni",
           sendBtn: "Envoyer",
@@ -1518,9 +1569,13 @@
           l1Title: "Ebene 1 · Einlagebetrag und Laufzeitzins",
           l2Title: "Ebene 2 · Laufzeitrendite und Vorzeitiger Ausstieg (2%)",
           l3Title: "Ebene 3 · Einlage Ausführen / Vorzeitiger Ausstieg (2%)",
+          t1: "1 Monat · 2~4%",
           t3: "3 Monate · 3~5%",
           t6: "6 Monate · 4~7%",
           t12: "12 Monate · 6~9%",
+          t24: "24 Monate · 8~12%",
+          t36: "36 Monate · 10~15%",
+          t60: "60 Monate · 12~20%",
           cTerm: "Gewählte Laufzeit: {months} Monate",
           cEst: "Gesch. Zins (Sofort-Reinvestition): +{est} π",
           cEarly: "Vorzeitiger Ausstieg (2%): +{early} π (Gesamt {totalEarly} π)",
@@ -1529,8 +1584,8 @@
           depMsg: "Einlage von {amt} π ({months}M) erfasst.",
           earlyMsg: "Vorzeitiger Ausstieg (2%) ergibt {totalEarly} π gesamt.",
           pinniTitle: "ASI Beratung · Pinni",
-          pinniSub: "Laufzeitzinsen (2×3) · Sofort-Reinvestition · Neuverteilung",
-          pinniB1: "Pinni: Beratung nach Laufzeitzinsen (2×3), Sofort-Reinvestition und Neuverteilung.",
+          pinniSub: "Laufzeitzinsen (1~60M) · Sofort-Reinvestition · Neuverteilung",
+          pinniB1: "Pinni: Beratung nach Laufzeitzinsen (1~60M), Sofort-Reinvestition und Neuverteilung.",
           pinniB2: "Pinni: Saldo 11778.8954 π · Zinsen +₩ 482658.3827 · Sofort-Reinvestition",
           pinniPh: "ASI Beratung · Pinni Fragen",
           sendBtn: "Senden",
@@ -1583,9 +1638,13 @@
           l1Title: "Уровень 1 · Сумма вклада и ставка по сроку",
           l2Title: "Уровень 2 · Доход к сроку и досрочный выход (2%)",
           l3Title: "Уровень 3 · Внести вклад / Досрочный выход (2%)",
+          t1: "1 месяц · 2~4%",
           t3: "3 месяца · 3~5%",
           t6: "6 месяцев · 4~7%",
           t12: "12 месяцев · 6~9%",
+          t24: "24 месяца · 8~12%",
+          t36: "36 месяцев · 10~15%",
+          t60: "60 месяцев · 12~20%",
           cTerm: "Выбранный срок: {months} мес.",
           cEst: "Прогноз дохода (автореинвест): +{est} π",
           cEarly: "Досрочный выход (2%): +{early} π (Итого {totalEarly} π)",
@@ -1594,8 +1653,8 @@
           depMsg: "Вклад {amt} π ({months} мес.) зарегистрирован.",
           earlyMsg: "При досрочном выходе (2%) к получению {totalEarly} π.",
           pinniTitle: "Консалтинг ASI · Пинни",
-          pinniSub: "Ставки по срокам (2×3) · Автореинвест · Реаллокация",
-          pinniB1: "Пинни: Руководствуемся ставками по срокам (2×3), автореинвестом и реаллокацией.",
+          pinniSub: "Ставки по срокам (1~60 мес.) · Автореинвест · Реаллокация",
+          pinniB1: "Пинни: Руководствуемся ставками по срокам (1~60 мес.), автореинвестом и реаллокацией.",
           pinniB2: "Пинни: Баланс 11778.8954 π · Проценты +₩ 482658.3827 · Автореинвест",
           pinniPh: "Спросить ASI Консалтинг · Пинни",
           sendBtn: "Отправить",
@@ -1648,9 +1707,13 @@
           l1Title: "Camada 1 · Valor do Depósito e Taxa por Prazo",
           l2Title: "Camada 2 · Juros no Vencimento e Resgate Antecipado (2%)",
           l3Title: "Camada 3 · Executar Depósito / Resgate Antecipado (2%)",
+          t1: "1 Mês · 2~4%",
           t3: "3 Meses · 3~5%",
           t6: "6 Meses · 4~7%",
           t12: "12 Meses · 6~9%",
+          t24: "24 Meses · 8~12%",
+          t36: "36 Meses · 10~15%",
+          t60: "60 Meses · 12~20%",
           cTerm: "Prazo Escolhido: {months} Meses",
           cEst: "Juros Est. (Reinvestimento Auto): +{est} π",
           cEarly: "Resgate Antecipado (2%): +{early} π (Total {totalEarly} π)",
@@ -1659,8 +1722,8 @@
           depMsg: "Depósito de {amt} π ({months}M) registrado.",
           earlyMsg: "Resgate antecipado (2%) paga {totalEarly} π no total.",
           pinniTitle: "Consultoria ASI · Pinni",
-          pinniSub: "Taxas por prazo (2×3) · Reinvestimento auto · Realocação",
-          pinniB1: "Pinni: Orientação por taxas de prazo (2×3), reinvestimento auto e realocação.",
+          pinniSub: "Taxas por prazo (1~60M) · Reinvestimento auto · Realocação",
+          pinniB1: "Pinni: Orientação por taxas de prazo (1~60M), reinvestimento auto e realocação.",
           pinniB2: "Pinni: Saldo 11778.8954 π · Juros +₩ 482658.3827 · Reinvestimento auto",
           pinniPh: "Perguntar à ASI · Pinni",
           sendBtn: "Enviar",
@@ -1713,9 +1776,13 @@
           l1Title: "Livello 1 · Importo Deposito e Tasso per Durata",
           l2Title: "Livello 2 · Interessi a Scadenza e Uscita Anticipata (2%)",
           l3Title: "Livello 3 · Esegui Deposito / Uscita Anticipata (2%)",
+          t1: "1 Mese · 2~4%",
           t3: "3 Mesi · 3~5%",
           t6: "6 Mesi · 4~7%",
           t12: "12 Mesi · 6~9%",
+          t24: "24 Mesi · 8~12%",
+          t36: "36 Mesi · 10~15%",
+          t60: "60 Mesi · 12~20%",
           cTerm: "Durata Scelta: {months} Mesi",
           cEst: "Interesse Stimato (Reinvestimento Auto): +{est} π",
           cEarly: "Uscita Anticipata (2%): +{early} π (Totale {totalEarly} π)",
@@ -1724,8 +1791,8 @@
           depMsg: "Deposito di {amt} π ({months}M) registrato.",
           earlyMsg: "Uscita anticipata (2%) eroga {totalEarly} π in totale.",
           pinniTitle: "Consulenza ASI · Pinni",
-          pinniSub: "Tassi per durata (2×3) · Reinvestimento auto · Riallocazione",
-          pinniB1: "Pinni: Guida con tassi per durata (2×3), reinvestimento auto e riallocazione.",
+          pinniSub: "Tassi per durata (1~60M) · Reinvestimento auto · Riallocazione",
+          pinniB1: "Pinni: Guida con tassi per durata (1~60M), reinvestimento auto e riallocazione.",
           pinniB2: "Pinni: Saldo 11778.8954 π · Interessi +₩ 482658.3827 · Reinvestimento auto",
           pinniPh: "Chiedi a ASI · Pinni",
           sendBtn: "Invia",
@@ -1778,9 +1845,13 @@
           l1Title: "الطبقة 1 · مبلغ الإيداع وسعر المدة",
           l2Title: "الطبقة 2 · فائدة الاستحقاق والخروج المبكر (2%)",
           l3Title: "الطبقة 3 · تنفيذ الإيداع / الخروج المبكر (2%)",
+          t1: "شهر واحد · 2~4%",
           t3: "3 أشهر · 3~5%",
           t6: "6 أشهر · 4~7%",
           t12: "12 شهراً · 6~9%",
+          t24: "24 شهراً · 8~12%",
+          t36: "36 شهراً · 10~15%",
+          t60: "60 شهراً · 12~20%",
           cTerm: "المدة المختارة: {months} أشهر",
           cEst: "الفائدة التقديرية (إعادة استثمار): +{est} π",
           cEarly: "خروج مبكر (2%): +{early} π (الإجمالي {totalEarly} π)",
@@ -1789,8 +1860,8 @@
           depMsg: "تم تسجيل إيداع {amt} π ({months} أشهر).",
           earlyMsg: "الخروج المبكر (2%) يمنح {totalEarly} π إجمالاً.",
           pinniTitle: "استشارات ASI · بيني",
-          pinniSub: "أسعار المدد (2×3) · إعادة استثمار · إعادة توزيع",
-          pinniB1: "بيني: إرشاد وفق أسعار المدد (2×3) وإعادة الاستثمار وإعادة التوزيع.",
+          pinniSub: "أسعار المدد (1~60 شهراً) · إعادة استثمار · إعادة توزيع",
+          pinniB1: "بيني: إرشاد وفق أسعار المدد (1~60 شهراً) وإعادة الاستثمار وإعادة التوزيع.",
           pinniB2: "بيني: الرصيد 11778.8954 π · الفائدة +₩ 482658.3827 · إعادة استثمار",
           pinniPh: "اسأل استشارات ASI · بيني",
           sendBtn: "إرسال",
@@ -2331,9 +2402,13 @@
           l1Title: m.l1Title || FULL_PACKS.en.l1Title,
           l2Title: m.l2Title || FULL_PACKS.en.l2Title,
           l3Title: m.l3Title || FULL_PACKS.en.l3Title,
+          t1: `1M · 2~4% (${native})`,
           t3: `3M · 3~5% (${native})`,
           t6: `6M · 4~7% (${native})`,
           t12: `12M · 6~9% (${native})`,
+          t24: `24M · 8~12% (${native})`,
+          t36: `36M · 10~15% (${native})`,
+          t60: `60M · 12~20% (${native})`,
           cTerm: `{months}M · ${native}`,
           cEst: `+{est} π`,
           cEarly: `2% · +{early} π (${native}: {totalEarly} π)`,
@@ -2342,8 +2417,8 @@
           depMsg: `{amt} π · {months}M (${native})`,
           earlyMsg: `2% · {totalEarly} π (${native})`,
           pinniTitle: m.pinniTitle || FULL_PACKS.en.pinniTitle,
-          pinniSub: `2×3 · ${native}`,
-          pinniB1: `${m.pinniTitle || FULL_PACKS.en.pinniTitle} · 2×3 · 30%/30%/30%`,
+          pinniSub: `1~60M · ${native}`,
+          pinniB1: `${m.pinniTitle || FULL_PACKS.en.pinniTitle} · 1~60M · 30%/30%/30%`,
           pinniB2: `11778.8954 π · +₩ 482658.3827`,
           pinniPh: m.pinniTitle || FULL_PACKS.en.pinniPh,
           sendBtn: native,
@@ -2421,7 +2496,7 @@
       function refreshCalc() {
         const amt = Math.max(0, Number(amtInput.value) || 0);
         const months = Number(termSelect.value) || 6;
-        const rateMap = { 3: 0.04, 6: 0.11, 12: 0.16 };
+        const rateMap = { 1: 0.03, 3: 0.04, 6: 0.11, 12: 0.16, 24: 0.22, 36: 0.28, 60: 0.35 };
         const est = (amt * (rateMap[months] || 0.11) * (months / 12)).toFixed(4);
         const early = (amt * 0.02).toFixed(4);
         const totalEarly = (amt + Number(early)).toFixed(4);
@@ -2644,4 +2719,3 @@
   </script>
 </body>
 </html>
-
