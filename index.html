@@ -1,883 +1,2721 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" dir="ltr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HK-BANK 글로벌 디지털 프라이빗 뱅킹</title>
-<style>
-  :root {
-    --bg-void: #050711;
-    --bg-surface: #0e1226;
-    --bg-surface-elevated: #151b36;
-    --bg-glass: rgba(14, 18, 38, 0.88);
-    --border-gold: rgba(212, 175, 55, 0.38);
-    --border-subtle: rgba(255, 255, 255, 0.09);
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --gold: #d4af37;
-    --gold-bright: #f3e5ab;
-    --blue-accent: #3b82f6;
-    --blue-glow: rgba(59, 130, 246, 0.28);
-    --green-accent: #10b981;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  html, body {
-    background: var(--bg-void);
-    color: var(--text-primary);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", "Noto Sans KR", sans-serif;
-    line-height: 1.6;
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-
-  a { color: inherit; text-decoration: none; }
-  button, select, input { font-family: inherit; }
-
-  .top-nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 20px;
-    background: var(--bg-glass);
-    backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border-gold);
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    border-radius: 0 0 16px 16px;
-  }
-
-  .nav-brand {
-    font-size: clamp(22px, 4.5vw, 30px);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    background: linear-gradient(135deg, #ffffff 35%, var(--gold) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    white-space: nowrap;
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  .nav-controls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-left: auto;
-    z-index: 1;
-  }
-
-  .lang-selector {
-    width: auto;
-    min-width: 112px;
-    max-width: 156px;
-    padding: 7px 10px;
-    border-radius: 9999px;
-    background: var(--bg-surface-elevated);
-    border: 1px solid var(--border-gold);
-    color: var(--gold-bright);
-    font-weight: 700;
-    font-size: 12px;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-
-  .menu-btn {
-    width: 40px;
-    height: 40px;
-    border-radius: 11px;
-    border: 1px solid var(--border-subtle);
-    background: var(--bg-surface-elevated);
-    color: var(--text-primary);
-    font-size: 19px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 28px 18px 96px;
-  }
-
-  .hero {
-    position: relative;
-    padding: 44px 28px;
-    border-radius: 24px;
-    background: linear-gradient(145deg, var(--bg-surface) 0%, var(--bg-surface-elevated) 100%);
-    border: 1px solid var(--border-gold);
-    overflow: hidden;
-    margin-bottom: 24px;
-  }
-
-  .hero::before {
-    content: '';
-    position: absolute;
-    top: -40%;
-    right: -10%;
-    width: 380px;
-    height: 380px;
-    background: var(--blue-glow);
-    filter: blur(80px);
-    border-radius: 50%;
-    pointer-events: none;
-  }
-
-  .hero-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 14px;
-    border-radius: 9999px;
-    background: rgba(212, 175, 55, 0.14);
-    border: 1px solid var(--border-gold);
-    color: var(--gold-bright);
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 14px;
-  }
-
-  .hero-title {
-    font-size: clamp(24px, 4vw, 38px);
-    font-weight: 800;
-    line-height: 1.24;
-    margin-bottom: 14px;
-    max-width: 820px;
-    word-break: keep-all;
-  }
-
-  .hero-desc {
-    color: var(--text-secondary);
-    font-size: 14px;
-    max-width: 720px;
-    margin-bottom: 24px;
-    word-break: keep-all;
-  }
-
-  .hero-actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .btn {
-    padding: 12px 20px;
-    border-radius: 14px;
-    border: none;
-    font-weight: 700;
-    font-size: 13px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-  }
-
-  .btn-gold {
-    background: radial-gradient(circle at top right, #f3e5ab, var(--gold));
-    color: #11131f;
-  }
-
-  .btn-gold:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.28);
-  }
-
-  .btn-glass {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid var(--border-subtle);
-    color: var(--text-primary);
-  }
-
-  .btn-glass:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.22);
-  }
-
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 16px;
-    margin-bottom: 24px;
-  }
-
-  .service-card {
-    padding: 24px;
-    border-radius: 18px;
-    background: var(--bg-surface-elevated);
-    border: 1px solid var(--border-subtle);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .service-card:hover {
-    border-color: var(--blue-accent);
-    transform: translateY(-2px);
-  }
-
-  .service-icon {
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
-    background: rgba(59, 130, 246, 0.14);
-    color: #60a5fa;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 21px;
-  }
-
-  .service-name {
-    font-size: 17px;
-    font-weight: 700;
-  }
-
-  .service-meta {
-    font-size: 13px;
-    color: var(--text-secondary);
-  }
-
-  .grid-2 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 16px;
-    margin-bottom: 24px;
-  }
-
-  .card {
-    padding: 24px;
-    border-radius: 20px;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    transition: border-color 0.2s ease, transform 0.2s ease;
-  }
-
-  .card:hover {
-    border-color: var(--border-gold);
-    transform: translateY(-2px);
-  }
-
-  .card-title {
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .sim-panel {
-    padding: 24px;
-    border-radius: 20px;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-gold);
-    margin-bottom: 24px;
-  }
-
-  .form-group { margin-bottom: 16px; }
-  .form-group label {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-secondary);
-    margin-bottom: 8px;
-  }
-
-  .input-field, .select-field {
-    width: 100%;
-    padding: 13px 16px;
-    border-radius: 12px;
-    background: var(--bg-void);
-    border: 1px solid var(--border-subtle);
-    color: var(--text-primary);
-    font-size: 15px;
-    font-weight: 600;
-    outline: none;
-  }
-
-  .input-field:focus, .select-field:focus { border-color: var(--gold); }
-
-  .rate-banner {
-    padding: 14px 16px;
-    border-radius: 12px;
-    background: rgba(16, 185, 129, 0.1);
-    border: 1px solid rgba(16, 185, 129, 0.25);
-    color: #34d399;
-    font-weight: 600;
-    font-size: 13px;
-    margin-bottom: 18px;
-    word-break: keep-all;
-  }
-
-  .rate-table-wrap {
-    overflow-x: auto;
-    margin-bottom: 18px;
-    border-radius: 14px;
-    border: 1px solid var(--border-subtle);
-    background: var(--bg-void);
-  }
-
-  .rate-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-  }
-
-  .rate-table th, .rate-table td {
-    padding: 11px 14px;
-    text-align: left;
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
-  .rate-table th {
-    color: var(--gold-bright);
-    background: rgba(212, 175, 55, 0.08);
-    font-weight: 700;
-  }
-
-  .rate-table tr:last-child td {
-    border-bottom: none;
-  }
-
-  .result-box {
-    padding: 20px;
-    border-radius: 16px;
-    background: var(--bg-void);
-    border: 1px solid var(--border-subtle);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-
-  .social-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 16px;
-    margin-bottom: 24px;
-  }
-
-  .social-card {
-    padding: 20px;
-    border-radius: 16px;
-    border: 1px solid var(--border-subtle);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    transition: border-color 0.2s ease, transform 0.2s ease;
-  }
-
-  .social-card.yt { background: radial-gradient(circle at top left, rgba(239, 68, 68, 0.14), transparent); }
-  .social-card.tt { background: radial-gradient(circle at top left, rgba(139, 92, 246, 0.14), transparent); }
-  .social-card:hover { border-color: var(--gold); transform: translateY(-2px); }
-
-  .social-info h4 { font-size: 15px; margin-bottom: 4px; }
-  .social-info p { font-size: 12px; color: var(--text-secondary); }
-
-  footer {
-    padding: 32px 18px;
-    border-top: 1px solid var(--border-subtle);
-    color: var(--text-secondary);
-    font-size: 13px;
-    text-align: center;
-  }
-
-  .drawer-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 140;
-    background: rgba(0, 0, 0, 0.72);
-    display: none;
-  }
-
-  .drawer-backdrop.open { display: block; }
-
-  .drawer {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 150;
-    width: min(92vw, 500px);
-    background: #0b0f20;
-    border-left: 1px solid var(--border-gold);
-    overflow-y: auto;
-    padding: 20px;
-    transform: translateX(100%);
-    transition: transform 0.22s ease;
-  }
-
-  .drawer.open { transform: translateX(0); }
-
-  .drawer-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding-bottom: 14px;
-    margin-bottom: 16px;
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
-  .drawer-section {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: 14px;
-    padding: 14px;
-    margin-bottom: 14px;
-  }
-
-  .drawer-section summary {
-    font-weight: 700;
-    font-size: 15px;
-    color: var(--gold-bright);
-    cursor: pointer;
-  }
-
-  .drawer-body {
-    margin-top: 10px;
-    font-size: 13px;
-    color: var(--text-secondary);
-    line-height: 1.65;
-  }
-
-  .doc-list {
-    padding-left: 18px;
-    margin-top: 8px;
-    max-height: 280px;
-    overflow-y: auto;
-  }
-
-  .doc-list li { margin-bottom: 6px; }
-
-  @media (max-width: 480px) {
-    .top-nav {
-      gap: 6px;
-      padding: 10px 10px;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKWB · hkwb.world</title>
+  <style>
+    :root {
+      --bg-top: #110826;
+      --bg-mid: #0c061d;
+      --bg-bottom: #070412;
+      --card: #1b1138;
+      --card-inner: #120b27;
+      --pill: #3f206c;
+      --border: rgba(138, 92, 230, 0.36);
+      --text: #f7f5ff;
+      --muted: #b6abdb;
+      --gold: #facc15;
+      --blue: #38bdf8;
+      --mint: #34d399;
+      --green: #15803d;
+      --purple: #8b5cf6;
+      --radius: 18px;
+      --container-max: 540px;
     }
-    .nav-brand {
-      position: static;
-      transform: none;
-      font-size: 20px;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    .nav-controls {
-      gap: 6px;
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Noto Sans Arabic", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Thai", "Noto Sans Hebrew", "Noto Sans Georgian", "Noto Sans Armenian", "Noto Sans Ethiopic", sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 96px;
+      line-height: 1.45;
     }
-    .lang-selector {
-      min-width: 96px;
-      max-width: 126px;
-      padding: 6px 8px;
-      font-size: 11px;
+
+    /* 상단 헤더 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 6, 26, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(138, 92, 230, 0.24);
+      padding: 10px 14px;
     }
+
+    .topbar-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
     .menu-btn {
-      width: 36px;
-      height: 36px;
-      font-size: 17px;
-      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(138, 92, 230, 0.35);
+      background: rgba(34, 19, 72, 0.85);
+      color: var(--text);
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
     }
-  }
-</style>
+
+    .brand-title {
+      font-size: 23px;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.4px;
+    }
+
+    .lang-select {
+      background: #190f36;
+      color: var(--text);
+      border: 1px solid rgba(138, 92, 230, 0.45);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      max-width: 190px;
+      cursor: pointer;
+    }
+
+    /* 삼선 드로어 메뉴 */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 70;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer-panel {
+      width: 312px;
+      max-width: 86vw;
+      height: 100%;
+      background: #150b30;
+      border-right: 1px solid var(--border);
+      padding: 18px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-close {
+      background: #271752;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .drawer-info,
+    .drawer-sub-card {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .drawer-link {
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 메인 영역 */
+    .main-container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+    }
+
+    .hero-heading {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+
+    .inner-box {
+      background: var(--card-inner);
+      border: 1px solid rgba(138, 92, 230, 0.34);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .inner-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .inner-desc {
+      font-size: 13px;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    /* QR & 패턴 아코디언 */
+    .acc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .acc-btn {
+      width: 100%;
+      background: linear-gradient(180deg, #3b1e6e 0%, #241247 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .acc-panel {
+      display: none;
+      margin-top: 10px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .acc-panel.open {
+      display: block;
+    }
+
+    .qr-sample {
+      width: 152px;
+      height: 152px;
+      margin: 10px auto;
+      border-radius: 10px;
+      border: 6px solid #ffffff;
+      background:
+        repeating-linear-gradient(90deg, #090514 0 8px, #ffffff 8px 16px),
+        repeating-linear-gradient(0deg, #090514 0 8px, #ffffff 8px 16px);
+      background-blend-mode: difference;
+    }
+
+    .pattern-wrap {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      margin: 10px auto;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .pattern-svg {
+      position: absolute;
+      inset: 0;
+      width: 210px;
+      height: 210px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .pattern-grid {
+      position: relative;
+      z-index: 3;
+      width: 210px;
+      height: 210px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding: 14px;
+    }
+
+    .dot-node {
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: #1d113d;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .dot-node.active {
+      background: var(--gold);
+      color: #140b24;
+      border-color: #ffffff;
+    }
+
+    /* 자산 대시보드 */
+    .sec-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .split-pill {
+      background: var(--pill);
+      border: 1px solid rgba(154, 112, 240, 0.4);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      color: #efeaff;
+    }
+
+    .stat-card {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .val-gold {
+      font-size: 29px;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .val-blue {
+      font-size: 29px;
+      font-weight: 900;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+
+    .val-mint {
+      font-size: 29px;
+      font-weight: 900;
+      color: var(--mint);
+      margin-bottom: 4px;
+    }
+
+    .stat-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* 10대 분산 연동망 */
+    .grid-10 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .node-card {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 12px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .node-card.selected {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--gold);
+    }
+
+    .node-icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .node-name {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .node-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* 1~3겹 예치 계산기 */
+    .layer-card {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .layer-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .input-box {
+      width: 100%;
+      background: #1b1138;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .calc-lines {
+      font-size: 14px;
+      color: #f1ecff;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .line-mint {
+      color: var(--mint);
+      font-weight: 800;
+    }
+
+    .line-gold {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #140b24;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 10px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-dark {
+      background: #241846;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ASI 컨설팅 · 삐니 */
+    .bubble {
+      background: #211345;
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      margin-bottom: 10px;
+      color: #f4f0ff;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chat-field {
+      flex: 1;
+      background: #140c2b;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .chat-btn {
+      background: var(--gold);
+      color: #140b24;
+      border: none;
+      border-radius: 12px;
+      padding: 0 18px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* 유튜브 & 틱톡 */
+    .sns-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .yt-card {
+      background: linear-gradient(135deg, #8e1b1b, #430a0a);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      border-radius: 14px;
+      padding: 16px 10px;
+      text-align: center;
+      color: #ffffff;
+      text-decoration: none;
+      display: block;
+    }
+
+    .tt-card {
+      background: linear-gradient(135deg, #521b82, #2b0f5e);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      border-radius: 14px;
+      padding: 16px 10px;
+      text-align: center;
+      color: #ffffff;
+      text-decoration: none;
+      display: block;
+    }
+
+    .footer-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* 약관 카드 */
+    .policy-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .policy-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .policy-desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* 하단 고정 독 바 */
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(10, 5, 24, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(138, 92, 230, 0.3);
+      padding: 10px 12px;
+    }
+
+    .dock-grid {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: 8px;
+    }
+
+    .dock-btn-blue {
+      background: var(--blue);
+      color: #071324;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 6px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .dock-btn-green {
+      background: var(--green);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+
+    .dock-btn-purple {
+      background: var(--purple);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 6px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .mini-action {
+      margin-top: 8px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--blue);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 80;
+      display: none;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-sheet {
+      background: #190f36;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 460px;
+      width: 100%;
+      padding: 18px;
+    }
+
+    /* PC 화면 레이아웃 유지 (전과 동일한 와이드 컬럼 비율) */
+    @media (min-width: 900px) {
+      :root {
+        --container-max: 860px;
+      }
+
+      .hero-heading {
+        font-size: 26px;
+      }
+
+      .grid-10 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .dock-btn-blue,
+      .dock-btn-green,
+      .dock-btn-purple {
+        padding: 12px 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
 </head>
 <body>
-
-  <header class="top-nav">
-    <div class="nav-brand">HK-BANK</div>
-    <div class="nav-controls">
-      <select class="lang-selector" id="languageSelect" aria-label="60개국어 선택"></select>
-      <button type="button" class="menu-btn" id="menuToggle" aria-label="삼선 메뉴">≡</button>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+        <span class="brand-title" data-i18n="brand"></span>
+      </div>
+      <select id="langSelect" class="lang-select" aria-label="60 Languages"></select>
     </div>
   </header>
 
-  <main class="container">
-
-    <section class="hero">
-      <div class="hero-tag" id="heroTag">✦ 프라이빗 웹3 디지털 뱅킹 시스템</div>
-      <h1 class="hero-title" id="heroTitle">인류의 자산을 안전하게 잇는 글로벌 금융의 표준</h1>
-      <p class="hero-desc" id="heroDesc">
-        HKWB 생태계와 연동된 글로벌 디지털 인터넷 뱅크입니다. 금융 예치와 송금을 중심으로 +2% 상향된 웹3 디지털 은행 이율을 확인하고 활용할 수 있습니다.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-gold" href="#deposit-sim" id="actionDeposit">예치 상품 확인하기</a>
-        <a class="btn btn-glass" href="https://ljw2358.github.io/HK-NEXUS" target="_blank" rel="noopener noreferrer" id="actionNexus">HK-NEXUS 연동</a>
-        <a class="btn btn-glass" href="https://hkwb.world" target="_blank" rel="noopener noreferrer" id="actionHkwb">HKWB 포털</a>
+  <!-- 삼선 메뉴 드로어 -->
+  <aside class="drawer-backdrop" id="drawerBox" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-top">
+        <span style="font-size: 16px; font-weight: 900; color: var(--gold);">HKWB MENU</span>
+        <button type="button" class="drawer-close" id="drawerClose">✕</button>
       </div>
-    </section>
-
-    <section class="services-grid">
-      <div class="service-card" onclick="document.getElementById('deposit-sim').scrollIntoView({ behavior: 'smooth' });">
-        <div class="service-icon">🏛️</div>
-        <div class="service-name">금융 예치</div>
-        <div class="service-meta">기간별 웹3 디지털 은행 이율(+2% 상향) 예치</div>
-      </div>
-      <div class="service-card" onclick="alert('웹3 Instant 송금 기능이 실행됩니다. 수취인 주소 및 계좌 정보를 확인하세요.')">
-        <div class="service-icon">⚡</div>
-        <div class="service-name">웹3 Instant 송금</div>
-        <div class="service-meta">초고속 온체인 자산 전송 및 실시간 정산</div>
-      </div>
-    </section>
-
-    <section class="grid-2">
-      <div class="card">
-        <div class="card-title">
-          <span id="totalAssetLabel">통합 운용 자산</span>
-          <span style="color:var(--gold);">✦ ACTIVE</span>
-        </div>
-        <div style="font-size: 30px; font-weight: 800; margin: 14px 0;">₩ 14,820,000,000</div>
-        <p style="color:var(--text-secondary); font-size: 13px;">
-          추천인: ljw2358 · 웹3 디지털 은행 이율(+2% 상향) 기준 안내
-        </p>
-      </div>
-      <div class="card">
-        <div class="card-title">
-          <span id="rateCardLabel">웹3 디지털 은행 이율 (+2% 상향)</span>
-          <span style="color:#10b981;">▲ +2.00%</span>
-        </div>
-        <div style="font-size: 30px; font-weight: 800; margin: 14px 0; color:#10b981;">6% ~ 25% APY</div>
-        <p style="color:var(--text-secondary); font-size: 13px;">
-          6개월 6~9% · 1년 8~12% · 5년 17~25% · 중도 해지 2% 기준
-        </p>
-      </div>
-    </section>
-
-    <section class="sim-panel" id="deposit-sim">
-      <h2 style="font-size: 22px; margin-bottom: 6px;" id="simTitle">개인맞춤 예치 &amp; 이율 계산기</h2>
-      <p style="color:var(--text-secondary); font-size: 14px; margin-bottom: 18px;">
-        예치 수량과 기간을 선택하여 +2% 상향된 웹3 디지털 은행 이율 기준 예상 수령액을 확인하세요.
-      </p>
-
-      <div class="rate-banner">
-        ★ 안내: 웹3 디지털 은행 이율(+2% 상향 적용: 6개월 6~9%, 1년 8~12%, 2년 10~16%, 3년 12~20%, 5년 17~25%)이 적용되며, 중도 해지는 2% 기준입니다.
-      </div>
-
-      <div class="rate-table-wrap">
-        <table class="rate-table">
-          <thead>
-            <tr>
-              <th>예치 기간</th>
-              <th>웹3 디지털 은행 이율 (+2% 상향)</th>
-              <th>중도 해지 기준</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>6개월</td><td>6% ~ 9%</td><td>2%</td></tr>
-            <tr><td>1년</td><td>8% ~ 12%</td><td>2%</td></tr>
-            <tr><td>2년</td><td>10% ~ 16%</td><td>2%</td></tr>
-            <tr><td>3년</td><td>12% ~ 20%</td><td>2%</td></tr>
-            <tr><td>5년</td><td>17% ~ 25%</td><td>2%</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="grid-2" style="margin-bottom: 18px;">
-        <div class="form-group">
-          <label for="amountInput">예치 수량 (원 / 단위)</label>
-          <input type="number" class="input-field" value="10000000" min="1" id="amountInput">
-        </div>
-        <div class="form-group">
-          <label for="termSelect">운용 기간 (웹3 디지털 은행 이율 +2% 상향, 중간값 기준 계산)</label>
-          <select class="select-field" id="termSelect">
-            <option value="web3_6m" selected>6개월 · 웹3 디지털 은행 이율 (6~9%, +2%)</option>
-            <option value="web3_1y">1년 · 웹3 디지털 은행 이율 (8~12%, +2%)</option>
-            <option value="web3_2y">2년 · 웹3 디지털 은행 이율 (10~16%, +2%)</option>
-            <option value="web3_3y">3년 · 웹3 디지털 은행 이율 (12~20%, +2%)</option>
-            <option value="web3_5y">5년 · 웹3 디지털 은행 이율 (17~25%, +2%)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="result-box">
-        <div>
-          <div style="font-size: 13px; color: var(--text-secondary);" id="resultSubLabel">예상 수령액 (선택 구간 중간값 기준)</div>
-          <div style="font-size: 28px; font-weight: 800; color: var(--gold-bright); margin-top: 4px;" id="resultOutput">
-            ₩ 10,750,000
-          </div>
-          <div style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;" id="earlyCancelOutput">
-            중도 해지(2% 적용) 기준 차감액: ₩ 200,000
-          </div>
-        </div>
-        <button type="button" class="btn btn-gold" id="executeSimBtn">
-          선택 조건으로 예치 실행
-        </button>
-      </div>
-    </section>
-
-    <section>
-      <h3 style="font-size: 18px; margin-bottom: 14px; color: var(--gold);">공식 미디어 채널</h3>
-      <div class="social-grid">
-        <a href="https://youtube.com/@Hyekong2026" class="social-card yt" target="_blank" rel="noopener noreferrer">
-          <div class="social-info">
-            <h4>YouTube 공식 채널 (@Hyekong2026)</h4>
-            <p>금융 리터러시 및 웹3 뱅킹 활용 가이드</p>
-          </div>
-          <span style="font-size: 24px; color:#ef4444;">▶</span>
-        </a>
-        <a href="https://tiktok.com/@Hyekong2026" class="social-card tt" target="_blank" rel="noopener noreferrer">
-          <div class="social-info">
-            <h4>TikTok 글로벌 채널 (@Hyekong2026)</h4>
-            <p>핵심 금융·웹3 숏폼 안내 채널</p>
-          </div>
-          <span style="font-size: 24px; color:#8b5cf6;">♪</span>
-        </a>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <p>© 2026 HK-BANK &amp; HKWB Ecosystem. All rights reserved.</p>
-    <p style="margin-top: 6px;">문의: support@hkwb.world · 추천인: ljw2358 · 백서 150선 · FAQ 20선 · 약관·방침·AML/KYC는 우측 상단 ≡ 메뉴에서 확인</p>
-  </footer>
-
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="drawer" id="sideDrawer" aria-label="메뉴 서랍">
-    <div class="drawer-header">
-      <strong style="font-size:17px;color:var(--gold-bright);">HK-BANK 메뉴</strong>
-      <button type="button" class="btn btn-glass" style="padding:8px 14px;" id="closeDrawerBtn">닫기 ✕</button>
+      <div class="drawer-info" data-i18n="referralLine"></div>
+      <div class="drawer-sub-card" data-i18n="splitBar"></div>
+      <div class="drawer-sub-card" data-i18n="partnersBar"></div>
+      <button type="button" class="drawer-link" data-jump="#secDash">📊 <span data-i18n="dashTitle"></span></button>
+      <button type="button" class="drawer-link" data-jump="#secNet">🌐 <span data-i18n="netTitle"></span></button>
+      <button type="button" class="drawer-link" data-jump="#secCalc">🧅 <span data-i18n="l1Title"></span></button>
+      <button type="button" class="drawer-link" data-jump="#secPinni">🤖 <span data-i18n="pinniTitle"></span></button>
+      <button type="button" class="drawer-link" data-jump="#secSns">📺 <span data-i18n="snsTitle"></span></button>
+      <button type="button" class="drawer-link" data-policy="terms">📄 <span data-i18n="termsT"></span></button>
+      <button type="button" class="drawer-link" data-policy="privacy">🔒 <span data-i18n="privT"></span></button>
+      <button type="button" class="drawer-link" data-policy="aml">🛡️ <span data-i18n="amlT"></span></button>
+      <button type="button" class="drawer-link" id="drawerWhitepaper" style="border-color: var(--gold); color: var(--gold);">📘 HKWB 백서</button>
     </div>
-
-    <details class="drawer-section" open>
-      <summary>📘 HKWB 백서 150선</summary>
-      <div class="drawer-body">
-        <ol class="doc-list" id="whitepaper150List"></ol>
-      </div>
-    </details>
-
-    <details class="drawer-section">
-      <summary>❓ HKWB FAQ 20선</summary>
-      <div class="drawer-body">
-        <ol class="doc-list" id="faq20List"></ol>
-      </div>
-    </details>
-
-    <details class="drawer-section">
-      <summary>📄 이용약관</summary>
-      <div class="drawer-body">
-        <p><strong>제1조 (목적)</strong> 본 약관은 HK-BANK 및 HKWB 생태계 연계 서비스의 이용 조건, 이용자 권리·의무 및 책임사항을 규정합니다.</p>
-        <p style="margin-top:8px;"><strong>제2조 (이율 및 해지 기준)</strong> +2% 상향된 웹3 디지털 은행 이율 구간이 적용되며, 중도 해지 시 2% 기준이 반영됩니다.</p>
-        <p style="margin-top:8px;"><strong>제3조 (서비스 연계 및 문의)</strong> HKWB(hkwb.world), HK-NEXUS 및 공식 문의(support@hkwb.world) 안내에 따라 서비스를 이용할 수 있습니다.</p>
-      </div>
-    </details>
-
-    <details class="drawer-section">
-      <summary>🔒 개인정보 처리방침</summary>
-      <div class="drawer-body">
-        <p><strong>제1조 (수집 및 이용)</strong> 서비스 제공, 60개국어 언어 설정 유지, 추천인(ljw2358) 연계 및 문의 대응을 위해 필요한 최소한의 정보를 처리합니다.</p>
-        <p style="margin-top:8px;"><strong>제2조 (보관 및 파기)</strong> 이용 목적 달성 또는 관련 기준에 따른 보관 기간 경과 시 안전하게 파기하며, 접근 제어와 암호화로 정보를 보호합니다.</p>
-        <p style="margin-top:8px;"><strong>제3조 (문의처)</strong> 개인정보 열람·정정·삭제 및 보호 관련 문의는 support@hkwb.world 로 접수할 수 있습니다.</p>
-      </div>
-    </details>
-
-    <details class="drawer-section">
-      <summary>🛡️ AML / KYC</summary>
-      <div class="drawer-body">
-        <p><strong>제1조 (자금세탁방지 AML)</strong> 불법 자금 유입 및 이상 거래를 예방하기 위해 거래 패턴 점검과 이상 거래 제한 기준을 운영합니다.</p>
-        <p style="margin-top:8px;"><strong>제2조 (고객확인제도 KYC)</strong> 주요 금융·예치·연동 기능 이용 시 신원 확인 및 계정 무결성 검증 절차가 진행될 수 있습니다.</p>
-        <p style="margin-top:8px;"><strong>제3조 (준법 문의)</strong> AML/KYC 및 계정 검증 관련 공식 문의는 support@hkwb.world 를 통해 안내합니다.</p>
-      </div>
-    </details>
   </aside>
 
+  <main class="main-container">
+    <!-- 1. 히어로 & 추천인/도메인 안내 -->
+    <section class="card-box">
+      <h1 class="hero-heading" data-i18n="heroTitle"></h1>
+      <div class="inner-box">
+        <div class="inner-title" data-i18n="brand"></div>
+        <p class="inner-desc" data-i18n="referralLine"></p>
+      </div>
+    </section>
+
+    <!-- 2. QR 코드 & 패턴 보안 잠금 (가로 2열 아코디언) -->
+    <section>
+      <div class="acc-grid">
+        <button type="button" class="acc-btn" id="qrToggle" aria-expanded="false">
+          <span>📱 <span data-i18n="qrTab"></span></span>
+          <span>▼</span>
+        </button>
+        <button type="button" class="acc-btn" id="patToggle" aria-expanded="false">
+          <span>🔒 <span data-i18n="patTab"></span></span>
+          <span>▼</span>
+        </button>
+      </div>
+
+      <div class="acc-panel" id="qrPanel">
+        <div style="font-weight: 800; font-size: 14px;" data-i18n="qrBoxTitle"></div>
+        <div class="qr-sample" role="img" aria-label="HKWB QR"></div>
+        <div id="qrStatus" class="inner-desc" data-i18n="qrStandby"></div>
+        <button type="button" class="mini-action" id="qrCheckBtn" data-i18n="qrCheckBtn"></button>
+      </div>
+
+      <div class="acc-panel" id="patPanel">
+        <div style="font-weight: 800; font-size: 14px;" data-i18n="patBoxTitle"></div>
+        <div class="pattern-wrap" id="patternWrap">
+          <svg class="pattern-svg" viewBox="0 0 210 210">
+            <polyline id="patLine" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" points="" />
+          </svg>
+          <div class="pattern-grid" id="patternGrid"></div>
+        </div>
+        <div id="patStatus" class="inner-desc" data-i18n="patStandby"></div>
+        <button type="button" class="mini-action" id="patResetBtn" data-i18n="patResetBtn"></button>
+      </div>
+    </section>
+
+    <!-- 3. 개인 자산 대시보드 -->
+    <section id="secDash" class="card-box" style="display: flex; flex-direction: column; gap: 12px;">
+      <h2 class="sec-title" data-i18n="dashTitle"></h2>
+      <div class="split-pill" data-i18n="splitBar"></div>
+
+      <div class="stat-card">
+        <div class="stat-label" data-i18n="estLabel"></div>
+        <div class="val-gold">₩ 12,840,000</div>
+        <div class="stat-sub" data-i18n="estSub"></div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label" data-i18n="piLabel"></div>
+        <div class="val-blue">11,778.8954 π</div>
+        <div class="stat-sub" data-i18n="piSub"></div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label" data-i18n="intLabel"></div>
+        <div class="val-mint">₩ 482,658.5782</div>
+        <div class="stat-sub" data-i18n="intSub"></div>
+      </div>
+    </section>
+
+    <!-- 4. 10대 분산 연동망 -->
+    <section id="secNet" class="card-box">
+      <h2 class="sec-title" data-i18n="netTitle"></h2>
+      <div class="split-pill" style="margin-top: 8px;" data-i18n="partnersBar"></div>
+      <div class="grid-10" id="grid10"></div>
+      <div id="nodeBanner" class="inner-box" style="margin-top: 12px;"></div>
+    </section>
+
+    <!-- 5. 1겹 · 2겹 · 3겹 예치 계산기 (1·3·6·12·24·36·60개월 지원) -->
+    <section id="secCalc" class="card-box" style="display: flex; flex-direction: column; gap: 12px;">
+      <div class="layer-card">
+        <div class="layer-title">🧅 <span data-i18n="l1Title"></span></div>
+        <input type="number" id="amtInput" class="input-box" value="1000" min="0" step="any" />
+        <select id="termSelect" class="input-box" style="margin-bottom: 0;">
+          <option value="1" data-i18n="t1"></option>
+          <option value="3" data-i18n="t3"></option>
+          <option value="6" selected data-i18n="t6"></option>
+          <option value="12" data-i18n="t12"></option>
+          <option value="24" data-i18n="t24"></option>
+          <option value="36" data-i18n="t36"></option>
+          <option value="60" data-i18n="t60"></option>
+        </select>
+      </div>
+
+      <div class="layer-card">
+        <div class="layer-title">🧅 <span data-i18n="l2Title"></span></div>
+        <div class="calc-lines" id="calcOutput"></div>
+      </div>
+
+      <div class="layer-card">
+        <div class="layer-title">🧅 <span data-i18n="l3Title"></span></div>
+        <div class="btn-row-2">
+          <button type="button" class="btn-gold" id="runDepositBtn" data-i18n="runDeposit"></button>
+          <button type="button" class="btn-dark" id="runEarlyBtn" data-i18n="runEarly"></button>
+        </div>
+        <div id="actionBanner" class="inner-desc" style="margin-top: 10px;"></div>
+      </div>
+    </section>
+
+    <!-- 6. ASI 컨설팅 · 삐니 -->
+    <section id="secPinni" class="card-box">
+      <h2 class="sec-title">🤖 <span data-i18n="pinniTitle"></span></h2>
+      <p class="stat-sub" style="margin-bottom: 12px;" data-i18n="pinniSub"></p>
+
+      <div id="pinniThread">
+        <div class="bubble" data-i18n="pinniB1"></div>
+        <div class="bubble" data-i18n="pinniB2"></div>
+      </div>
+
+      <div class="chat-form">
+        <input type="text" id="pinniInput" class="chat-field" data-i18n-placeholder="pinniPh" />
+        <button type="button" class="chat-btn" id="pinniSend" data-i18n="sendBtn"></button>
+      </div>
+    </section>
+
+    <!-- 7. 유튜브 & 틱톡 -->
+    <section id="secSns" class="card-box">
+      <h2 class="sec-title">📺 <span data-i18n="snsTitle"></span></h2>
+      <p class="stat-sub" data-i18n="snsSub"></p>
+
+      <div class="sns-row">
+        <a class="yt-card" href="https://www.youtube.com/@Hyekong2026" target="_blank" rel="noopener noreferrer">
+          <div style="font-size: 16px; font-weight: 900;">▶ YouTube</div>
+          <div style="font-size: 13px; margin-top: 4px;">@Hyekong2026</div>
+        </a>
+        <a class="tt-card" href="https://www.tiktok.com/@Hyekong2026" target="_blank" rel="noopener noreferrer">
+          <div style="font-size: 16px; font-weight: 900;">♪ TikTok</div>
+          <div style="font-size: 13px; margin-top: 4px;">@Hyekong2026</div>
+        </a>
+      </div>
+
+      <div class="footer-meta">
+        <span data-i18n="supportLine"></span>
+        <span data-i18n="refShort"></span>
+      </div>
+    </section>
+
+    <!-- 8. 이용약관 · 개인정보 처리방침 · AML / KYC -->
+    <section class="policy-card" data-policy="terms">
+      <div>
+        <div class="policy-title">📄 <span data-i18n="termsT"></span></div>
+        <div class="policy-desc" data-i18n="termsD"></div>
+      </div>
+      <span style="font-size: 18px; color: var(--muted);">↗</span>
+    </section>
+
+    <section class="policy-card" data-policy="privacy">
+      <div>
+        <div class="policy-title">🔒 <span data-i18n="privT"></span></div>
+        <div class="policy-desc" data-i18n="privD"></div>
+      </div>
+      <span style="font-size: 18px; color: var(--muted);">↗</span>
+    </section>
+
+    <section class="policy-card" data-policy="aml">
+      <div>
+        <div class="policy-title">🛡️ <span data-i18n="amlT"></span></div>
+        <div class="policy-desc" data-i18n="amlD"></div>
+      </div>
+      <span style="font-size: 18px; color: var(--muted);">↗</span>
+    </section>
+  </main>
+
+  <!-- 하단 고정 3버튼 독 -->
+  <nav class="bottom-dock" aria-label="Bottom Navigation">
+    <div class="dock-grid">
+      <button type="button" class="dock-btn-blue" id="dockHkwb" data-i18n="brand"></button>
+      <button type="button" class="dock-btn-green" id="dockBank" data-i18n="dockBank"></button>
+      <button type="button" class="dock-btn-purple" id="dockNexus" data-i18n="dockNexus"></button>
+    </div>
+  </nav>
+
+  <div class="modal-backdrop" id="modalBox" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <h3 id="modalT" style="font-size: 17px; font-weight: 800; color: var(--gold); margin-bottom: 10px;"></h3>
+      <p id="modalP" style="font-size: 14px; color: #efeaff; margin-bottom: 14px;"></p>
+      <button type="button" class="btn-gold" style="width: 100%; padding: 10px;" id="modalX" data-i18n="closeBtn"></button>
+    </div>
+  </div>
+
   <script>
-    const LANGUAGES_60 = [
-      { code: "ko", name: "1. 한국어", tag: "✦ 프라이빗 웹3 디지털 뱅킹 시스템", title: "인류의 자산을 안전하게 잇는 글로벌 금융의 표준", desc: "HKWB 생태계와 연동된 글로벌 디지털 인터넷 뱅크입니다. 금융 예치와 송금을 중심으로 +2% 상향된 웹3 디지털 은행 이율을 확인하고 활용할 수 있습니다." },
-      { code: "en", name: "2. English", tag: "✦ Private Web3 Digital Banking System", title: "The Standard of Global Finance Connecting Human Assets Safely", desc: "A global digital internet bank linked with the HKWB ecosystem, offering deposit and transfer services with +2% Web3 digital bank rates." },
-      { code: "ja", name: "3. 日本語", tag: "✦ プライベートWeb3デジタルバンキング", title: "人類の資産を安全に繋ぐグローバル金融のスタンダード", desc: "HKWBエコシステムと連動するデジタルバンキング。金融預け入れと送金を中心に、+2%上乗せのWeb3デジタル銀行利率を確認できます。" },
-      { code: "zh-CN", name: "4. 简体中文", tag: "✦ 私人Web3数字银行系统", title: "安全连接人类资产的全球金融新标准", desc: "与HKWB生态联动的全球数字银行，专注于金融存款与转账，提供+2%上调的Web3数字银行利率。" },
-      { code: "zh-TW", name: "5. 繁體中文", tag: "✦ 私人Web3數位銀行系統", title: "安全連接人類資產的全球金融新標準", desc: "與HKWB生態連動的全球數位銀行，專注於金融存款與轉帳，提供+2%上調的Web3數位銀行利率。" },
-      { code: "es", name: "6. Español", tag: "✦ Banca Digital Web3 Privada", title: "El Estándar de Finanzas Globales que Conecta Activos Humanos", desc: "Banca digital vinculada a HKWB centrada en depósitos y transferencias con tasa Web3 +2%." },
-      { code: "fr", name: "7. Français", tag: "✦ Banque Numérique Web3 Privée", title: "La Référence de la Finance Mondiale Connectant les Actifs", desc: "Banque numérique liée à HKWB axée sur les dépôts et virements avec taux Web3 +2%." },
-      { code: "de", name: "8. Deutsch", tag: "✦ Privates Web3-Digital-Banking", title: "Der Standard Globaler Finanzen für Sichere Vermögenswerte", desc: "Digitales Banking im HKWB-Ökosystem für Einlagen und Überweisungen mit +2% Web3-Digitalbankzins." },
-      { code: "it", name: "9. Italiano", tag: "✦ Banking Digitale Web3 Privato", title: "Lo Standard della Finanza Globale per gli Asset", desc: "Banca digitale collegata a HKWB con servizi di deposito e trasferimento a tasso Web3 +2%." },
-      { code: "pt", name: "10. Português", tag: "✦ Banco Digital Web3 Privado", title: "O Padrão das Finanças Globais Conectando Ativos", desc: "Banco digital integrado ao HKWB focado em depósitos e transferências com taxa Web3 +2%." },
-      { code: "ru", name: "11. Русский", tag: "✦ Частный Цифровой Web3-Банкинг", title: "Стандарт Глобальных Финансов для Надёжной Связи Активов", desc: "Цифровой банк в экосистеме HKWB с фокусом на депозиты и переводы по ставке цифрового банка Web3 +2%." },
-      { code: "ar", name: "12. العربية", tag: "✦ نظام مصرفي رقمي ويب3 خاص", title: "معيار التمويل العالمي الذي يربط الأصول بأمان", desc: "بنك رقمي مرتبط بـ HKWB يركز على الودائع والتحويلات بفائدة ويب3 الرقمية +2%." },
-      { code: "hi", name: "13. हिन्दी", tag: "✦ प्राइवेट Web3 डिजिटल बैंकिंग", title: "मानव संपत्तियों को सुरक्षित जोड़ने वाला वैश्विक वित्त मानक", desc: "HKWB से जुड़ा डिजिटल बैंक, जमा और ट्रांसफर सेवाओं पर +2% Web3 डिजिटल बैंक रेट के साथ।" },
-      { code: "bn", name: "14. বাংলা", tag: "✦ প্রাইভেট Web3 ডিজিটাল ব্যাংকিং", title: "সম্পদকে নিরাপদে যুক্ত করার বৈশ্বিক আর্থিক মানদণ্ড", desc: "HKWB সংযুক্ত ডিজিটাল ব্যাংক, যা জমা ও স্থানান্তরের ক্ষেত্রে +২% Web3 ডিজিটাল ব্যাংক রেট প্রদান করে।" },
-      { code: "ur", name: "15. اردو", tag: "✦ پرائیویٹ Web3 ڈیجیٹل بینکنگ", title: "اثاثوں کو محفوظ جوڑنے والا عالمی مالیاتی معیار", desc: "HKWB نظام سے منسلک ڈیجیٹل بینک، ڈپازٹ اور ٹرانسفر پر +2% Web3 ڈیجیٹل بینک شرح کے ساتھ۔" },
-      { code: "vi", name: "16. Tiếng Việt", tag: "✦ Ngân Hàng Số Web3 Riêng Tư", title: "Chuẩn Mực Tài Chính Toàn Cầu Kết Nối Tài Sản An Toàn", desc: "Ngân hàng số liên kết HKWB tập trung vào tiền gửi và chuyển tiền với lãi suất ngân hàng số Web3 +2%." },
-      { code: "th", name: "17. ไทย", tag: "✦ ระบบธนาคารดิจิทัล Web3 ส่วนตัว", title: "มาตรฐานการเงินระดับโลกที่เชื่อมโยงสินทรัพย์อย่างปลอดภัย", desc: "ธนาคารดิจิทัลที่เชื่อมกับ HKWB เน้นบริการฝากและโอนเงินด้วยดอกเบี้ยธนาคารดิจิทัล Web3 +2%" },
-      { code: "id", name: "18. Bahasa Indonesia", tag: "✦ Perbankan Digital Web3 Privat", title: "Standar Keuangan Global yang Menghubungkan Aset dengan Aman", desc: "Bank digital terhubung HKWB yang berfokus pada deposit & transfer dengan bunga bank digital Web3 +2%." },
-      { code: "ms", name: "19. Bahasa Melayu", tag: "✦ Perbankan Digital Web3 Swasta", title: "Piawaian Kewangan Global Menghubungkan Aset dengan Selamat", desc: "Bank digital berkaitan HKWB fokus pada deposit & pindahan dengan kadar bank digital Web3 +2%." },
-      { code: "tl", name: "20. Tagalog", tag: "✦ Pribadong Web3 Digital Banking", title: "Pamantayan ng Pandaigdigang Pananalapi para sa Ligtas na Ari-arian", desc: "Digital bank na kaakibat ng HKWB na nakatuon sa deposito at transfer gamit ang +2% Web3 digital bank rate." },
-      { code: "tr", name: "21. Türkçe", tag: "✦ Özel Web3 Dijital Bankacılık", title: "Varlıkları Güvenle Buluşturan Küresel Finans Standardı", desc: "HKWB ekosistemine bağlı dijital banka; mevduat ve transfer odaklı +2% Web3 dijital banka oranı." },
-      { code: "pl", name: "22. Polski", tag: "✦ Prywatna Bankowość Cyfrowa Web3", title: "Globalny Standard Finansów Łączący Aktywa Bezpiecznie", desc: "Bank cyfrowy powiązany z HKWB koncentrujący się na wpłatach i przelewach ze stopą banku cyfrowego Web3 +2%." },
-      { code: "nl", name: "23. Nederlands", tag: "✦ Privé Web3 Digitaal Bankieren", title: "De Standaard voor Wereldwijde Financiën en Activa", desc: "Digitale bank HKWB gericht op deposito's en overboekingen met +2% Web3 digitale bankrente." },
-      { code: "sv", name: "24. Svenska", tag: "✦ Privat Web3 Digitalbank", title: "Global Finansstandard som Kopplar Samman Tillgångar Säkert", desc: "Digital bank kopplad till HKWB med fokus på insättningar och överföringar till +2% Web3 digitalbanksränta." },
-      { code: "no", name: "25. Norsk", tag: "✦ Privat Web3 Digitalbank", title: "Global Finansstandard som Kobler Eiendeler Trygt", desc: "Digital bank tilknyttet HKWB med fokus på innskudd og overføringer til +2% Web3 digitalbanksrente." },
-      { code: "da", name: "26. Dansk", tag: "✦ Privat Web3 Digitalbank", title: "Global Finansstandard der Forbinder Aktiver Sikkert", desc: "Digital bank tilknyttet HKWB med fokus på indskud og overførsler til +2% Web3 digitalbanksrente." },
-      { code: "fi", name: "27. Suomi", tag: "✦ Yksityinen Web3 Digitaalipankki", title: "Globaali Rahoitusstandardi Varoille ja Turvallisuudelle", desc: "HKWB-ekosysteemiin liitetty digitaalipankki talletuksille ja siirroille +2% Web3 digitaalipankkikorolla." },
-      { code: "el", name: "28. Ελληνικά", tag: "✦ Ιδιωτική Ψηφιακή Τραπεζική Web3", title: "Πρότυπο Παγκόσμιας Χρηματοδότησης με Ασφάλεια", desc: "Ψηφιακή τράπεζα συνδεδεμένη με το HKWB με εστίαση στις καταθέσεις και τις μεταφορές με επιτόκιο ψηφιακής τράπεζας Web3 +2%." },
-      { code: "cs", name: "29. Čeština", tag: "✦ Privátní Digitální Bankovnictví Web3", title: "Globální Standard Financí Propojující Aktiva Bezpečně", desc: "Digitální banka propojená s HKWB zaměřená na vklady a převody se sazbou digitální banky Web3 +2%." },
-      { code: "hu", name: "30. Magyar", tag: "✦ Privát Web3 Digitális Bank", title: "Globális Pénzügyi Szabvány az Eszközök Biztonságáért", desc: "HKWB-hez kapcsolt digitális bank betéti és átutalási fókusszal, +2% Web3 digitális banki kamattal." },
-      { code: "ro", name: "31. Română", tag: "✦ Banking Digital Web3 Privat", title: "Standardul Finanțelor Globale pentru Active Sigure", desc: "Bancă digitală conectată la HKWB axată pe depozite și transferuri cu rată bancă digitală Web3 +2%." },
-      { code: "uk", name: "32. Українська", tag: "✦ Приватний Цифровий Web3-Банкінг", title: "Стандарт Глобальних Фінансів для Надійного Зв’язку Активів", desc: "Цифровий банк в екосистемі HKWB, що спеціалізується на депозитах і переказах за ставкою цифрового банку Web3 +2%." },
-      { code: "bg", name: "33. Български", tag: "✦ Частно Дигитално Web3 Банкиране", title: "Глобален Финансов Стандарт за Сигурност на Активите", desc: "Дигитална банка към HKWB с фокус върху депозити и преводи с лихва за дигитална банка Web3 +2%." },
-      { code: "hr", name: "34. Hrvatski", tag: "✦ Privatno Web3 Digitalno Bankarstvo", title: "Globalni Financijski Standard za Sigurno Povezivanje Imovine", desc: "Digitalna banka povezana s HKWB usmjerena na pologe i transfere uz stopu digitalne banke Web3 +2%." },
-      { code: "sl", name: "35. Slovenščina", tag: "✦ Zasebno Web3 Digitalno Bančništvo", title: "Globalni Finančni Standard za Varno Povezovanje Sredstev", desc: "Digitalna banka, povezana s HKWB, osredotočena na depozite in prenose z mero digitalne banke Web3 +2%." },
-      { code: "sk", name: "36. Slovensky", tag: "✦ Privátne Digitálne Bankovníctvo Web3", title: "Globálny Štandard Financií Prepojený s Aktívami", desc: "Digitálna banka prepojená s HKWB so zameraním na vklady a prevody so sadzbou digitálnej banky Web3 +2%." },
-      { code: "lt", name: "37. Lietuvių", tag: "✦ Privati Web3 Skaitmeninė Bankininkystė", title: "Pasaulinis Finansų Standartas Saugiam Turtui", desc: "Skaitmeninis bankas su HKWB, orientuotas į indėlius ir pervedimus su +2% Web3 skaitmeninio banko tarifu." },
-      { code: "lv", name: "38. Latviešu", tag: "✦ Privātā Web3 Digitālā Banka", title: "Globālais Finanšu Standarts Drošiem Aktīviem", desc: "Digitālā banka ar HKWB ar fokusu uz noguldījumiem un pārskaitījumiem ar Web3 digitālās bankas +2% likmi." },
-      { code: "et", name: "39. Eesti", tag: "✦ Privaatne Web3 Digipank", title: "Globaalne Finantsstandard Varade Turvaliseks Ühendamiseks", desc: "HKWB-ga seotud digipank, mis keskendub hoiustele ja ülekannetele +2% Web3 digipanga määraga." },
-      { code: "he", name: "40. עברית", tag: "✦ בנקאות דיגיטלית Web3 פרטית", title: "הסטנדרט הפיננסי העולמי לחיבור בטוח של נכסים", desc: "בנק דיגיטלי המחובר ל-HKWB המתמקד בהפקדות והעברות בריבית בנק דיגיטלי Web3 +2%." },
-      { code: "fa", name: "41. فارسی", tag: "✦ بانکداری دیجیتال اختصاصی Web3", title: "استاندارد مالی جهانی برای اتصال امن دارایی ها", desc: "بانک دیجیتال متصل به HKWB با تمرکز بر سپرده و انتقال با نرخ بانک دیجیتال Web3 +2%." },
-      { code: "ta", name: "42. தமிழ்", tag: "✦ தனியார் Web3 டிஜிட்டல் வங்கி", title: "சொத்துக்களை பாதுகாப்பாக இணைக்கும் உலகளாவிய நிதித் தரம்", desc: "HKWB உடன் இணைக்கப்பட்ட டிஜிட்டல் வங்கி, வைப்பு மற்றும் பரிமாற்ற சேவைகளுக்கு +2% Web3 டிஜிட்டல் வங்கி வட்டி." },
-      { code: "te", name: "43. తెలుగు", tag: "✦ ప్రైవేట్ Web3 డిజిటల్ బ్యాంకింగ్", title: "ఆస్తులను సురక్షితంగా కలిపే ప్రపంచ ఆర్థిక ప్రమాణం", desc: "HKWB అనుసంధాన డిజిటల్ బ్యాంక్, డిపాజిట్ మరియు బదిలీ సేవలపై +2% Web3 డిజిటల్ బ్యాంక్ రేట్." },
-      { code: "mr", name: "44. मराठी", tag: "✦ खाजगी Web3 डिजिटल बँकिंग", title: "मालमत्ता सुरक्षित जोडणारे जागतिक आर्थिक मानक", desc: "HKWB शी जोडलेली डिजिटल बँक, ठेव आणि हस्तांतरणावर +2% Web3 डिजिटल बँक दर." },
-      { code: "gu", name: "45. ગુજરાતી", tag: "✦ ખાનગી Web3 ડિજિટલ બેન્કિંગ", title: "સંપત્તિને સુરક્ષિત જોડતું વૈશ્વિક નાણાકીય ધોરણ", desc: "HKWB સાથે જોડાયેલી ડિજિટલ બેંક, ડિપોઝિટ અને ટ્રાન્સફર પર +2% Web3 ડિજિટલ બેંક દર." },
-      { code: "kn", name: "46. ಕನ್ನಡ", tag: "✦ ಖಾಸಗಿ Web3 ಡಿಜಿಟಲ್ ಬ್ಯಾಂಕಿಂಗ್", title: "ಆಸ್ತಿಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಬೆಸೆಯುವ ಜಾಗತಿಕ ಹಣಕಾಸು ಮಾನದಂಡ", desc: "HKWB ಸಂಪರ್ಕಿತ ಡಿಜಿಟಲ್ ಬ್ಯಾಂಕ್, ಠೇವಣಿ ಮತ್ತು ವರ್ಗಾವಣೆಗೆ +2% Web3 ಡಿಜಿಟల్ ಬ್ಯಾಂಕ್ ದರ." },
-      { code: "ml", name: "47. മലയാളം", tag: "✦ സ്വകാര്യ Web3 ഡിജിറ്റൽ ബാങ്കിംഗ്", title: "ആസ്തികൾ സുരക്ഷിതമായി ബന്ധിപ്പിക്കുന്ന ആഗോള സാമ്പത്തിക നിലവാരം", desc: "HKWB ബന്ധിത ഡിജിറ്റல் ബാങ്ക്, നിക്ഷേപത്തിനും കൈമാറ്റത്തിനും +2% Web3 ഡിജിറ്റൽ ബാങ്ക് നിരക്ക് നൽകുന്നു." },
-      { code: "pa", name: "48. ਪੰਜਾਬੀ", tag: "✦ ਪ੍ਰਾਈਵੇਟ Web3 ਡਿਜੀਟਲ ਬੈਂਕਿੰਗ", title: "ਸੰਪਤੀਆਂ ਨੂੰ ਸੁਰੱਖਿਅਤ ਜੋੜਨ ਵਾਲਾ ਵਿਸ਼ਵ ਵਿੱਤੀ ਮਿਆਰ", desc: "HKWB ਨਾਲ ਜੁੜਿਆ ਡਿਜੀਟਲ ਬੈਂਕ, ਜਮ੍ਹਾ ਅਤੇ ਟਰਾਂਸਫਰ ਲਈ +2% Web3 ਡਿਜੀਟਲ ਬੈਂਕ ਦਰ।" },
-      { code: "si", name: "49. සිංහල", tag: "✦ පෞද්ගලික Web3 ඩිජිටල් බැංකුකරණය", title: "වත්කම් ආරක්ෂිතව සම්බන්ධ කරන ගෝලීය මූල් ය ප් රමිතිය", desc: "HKWB සමඟ සම්බන්ධ ඩිජිටල් බැංකුව, තැන්පතු සහ මාරුවීම් සඳහා +2% Web3 ඩිජිටල් බැංකු අනුපාතය." },
-      { code: "my", name: "50. မြန်မာ", tag: "✦ သီးသန့် Web3 ဒစ်ဂျစ်တယ် ဘဏ်လုပ်ငန်း", title: "ပိုင်ဆိုင်မှုများကို လုံခြုံစွာ ချိတ်ဆက်ပေးသော ကမ္ဘာလုံးဆိုင်ရာ ဘဏ္ဍာရေးစံ", desc: "HKWB နှင့် ချိတ်ဆက်ထားသော ဒစ်ဂျစ်တယ်ဘဏ်၊ အပ်ငွေနှင့် လွှဲပြောင်းမှုအတွက် +2% Web3 ဒစ်ဂျစ်တယ်ဘဏ် နှုန်း။" },
-      { code: "km", name: "51. ខ្មែរ", tag: "✦ ធនាគារឌីជីថល Web3 ឯកជន", title: "ស្តង់ដារហិរញ្ញវត្ថុសកលដែលភ្ជាប់ទ្រព្យសកម្មដោយសុវត្ថិភាព", desc: "ធនាគារឌីជីថលភ្ជាប់ HKWB ផ្តោតលើប្រាក់បញ្ញើ និងការផ្ទេរប្រាក់ ជាមួយអត្រាធនាគារឌីជីថល Web3 +2%។" },
-      { code: "lo", name: "52. ລາວ", tag: "✦ ທະນາຄານດິຈິຕອນ Web3 ສ່ວນຕົວ", title: "ມາດຕະຖານການເງິນໂລກທີ່ເຊື່ອມຕໍ່ຊັບສິນຢ່າງປອດໄພ", desc: "ທະນາຄານດິຈິຕອນເຊື່ອມຕໍ່ HKWB ທີ່ເນັ້ນໃສ່ການຝາກ ແລະ ໂອນເງິນ ດ້ວຍອັດຕາທະນາຄານດິຈິຕອນ Web3 +2%." },
-      { code: "ka", name: "53. ქართული", tag: "✦ კერძო Web3 ციფრული ბანკინგი", title: "გლობალური ფინანსური სტანდარტი აქტივების დასაკავშირებლად", desc: "HKWB-სთან დაკავშირებული ციფრული ბანკი, რომელიც ფოკუსირებულია დეპოზიტებსა და გადარიცხვებზე +2% Web3 ციფრული ბანკის განაკვეთით." },
-      { code: "hy", name: "54. Հայերեն", tag: "✦ Անձնական Web3 Թվային Բանկինգ", title: "Համաշխարհային Ֆինանսական Ստանդարտ Ակտիվների Ապահով Կապի Համար", desc: "HKWB-ին կապակցված թվային բանկ՝ կենտրոնացած ավանդների և փոխանցումների վրա՝ +2% Web3 թվային բանկի դրույքով:" },
-      { code: "az", name: "55. Azərbaycan", tag: "✦ Özəl Web3 Rəqəmsal Bankçılıq", title: "Aktivləri Təhlükəsiz Birləşdirən Qlobal Maliyyə Standartı", desc: "HKWB ilə bağlı rəqəmsal bank; +2% Web3 rəqəmsal bank dərəcəsi ilə depozit və köçürmələrə yönəlib." },
-      { code: "kk", name: "56. Қазақша", tag: "✦ Жеке Web3 Цифрлық Банкингі", title: "Активтерді Қауіпсіз Байланыстыратын Жаһандық Қаржы Стандарты", desc: "HKWB-мен байланысқан цифрлық банк, салымдар мен аударымдарға +2% Web3 цифрлық банкі мөлшерлемесімен қызмет көрсетеді." },
-      { code: "uz", name: "57. Oʻzbek", tag: "✦ Shaxsiy Web3 Raqamli Banking", title: "Aktivlarni Xavfsiz Bog‘lovchi Jahon Moliyaviy Standarti", desc: "HKWB bilan bog‘langan raqamli bank, depozit va o‘tkazmalar uchun +2% Web3 raqamli bank stavkasini taklif etadi." },
-      { code: "sw", name: "58. Kiswahili", tag: "✦ Benki ya Kidijitali ya Web3 ya Binafsi", title: "Kiwango cha Fedha Duniani Kinachounganisha Mali kwa Usalama", desc: "Benki ya kidijitali iliyounganishwa na HKWB inayolenga amana na uhamisho kwa +2% Web3 benki ya kidijitali." },
-      { code: "af", name: "59. Afrikaans", tag: "✦ Privaat Web3 Digitale Bankdienste", title: "Wêreldwye Finansiële Standaard vir Veilige Bateverbinding", desc: "Digitale bank gekoppel aan HKWB wat fokus op deposito's en oordragte teen +2% Web3 digitale bankrente." },
-      { code: "zu", name: "60. IsiZulu", tag: "✦ Ibhange Ledijithali le-Web3 Eliyimfihlo", title: "Izinga Lezezimali Lomhlaba Elixhumanisa Impahla Ngokuphepha", desc: "Ibhange ledijithali elixhunywe ku-HKWB eligxile ekufakweni nakukudluliswa kwemali nge-Web3 digital bank +2%." }
-    ];
+    (function () {
+      const RTL = new Set(["ar", "he", "fa", "ur"]);
 
-    const WHITEPAPER_THEMES = [
-      "HKWB 생태계 비전과 글로벌 디지털 금융 철학",
-      "기본소득(UBI) · 경영비 · HK 홀딩스 순이익 배분 모델",
-      "HK-BANK 예치 및 웹3 Instant 송금 구조",
-      "웹3 디지털 은행 +2% 상향 이율과 중도 해지 2% 기준",
-      "60개국어 다국어 금융 접근성 및 글로벌 표준",
-      "HK-NEXUS 스마트 글래스 연계 및 사용자 경험",
-      "온체인 자산 투명성, 보안 및 AML/KYC 준수 체계",
-      "지속 가능한 거버넌스, 재투자 및 리스크 관리"
-    ];
+      const LANGS_60 = [
+        ["ko", "한국어"],
+        ["en", "English"],
+        ["ja", "日本語"],
+        ["zh-CN", "简体中文"],
+        ["zh-TW", "繁體中文"],
+        ["es", "Español"],
+        ["fr", "Français"],
+        ["de", "Deutsch"],
+        ["ru", "Русский"],
+        ["pt", "Português"],
+        ["it", "Italiano"],
+        ["ar", "العربية"],
+        ["hi", "हिन्दी"],
+        ["bn", "বাংলা"],
+        ["vi", "Tiếng Việt"],
+        ["th", "ไทย"],
+        ["id", "Bahasa Indonesia"],
+        ["ms", "Bahasa Melayu"],
+        ["tl", "Filipino"],
+        ["tr", "Türkçe"],
+        ["nl", "Nederlands"],
+        ["sv", "Svenska"],
+        ["no", "Norsk"],
+        ["da", "Dansk"],
+        ["fi", "Suomi"],
+        ["pl", "Polski"],
+        ["uk", "Українська"],
+        ["cs", "Čeština"],
+        ["ro", "Română"],
+        ["hu", "Magyar"],
+        ["el", "Ελληνικά"],
+        ["he", "עברית"],
+        ["fa", "فارسی"],
+        ["sw", "Kiswahili"],
+        ["af", "Afrikaans"],
+        ["ur", "اردو"],
+        ["ta", "தமிழ்"],
+        ["te", "తెలుగు"],
+        ["mr", "मराठी"],
+        ["gu", "ગુજરાતી"],
+        ["kn", "ಕನ್ನಡ"],
+        ["ml", "മലയാളം"],
+        ["pa", "ਪੰਜਾਬੀ"],
+        ["ne", "नेपाली"],
+        ["si", "සිංහල"],
+        ["km", "ខ្មែរ"],
+        ["lo", "ລາວ"],
+        ["my", "မြန်မာ"],
+        ["ka", "ქართული"],
+        ["hy", "Հայերեն"],
+        ["az", "Azərbaycanca"],
+        ["kk", "Қазақша"],
+        ["uz", "Oʻzbekcha"],
+        ["mn", "Монгол"],
+        ["sk", "Slovenčina"],
+        ["sl", "Slovenščina"],
+        ["hr", "Hrvatski"],
+        ["sr", "Српски"],
+        ["bg", "Български"],
+        ["lt", "Lietuvių"]
+      ];
 
-    const FAQ_20 = [
-      "Q1. HK-BANK는 어떤 서비스인가요? — HKWB 생태계와 연계된 글로벌 디지털 뱅킹 플랫폼입니다.",
-      "Q2. 예치 및 송금 서비스는 어떻게 이용하나요? — 메인 화면의 '금융 예치' 및 '웹3 Instant 송금' 카드를 통해 이용할 수 있습니다.",
-      "Q3. 웹3 디지털 은행 이율은 어떻게 적용되나요? — +2% 상향된 웹3 디지털 은행 이율 구간이 적용됩니다.",
-      "Q4. 6개월 기준 웹3 디지털 은행 이율은 어떻게 되나요? — 6~9% 구간이 적용됩니다.",
-      "Q5. 1년~5년 구간 이율도 포함되어 있나요? — 네, 1년(8~12%), 2년(10~16%), 3년(12~20%), 5년(17~25%)이 반영되어 있습니다.",
-      "Q6. 중도 해지 기준은 어떻게 되나요? — 중도 해지 시 2% 기준이 적용됩니다.",
-      "Q7. 추천인 코드는 무엇인가요? — 기본 추천인 코드는 ljw2358 입니다.",
-      "Q8. 공식 문의 이메일은 무엇인가요? — support@hkwb.world 입니다.",
-      "Q9. 60개국어 선택기는 어디에 있나요? — 상단 내비게이션 바에서 60개국어를 선택할 수 있습니다.",
-      "Q10. 유튜브와 틱톡 채널은 어떻게 연결되나요? — 본문 공식 미디어 채널 카드에서 @Hyekong2026 링크로 이동합니다.",
-      "Q11. HK-NEXUS와 HKWB로도 바로 갈 수 있나요? — 히어로 버튼에서 바로 이동할 수 있습니다.",
-      "Q12. 백서 150선은 어디에서 보나요? — 우측 상단 삼선(≡) 메뉴 안 'HKWB 백서 150선'에서 확인할 수 있습니다.",
-      "Q13. FAQ 20선도 삼선 메뉴에 있나요? — 네, 삼선(≡) 메뉴 안 'HKWB FAQ 20선'에 정리되어 있습니다.",
-      "Q14. 이용약관과 개인정보 처리방침은 어디에 있나요? — 삼선(≡) 메뉴 안 별도 섹션에서 확인할 수 있습니다.",
-      "Q15. AML / KYC 안내도 포함되어 있나요? — 네, 삼선(≡) 메뉴 안 'AML / KYC' 섹션에 포함되어 있습니다.",
-      "Q16. 예치 금액을 바꾸면 예상 수령액도 즉시 바뀌나요? — 네, 입력창과 기간 선택을 바꾸면 즉시 다시 계산됩니다.",
-      "Q17. 순이익 배분 원칙은 어떻게 되나요? — 기본소득 30% · 경영비 30% · HK 홀딩스 30% 기준이 반영됩니다.",
-      "Q18. 배당 즉시 재투자는 무엇인가요? — 발생 배당을 즉시 재투자하는 운용 원칙입니다.",
-      "Q19. PC와 모바일 화면 모두 열리나요? — 네, 반응형 레이아웃으로 구성되어 PC와 모바일 모두에서 볼 수 있습니다.",
-      "Q20. 추가 수정 및 문의는 어디로 하나요? — support@hkwb.world 를 통해 문의할 수 있습니다."
-    ];
-
-    const RATE_OPTIONS = {
-      "web3_6m": { rate: 0.075, earlyFee: 0.02 },
-      "web3_1y": { rate: 0.100, earlyFee: 0.02 },
-      "web3_2y": { rate: 0.130, earlyFee: 0.02 },
-      "web3_3y": { rate: 0.160, earlyFee: 0.02 },
-      "web3_5y": { rate: 0.210, earlyFee: 0.02 }
-    };
-
-    function initLanguages() {
-      const sel = document.getElementById("languageSelect");
-      LANGUAGES_60.forEach((item) => {
-        const opt = document.createElement("option");
-        opt.value = item.code;
-        opt.textContent = item.name;
-        sel.appendChild(opt);
-      });
-
-      sel.addEventListener("change", () => {
-        const found = LANGUAGES_60.find((l) => l.code === sel.value) || LANGUAGES_60[0];
-        document.documentElement.lang = found.code.split("-")[0];
-        document.getElementById("heroTag").textContent = found.tag;
-        document.getElementById("heroTitle").textContent = found.title;
-        document.getElementById("heroDesc").textContent = found.desc;
-      });
-    }
-
-    function initDrawer() {
-      const wpList = document.getElementById("whitepaper150List");
-      for (let i = 1; i <= 150; i++) {
-        const theme = WHITEPAPER_THEMES[(i - 1) % WHITEPAPER_THEMES.length];
-        const li = document.createElement("li");
-        li.textContent = `제${i}선 — ${theme} (${i})`;
-        wpList.appendChild(li);
+      function buildPack(d) {
+        return {
+          brand: "HKWB",
+          heroTitle: d.heroTitle,
+          referralLine: d.referralLine,
+          qrTab: d.qrTab,
+          patTab: d.patTab,
+          qrBoxTitle: d.qrBoxTitle,
+          qrStandby: d.qrStandby,
+          qrCheckBtn: d.qrCheckBtn,
+          qrDone: d.qrDone,
+          patBoxTitle: d.patBoxTitle,
+          patStandby: d.patStandby,
+          patResetBtn: d.patResetBtn,
+          patDone: d.patDone,
+          patErr: d.patErr,
+          dashTitle: d.dashTitle,
+          splitBar: d.splitBar,
+          estLabel: d.estLabel,
+          estSub: d.estSub,
+          piLabel: d.piLabel,
+          piSub: d.piSub,
+          intLabel: d.intLabel,
+          intSub: d.intSub,
+          netTitle: d.netTitle,
+          partnersBar: d.partnersBar,
+          n1: d.nodes[0][0], n1s: d.nodes[0][1],
+          n2: d.nodes[1][0], n2s: d.nodes[1][1],
+          n3: d.nodes[2][0], n3s: d.nodes[2][1],
+          n4: d.nodes[3][0], n4s: d.nodes[3][1],
+          n5: d.nodes[4][0], n5s: d.nodes[4][1],
+          n6: d.nodes[5][0], n6s: d.nodes[5][1],
+          n7: d.nodes[6][0], n7s: d.nodes[6][1],
+          n8: d.nodes[7][0], n8s: d.nodes[7][1],
+          n9: d.nodes[8][0], n9s: d.nodes[8][1],
+          n10: d.nodes[9][0], n10s: d.nodes[9][1],
+          nodePickMsg: d.nodePickMsg,
+          l1Title: d.l1Title,
+          l2Title: d.l2Title,
+          l3Title: d.l3Title,
+          t1: d.t1,
+          t3: d.t3,
+          t6: d.t6,
+          t12: d.t12,
+          t24: d.t24,
+          t36: d.t36,
+          t60: d.t60,
+          cTerm: d.cTerm,
+          cEst: d.cEst,
+          cEarly: d.cEarly,
+          runDeposit: d.runDeposit,
+          runEarly: d.runEarly,
+          depMsg: d.depMsg,
+          earlyMsg: d.earlyMsg,
+          pinniTitle: d.pinniTitle,
+          pinniSub: d.pinniSub,
+          pinniB1: d.pinniB1,
+          pinniB2: d.pinniB2,
+          pinniPh: d.pinniPh,
+          sendBtn: d.sendBtn,
+          pinniReply: d.pinniReply,
+          snsTitle: d.snsTitle,
+          snsSub: d.snsSub,
+          supportLine: d.supportLine,
+          refShort: d.refShort,
+          termsT: d.termsT,
+          termsD: d.termsD,
+          privT: d.privT,
+          privD: d.privD,
+          amlT: d.amlT,
+          amlD: d.amlD,
+          dockBank: d.dockBank,
+          dockNexus: "NEXUS",
+          bankModalMsg: d.bankModalMsg,
+          nexusModalMsg: d.nexusModalMsg,
+          closeBtn: d.closeBtn
+        };
       }
 
-      const faqList = document.getElementById("faq20List");
-      FAQ_20.forEach((item) => {
-        const li = document.createElement("li");
-        li.textContent = item;
-        faqList.appendChild(li);
+      const FULL_PACKS = {
+        ko: buildPack({
+          heroTitle: "인류와 기술이 공존하는 차세대 디지털 금융",
+          referralLine: "추천인 코드 (기본값): ljw2358 · 공식 도메인: hkwb.world (ljw2358.github.io/HKWB) · NEXUS: ljw2358.github.io/HK-NEXUS",
+          qrTab: "HKWB QR 코드",
+          patTab: "패턴 보안 잠금",
+          qrBoxTitle: "HKWB · hkwb.world QR 인증",
+          qrStandby: "QR 대기 중 · 추천인 ljw2358",
+          qrCheckBtn: "QR 연결 확인",
+          qrDone: "QR 인증 완료 · hkwb.world 연동됨",
+          patBoxTitle: "라인 연결 패턴 잠금 (1 → 2 → 5 → 8 → 9)",
+          patStandby: "점을 눌러 선으로 이어주세요.",
+          patResetBtn: "패턴 지우기",
+          patDone: "패턴 인증 성공",
+          patErr: "패턴 불일치 · 1 → 2 → 5 → 8 → 9 연결 필요",
+          dashTitle: "개인 자산 대시보드",
+          splitBar: "순이익 배분: UBI 30% · 경영비 30% · HK 사회재단 30% · 배당 즉시 재투자 · 부실 재배치",
+          estLabel: "통합 추정 자산",
+          estSub: "단일 고정 전략 · 부실 항목 자동 재배치",
+          piLabel: "파이코인 연동 자산",
+          piSub: "메인넷 원장 연동 잔고",
+          intLabel: "실시간 누적 이자",
+          intSub: "초단위 실시간 누적 · 배당 즉시 재투자",
+          netTitle: "10대 분산 연동망",
+          partnersBar: "구호 파트너: 국경없는의사회 · 세이브더칠드런 · 유엔난민기구",
+          nodes: [
+            ["지갑연결", "연동 · 상태"], ["송금", "주소 · 전송"], ["결제", "카드 · QR"], ["예치", "기간 · 이율"],
+            ["보상", "활동 · 수령"], ["기본소득", "UBI · 수령"], ["스왑", "자산 · 교환"], ["DEX 스왑", "풀 · 체결"],
+            ["LP 스테이킹", "유동성 · 예치"], ["PI 수량", "원장 · 검증"]
+          ],
+          nodePickMsg: "[10대 분산 연동망] {name} ({sub}) 선택됨 · 구호 파트너 연동 활성",
+          l1Title: "1겹 · 예치 수량 & 기간별 이율 선택",
+          l2Title: "2겹 · 만기 이자 & 중도 해지(2% 적용) 계산",
+          l3Title: "3겹 · 예치 실행 / 중도 해지(2% 적용) 실행",
+          t1: "1개월 · 2~4%",
+          t3: "3개월 · 3~5%",
+          t6: "6개월 · 4~7%",
+          t12: "12개월 · 6~9%",
+          t24: "24개월 · 8~12%",
+          t36: "36개월 · 10~15%",
+          t60: "60개월 · 12~20%",
+          cTerm: "선택 기간: {months}개월",
+          cEst: "예상 이자(배당 즉시 재투자): +{est} π",
+          cEarly: "중도 해지 시(2% 적용): +{early} π (총 수령 {totalEarly} π)",
+          runDeposit: "예치 실행",
+          runEarly: "중도 해지 (2% 적용)",
+          depMsg: "{amt} π ({months}개월) 예치가 등록되었습니다.",
+          earlyMsg: "중도 해지(2% 적용) 시 총 {totalEarly} π 수령 예정입니다.",
+          pinniTitle: "ASI 컨설팅 · 삐니",
+          pinniSub: "기간별 이율(1·3·6·12·24·36·60개월) · 배당 즉시 재투자 · 부실 재배치 안내",
+          pinniB1: "삐니: 기간별 이율(1~60개월), 배당 즉시 재투자 · 부실 재배치 원칙으로 안내해 드립니다.",
+          pinniB2: "삐니: 잔고 11778.8954 π · 누적 이자 +₩ 482658.3827 · 배당 즉시 재투자",
+          pinniPh: "ASI 컨설팅 · 삐니에게 문의",
+          sendBtn: "전송",
+          pinniReply: "삐니: '{q}' 문의 확인 · UBI 30% / 경영비 30% / HK 사회재단 30% 및 중도해지 2% 원칙이 적용됩니다.",
+          snsTitle: "유튜브 & 틱톡",
+          snsSub: "ASI 컨설팅 안내 · @Hyekong2026",
+          supportLine: "문의: support@hkwb.world",
+          refShort: "추천인: ljw2358",
+          termsT: "이용약관",
+          termsD: "서비스 이용 조건, 추천인 ljw2358 및 순이익 배분 기준 안내",
+          privT: "개인정보 처리방침",
+          privD: "정보 수집·이용 범위, 보관·파기 및 support@hkwb.world 문의 안내",
+          amlT: "AML / KYC",
+          amlD: "자금세탁방지 모니터링, 고객확인(KYC) 및 이상 거래 제한 기준",
+          dockBank: "은행 (COMING SOON)",
+          bankModalMsg: "HKWB 뱅크 (COMING SOON) · 순이익 30%/30%/30% 배분 구조 안내",
+          nexusModalMsg: "HK-NEXUS (ljw2358.github.io/HK-NEXUS) · 30g 3인칭 촬영 모델 연동",
+          closeBtn: "닫기"
+        }),
+        en: buildPack({
+          heroTitle: "Next-Generation Digital Finance Where Humanity & Technology Coexist",
+          referralLine: "Referral Code (Default): ljw2358 · Official Domain: hkwb.world (ljw2358.github.io/HKWB) · NEXUS: ljw2358.github.io/HK-NEXUS",
+          qrTab: "HKWB QR Code",
+          patTab: "Pattern Lock",
+          qrBoxTitle: "HKWB · hkwb.world QR Verification",
+          qrStandby: "QR Standby · Referral ljw2358",
+          qrCheckBtn: "Verify QR Link",
+          qrDone: "QR Verified · Connected to hkwb.world",
+          patBoxTitle: "Line Pattern Lock (1 → 2 → 5 → 8 → 9)",
+          patStandby: "Press and drag across dots to connect.",
+          patResetBtn: "Clear Pattern",
+          patDone: "Pattern Verified",
+          patErr: "Pattern Mismatch · Connect 1 → 2 → 5 → 8 → 9",
+          dashTitle: "Personal Asset Dashboard",
+          splitBar: "Net Profit Split: UBI 30% · Operations 30% · HK Social Foundation 30% · Auto Dividend Reinvest · Deficit Reallocation",
+          estLabel: "Estimated Total Assets",
+          estSub: "Single fixed strategy · Auto reallocation of deficit items",
+          piLabel: "Pi-Linked Assets",
+          piSub: "Mainnet ledger linked balance",
+          intLabel: "Real-Time Accrued Interest",
+          intSub: "Second-by-second accrual · Auto dividend reinvest",
+          netTitle: "10-Node Distributed Network",
+          partnersBar: "Relief Partners: MSF · Save the Children · UNHCR",
+          nodes: [
+            ["Wallet Link", "Link · Status"], ["Transfer", "Address · Send"], ["Pay", "Card · QR"], ["Deposit", "Term · Rate"],
+            ["Rewards", "Activity · Claim"], ["Basic Income", "UBI · Claim"], ["Swap", "Asset · Exchange"], ["DEX Swap", "Pool · Settle"],
+            ["LP Staking", "Liquidity · Lock"], ["PI Balance", "Ledger · Verify"]
+          ],
+          nodePickMsg: "[10-Node Network] {name} ({sub}) selected · Relief partners active",
+          l1Title: "Layer 1 · Deposit Amount & Term Rate",
+          l2Title: "Layer 2 · Maturity Interest & Early Exit (2%)",
+          l3Title: "Layer 3 · Execute Deposit / Early Exit (2%)",
+          t1: "1 Month · 2~4%",
+          t3: "3 Months · 3~5%",
+          t6: "6 Months · 4~7%",
+          t12: "12 Months · 6~9%",
+          t24: "24 Months · 8~12%",
+          t36: "36 Months · 10~15%",
+          t60: "60 Months · 12~20%",
+          cTerm: "Selected Term: {months} Months",
+          cEst: "Est. Interest (Auto Dividend Reinvest): +{est} π",
+          cEarly: "Early Exit (2%): +{early} π (Total {totalEarly} π)",
+          runDeposit: "Execute Deposit",
+          runEarly: "Early Exit (2%)",
+          depMsg: "Deposit of {amt} π ({months}M) registered.",
+          earlyMsg: "Early exit (2%) gives {totalEarly} π total.",
+          pinniTitle: "ASI Consulting · Pinni",
+          pinniSub: "Term rates (1·3·6·12·24·36·60M) · Auto dividend reinvest · Deficit reallocation",
+          pinniB1: "Pinni: Guided by term rates (1~60M), instant dividend reinvest & deficit reallocation.",
+          pinniB2: "Pinni: Balance 11778.8954 π · Accrued +₩ 482658.3827 · Auto reinvest",
+          pinniPh: "Ask ASI Consulting · Pinni",
+          sendBtn: "Send",
+          pinniReply: "Pinni: Received '{q}' · UBI 30% / Ops 30% / HK Foundation 30% & 2% early exit apply.",
+          snsTitle: "YouTube & TikTok",
+          snsSub: "ASI Consulting Guide · @Hyekong2026",
+          supportLine: "Support: support@hkwb.world",
+          refShort: "Referral: ljw2358",
+          termsT: "Terms of Service",
+          termsD: "Terms of use, referral ljw2358, and net profit allocation rules",
+          privT: "Privacy Policy",
+          privD: "Data collection scope, retention/deletion, and support@hkwb.world",
+          amlT: "AML / KYC",
+          amlD: "Anti-money laundering monitoring, KYC, and anomaly controls",
+          dockBank: "BANK (COMING SOON)",
+          bankModalMsg: "HKWB Bank (COMING SOON) · 30% / 30% / 30% net profit model",
+          nexusModalMsg: "HK-NEXUS (ljw2358.github.io/HK-NEXUS) · 30g 3rd-person camera lineup",
+          closeBtn: "Close"
+        }),
+        ja: buildPack({
+          heroTitle: "人類と技術が共存する次世代デジタル金融",
+          referralLine: "紹介コード (初期値): ljw2358 · 公式ドメイン: hkwb.world (ljw2358.github.io/HKWB) · NEXUS: ljw2358.github.io/HK-NEXUS",
+          qrTab: "HKWB QRコード",
+          patTab: "パターンロック",
+          qrBoxTitle: "HKWB · hkwb.world QR認証",
+          qrStandby: "QR待機中 · 紹介 ljw2358",
+          qrCheckBtn: "QR接続確認",
+          qrDone: "QR認証完了 · hkwb.world 連携済",
+          patBoxTitle: "ラインパターンロック (1 → 2 → 5 → 8 → 9)",
+          patStandby: "点を押して線でつないでください。",
+          patResetBtn: "パターン消去",
+          patDone: "パターン認証成功",
+          patErr: "不一致 · 1 → 2 → 5 → 8 → 9 をつないでください",
+          dashTitle: "個人資産ダッシュボード",
+          splitBar: "純利益配分: UBI 30% · 経営費 30% · HK社会財団 30% · 配当即時再投資 · 不良再配分",
+          estLabel: "統合推定資産",
+          estSub: "単一固定戦略 · 不良項目自動再配分",
+          piLabel: "パイコイン連動資産",
+          piSub: "メインネット台帳連動残高",
+          intLabel: "リアルタイム累計利息",
+          intSub: "秒単位リアルタイム累計 · 配当即時再投資",
+          netTitle: "10大分散連動網",
+          partnersBar: "救援パートナー: 国境なき医師団 · セーブ・ザ・チルドレン · UNHCR",
+          nodes: [
+            ["ウォレット連携", "連携 · 状態"], ["送金", "アドレス · 送信"], ["決済", "カード · QR"], ["預置", "期間 · 金利"],
+            ["報酬", "活動 · 受領"], ["ベーシック所得", "UBI · 受領"], ["スワップ", "資産 · 交換"], ["DEXスワップ", "プール · 約定"],
+            ["LPステーキング", "流動性 · 預置"], ["PI数量", "台帳 · 検証"]
+          ],
+          nodePickMsg: "[10大分散連動網] {name} ({sub}) 選択中 · 救援パートナー連携中",
+          l1Title: "1層 · 預置数量＆期間別金利選択",
+          l2Title: "2層 · 満期利息＆中途解約(2%適用)計算",
+          l3Title: "3層 · 預置実行 / 中途解約(2%適用)実行",
+          t1: "1ヶ月 · 2~4%",
+          t3: "3ヶ月 · 3~5%",
+          t6: "6ヶ月 · 4~7%",
+          t12: "12ヶ月 · 6~9%",
+          t24: "24ヶ月 · 8~12%",
+          t36: "36ヶ月 · 10~15%",
+          t60: "60ヶ月 · 12~20%",
+          cTerm: "選択期間: {months}ヶ月",
+          cEst: "予想利息(配当即時再投資): +{est} π",
+          cEarly: "中途解約時(2%適用): +{early} π (合計 {totalEarly} π)",
+          runDeposit: "預置実行",
+          runEarly: "中途解約 (2%適用)",
+          depMsg: "{amt} π ({months}ヶ月) の預置を登録しました。",
+          earlyMsg: "中途解約(2%適用)で合計 {totalEarly} π 受領予定です。",
+          pinniTitle: "ASIコンサルティング · ピニ",
+          pinniSub: "期間別金利(1~60ヶ月) · 配当即時再投資 · 不良再配分案内",
+          pinniB1: "ピニ: 期間別金利(1~60ヶ月)、配当即時再投資・不良再配分原則でご案内します。",
+          pinniB2: "ピニ: 残高 11778.8954 π · 累計利息 +₩ 482658.3827 · 配当即時再投資",
+          pinniPh: "ASIコンサルティング · ピニに質問",
+          sendBtn: "送信",
+          pinniReply: "ピニ: 「{q}」確認 · UBI 30% / 経営30% / HK財団30% および中途解約2%が適用されます。",
+          snsTitle: "YouTube & TikTok",
+          snsSub: "ASIコンサルティング案内 · @Hyekong2026",
+          supportLine: "窓口: support@hkwb.world",
+          refShort: "紹介: ljw2358",
+          termsT: "利用規約",
+          termsD: "利用条件、紹介 ljw2358 および純利益配分基準案内",
+          privT: "プライバシーポリシー",
+          privD: "情報収集・利用範囲、保管・破棄および support@hkwb.world 案内",
+          amlT: "AML / KYC",
+          amlD: "マネーロンダリング対策監視、本人確認(KYC)および異常取引制限",
+          dockBank: "銀行 (COMING SOON)",
+          bankModalMsg: "HKWBバンク (COMING SOON) · 純利益30%/30%/30%配分モデル",
+          nexusModalMsg: "HK-NEXUS (ljw2358.github.io/HK-NEXUS) · 30g三人称撮影モデル",
+          closeBtn: "閉じる"
+        }),
+        "zh-CN": buildPack({
+          heroTitle: "人类与技术共存的新一代数字金融",
+          referralLine: "推荐码 (默认): ljw2358 · 官方域名: hkwb.world (ljw2358.github.io/HKWB) · NEXUS: ljw2358.github.io/HK-NEXUS",
+          qrTab: "HKWB 二维码",
+          patTab: "图案安全锁",
+          qrBoxTitle: "HKWB · hkwb.world 二维码验证",
+          qrStandby: "二维码待机 · 推荐 ljw2358",
+          qrCheckBtn: "确认二维码连接",
+          qrDone: "二维码验证完成 · 已连接 hkwb.world",
+          patBoxTitle: "连线图案锁 (1 → 2 → 5 → 8 → 9)",
+          patStandby: "请按住圆点并拖动连线。",
+          patResetBtn: "清除图案",
+          patDone: "图案验证成功",
+          patErr: "图案不匹配 · 请连接 1 → 2 → 5 → 8 → 9",
+          dashTitle: "个人资产仪表板",
+          splitBar: "净利润分配: UBI 30% · 经营费 30% · HK社会基金会 30% · 股息即时再投资 · 亏损再配置",
+          estLabel: "综合估算资产",
+          estSub: "单一固定策略 · 亏损项目自动再配置",
+          piLabel: "Pi币联动资产",
+          piSub: "主网账本联动余额",
+          intLabel: "实时累计利息",
+          intSub: "秒级实时累计 · 股息即时再投资",
+          netTitle: "十大分布式联动网",
+          partnersBar: "救援伙伴: 无国界医生 · 救助儿童会 · 联合国难民署",
+          nodes: [
+            ["钱包连接", "联动 · 状态"], ["转账", "地址 · 发送"], ["支付", "卡 · 二维码"], ["存入", "期限 · 利率"],
+            ["奖励", "活动 · 领取"], ["基本收入", "UBI · 领取"], ["兑换", "资产 · 互换"], ["DEX兑换", "资金池 · 成交"],
+            ["LP质押", "流动性 · 存入"], ["PI数量", "账本 · 验证"]
+          ],
+          nodePickMsg: "[十大分布式联动网] 已选 {name} ({sub}) · 救援伙伴已启用",
+          l1Title: "第1层 · 存入数量与期限利率选择",
+          l2Title: "第2层 · 到期利息与提前支取(2%)计算",
+          l3Title: "第3层 · 执行存入 / 执行提前支取(2%)",
+          t1: "1个月 · 2~4%",
+          t3: "3个月 · 3~5%",
+          t6: "6个月 · 4~7%",
+          t12: "12个月 · 6~9%",
+          t24: "24个月 · 8~12%",
+          t36: "36个月 · 10~15%",
+          t60: "60个月 · 12~20%",
+          cTerm: "所选期限: {months}个月",
+          cEst: "预计利息(股息即时再投资): +{est} π",
+          cEarly: "提前支取(2%): +{early} π (合计 {totalEarly} π)",
+          runDeposit: "执行存入",
+          runEarly: "提前支取 (2%)",
+          depMsg: "已登记存入 {amt} π（{months}个月）。",
+          earlyMsg: "提前支取(2%)预计共领取 {totalEarly} π。",
+          pinniTitle: "ASI 咨询 · 频尼",
+          pinniSub: "期限利率(1~60个月) · 股息即时再投资 · 亏损再配置说明",
+          pinniB1: "频尼: 按期限利率(1~60个月)、股息即时再投资与亏损再配置原则为您服务。",
+          pinniB2: "频尼: 余额 11778.8954 π · 累计利息 +₩ 482658.3827 · 股息即时再投资",
+          pinniPh: "向 ASI 咨询 · 频尼提问",
+          sendBtn: "发送",
+          pinniReply: "频尼: 已收到“{q}” · 适用 UBI 30% / 经营30% / HK基金会30% 及提前支取2%规则。",
+          snsTitle: "YouTube & TikTok",
+          snsSub: "ASI 咨询指南 · @Hyekong2026",
+          supportLine: "联系: support@hkwb.world",
+          refShort: "推荐码: ljw2358",
+          termsT: "服务条款",
+          termsD: "使用条款、推荐码 ljw2358 及净利润分配标准",
+          privT: "隐私政策",
+          privD: "信息收集与使用范围、保管与销毁及 support@hkwb.world",
+          amlT: "AML / KYC",
+          amlD: "反洗钱监测、客户身份验证(KYC)及异常交易限制",
+          dockBank: "银行 (COMING SOON)",
+          bankModalMsg: "HKWB 银行 (COMING SOON) · 净利润 30%/30%/30% 分配机制",
+          nexusModalMsg: "HK-NEXUS (ljw2358.github.io/HK-NEXUS) · 30g 第三人称拍摄系列",
+          closeBtn: "关闭"
+        }),
+        "zh-TW": buildPack({
+          heroTitle: "人類與技術共存的新一代數位金融",
+          referralLine: "推薦碼 (預設): ljw2358 · 官方網域: hkwb.world (ljw2358.github.io/HKWB) · NEXUS: ljw2358.github.io/HK-NEXUS",
+          qrTab: "HKWB 二維碼",
+          patTab: "圖案安全鎖",
+          qrBoxTitle: "HKWB · hkwb.world 二維碼驗證",
+          qrStandby: "二維碼待機 · 推薦 ljw2358",
+          qrCheckBtn: "確認二維碼連線",
+          qrDone: "二維碼驗證完成 · 已連線 hkwb.world",
+          patBoxTitle: "連線圖案鎖 (1 → 2 → 5 → 8 → 9)",
+          patStandby: "請按住圓點並拖曳連線。",
+          patResetBtn: "清除圖案",
+          patDone: "圖案驗證成功",
+          patErr: "圖案不符 · 請連接 1 → 2 → 5 → 8 → 9",
+          dashTitle: "個人資產儀表板",
+          splitBar: "淨利分配: UBI 30% · 經營費 30% · HK社會基金會 30% · 股息即時再投資 · 虧損再配置",
+          estLabel: "綜合估算資產",
+          estSub: "單一固定策略 · 虧損項目自動再配置",
+          piLabel: "Pi幣連動資產",
+          piSub: "主網帳本連動餘額",
+          intLabel: "即時累計利息",
+          intSub: "秒級即時累計 · 股息即時再投資",
+          netTitle: "十大分散式聯動網",
+          partnersBar: "救援夥伴: 無國界醫生 · 救助兒童會 · 聯合國難民署",
+          nodes: [
+            ["錢包連線", "聯動 · 狀態"], ["轉帳", "位址 · 傳送"], ["支付", "卡 · 二維碼"], ["存入", "期限 · 利率"],
+            ["獎勵", "活動 · 領取"], ["基本收入", "UBI · 領取"], ["兌換", "資產 · 互換"], ["DEX兌換", "資金池 · 成交"],
+            ["LP質押", "流動性 · 存入"], ["PI數量", "帳本 · 驗證"]
+          ],
+          nodePickMsg: "[十大分散式聯動網] 已選 {name} ({sub}) · 救援夥伴已啟用",
+          l1Title: "第1層 · 存入數量與期限利率選擇",
+          l2Title: "第2層 · 到期利息與提前解約(2%)計算",
+          l3Title: "第3層 · 執行存入 / 執行提前解約(2%)",
+          t1: "1個月 · 2~4%",
+          t3: "3個月 · 3~5%",
+          t6: "6個月 · 4~7%",
+          t12: "12個月 · 6~9%",
+          t24: "24個月 · 8~12%",
+          t36: "36個月 · 10~15%",
+          t60: "60個月 · 12~20%",
+          cTerm: "所選期限: {months}個月",
+          cEst: "預計利息(股息即時再投資): +{est} π",
+          cEarly: "提前解約(2%): +{early} π (合計 {totalEarly} π)",
+          runDeposit: "執行存入",
+          runEarly: "提前解約 (2%)",
+          depMsg: "已登記存入 {amt} π（{months}個月）。",
+          earlyMsg: "提前解約(2%)預計共領取 {totalEarly} π。",
+          pinniTitle: "ASI 諮詢 · 頻尼",
+          pinniSub: "期限利率(1~60個月) · 股息即時再投資 · 虧損再配置說明",
+          pinniB1: "頻尼: 按期限利率(1~60個月)、股息即時再投資與虧損再配置原則為您服務。",
+          pinniB2: "頻尼: 餘額 11778.8954 π · 累計利息 +₩ 482658.3827 · 股息即時再投資",
+          pinniPh: "向 ASI 諮詢 · 頻尼提問",
+          sendBtn: "傳送",
+          pinniReply: "頻尼: 已收到「{q}」 · 適用 UBI 30% / 經營30% / HK基金會30% 及提前解約2%規則。",
+          snsTitle: "YouTube & TikTok",
+          snsSub: "ASI 諮詢指南 · @Hyekong2026",
+          supportLine: "聯繫: support@hkwb.world",
+          refShort: "推薦碼: ljw2358",
+          termsT: "服務條款",
+          termsD: "使用條款、推薦碼 ljw2358 及淨利分配標準",
+          privT: "隱私權政策",
+          privD: "資訊蒐集與使用範圍、保管與銷毀及 support@hkwb.world",
+          amlT: "AML / KYC",
+          amlD: "防制洗錢監測、客戶身分驗證(KYC)及異常交易限制",
+          dockBank: "銀行 (COMING SOON)",
+          bankModalMsg: "HKWB 銀行 (COMING SOON) · 淨利 30%/30%/30% 分配機制",
+          nexusModalMsg: "HK-NEXUS (ljw2358.github.io/HK-NEXUS) · 30g 第三人稱拍攝系列",
+          closeBtn: "關閉"
+        }),
+        es: buildPack({
+          heroTitle: "Finanzas Digitales de Nueva Generación Donde Conviven Humanidad y Tecnología",
+          referralLine: "Referido (Predeterminado): ljw2358 · Dominio Oficial: hkwb.world (ljw2358.github.io/HKWB) · NEXUS: ljw2358.github.io/HK-NEXUS",
+          qrTab: "Código QR HKWB",
+          patTab: "Bloqueo por Patrón",
+          qrBoxTitle: "Verificación QR HKWB · hkwb.world",
+          qrStandby: "QR en Espera · Referido ljw2358",
+          qrCheckBtn: "Verificar Conexión QR",
+          qrDone: "QR Verificado · Conectado a hkwb.world",
+          patBoxTitle: "Patrón de Línea (1 → 2 → 5 → 8 → 9)",
+          patStandby: "Toca y arrastra entre puntos para conectar.",
+          patResetBtn: "Borrar Patrón",
+          patDone: "Patrón Verificado",
+          patErr: "No Coincide · Conecta 1 → 2 → 5 → 8 → 9",
+          dashTitle: "Panel de Activos Personales",
+          splitBar: "Reparto Neto: UBI 30% · Operación 30% · Fundación Social HK 30% · Reinversión Automática · Reasignación",
+          estLabel: "Activos Totales Estimados",
+          estSub: "Estrategia fija única · Reasignación automática de déficits",
+          piLabel: "Activos Vinculados a Pi",
+          piSub: "Saldo vinculado al libro mayor de mainnet",
+          intLabel: "Interés Acumulado en Tiempo Real",
+          intSub: "Acumulación por segundo · Reinversión automática",
+          netTitle: "Red Distribuida de 10 Nodos",
+          partnersBar: "Socios Humanitarios: MSF · Save the Children · ACNUR",
+          nodes: [
+            ["Vincular Billetera", "Enlace · Estado"], ["Transferir", "Dirección · Enviar"], ["Pagar", "Tarjeta · QR"], ["Depositar", "Plazo · Tasa"],
+            ["Recompensas", "Actividad · Reclamar"], ["Ingreso Básico", "UBI · Reclamar"], ["Intercambio", "Activo · Cambio"], ["Swap DEX", "Pool · Liquidar"],
+            ["Staking LP", "Liquidez · Bloquear"], ["Saldo PI", "Libro · Verificar"]
+          ],
+          nodePickMsg: "[Red de 10 Nodos] {name} ({sub}) seleccionado · Socios activos",
+          l1Title: "Capa 1 · Monto de Depósito y Tasa por Plazo",
+          l2Title: "Capa 2 · Interés al Vencimiento y Retiro Anticipado (2%)",
+          l3Title: "Capa 3 · Ejecutar Depósito / Retiro Anticipado (2%)",
+          t1: "1 Mes · 2~4%",
+          t3: "3 Meses · 3~5%",
+          t6: "6 Meses · 4~7%",
+          t12: "12 Meses · 6~9%",
+          t24: "24 Meses · 8~12%",
+          t36: "36 Meses · 10~15%",
+          t60: "60 Meses · 12~20%",
+          cTerm: "Plazo Elegido: {months} Meses",
+          cEst: "Interés Est. (Reinversión Automática): +{est} π",
+          cEarly: "Retiro Anticipado (2%): +{early} π (Total {totalEarly} π)",
+          runDeposit: "Ejecutar Depósito",
+          runEarly: "Retiro Anticipado (2%)",
+          depMsg: "Depósito de {amt} π ({months}M) registrado.",
+          earlyMsg: "Retiro anticipado (2%) entrega {totalEarly} π en total.",
+          pinniTitle: "Consultoría ASI · Pinni",
+          pinniSub: "Tasas por plazo (1~60M) · Reinversión automática · Reasignación",
+          pinniB1: "Pinni: Guía bajo tasas por plazo (1~60M), reinversión automática y reasignación.",
+          pinniB2: "Pinni: Saldo 11778.8954 π · Interés +₩ 482658.3827 · Reinversión automática",
+          pinniPh: "Consultar a ASI · Pinni",
+          sendBtn: "Enviar",
+          pinniReply: "Pinni: Recibido '{q}' · Aplica UBI 30% / Operación 30% / Fundación HK 30% y salida anticipada 2%.",
+          snsTitle: "YouTube y TikTok",
+          snsSub: "Guía de Consultoría ASI · @Hyekong2026",
+          supportLine: "Contacto: support@hkwb.world",
+          refShort: "Referido: ljw2358",
+          termsT: "Términos de Servicio",
+          termsD: "Condiciones de uso, referido ljw2358 y reglas de reparto neto",
+          privT: "Política de Privacidad",
+          privD: "Alcance de datos, conservación/eliminación y support@hkwb.world",
+          amlT: "AML / KYC",
+          amlD: "Monitoreo antilavado, verificación KYC y controles de anomalías",
+          dockBank: "BANCO (COMING SOON)",
+          bankModalMsg: "Banco HKWB (COMING SOON) · Modelo de reparto neto 30% / 30% / 30%",
+          nexusModalMsg: "HK-NEXUS (ljw2358.github.io/HK-NEXUS) · Gama 30g en 3ª persona",
+          closeBtn: "Cerrar"
+        }),
+        fr: buildPack({
+          heroTitle: "Finance Digitale Nouvelle Génération où Humain et Technologie Coexistent",
+          referralLine: "Parrain (Par défaut) : ljw2358 · Domaine Officiel : hkwb.world (ljw2358.github.io/HKWB) · NEXUS : ljw2358.github.io/HK-NEXUS",
+          qrTab: "Code QR HKWB",
+          patTab: "Verrouillage par Schéma",
+          qrBoxTitle: "Vérification QR HKWB · hkwb.world",
+          qrStandby: "QR en Veille · Parrain ljw2358",
+          qrCheckBtn: "Vérifier Lien QR",
+          qrDone: "QR Vérifié · Connecté à hkwb.world",
+          patBoxTitle: "Schéma par Ligne (1 → 2 → 5 → 8 → 9)",
+          patStandby: "Appuyez et glissez sur les points pour relier.",
+          patResetBtn: "Effacer Schéma",
+          patDone: "Schéma Vérifié",
+          patErr: "Échec · Reliez 1 → 2 → 5 → 8 → 9",
+          dashTitle: "Tableau des Actifs Personnels",
+          splitBar: "Répartition Nette : UBI 30% · Exploitation 30% · Fondation Sociale HK 30% · Réinvestissement Auto · Réaffectation",
+          estLabel: "Actifs Totaux Estimés",
+          estSub: "Stratégie fixe unique · Réaffectation auto des déficits",
+          piLabel: "Actifs Liés à Pi",
+          piSub: "Solde lié au registre mainnet",
+          intLabel: "Intérêts Cumulés en Temps Réel",
+          intSub: "Calcul chaque seconde · Réinvestissement auto",
+          netTitle: "Réseau Distribué à 10 Nœuds",
+          partnersBar: "Partenaires Humanitaires : MSF · Save the Children · HCR",
+          nodes: [
+            ["Lier Portefeuille", "Lien · État"], ["Transférer", "Adresse · Envoyer"], ["Payer", "Carte · QR"], ["Déposer", "Durée · Taux"],
+            ["Récompenses", "Activité · Réclamer"], ["Revenu de Base", "UBI · Réclamer"], ["Échanger", "Actif · Swap"], ["Swap DEX", "Pool · Règlement"],
+            ["Staking LP", "Liquidité · Blocage"], ["Solde PI", "Registre · Vérifier"]
+          ],
+          nodePickMsg: "[Réseau 10 Nœuds] {name} ({sub}) sélectionné · Partenaires actifs",
+          l1Title: "Couche 1 · Montant du Dépôt et Taux par Durée",
+          l2Title: "Couche 2 · Intérêts à l'Échéance et Retrait Anticipé (2%)",
+          l3Title: "Couche 3 · Exécuter Dépôt / Retrait Anticipé (2%)",
+          t1: "1 Mois · 2~4%",
+          t3: "3 Mois · 3~5%",
+          t6: "6 Mois · 4~7%",
+          t12: "12 Mois · 6~9%",
+          t24: "24 Mois · 8~12%",
+          t36: "36 Mois · 10~15%",
+          t60: "60 Mois · 12~20%",
+          cTerm: "Durée Choisie : {months} Mois",
+          cEst: "Intérêt Est. (Réinvestissement Auto) : +{est} π",
+          cEarly: "Retrait Anticipé (2%) : +{early} π (Total {totalEarly} π)",
+          runDeposit: "Exécuter Dépôt",
+          runEarly: "Retrait Anticipé (2%)",
+          depMsg: "Dépôt de {amt} π ({months}M) enregistré.",
+          earlyMsg: "Retrait anticipé (2%) : {totalEarly} π au total.",
+          pinniTitle: "Conseil ASI · Pinni",
+          pinniSub: "Taux par durée (1~60M) · Réinvestissement auto · Réaffectation",
+          pinniB1: "Pinni : Accompagnement selon taux par durée (1~60M), réinvestissement auto et réaffectation.",
+          pinniB2: "Pinni : Solde 11778.8954 π · Intérêts +₩ 482658.3827 · Réinvestissement auto",
+          pinniPh: "Demander à ASI · Pinni",
+          sendBtn: "Envoyer",
+          pinniReply: "Pinni : Reçu « {q} » · UBI 30% / Exploitation 30% / Fondation HK 30% et sortie anticipée 2%.",
+          snsTitle: "YouTube et TikTok",
+          snsSub: "Guide Conseil ASI · @Hyekong2026",
+          supportLine: "Contact : support@hkwb.world",
+          refShort: "Parrain : ljw2358",
+          termsT: "Conditions d'Utilisation",
+          termsD: "Conditions d'accès, parrain ljw2358 et règles de répartition nette",
+          privT: "Politique de Confidentialité",
+          privD: "Données collectées, conservation/suppression et support@hkwb.world",
+          amlT: "AML / KYC",
+          amlD: "Lutte anti-blanchiment, vérification KYC et contrôle des anomalies",
+          dockBank: "BANQUE (COMING SOON)",
+          bankModalMsg: "Banque HKWB (COMING SOON) · Modèle net 30% / 30% / 30%",
+          nexusModalMsg: "HK-NEXUS (ljw2358.github.io/HK-NEXUS) · Modèle 30g 3e personne",
+          closeBtn: "Fermer"
+        }),
+        de: buildPack({
+          heroTitle: "Digitale Finanzwelt der Nächsten Generation mit Mensch und Technologie",
+          referralLine: "Empfehlungscode (Standard): ljw2358 · Offizielle Domain: hkwb.world (ljw2358.github.io/HKWB) · NEXUS: ljw2358.github.io/HK-NEXUS",
+          qrTab: "HKWB QR-Code",
+          patTab: "Mustersperre",
+          qrBoxTitle: "HKWB · hkwb.world QR-Prüfung",
+          qrStandby: "QR Bereit · Empfehlung ljw2358",
+          qrCheckBtn: "QR-Verbindung Prüfen",
+          qrDone: "QR Geprüft · Verbunden mit hkwb.world",
+          patBoxTitle: "Linienmuster-Sperre (1 → 2 → 5 → 8 → 9)",
+          patStandby: "Punkte antippen und verbinden.",
+          patResetBtn: "Muster Löschen",
+          patDone: "Muster Bestätigt",
+          patErr: "Abweichung · Verbinde 1 → 2 → 5 → 8 → 9",
+          dashTitle: "Persönliches Vermögens-Dashboard",
+          splitBar: "Nettogewinnverteilung: UBI 30% · Betrieb 30% · HK Sozialstiftung 30% · Sofort-Reinvestition · Neuverteilung",
+          estLabel: "Geschätztes Gesamtvermögen",
+          estSub: "Einheitliche Feststrategie · Automatische Defizit-Neuverteilung",
+          piLabel: "Pi-Verknüpfte Werte",
+          piSub: "Mainnet-Ledger verknüpfter Saldo",
+          intLabel: "Laufende Zinsen in Echtzeit",
+          intSub: "Sekundengenaue Gutschrift · Sofort-Reinvestition",
+          netTitle: "Verteiltes 10-Knoten-Netzwerk",
+          partnersBar: "Hilfspartner: Ärzte ohne Grenzen · Save the Children · UNHCR",
+          nodes: [
+            ["Wallet Verbinden", "Link · Status"], ["Überweisen", "Adresse · Senden"], ["Bezahlen", "Karte · QR"], ["Einlegen", "Laufzeit · Zins"],
+            ["Prämien", "Aktivität · Abholen"], ["Grundeinkommen", "UBI · Abholen"], ["Swap", "Asset · Tausch"], ["DEX-Swap", "Pool · Abrechnung"],
+            ["LP-Staking", "Liquidität · Sperre"], ["PI-Bestand", "Ledger · Prüfen"]
+          ],
+          nodePickMsg: "[10-Knoten-Netzwerk] {name} ({sub}) gewählt · Hilfspartner aktiv",
+          l1Title: "Ebene 1 · Einlagebetrag und Laufzeitzins",
+          l2Title: "Ebene 2 · Laufzeitrendite und Vorzeitiger Ausstieg (2%)",
+          l3Title: "Ebene 3 · Einlage Ausführen / Vorzeitiger Ausstieg (2%)",
+          t1: "1 Monat · 2~4%",
+          t3: "3 Monate · 3~5%",
+          t6: "6 Monate · 4~7%",
+          t12: "12 Monate · 6~9%",
+          t24: "24 Monate · 8~12%",
+          t36: "36 Monate · 10~15%",
+          t60: "60 Monate · 12~20%",
+          cTerm: "Gewählte Laufzeit: {months} Monate",
+          cEst: "Gesch. Zins (Sofort-Reinvestition): +{est} π",
+          cEarly: "Vorzeitiger Ausstieg (2%): +{early} π (Gesamt {totalEarly} π)",
+          runDeposit: "Einlage Ausführen",
+          runEarly: "Vorzeitiger Ausstieg (2%)",
+          depMsg: "Einlage von {amt} π ({months}M) erfasst.",
+          earlyMsg: "Vorzeitiger Ausstieg (2%) ergibt {totalEarly} π gesamt.",
+          pinniTitle: "ASI Beratung · Pinni",
+          pinniSub: "Laufzeitzinsen (1~60M) · Sofort-Reinvestition · Neuverteilung",
+          pinniB1: "Pinni: Beratung nach Laufzeitzinsen (1~60M), Sofort-Reinvestition und Neuverteilung.",
+          pinniB2: "Pinni: Saldo 11778.8954 π · Zinsen +₩ 482658.3827 · Sofort-Reinvestition",
+          pinniPh: "ASI Beratung · Pinni Fragen",
+          sendBtn: "Senden",
+          pinniReply: "Pinni: '{q}' erhalten · UBI 30% / Betrieb 30% / HK Stiftung 30% & 2% Ausstieg gelten.",
+          snsTitle: "YouTube und TikTok",
+          snsSub: "ASI Beratungsleitfaden · @Hyekong2026",
+          supportLine: "Kontakt: support@hkwb.world",
+          refShort: "Empfehlung: ljw2358",
+          termsT: "Nutzungsbedingungen",
+          termsD: "Nutzungsregeln, Empfehlung ljw2358 und Gewinnverteilung",
+          privT: "Datenschutzerklärung",
+          privD: "Datenumfang, Aufbewahrung/Löschung und support@hkwb.world",
+          amlT: "AML / KYC",
+          amlD: "Geldwäscheüberwachung, KYC-Prüfung und Auffälligkeitskontrollen",
+          dockBank: "BANK (COMING SOON)",
+          bankModalMsg: "HKWB Bank (COMING SOON) · 30% / 30% / 30% Nettogewinnmodell",
+          nexusModalMsg: "HK-NEXUS (ljw2358.github.io/HK-NEXUS) · 30g 3rd-Person-Kamerareihe",
+          closeBtn: "Schließen"
+        }),
+        ru: buildPack({
+          heroTitle: "Цифровые финансы нового поколения на стыке человека и технологий",
+          referralLine: "Код приглашения (по умолчанию): ljw2358 · Домен: hkwb.world (ljw2358.github.io/HKWB) · NEXUS: ljw2358.github.io/HK-NEXUS",
+          qrTab: "QR-код HKWB",
+          patTab: "Графический ключ",
+          qrBoxTitle: "Проверка QR HKWB · hkwb.world",
+          qrStandby: "QR готов · Код ljw2358",
+          qrCheckBtn: "Проверить QR-связь",
+          qrDone: "QR подтвержден · Связь с hkwb.world активна",
+          patBoxTitle: "Линейный графический ключ (1 → 2 → 5 → 8 → 9)",
+          patStandby: "Нажмите и соедините точки линией.",
+          patResetBtn: "Очистить узор",
+          patDone: "Графический ключ верен",
+          patErr: "Неверно · Соедините 1 → 2 → 5 → 8 → 9",
+          dashTitle: "Панель личных активов",
+          splitBar: "Распределение чистой прибыли: UBI 30% · Операции 30% · Фонд HK 30% · Реинвест дивидендов · Реаллокация",
+          estLabel: "Оценочные общие активы",
+          estSub: "Единая фиксированная стратегия · Автореаллокация дефицита",
+          piLabel: "Активы, связанные с Pi",
+          piSub: "Баланс, связанный с реестром mainnet",
+          intLabel: "Накопленные проценты в реальном времени",
+          intSub: "Посекундное начисление · Автореинвест дивидендов",
+          netTitle: "Распределенная сеть из 10 узлов",
+          partnersBar: "Гуманитарные партнеры: Врачи без границ · Save the Children · УВКБ ООН",
+          nodes: [
+            ["Связь кошелька", "Связь · Статус"], ["Перевод", "Адрес · Отправка"], ["Оплата", "Карта · QR"], ["Вклад", "Срок · Ставка"],
+            ["Награды", "Активность · Получение"], ["Базовый доход", "UBI · Получение"], ["Обмен", "Актив · Обмен"], ["DEX-обмен", "Пул · Исполнение"],
+            ["LP-стейкинг", "Ликвидность · Вклад"], ["Баланс PI", "Реестр · Проверка"]
+          ],
+          nodePickMsg: "[Сеть 10 узлов] Выбрано {name} ({sub}) · Партнеры активны",
+          l1Title: "Уровень 1 · Сумма вклада и ставка по сроку",
+          l2Title: "Уровень 2 · Доход к сроку и досрочный выход (2%)",
+          l3Title: "Уровень 3 · Внести вклад / Досрочный выход (2%)",
+          t1: "1 месяц · 2~4%",
+          t3: "3 месяца · 3~5%",
+          t6: "6 месяцев · 4~7%",
+          t12: "12 месяцев · 6~9%",
+          t24: "24 месяца · 8~12%",
+          t36: "36 месяцев · 10~15%",
+          t60: "60 месяцев · 12~20%",
+          cTerm: "Выбранный срок: {months} мес.",
+          cEst: "Прогноз дохода (автореинвест): +{est} π",
+          cEarly: "Досрочный выход (2%): +{early} π (Итого {totalEarly} π)",
+          runDeposit: "Внести вклад",
+          runEarly: "Досрочный выход (2%)",
+          depMsg: "Вклад {amt} π ({months} мес.) зарегистрирован.",
+          earlyMsg: "При досрочном выходе (2%) к получению {totalEarly} π.",
+          pinniTitle: "Консалтинг ASI · Пинни",
+          pinniSub: "Ставки по срокам (1~60 мес.) · Автореинвест · Реаллокация",
+          pinniB1: "Пинни: Руководствуемся ставками по срокам (1~60 мес.), автореинвестом и реаллокацией.",
+          pinniB2: "Пинни: Баланс 11778.8954 π · Проценты +₩ 482658.3827 · Автореинвест",
+          pinniPh: "Спросить ASI Консалтинг · Пинни",
+          sendBtn: "Отправить",
+          pinniReply: "Пинни: Запрос «{q}» принят · Действуют UBI 30% / Операции 30% / Фонд HK 30% и выход 2%.",
+          snsTitle: "YouTube и TikTok",
+          snsSub: "Гид ASI Консалтинга · @Hyekong2026",
+          supportLine: "Связь: support@hkwb.world",
+          refShort: "Код: ljw2358",
+          termsT: "Условия использования",
+          termsD: "Правила сервиса, код ljw2358 и распределение прибыли",
+          privT: "Политика конфиденциальности",
+          privD: "Объем данных, хранение/удаление и support@hkwb.world",
+          amlT: "AML / KYC",
+          amlD: "Мониторинг ПОД/ФТ, проверка KYC и контроль аномалий",
+          dockBank: "БАНК (COMING SOON)",
+          bankModalMsg: "Банк HKWB (COMING SOON) · Модель чистой прибыли 30% / 30% / 30%",
+          nexusModalMsg: "HK-NEXUS (ljw2358.github.io/HK-NEXUS) · Серия 30г от 3-го лица",
+          closeBtn: "Закрыть"
+        }),
+        pt: buildPack({
+          heroTitle: "Finanças Digitais da Próxima Geração Onde Humanidade e Tecnologia Coexistem",
+          referralLine: "Código de Indicação (Padrão): ljw2358 · Domínio Oficial: hkwb.world (ljw2358.github.io/HKWB) · NEXUS: ljw2358.github.io/HK-NEXUS",
+          qrTab: "Código QR HKWB",
+          patTab: "Bloqueio por Padrão",
+          qrBoxTitle: "Verificação QR HKWB · hkwb.world",
+          qrStandby: "QR em Espera · Indicação ljw2358",
+          qrCheckBtn: "Verificar Conexão QR",
+          qrDone: "QR Verificado · Conectado ao hkwb.world",
+          patBoxTitle: "Bloqueio por Linha (1 → 2 → 5 → 8 → 9)",
+          patStandby: "Toque e arraste pelos pontos para ligar.",
+          patResetBtn: "Limpar Padrão",
+          patDone: "Padrão Verificado",
+          patErr: "Não Confere · Ligue 1 → 2 → 5 → 8 → 9",
+          dashTitle: "Painel de Ativos Pessoais",
+          splitBar: "Divisão Líquida: UBI 30% · Operação 30% · Fundação Social HK 30% · Reinvestimento Auto · Realocação",
+          estLabel: "Ativos Totais Estimados",
+          estSub: "Estratégia fixa única · Realocação automática de déficits",
+          piLabel: "Ativos Vinculados a Pi",
+          piSub: "Saldo vinculado ao livro-razão da mainnet",
+          intLabel: "Juros Acumulados em Tempo Real",
+          intSub: "Acumulação por segundo · Reinvestimento automático",
+          netTitle: "Rede Distribuída de 10 Nós",
+          partnersBar: "Parceiros Humanitários: MSF · Save the Children · ACNUR",
+          nodes: [
+            ["Ligar Carteira", "Vínculo · Status"], ["Transferir", "Endereço · Enviar"], ["Pagar", "Cartão · QR"], ["Depositar", "Prazo · Taxa"],
+            ["Recompensas", "Atividade · Resgatar"], ["Renda Básica", "UBI · Resgatar"], ["Trocar", "Ativo · Swap"], ["Swap DEX", "Pool · Liquidação"],
+            ["Staking LP", "Liquidez · Trava"], ["Saldo PI", "Razão · Verificar"]
+          ],
+          nodePickMsg: "[Rede de 10 Nós] {name} ({sub}) selecionado · Parceiros ativos",
+          l1Title: "Camada 1 · Valor do Depósito e Taxa por Prazo",
+          l2Title: "Camada 2 · Juros no Vencimento e Resgate Antecipado (2%)",
+          l3Title: "Camada 3 · Executar Depósito / Resgate Antecipado (2%)",
+          t1: "1 Mês · 2~4%",
+          t3: "3 Meses · 3~5%",
+          t6: "6 Meses · 4~7%",
+          t12: "12 Meses · 6~9%",
+          t24: "24 Meses · 8~12%",
+          t36: "36 Meses · 10~15%",
+          t60: "60 Meses · 12~20%",
+          cTerm: "Prazo Escolhido: {months} Meses",
+          cEst: "Juros Est. (Reinvestimento Auto): +{est} π",
+          cEarly: "Resgate Antecipado (2%): +{early} π (Total {totalEarly} π)",
+          runDeposit: "Executar Depósito",
+          runEarly: "Resgate Antecipado (2%)",
+          depMsg: "Depósito de {amt} π ({months}M) registrado.",
+          earlyMsg: "Resgate antecipado (2%) paga {totalEarly} π no total.",
+          pinniTitle: "Consultoria ASI · Pinni",
+          pinniSub: "Taxas por prazo (1~60M) · Reinvestimento auto · Realocação",
+          pinniB1: "Pinni: Orientação por taxas de prazo (1~60M), reinvestimento auto e realocação.",
+          pinniB2: "Pinni: Saldo 11778.8954 π · Juros +₩ 482658.3827 · Reinvestimento auto",
+          pinniPh: "Perguntar à ASI · Pinni",
+          sendBtn: "Enviar",
+          pinniReply: "Pinni: Recebido '{q}' · Aplica UBI 30% / Operação 30% / Fundação HK 30% e saída 2%.",
+          snsTitle: "YouTube e TikTok",
+          snsSub: "Guia Consultoria ASI · @Hyekong2026",
+          supportLine: "Contato: support@hkwb.world",
+          refShort: "Indicação: ljw2358",
+          termsT: "Termos de Serviço",
+          termsD: "Regras de uso, indicação ljw2358 e divisão líquida",
+          privT: "Política de Privacidade",
+          privD: "Escopo de dados, retenção/exclusão e support@hkwb.world",
+          amlT: "AML / KYC",
+          amlD: "Monitoramento antilavagem, verificação KYC e restrições",
+          dockBank: "BANCO (COMING SOON)",
+          bankModalMsg: "Banco HKWB (COMING SOON) · Modelo líquido 30% / 30% / 30%",
+          nexusModalMsg: "HK-NEXUS (ljw2358.github.io/HK-NEXUS) · Linha 30g em 3ª pessoa",
+          closeBtn: "Fechar"
+        }),
+        it: buildPack({
+          heroTitle: "Finanza Digitale di Nuova Generazione Dove Umanità e Tecnologia Coesistono",
+          referralLine: "Referral (Predefinito): ljw2358 · Dominio Ufficiale: hkwb.world (ljw2358.github.io/HKWB) · NEXUS: ljw2358.github.io/HK-NEXUS",
+          qrTab: "Codice QR HKWB",
+          patTab: "Blocco a Sequenza",
+          qrBoxTitle: "Verifica QR HKWB · hkwb.world",
+          qrStandby: "QR in Attesa · Referral ljw2358",
+          qrCheckBtn: "Verifica Link QR",
+          qrDone: "QR Verificato · Connesso a hkwb.world",
+          patBoxTitle: "Sequenza a Linee (1 → 2 → 5 → 8 → 9)",
+          patStandby: "Tocca e trascina sui punti per collegare.",
+          patResetBtn: "Cancella Sequenza",
+          patDone: "Sequenza Verificata",
+          patErr: "Errata · Collega 1 → 2 → 5 → 8 → 9",
+          dashTitle: "Dashboard Asset Personali",
+          splitBar: "Riparto Netto: UBI 30% · Gestione 30% · Fondazione Sociale HK 30% · Reinvestimento Auto · Riallocazione",
+          estLabel: "Asset Totali Stimati",
+          estSub: "Strategia fissa unica · Riallocazione automatica deficit",
+          piLabel: "Asset Collegati a Pi",
+          piSub: "Saldo collegato al registro mainnet",
+          intLabel: "Interessi Maturati in Tempo Reale",
+          intSub: "Maturazione al secondo · Reinvestimento auto",
+          netTitle: "Rete Distribuita a 10 Nodi",
+          partnersBar: "Partner Umanitari: MSF · Save the Children · UNHCR",
+          nodes: [
+            ["Collega Wallet", "Link · Stato"], ["Trasferisci", "Indirizzo · Invia"], ["Paga", "Carta · QR"], ["Deposita", "Durata · Tasso"],
+            ["Premi", "Attività · Ritira"], ["Reddito Base", "UBI · Ritira"], ["Swap", "Asset · Cambio"], ["Swap DEX", "Pool · Regolamento"],
+            ["Staking LP", "Liquidità · Blocco"], ["Saldo PI", "Registro · Verifica"]
+          ],
+          nodePickMsg: "[Rete 10 Nodi] {name} ({sub}) selezionato · Partner attivi",
+          l1Title: "Livello 1 · Importo Deposito e Tasso per Durata",
+          l2Title: "Livello 2 · Interessi a Scadenza e Uscita Anticipata (2%)",
+          l3Title: "Livello 3 · Esegui Deposito / Uscita Anticipata (2%)",
+          t1: "1 Mese · 2~4%",
+          t3: "3 Mesi · 3~5%",
+          t6: "6 Mesi · 4~7%",
+          t12: "12 Mesi · 6~9%",
+          t24: "24 Mesi · 8~12%",
+          t36: "36 Mesi · 10~15%",
+          t60: "60 Mesi · 12~20%",
+          cTerm: "Durata Scelta: {months} Mesi",
+          cEst: "Interesse Stimato (Reinvestimento Auto): +{est} π",
+          cEarly: "Uscita Anticipata (2%): +{early} π (Totale {totalEarly} π)",
+          runDeposit: "Esegui Deposito",
+          runEarly: "Uscita Anticipata (2%)",
+          depMsg: "Deposito di {amt} π ({months}M) registrato.",
+          earlyMsg: "Uscita anticipata (2%) eroga {totalEarly} π in totale.",
+          pinniTitle: "Consulenza ASI · Pinni",
+          pinniSub: "Tassi per durata (1~60M) · Reinvestimento auto · Riallocazione",
+          pinniB1: "Pinni: Guida con tassi per durata (1~60M), reinvestimento auto e riallocazione.",
+          pinniB2: "Pinni: Saldo 11778.8954 π · Interessi +₩ 482658.3827 · Reinvestimento auto",
+          pinniPh: "Chiedi a ASI · Pinni",
+          sendBtn: "Invia",
+          pinniReply: "Pinni: Ricevuto '{q}' · Valgono UBI 30% / Gestione 30% / Fondazione HK 30% e uscita 2%.",
+          snsTitle: "YouTube e TikTok",
+          snsSub: "Guida Consulenza ASI · @Hyekong2026",
+          supportLine: "Contatto: support@hkwb.world",
+          refShort: "Referral: ljw2358",
+          termsT: "Termini di Servizio",
+          termsD: "Condizioni d'uso, referral ljw2358 e riparto netto",
+          privT: "Informativa sulla Privacy",
+          privD: "Ambito dati, conservazione/eliminazione e support@hkwb.world",
+          amlT: "AML / KYC",
+          amlD: "Monitoraggio antiriciclaggio, verifica KYC e controlli anomalie",
+          dockBank: "BANCA (COMING SOON)",
+          bankModalMsg: "Banca HKWB (COMING SOON) · Modello netto 30% / 30% / 30%",
+          nexusModalMsg: "HK-NEXUS (ljw2358.github.io/HK-NEXUS) · Serie 30g in 3ª persona",
+          closeBtn: "Chiudi"
+        }),
+        ar: buildPack({
+          heroTitle: "التمويل الرقمي للجيل القادم حيث تتعايش البشرية والتقنية",
+          referralLine: "رمز الإحالة (الافتراضي): ljw2358 · النطاق الرسمي: hkwb.world (ljw2358.github.io/HKWB) · NEXUS: ljw2358.github.io/HK-NEXUS",
+          qrTab: "رمز QR لـ HKWB",
+          patTab: "قفل النمط",
+          qrBoxTitle: "التحقق من QR لـ HKWB · hkwb.world",
+          qrStandby: "QR في وضع الاستعداد · إحالة ljw2358",
+          qrCheckBtn: "التحقق من اتصال QR",
+          qrDone: "تم التحقق من QR · متصل بـ hkwb.world",
+          patBoxTitle: "قفل النمط الخطي (1 → 2 → 5 → 8 → 9)",
+          patStandby: "اضغط واسحب عبر النقاط للتوصيل.",
+          patResetBtn: "مسح النمط",
+          patDone: "تم التحقق من النمط",
+          patErr: "غير متطابق · صل 1 → 2 → 5 → 8 → 9",
+          dashTitle: "لوحة الأصول الشخصية",
+          splitBar: "توزيع صافي الربح: دخل أساسي 30% · تشغيل 30% · مؤسسة HK الاجتماعية 30% · إعادة استثمار · إعادة توزيع",
+          estLabel: "إجمالي الأصول التقديرية",
+          estSub: "استراتيجية ثابتة واحدة · إعادة توزيع تلقائية للعجز",
+          piLabel: "الأصول المرتبطة بـ Pi",
+          piSub: "رصيد مرتبط بسجل الشبكة الرئيسية",
+          intLabel: "الفائدة المتراكمة لحظياً",
+          intSub: "تراكم كل ثانية · إعادة استثمار تلقائية",
+          netTitle: "شبكة موزعة من 10 عقد",
+          partnersBar: "شركاء الإغاثة: أطباء بلا حدود · أنقذوا الأطفال · مفوضية اللاجئين",
+          nodes: [
+            ["ربط المحفظة", "ربط · حالة"], ["تحويل", "عنوان · إرسال"], ["دفع", "بطاقة · QR"], ["إيداع", "مدة · فائدة"],
+            ["مكافآت", "نشاط · استلام"], ["دخل أساسي", "UBI · استلام"], ["مبادلة", "أصل · تبديل"], ["مبادلة DEX", "مجمع · تنفيذ"],
+            ["تخزين LP", "سيولة · إيداع"], ["رصيد PI", "سجل · تحقق"]
+          ],
+          nodePickMsg: "[شبكة 10 عقد] تم اختيار {name} ({sub}) · شركاء الإغاثة نشطون",
+          l1Title: "الطبقة 1 · مبلغ الإيداع وسعر المدة",
+          l2Title: "الطبقة 2 · فائدة الاستحقاق والخروج المبكر (2%)",
+          l3Title: "الطبقة 3 · تنفيذ الإيداع / الخروج المبكر (2%)",
+          t1: "شهر واحد · 2~4%",
+          t3: "3 أشهر · 3~5%",
+          t6: "6 أشهر · 4~7%",
+          t12: "12 شهراً · 6~9%",
+          t24: "24 شهراً · 8~12%",
+          t36: "36 شهراً · 10~15%",
+          t60: "60 شهراً · 12~20%",
+          cTerm: "المدة المختارة: {months} أشهر",
+          cEst: "الفائدة التقديرية (إعادة استثمار): +{est} π",
+          cEarly: "خروج مبكر (2%): +{early} π (الإجمالي {totalEarly} π)",
+          runDeposit: "تنفيذ الإيداع",
+          runEarly: "خروج مبكر (2%)",
+          depMsg: "تم تسجيل إيداع {amt} π ({months} أشهر).",
+          earlyMsg: "الخروج المبكر (2%) يمنح {totalEarly} π إجمالاً.",
+          pinniTitle: "استشارات ASI · بيني",
+          pinniSub: "أسعار المدد (1~60 شهراً) · إعادة استثمار · إعادة توزيع",
+          pinniB1: "بيني: إرشاد وفق أسعار المدد (1~60 شهراً) وإعادة الاستثمار وإعادة التوزيع.",
+          pinniB2: "بيني: الرصيد 11778.8954 π · الفائدة +₩ 482658.3827 · إعادة استثمار",
+          pinniPh: "اسأل استشارات ASI · بيني",
+          sendBtn: "إرسال",
+          pinniReply: "بيني: تم استلام '{q}' · يطبق الدخل الأساسي 30% / التشغيل 30% / مؤسسة HK 30% والخروج 2%.",
+          snsTitle: "يوتيوب وتيك توك",
+          snsSub: "دليل استشارات ASI · @Hyekong2026",
+          supportLine: "الدعم: support@hkwb.world",
+          refShort: "إحالة: ljw2358",
+          termsT: "شروط الخدمة",
+          termsD: "شروط الاستخدام، إحالة ljw2358 وتوزيع صافي الربح",
+          privT: "سياسة الخصوصية",
+          privD: "نطاق البيانات، الاحتفاظ/الحذف و support@hkwb.world",
+          amlT: "AML / KYC",
+          amlD: "مراقبة مكافحة غسل الأموال والتحقق KYC وضوابط الشذوذ",
+          dockBank: "البنك (COMING SOON)",
+          bankModalMsg: "بنك HKWB (COMING SOON) · نموذج صافي الربح 30% / 30% / 30%",
+          nexusModalMsg: "HK-NEXUS (ljw2358.github.io/HK-NEXUS) · سلسلة 30 جم للتصوير",
+          closeBtn: "إغلاق"
+        })
+      };
+
+      const LOCALE_52 = {
+        hi: {
+          heroTitle: "अगली पीढ़ी का डिजिटल वित्त जहाँ मानवता और तकनीक साथ चलते हैं",
+          qrTab: "HKWB QR कोड", patTab: "पैटर्न लॉक",
+          dashTitle: "व्यक्तिगत संपत्ति डैशबोर्ड", netTitle: "10-नोड वितरित नेटवर्क",
+          l1Title: "स्तर 1 · जमा राशि और अवधि ब्याज दर", l2Title: "स्तर 2 · परिपक्वता ब्याज और समयपूर्व निकासी (2%)",
+          l3Title: "स्तर 3 · जमा करें / समयपूर्व निकासी (2%)", pinniTitle: "ASI परामर्श · पिन्नी",
+          snsTitle: "YouTube और TikTok", termsT: "सेवा की शर्तें", privT: "गोपनीयता नीति",
+          amlT: "AML / KYC", dockBank: "बैंक (COMING SOON)", closeBtn: "बंद करें",
+          nodes: [["वॉलेट लिंक", "लिंक · स्थिति"], ["स्थानांतरण", "पता · भेजें"], ["भुगतान", "कार्ड · QR"], ["जमा", "अवधि · दर"], ["पुरस्कार", "गतिविधि · दावा"], ["बुनियादी आय", "UBI · दावा"], ["स्वैप", "संपत्ति · विनिमय"], ["DEX स्वैप", "पूल · निपटान"], ["LP स्टेकिंग", "तरलता · लॉक"], ["PI शेष", "लेज़र · सत्यापन"]]
+        },
+        bn: {
+          heroTitle: "পরবর্তী প্রজন্মের ডিজিটাল অর্থব্যবস্থা যেখানে মানবতা ও প্রযুক্তি সহাবস্থান করে",
+          qrTab: "HKWB QR কোড", patTab: "প্যাটার্ন লক",
+          dashTitle: "ব্যক্তিগত সম্পদ ড্যাশবোর্ড", netTitle: "১০-নোড ডিস্ট্রিবিউটেড নেটওয়ার্ক",
+          l1Title: "স্তর ১ · জমার পরিমাণ ও মেয়াদের হার", l2Title: "স্তর ২ · মেয়াদোত্তীর্ণ সুদ ও আগে উত্তোলন (২%)",
+          l3Title: "স্তর ৩ · জমা কার্যকর / আগে উত্তোলন (২%)", pinniTitle: "ASI পরামর্শ · পিন্নি",
+          snsTitle: "YouTube ও TikTok", termsT: "সেবার শর্তাবলি", privT: "গোপনীয়তা নীতি",
+          amlT: "AML / KYC", dockBank: "ব্যাংক (COMING SOON)", closeBtn: "বন্ধ করুন",
+          nodes: [["ওয়ালেট সংযোগ", "সংযোগ · স্থিতি"], ["স্থানান্তর", "ঠিকানা · পাঠান"], ["পেমেন্ট", "কার্ড · QR"], ["জমা", "মেয়াদ · হার"], ["পুরস্কার", "কার্যক্রম · দাবি"], ["মৌলিক আয়", "UBI · দাবি"], ["সোয়াপ", "সম্পদ · বিনিময়"], ["DEX সোয়াপ", "পুল · নিষ্পত্তি"], ["LP স্টেকিং", "তারল্য · লক"], ["PI ব্যালেন্স", "লেজার · যাচাই"]]
+        },
+        vi: {
+          heroTitle: "Tài Chính Số Thế Hệ Mới Nơi Nhân Loại Và Công Nghệ Cùng Tồn Tại",
+          qrTab: "Mã QR HKWB", patTab: "Khóa Hình Vẽ",
+          dashTitle: "Bảng Tài Sản Cá Nhân", netTitle: "Mạng Phân Tán 10 Nút",
+          l1Title: "Tầng 1 · Số Tiền Gửi & Lãi Suất Theo Kỳ Hạn", l2Title: "Tầng 2 · Lãi Đáo Hạn & Rút Trước Hạn (2%)",
+          l3Title: "Tầng 3 · Thực Hiện Gửi / Rút Trước Hạn (2%)", pinniTitle: "Tư Vấn ASI · Pinni",
+          snsTitle: "YouTube và TikTok", termsT: "Điều Khoản Dịch Vụ", privT: "Chính Sách Quyền Riêng Tư",
+          amlT: "AML / KYC", dockBank: "NGÂN HÀNG (COMING SOON)", closeBtn: "Đóng",
+          nodes: [["Liên Kết Ví", "Liên Kết · Trạng Thái"], ["Chuyển Khoản", "Địa Chỉ · Gửi"], ["Thanh Toán", "Thẻ · QR"], ["Tiền Gửi", "Kỳ Hạn · Lãi"], ["Phần Thưởng", "Hoạt Động · Nhận"], ["Thu Nhập Cơ Bản", "UBI · Nhận"], ["Hoán Đổi", "Tài Sản · Đổi"], ["Hoán Đổi DEX", "Pool · Khớp Lệnh"], ["Staking LP", "Thanh Khoản · Khóa"], ["Số Dư PI", "Sổ Cái · Xác Minh"]]
+        },
+        th: {
+          heroTitle: "การเงินดิจิทัลยุคใหม่ที่มนุษยชาติและเทคโนโลยีอยู่ร่วมกัน",
+          qrTab: "QR โค้ด HKWB", patTab: "ล็อกรูปแบบ",
+          dashTitle: "แดชบอร์ดสินทรัพย์ส่วนตัว", netTitle: "เครือข่ายกระจาย 10 โหนด",
+          l1Title: "ชั้น 1 · จำนวนเงินฝากและอัตราดอกเบี้ยตามระยะเวลา", l2Title: "ชั้น 2 · ดอกเบี้ยครบกำหนดและถอนก่อนกำหนด (2%)",
+          l3Title: "ชั้น 3 · ฝากเงิน / ถอนก่อนกำหนด (2%)", pinniTitle: "ที่ปรึกษา ASI · ปินนี",
+          snsTitle: "YouTube และ TikTok", termsT: "ข้อกำหนดการให้บริการ", privT: "นโยบายความเป็นส่วนตัว",
+          amlT: "AML / KYC", dockBank: "ธนาคาร (COMING SOON)", closeBtn: "ปิด",
+          nodes: [["เชื่อมกระเป๋า", "เชื่อม · สถานะ"], ["โอนเงิน", "ที่อยู่ · ส่ง"], ["ชำระเงิน", "บัตร · QR"], ["เงินฝาก", "ระยะ · ดอกเบี้ย"], ["รางวัล", "กิจกรรม · รับ"], ["รายได้พื้นฐาน", "UBI · รับ"], ["สวอป", "สินทรัพย์ · แลก"], ["DEX สวอป", "พูล · จับคู่"], ["LP สเตกิ้ง", "สภาพคล่อง · ล็อก"], ["ยอด PI", "สมุดบัญชี · ตรวจ"]]
+        },
+        id: {
+          heroTitle: "Keuangan Digital Generasi Baru Tempat Manusia & Teknologi Berdampingan",
+          qrTab: "Kode QR HKWB", patTab: "Kunci Pola",
+          dashTitle: "Dasbor Aset Pribadi", netTitle: "Jaringan Terdistribusi 10 Node",
+          l1Title: "Lapisan 1 · Jumlah Deposit & Suku Bunga Tenor", l2Title: "Lapisan 2 · Bunga Jatuh Tempo & Keluar Awal (2%)",
+          l3Title: "Lapisan 3 · Eksekusi Deposit / Keluar Awal (2%)", pinniTitle: "Konsultasi ASI · Pinni",
+          snsTitle: "YouTube dan TikTok", termsT: "Ketentuan Layanan", privT: "Kebijakan Privasi",
+          amlT: "AML / KYC", dockBank: "BANK (COMING SOON)", closeBtn: "Tutup",
+          nodes: [["Hubung Dompet", "Tautan · Status"], ["Transfer", "Alamat · Kirim"], ["Bayar", "Kartu · QR"], ["Deposit", "Tenor · Bunga"], ["Hadiah", "Aktivitas · Klaim"], ["Pendapatan Dasar", "UBI · Klaim"], ["Swap", "Aset · Tukar"], ["Swap DEX", "Pool · Penyelesaian"], ["Staking LP", "Likuiditas · Kunci"], ["Saldo PI", "Buku Besar · Verifikasi"]]
+        },
+        ms: {
+          heroTitle: "Kewangan Digital Generasi Baharu Tempat Manusia & Teknologi Wujud Bersama",
+          qrTab: "Kod QR HKWB", patTab: "Kunci Corak",
+          dashTitle: "Papan Pemuka Aset Peribadi", netTitle: "Rangkaian Teragih 10 Nod",
+          l1Title: "Lapisan 1 · Jumlah Deposit & Kadar Mengikut Tempoh", l2Title: "Lapisan 2 · Faedah Matang & Keluar Awal (2%)",
+          l3Title: "Lapisan 3 · Laksana Deposit / Keluar Awal (2%)", pinniTitle: "Perundingan ASI · Pinni",
+          snsTitle: "YouTube dan TikTok", termsT: "Terma Perkhidmatan", privT: "Dasar Privasi",
+          amlT: "AML / KYC", dockBank: "BANK (COMING SOON)", closeBtn: "Tutup",
+          nodes: [["Paut Dompet", "Pautan · Status"], ["Pindahan", "Alamat · Hantar"], ["Bayar", "Kad · QR"], ["Deposit", "Tempoh · Kadar"], ["Ganjaran", "Aktiviti · Tuntut"], ["Pendapatan Asas", "UBI · Tuntut"], ["Tukar", "Aset · Pertukaran"], ["Tukar DEX", "Pool · Penyelesaian"], ["Staking LP", "Kecairan · Kunci"], ["Baki PI", "Lejar · Sahkan"]]
+        },
+        tl: {
+          heroTitle: "Makabagong Digital Finance Kung Saan Magkasama ang Tao at Teknolohiya",
+          qrTab: "HKWB QR Code", patTab: "Pattern Lock",
+          dashTitle: "Personal Asset Dashboard", netTitle: "10-Node Distributed Network",
+          l1Title: "Antas 1 · Halaga ng Deposito at Rate ayon sa Tagal", l2Title: "Antas 2 · Interes sa Maturity at Maagang Pag-alis (2%)",
+          l3Title: "Antas 3 · Ipatupad ang Deposito / Maagang Pag-alis (2%)", pinniTitle: "ASI Consulting · Pinni",
+          snsTitle: "YouTube at TikTok", termsT: "Mga Tuntunin ng Serbisyo", privT: "Patakaran sa Privacy",
+          amlT: "AML / KYC", dockBank: "BANKO (COMING SOON)", closeBtn: "Isara",
+          nodes: [["Ikonek Wallet", "Link · Status"], ["Maglipat", "Address · Ipadala"], ["Magbayad", "Card · QR"], ["Deposito", "Tagal · Rate"], ["Gantimpala", "Aktibidad · Kunin"], ["Basic Income", "UBI · Kunin"], ["Swap", "Asset · Palit"], ["DEX Swap", "Pool · Settle"], ["LP Staking", "Liquidity · Lock"], ["PI Balance", "Ledger · Verify"]]
+        },
+        tr: {
+          heroTitle: "İnsan ve Teknolojinin Bir Arada Yaşadığı Yeni Nesil Dijital Finans",
+          qrTab: "HKWB QR Kodu", patTab: "Desen Kilidi",
+          dashTitle: "Kişisel Varlık Paneli", netTitle: "10 Düğümlü Dağıtık Ağ",
+          l1Title: "Katman 1 · Yatırım Tutarı ve Vadeye Göre Faiz", l2Title: "Katman 2 · Vade Faizi ve Erken Çıkış (2%)",
+          l3Title: "Katman 3 · Yatırımı Gerçekleştir / Erken Çıkış (2%)", pinniTitle: "ASI Danışmanlık · Pinni",
+          snsTitle: "YouTube ve TikTok", termsT: "Hizmet Koşulları", privT: "Gizlilik Politikası",
+          amlT: "AML / KYC", dockBank: "BANKA (COMING SOON)", closeBtn: "Kapat",
+          nodes: [["Cüzdan Bağla", "Bağlantı · Durum"], ["Transfer", "Adres · Gönder"], ["Ödeme", "Kart · QR"], ["Yatırım", "Vade · Faiz"], ["Ödüller", "Aktivite · Al"], ["Temel Gelir", "UBI · Al"], ["Takas", "Varlık · Değişim"], ["DEX Takas", "Havuz · Mutabakat"], ["LP Stake", "Likidite · Kilit"], ["PI Bakiye", "Defter · Doğrula"]]
+        },
+        nl: {
+          heroTitle: "Digitale Financiën van de Volgende Generatie Waar Mens en Technologie Samengaan",
+          qrTab: "HKWB QR-code", patTab: "Patroonslot",
+          dashTitle: "Persoonlijk Activadashboard", netTitle: "Gedistribueerd 10-Knooppuntnetwerk",
+          l1Title: "Laag 1 · Inlegbedrag en Rente per Looptijd", l2Title: "Laag 2 · Eindejaarsrente en Vervroegde Uitstap (2%)",
+          l3Title: "Laag 3 · Storten Uitvoeren / Vervroegde Uitstap (2%)", pinniTitle: "ASI Advies · Pinni",
+          snsTitle: "YouTube en TikTok", termsT: "Servicevoorwaarden", privT: "Privacybeleid",
+          amlT: "AML / KYC", dockBank: "BANK (COMING SOON)", closeBtn: "Sluiten",
+          nodes: [["Wallet Koppelen", "Link · Status"], ["Overmaken", "Adres · Verzenden"], ["Betalen", "Kaart · QR"], ["Inleggen", "Looptijd · Rente"], ["Beloningen", "Activiteit · Claim"], ["Basisinkomen", "UBI · Claim"], ["Swappen", "Asset · Ruilen"], ["DEX Swap", "Pool · Afwikkelen"], ["LP Staking", "Liquiditeit · Vast"], ["PI Saldo", "Grootboek · Check"]]
+        },
+        sv: {
+          heroTitle: "Nästa Generations Digitala Finans Där Människa och Teknik Samexisterar",
+          qrTab: "HKWB QR-kod", patTab: "Mönsterlås",
+          dashTitle: "Personlig Tillgångspanel", netTitle: "Distribuerat 10-Nodsnätverk",
+          l1Title: "Lager 1 · Insättningsbelopp och Löptidsränta", l2Title: "Lager 2 · Löptidsränta och Förtida Uttag (2%)",
+          l3Title: "Lager 3 · Utför Insättning / Förtida Uttag (2%)", pinniTitle: "ASI Rådgivning · Pinni",
+          snsTitle: "YouTube och TikTok", termsT: "Användarvillkor", privT: "Integritetspolicy",
+          amlT: "AML / KYC", dockBank: "BANK (COMING SOON)", closeBtn: "Stäng",
+          nodes: [["Koppla Plånbok", "Länk · Status"], ["Överför", "Adress · Skicka"], ["Betala", "Kort · QR"], ["Insättning", "Löptid · Ränta"], ["Belöningar", "Aktivitet · Hämta"], ["Basinkomst", "UBI · Hämta"], ["Swap", "Tillgång · Byt"], ["DEX Swap", "Pool · Avräkning"], ["LP Staking", "Likviditet · Lås"], ["PI Saldo", "Liggar · Verifiera"]]
+        },
+        no: {
+          heroTitle: "Neste Generasjons Digitalfinans Der Menneske og Teknologi Samlever",
+          qrTab: "HKWB QR-kode", patTab: "Mønsterlås",
+          dashTitle: "Personlig Aktivadashbord", netTitle: "Distribuert 10-Nodenettverk",
+          l1Title: "Lag 1 · Innskuddsbeløp og Rente etter Periode", l2Title: "Lag 2 · Forfallsrente og Tidlig Uttak (2%)",
+          l3Title: "Lag 3 · Utfør Innskudd / Tidlig Uttak (2%)", pinniTitle: "ASI Rådgivning · Pinni",
+          snsTitle: "YouTube og TikTok", termsT: "Vilkår for Bruk", privT: "Personvernerklæring",
+          amlT: "AML / KYC", dockBank: "BANK (COMING SOON)", closeBtn: "Lukk",
+          nodes: [["Koble Lommebok", "Lenke · Status"], ["Overfør", "Adresse · Send"], ["Betal", "Kort · QR"], ["Innskudd", "Periode · Rente"], ["Belønninger", "Aktivitet · Hent"], ["Grunninntekt", "UBI · Hent"], ["Bytte", "Aktiv · Swap"], ["DEX Swap", "Pool · Oppgjør"], ["LP Staking", "Likviditet · Lås"], ["PI Saldo", "Hovedbok · Sjekk"]]
+        },
+        da: {
+          heroTitle: "Næste Generations Digital Finans Hvor Menneske og Teknologi Sameksisterer",
+          qrTab: "HKWB QR-kode", patTab: "Mønsterlås",
+          dashTitle: "Personligt Aktivdashboard", netTitle: "Distribueret 10-Nodenetværk",
+          l1Title: "Lag 1 · Indskudsbeløb og Rente efter Periode", l2Title: "Lag 2 · Udløbsrente og Førtidig Udgang (2%)",
+          l3Title: "Lag 3 · Udfør Indskud / Førtidig Udgang (2%)", pinniTitle: "ASI Rådgivning · Pinni",
+          snsTitle: "YouTube og TikTok", termsT: "Servicevilkår", privT: "Privatlivspolitik",
+          amlT: "AML / KYC", dockBank: "BANK (COMING SOON)", closeBtn: "Luk",
+          nodes: [["Forbind Pung", "Link · Status"], ["Overfør", "Adresse · Send"], ["Betal", "Kort · QR"], ["Indskud", "Periode · Rente"], ["Belønninger", "Aktivitet · Hent"], ["Basisindkomst", "UBI · Hent"], ["Swap", "Aktiv · Byt"], ["DEX Swap", "Pool · Afregning"], ["LP Staking", "Likviditet · Lås"], ["PI Saldo", "Hovedbog · Tjek"]]
+        },
+        fi: {
+          heroTitle: "Uuden Sukupolven Digitaalinen Talous, Jossa Ihminen ja Teknologia Kohtaavat",
+          qrTab: "HKWB QR-koodi", patTab: "Kuviolukko",
+          dashTitle: "Henkilökohtainen Varallisuusnäkymä", netTitle: "10 Solmun Hajautettu Verkosto",
+          l1Title: "Taso 1 · Talletussumma ja Määräaikakorko", l2Title: "Taso 2 · Erääntymiskorko ja Aikainen Irtautuminen (2%)",
+          l3Title: "Taso 3 · Tee Talletus / Aikainen Irtautuminen (2%)", pinniTitle: "ASI Konsultointi · Pinni",
+          snsTitle: "YouTube ja TikTok", termsT: "Käyttöehdot", privT: "Tietosuojakäytäntö",
+          amlT: "AML / KYC", dockBank: "PANKKI (COMING SOON)", closeBtn: "Sulje",
+          nodes: [["Yhdistä Lompakko", "Linkki · Tila"], ["Siirrä", "Osoite · Lähetä"], ["Maksa", "Kortti · QR"], ["Talletus", "Jakso · Korko"], ["Palkinnot", "Toiminta · Lunasta"], ["Perustulo", "UBI · Lunasta"], ["Vaihto", "Vara · Swap"], ["DEX Swap", "Pooli · Selvitys"], ["LP Staking", "Likviditeetti · Lukko"], ["PI Saldo", "Kirjanpito · Vahvista"]]
+        },
+        pl: {
+          heroTitle: "Cyfrowe Finanse Nowej Generacji, W Których Człowiek i Technologia Współistnieją",
+          qrTab: "Kod QR HKWB", patTab: "Blokada Wzorem",
+          dashTitle: "Panel Aktywów Osobistych", netTitle: "Rozproszona Sieć 10 Węzłów",
+          l1Title: "Warstwa 1 · Kwota Depozytu i Oprocentowanie Okresowe", l2Title: "Warstwa 2 · Odsetki na Koniec Okresu i Wcześniejsze Wyjście (2%)",
+          l3Title: "Warstwa 3 · Wykonaj Depozyt / Wcześniejsze Wyjście (2%)", pinniTitle: "Doradztwo ASI · Pinni",
+          snsTitle: "YouTube i TikTok", termsT: "Regulamin Usługi", privT: "Polityka Prywatności",
+          amlT: "AML / KYC", dockBank: "BANK (COMING SOON)", closeBtn: "Zamknij",
+          nodes: [["Połącz Portfel", "Link · Status"], ["Przelew", "Adres · Wyślij"], ["Płatność", "Karta · QR"], ["Depozyt", "Okres · Oprocentowanie"], ["Nagrody", "Aktywność · Odbierz"], ["Dochód Podstawowy", "UBI · Odbierz"], ["Swap", "Aktywo · Wymiana"], ["Swap DEX", "Pula · Rozliczenie"], ["Staking LP", "Płynność · Blokada"], ["Saldo PI", "Księga · Weryfikacja"]]
+        },
+        uk: {
+          heroTitle: "Цифрові фінанси нового покоління, де людина та технології співіснують",
+          qrTab: "QR-код HKWB", patTab: "Графічний ключ",
+          dashTitle: "Панель особистих активів", netTitle: "Розподілена мережа з 10 вузлів",
+          l1Title: "Рівень 1 · Сума вкладу та ставка за терміном", l2Title: "Рівень 2 · Дохід до терміну та достроковий вихід (2%)",
+          l3Title: "Рівень 3 · Внести вклад / Достроковий вихід (2%)", pinniTitle: "Консалтинг ASI · Пінні",
+          snsTitle: "YouTube та TikTok", termsT: "Умови використання", privT: "Політика конфіденційності",
+          amlT: "AML / KYC", dockBank: "БАНК (COMING SOON)", closeBtn: "Закрити",
+          nodes: [["Зв'язок гаманця", "Зв'язок · Статус"], ["Переказ", "Адреса · Надіслати"], ["Оплата", "Картка · QR"], ["Вклад", "Термін · Ставка"], ["Нагороди", "Активність · Отримати"], ["Базовий дохід", "UBI · Отримати"], ["Обмін", "Актив · Обмін"], ["DEX-обмін", "Пул · Виконання"], ["LP-стейкінг", "Ліквідність · Вклад"], ["Баланс PI", "Реєстр · Перевірка"]]
+        },
+        cs: {
+          heroTitle: "Digitální Finance Nové Generace Kde Člověk a Technologie Spoluexistují",
+          qrTab: "QR Kód HKWB", patTab: "Zámek Vzorem",
+          dashTitle: "Přehled Osobních Aktiv", netTitle: "Distribuovaná Síť 10 Uzlů",
+          l1Title: "Vrstva 1 · Výše Vkladu a Úrok Dle Období", l2Title: "Vrstva 2 · Úrok Při Splatnosti a Předčasný Výstup (2%)",
+          l3Title: "Vrstva 3 · Provést Vklad / Předčasný Výstup (2%)", pinniTitle: "Poradenství ASI · Pinni",
+          snsTitle: "YouTube a TikTok", termsT: "Podmínky Služby", privT: "Zásady Ochrany Soukromí",
+          amlT: "AML / KYC", dockBank: "BANKA (COMING SOON)", closeBtn: "Zavřít",
+          nodes: [["Propojit Peněženku", "Odkaz · Stav"], ["Převod", "Adresa · Odeslat"], ["Platba", "Karta · QR"], ["Vklad", "Období · Úrok"], ["Odměny", "Aktivita · Vybrat"], ["Základní Příjem", "UBI · Vybrat"], ["Swap", "Aktivum · Směna"], ["DEX Swap", "Pool · Vypořádání"], ["LP Staking", "Likvidita · Zámek"], ["Zůstatek PI", "Kniha · Ověření"]]
+        },
+        ro: {
+          heroTitle: "Finanțe Digitale de Nouă Generație Unde Umanitatea și Tehnologia Coexistă",
+          qrTab: "Cod QR HKWB", patTab: "Blocare prin Model",
+          dashTitle: "Panou Active Personale", netTitle: "Rețea Distribuită cu 10 Noduri",
+          l1Title: "Nivelul 1 · Suma Depozitului și Dobânda pe Perioadă", l2Title: "Nivelul 2 · Dobândă la Scadență și Ieșire Anticipată (2%)",
+          l3Title: "Nivelul 3 · Execută Depozit / Ieșire Anticipată (2%)", pinniTitle: "Consultanță ASI · Pinni",
+          snsTitle: "YouTube și TikTok", termsT: "Termeni și Condiții", privT: "Politica de Confidențialitate",
+          amlT: "AML / KYC", dockBank: "BANCĂ (COMING SOON)", closeBtn: "Închide",
+          nodes: [["Leagă Portofel", "Link · Stare"], ["Transfer", "Adresă · Trimite"], ["Plată", "Card · QR"], ["Depozit", "Perioadă · Rată"], ["Recompense", "Activitate · Revendică"], ["Venit de Bază", "UBI · Revendică"], ["Swap", "Activ · Schimb"], ["Swap DEX", "Pool · Decontare"], ["Staking LP", "Lichiditate · Blocare"], ["Sold PI", "Registru · Verifică"]]
+        },
+        hu: {
+          heroTitle: "Új Generációs Digitális Pénzügyek, Ahol Az Ember és A Technológia Együtt Él",
+          qrTab: "HKWB QR-kód", patTab: "Mintázatzár",
+          dashTitle: "Személyes Eszközök Irányítópultja", netTitle: "10 Csomópontos Elosztott Hálózat",
+          l1Title: "1. réteg · Betétösszeg és Időtávú Kamat", l2Title: "2. réteg · Lejárati Kamat és Korai Kilépés (2%)",
+          l3Title: "3. réteg · Betét Végrehajtása / Korai Kilépés (2%)", pinniTitle: "ASI Tanácsadás · Pinni",
+          snsTitle: "YouTube és TikTok", termsT: "Felhasználási Feltételek", privT: "Adatvédelmi Irányelvek",
+          amlT: "AML / KYC", dockBank: "BANK (COMING SOON)", closeBtn: "Bezárás",
+          nodes: [["Tárca Kapcsolás", "Link · Állapot"], ["Utalás", "Cím · Küldés"], ["Fizetés", "Kártya · QR"], ["Betét", "Időtáv · Kamat"], ["Jutalmak", "Aktivitás · Igénylés"], ["Alapjövedelem", "UBI · Igénylés"], ["Swap", "Eszköz · Csere"], ["DEX Swap", "Pool · Elszámolás"], ["LP Staking", "Likviditás · Zárolás"], ["PI Egyenleg", "Főkönyv · Ellenőrzés"]]
+        },
+        el: {
+          heroTitle: "Ψηφιακά Χρηματοοικονομικά Νέας Γενιάς Όπου Ανθρωπότητα και Τεχνολογία Συνυπάρχουν",
+          qrTab: "Κωδικός QR HKWB", patTab: "Κλείδωμα Μοτίβου",
+          dashTitle: "Πίνακας Προσωπικών Περιουσιακών Στοιχείων", netTitle: "Κατανεμημένο Δίκτυο 10 Κόμβων",
+          l1Title: "Επίπεδο 1 · Ποσό Κατάθεσης και Επιτόκιο Περιόδου", l2Title: "Επίπεδο 2 · Τόκος Λήξης και Πρόωρη Έξοδος (2%)",
+          l3Title: "Επίπεδο 3 · Εκτέλεση Κατάθεσης / Πρόωρη Έξοδος (2%)", pinniTitle: "Συμβουλευτική ASI · Pinni",
+          snsTitle: "YouTube και TikTok", termsT: "Όροι Χρήσης", privT: "Πολιτική Απορρήτου",
+          amlT: "AML / KYC", dockBank: "ΤΡΑΠΕΖΑ (COMING SOON)", closeBtn: "Κλείσιμο",
+          nodes: [["Σύνδεση Πορτοφολιού", "Σύνδεσμος · Κατάσταση"], ["Μεταφορά", "Διεύθυνση · Αποστολή"], ["Πληρωμή", "Κάρτα · QR"], ["Κατάθεση", "Περίοδος · Επιτόκιο"], ["Αμοιβές", "Δραστηριότητα · Λήψη"], ["Βασικό Εισόδημα", "UBI · Λήψη"], ["Swap", "Στοιχείο · Ανταλλαγή"], ["DEX Swap", "Pool · Εκκαθάριση"], ["LP Staking", "Ρευστότητα · Κλείδωμα"], ["Υπόλοιπο PI", "Καθολικό · Έλεγχος"]]
+        },
+        he: {
+          heroTitle: "פיננסים דיגיטליים מהדור הבא שבהם האנושות והטכנולוגיה מתקיימות יחד",
+          qrTab: "קוד QR של HKWB", patTab: "נעילת תבנית",
+          dashTitle: "לוח מחוונים לנכסים אישיים", netTitle: "רשת מבוזרת של 10 צמתים",
+          l1Title: "שכבה 1 · סכום הפקדה וריבית לפי תקופה", l2Title: "שכבה 2 · ריבית לפירעון ויציאה מוקדמת (2%)",
+          l3Title: "שכבה 3 · ביצוע הפקדה / יציאה מוקדמת (2%)", pinniTitle: "ייעוץ ASI · פיני",
+          snsTitle: "YouTube ו-TikTok", termsT: "תנאי שימוש", privT: "מדיניות פרטיות",
+          amlT: "AML / KYC", dockBank: "בנק (COMING SOON)", closeBtn: "סגור",
+          nodes: [["חיבור ארנק", "קישור · מצב"], ["העברה", "כתובת · שליחה"], ["תשלום", "כרטיס · QR"], ["הפקדה", "תקופה · ריבית"], ["תגמולים", "פעילות · מימוש"], ["הכנסה בסיסית", "UBI · מימוש"], ["החלפה", "נכס · המרה"], ["החלפת DEX", "בריכה · סליקה"], ["סטייקינג LP", "נזילות · נעילה"], ["יתרת PI", "פנקס · אימות"]]
+        },
+        fa: {
+          heroTitle: "مالی دیجیتال نسل جدید که در آن انسان و فناوری همزیستی دارند",
+          qrTab: "کد QR اختصاصی HKWB", patTab: "قفل الگویی",
+          dashTitle: "داشبورد دارایی های شخصی", netTitle: "شبکه توزیع شده ۱۰ گره ای",
+          l1Title: "لایه ۱ · مبلغ سپرده و نرخ سود دوره ای", l2Title: "لایه ۲ · سود سررسید و خروج زودهنگام (۲٪)",
+          l3Title: "لایه ۳ · اجرای سپرده / خروج زودهنگام (۲٪)", pinniTitle: "مشاوره ASI · پینی",
+          snsTitle: "یوتیوب و تیک تاک", termsT: "شرایط استفاده", privT: "سیاست حفظ حریم خصوصی",
+          amlT: "AML / KYC", dockBank: "بانک (COMING SOON)", closeBtn: "بستن",
+          nodes: [["اتصال کیف پول", "پیوند · وضعیت"], ["انتقال", "نشانی · ارسال"], ["پرداخت", "کارت · QR"], ["سپرده", "مدت · نرخ"], ["پاداش", "فعالیت · دریافت"], ["درآمد پایه", "UBI · دریافت"], ["تبدیل", "دارایی · تبادل"], ["تبدیل DEX", "استخر · تسویه"], ["استیکینگ LP", "نقدینگی · قفل"], ["موجودی PI", "دفتر کل · راستی آزمایی"]]
+        },
+        sw: {
+          heroTitle: "Fedha za Kidijitali za Kizazi Kijacho Ambapo Ubinadamu na Teknolojia Huishi Pamoja",
+          qrTab: "Msimbo QR wa HKWB", patTab: "Kufunga kwa Mchoro",
+          dashTitle: "Dashibodi ya Mali Binafsi", netTitle: "Mtandao Uliotawanywa wa Vituo 10",
+          l1Title: "Safu ya 1 · Kiasi cha Amana na Kiwango cha Kipindi", l2Title: "Safu ya 2 · Riba ya Ukomavu na Kujitoa Mapema (2%)",
+          l3Title: "Safu ya 3 · Tekeleza Amana / Kujitoa Mapema (2%)", pinniTitle: "Ushauri wa ASI · Pinni",
+          snsTitle: "YouTube na TikTok", termsT: "Masharti ya Huduma", privT: "Sera ya Faragha",
+          amlT: "AML / KYC", dockBank: "BENKI (COMING SOON)", closeBtn: "Funga",
+          nodes: [["Unganisha Pochi", "Kiungo · Hali"], ["Hamisha", "Anwani · Tuma"], ["Lipa", "Kadi · QR"], ["Amana", "Kipindi · Kiwango"], ["Zawadi", "Shughuli · Dai"], ["Mapato ya Msingi", "UBI · Dai"], ["Badilisha", "Mali · Swap"], ["Swap ya DEX", "Pool · Malipo"], ["Staking ya LP", "Ukwasi · Funga"], ["Salio la PI", "Leja · Thibitisha"]]
+        },
+        af: {
+          heroTitle: "Volgende Generasie Digitale Finansies Waar Mens en Tegnologie Saamleef",
+          qrTab: "HKWB QR-kode", patTab: "Patroonslot",
+          dashTitle: "Persoonlike Bate-kontroleskerm", netTitle: "Verspreide 10-Knooppuntnetwerk",
+          l1Title: "Laag 1 · Deposito-bedrag en Termynkoers", l2Title: "Laag 2 · Vervalrente en Vroeë Uittrede (2%)",
+          l3Title: "Laag 3 · Voer Deposito Uit / Vroeë Uittrede (2%)", pinniTitle: "ASI Konsultasie · Pinni",
+          snsTitle: "YouTube en TikTok", termsT: "Diensbepalings", privT: "Privaatheidsbeleid",
+          amlT: "AML / KYC", dockBank: "BANK (COMING SOON)", closeBtn: "Sluit",
+          nodes: [["Koppel Beursie", "Skakel · Status"], ["Oordrag", "Adres · Stuur"], ["Betaal", "Kaart · QR"], ["Deposito", "Termyn · Koers"], ["Belonings", "Aktiwiteit · Eis"], ["Basiese Inkomste", "UBI · Eis"], ["Ruil", "Bate · Swap"], ["DEX Swap", "Poel · Vereffening"], ["LP Staking", "Likiditeit · Sluit"], ["PI Saldo", "Grootboek · Verifieer"]]
+        },
+        ur: {
+          heroTitle: "اگلی نسل کی ڈیجیٹل فنانس جہاں انسانیت اور ٹیکنالوجی ساتھ چلتے ہیں",
+          qrTab: "HKWB کیو آر کوڈ", patTab: "پیٹرن لاک",
+          dashTitle: "ذاتی اثاثہ ڈیش بورڈ", netTitle: "10 نوڈز پر مشتمل تقسیم شدہ نیٹ ورک",
+          l1Title: "لیئر 1 · جمع رقم اور مدت کے مطابق شرح", l2Title: "لیئر 2 · میچورٹی سود اور قبل از وقت اخراج (2%)",
+          l3Title: "لیئر 3 · جمع کریں / قبل از وقت اخراج (2%)", pinniTitle: "ASI کنسلٹنگ · پنی",
+          snsTitle: "یوٹیوب اور ٹک ٹوک", termsT: "سروس کی شرائط", privT: "رازداری کی پالیسی",
+          amlT: "AML / KYC", dockBank: "بینک (COMING SOON)", closeBtn: "بند کریں",
+          nodes: [["والیٹ لنک", "لنک · حالت"], ["منتقلی", "پتہ · بھیجیں"], ["ادائیگی", "کارڈ · QR"], ["جمع", "مدت · شرح"], ["انعامات", "سرگرمی · دعویٰ"], ["بنیادی آمدنی", "UBI · دعویٰ"], ["سواپ", "اثاثہ · تبادلہ"], ["DEX سواپ", "پول · تصفیہ"], ["LP سٹیکنگ", "لیکویڈیٹی · لاک"], ["PI بیلنس", "لیجر · تصدیق"]]
+        },
+        ta: {
+          heroTitle: "மனிதகுலமும் தொழில்நுட்பமும் இணைந்து வாழும் அடுத்த தலைமுறை டிஜிட்டல் நிதி",
+          qrTab: "HKWB QR குறியீடு", patTab: "வடிவ பூட்டு",
+          dashTitle: "தனிப்பட்ட சொத்து டாஷ்போர்டு", netTitle: "10-முனை பரவலாக்கப்பட்ட நெட்வொர்க்",
+          l1Title: "அடுக்கு 1 · வைப்புத் தொகை மற்றும் கால விகிதம்", l2Title: "அடுக்கு 2 · முதிர்வு வட்டி மற்றும் முன்கூட்டிய வெளியேற்றம் (2%)",
+          l3Title: "அடுக்கு 3 · வைப்பு செய்க / முன்கூட்டிய வெளியேற்றம் (2%)", pinniTitle: "ASI ஆலோசனை · பின்னி",
+          snsTitle: "YouTube & TikTok", termsT: "சேவை விதிமுறைகள்", privT: "தனியுரிமைக் கொள்கை",
+          amlT: "AML / KYC", dockBank: "வங்கி (COMING SOON)", closeBtn: "மூடு",
+          nodes: [["வாலட் இணைப்பு", "இணைப்பு · நிலை"], ["பரிமாற்றம்", "முகவரி · அனுப்பு"], ["செலுத்து", "கார்டு · QR"], ["வைப்பு", "காலம் · விகிதம்"], ["வெகுமதிகள்", "செயல்பாடு · பெறு"], ["அடிப்படை வருமானம்", "UBI · பெறு"], ["சுவாப்", "சொத்து · மாற்று"], ["DEX சுவாப்", "பூல் · தீர்வு"], ["LP ஸ்டேக்கிங்", "திரவத்தன்மை · பூட்டு"], ["PI இருப்பு", "லெட்ஜர் · சரிபார்"]]
+        },
+        te: {
+          heroTitle: "మానవత్వం మరియు సాంకేతికత కలిసి సాగే తదుపరి తరం డిజిటల్ ఫైనాన్స్",
+          qrTab: "HKWB QR కోడ్", patTab: "ప్యాటర్న్ లాక్",
+          dashTitle: "వ్యక్తిగత ఆస్తుల డాష్ బోర్డ్", netTitle: "10-నోడ్ పంపిణీ నెట్ వర్క్",
+          l1Title: "లేయర్ 1 · డిపాజిట్ మొత్తం మరియు కాలానుగుణ రేటు", l2Title: "లేయర్ 2 · మెచ్యూరిటీ వడ్డీ మరియు ముందస్తు నిష్క్రమణ (2%)",
+          l3Title: "లేయర్ 3 · డిపాజిట్ చేయండి / ముందస్తు నిష్క్రమణ (2%)", pinniTitle: "ASI కన్సల్టింగ్ · పిన్నీ",
+          snsTitle: "YouTube మరియు TikTok", termsT: "సేవా నిబంధనలు", privT: "గోప్యతా విధానం",
+          amlT: "AML / KYC", dockBank: "బ్యాంక్ (COMING SOON)", closeBtn: "మూసివేయి",
+          nodes: [["వాలెట్ లింక్", "లింక్ · స్థితి"], ["బదిలీ", "చిరునామా · పంపు"], ["చెల్లింపు", "కార్డ్ · QR"], ["డిపాజిట్", "కాలం · రేటు"], ["రివార్డులు", "కార్యాచరణ · పొందు"], ["ప్రాథమిక ఆదాయం", "UBI · పొందు"], ["స్వాప్", "ఆస్తి · మార్పిడి"], ["DEX స్వాప్", "పూల్ · సెటిల్"], ["LP స్టేకింగ్", "లిక్విడిటీ · లాక్"], ["PI నిల్వ", "లెడ్జర్ · ధృవీకరించు"]]
+        },
+        mr: {
+          heroTitle: "मानवता आणि तंत्रज्ञान एकत्र नांदणारे पुढील पिढीचे डिजिटल फायनान्स",
+          qrTab: "HKWB QR कोड", patTab: "पॅटर्न लॉक",
+          dashTitle: "वैयक्तिक मालमत्ता डॅशबोर्ड", netTitle: "10-नोड वितरित नेटवर्क",
+          l1Title: "स्तर 1 · ठेव रक्कम आणि कालावधी दर", l2Title: "स्तर 2 · मुदतपूर्ती व्याज आणि लवकर निर्गमन (2%)",
+          l3Title: "स्तर 3 · ठेव करा / लवकर निर्गमन (2%)", pinniTitle: "ASI सल्लागार · पिन्नी",
+          snsTitle: "YouTube आणि TikTok", termsT: "सेवेच्या अटी", privT: "गोपनीयता धोरण",
+          amlT: "AML / KYC", dockBank: "बँक (COMING SOON)", closeBtn: "बंद करा",
+          nodes: [["वॉलेट लिंक", "लिंक · स्थिती"], ["हस्तांतरण", "पत्ता · पाठवा"], ["पेमेंट", "कार्ड · QR"], ["ठेव", "कालावधी · दर"], ["बक्षिसे", "क्रियाकलाप · घ्या"], ["मूलभूत उत्पन्न", "UBI · घ्या"], ["स्वॅप", "मालमत्ता · बदल"], ["DEX स्वॅप", "पूल · सेटलमेंट"], ["LP स्टेकिंग", "लिक्विडिटी · लॉक"], ["PI शिल्लक", "लेजर · पडताळणी"]]
+        },
+        gu: {
+          heroTitle: "માનવતા અને ટેકનોલોજી સાથે ચાલતા આગામી પેઢીના ડિજિટલ નાણા",
+          qrTab: "HKWB QR કોડ", patTab: "પેટર્ન લૉક",
+          dashTitle: "વ્યક્તિગત સંપત્તિ ડેશબોર્ડ", netTitle: "10-નોડ વિતરિત નેટવર્ક",
+          l1Title: "સ્તર 1 · ડિપોઝિટ રકમ અને મુદત દર", l2Title: "સ્તર 2 · પાકતી મુદત વ્યાજ અને વહેલો નિકાસ (2%)",
+          l3Title: "સ્તર 3 · ડિપોઝિટ કરો / વહેલો નિકાસ (2%)", pinniTitle: "ASI કન્સલ્ટિંગ · પિન્ની",
+          snsTitle: "YouTube અને TikTok", termsT: "સેવાની શરતો", privT: "ગોપનીયતા નીતિ",
+          amlT: "AML / KYC", dockBank: "બેંક (COMING SOON)", closeBtn: "બંધ કરો",
+          nodes: [["વોલેટ લિંક", "લિંક · સ્થિતિ"], ["ટ્રાન્સફર", "સરનામું · મોકલો"], ["ચુકવણી", "કાર્ડ · QR"], ["ડિપોઝિટ", "મુદત · દર"], ["રિવોર્ડ્સ", "પ્રવૃત્તિ · મેળવો"], ["મૂળભૂત આવક", "UBI · મેળવો"], ["સ્વેપ", "સંપત્તિ · વિનિમય"], ["DEX સ્વેપ", "પૂલ · સેટલમેન્ટ"], ["LP સ્ટેકિંગ", "લિક્વિડિટી · લોક"], ["PI બેલેન્સ", "લેજર · ચકાસો"]]
+        },
+        kn: {
+          heroTitle: "ಮಾನವೀಯತೆ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಒಟ್ಟಾಗಿ ಸಾಗುವ ಮುಂದಿನ ಪೀಳಿಗೆಯ ಡಿಜಿಟಲ್ ಹಣಕಾಸು",
+          qrTab: "HKWB QR ಕೋಡ್", patTab: "ಪ್ಯಾಟರ್ನ್ ಲಾಕ್",
+          dashTitle: "ವೈಯಕ್ತಿಕ ಆಸ್ತಿ ಡ್ಯಾಶ್ ಬೋರ್ಡ್", netTitle: "10-ನೋಡ್ ವಿತರಿಸಿದ ನೆಟ್ ವರ್ಕ್",
+          l1Title: "ಹಂತ 1 · ಠೇವಣಿ ಮೊತ್ತ ಮತ್ತು ಅವಧಿಯ ದರ", l2Title: "ಹಂತ 2 · ಮೆಚ್ಯೂರಿಟಿ ಬಡ್ಡಿ ಮತ್ತು ಮುಂಚಿನ ನಿರ್ಗಮನ (2%)",
+          l3Title: "ಹಂತ 3 · ಠೇವಣಿ ಮಾಡಿ / ಮುಂಚಿನ ನಿರ್ಗಮನ (2%)", pinniTitle: "ASI ಕನ್ಸಲ್ಟಿಂಗ್ · ಪಿನ್ನಿ",
+          snsTitle: "YouTube ಮತ್ತು TikTok", termsT: "ಸೇವಾ ನಿಯಮಗಳು", privT: "ಗೌಪ್ಯತಾ ನೀತಿ",
+          amlT: "AML / KYC", dockBank: "ಬ್ಯಾಂಕ್ (COMING SOON)", closeBtn: "ಮುಚ್ಚಿ",
+          nodes: [["ವಾಲೆಟ್ ಲಿಂಕ್", "ಲಿಂಕ್ · ಸ್ಥಿತಿ"], ["ವರ್ಗಾವಣೆ", "ವಿಳಾಸ · ಕಳುಹಿಸಿ"], ["ಪಾವತಿ", "ಕಾರ್ಡ್ · QR"], ["ಠೇವಣಿ", "ಅವಧಿ · ದರ"], ["ಬಹುಮಾನಗಳು", "ಚಟುವಟಿಕೆ · ಪಡೆಯಿರಿ"], ["ಮೂಲ ಆದಾಯ", "UBI · ಪಡೆಯಿರಿ"], ["ಸ್ವಾಪ್", "ಆಸ್ತಿ · ವಿನಿಮಯ"], ["DEX ಸ್ವಾಪ್", "ಪೂಲ್ · ಇತ್ಯರ್ಥ"], ["LP ಸ್ಟೇಕಿಂಗ್", "ಲಿಕ್ವಿಡಿಟಿ · ಲಾಕ್"], ["PI ಬ್ಯಾಲೆನ್ಸ್", "ಲೆಡ್ಜರ್ · ಪರಿಶೀಲಿಸಿ"]]
+        },
+        ml: {
+          heroTitle: "മനുഷ്യരാശിയും സാങ്കേതികവിദ്യയും ഒത്തുചേരുന്ന അടുത്ത തലമുറ ഡിജിറ്റൽ ധനകാര്യം",
+          qrTab: "HKWB QR കോഡ്", patTab: "പാറ്റേൺ ലോക്ക്",
+          dashTitle: "വ്യക്തിഗത ആസ്തി ഡാഷ് ബോർഡ്", netTitle: "10-നോഡ് വിതരണം ചെയ്ത ശൃംഖല",
+          l1Title: "ലെയർ 1 · നിക്ഷേപ തുകയും കാലാവധി നിരക്കും", l2Title: "ലെയർ 2 · കാലാവധി പലിശയും നേരത്തെയുള്ള പിൻവലിക്കലും (2%)",
+          l3Title: "ലെയർ 3 · നിക്ഷേപം നടത്തുക / നേരത്തെയുള്ള പിൻവലിക്കൽ (2%)", pinniTitle: "ASI കൺസൾട്ടിംഗ് · പിന്നി",
+          snsTitle: "YouTube ഉം TikTok ഉം", termsT: "സേവന നിബന്ധനകൾ", privT: "സ്വകാര്യതാ നയം",
+          amlT: "AML / KYC", dockBank: "ബാങ്ക് (COMING SOON)", closeBtn: "അടയ്ക്കുക",
+          nodes: [["വാലറ്റ് ലിങ്ക്", "ലിങ്ക് · നില"], ["കൈമാറ്റം", "വിലാസം · അയക്കുക"], ["പേയ് മെന്റ്", "കാർഡ് · QR"], ["നിക്ഷേപം", "കാലാവധി · നിരക്ക്"], ["റിവാർഡുകൾ", "പ്രവർത്തനം · നേടുക"], ["അടിസ്ഥാന വരുമാനം", "UBI · നേടുക"], ["സ്വാപ്പ്", "ആസ്തി · മാറ്റം"], ["DEX സ്വാപ്പ്", "പൂൾ · തീർപ്പ്"], ["LP സ്റ്റേക്കിംഗ്", "ലിക്വിഡിറ്റി · ലോക്ക്"], ["PI ബാലൻസ്", "ലെഡ്ജർ · പരിശോധിക്കുക"]]
+        },
+        pa: {
+          heroTitle: "ਮਨੁੱਖਤਾ ਅਤੇ ਤਕਨਾਲੋਜੀ ਦੇ ਨਾਲ-ਨਾਲ ਚੱਲਣ ਵਾਲੀ ਅਗਲੀ ਪੀੜ੍ਹੀ ਦੀ ਡਿਜੀਟਲ ਵਿੱਤ",
+          qrTab: "HKWB QR ਕੋਡ", patTab: "ਪੈਟਰਨ ਲੌਕ",
+          dashTitle: "ਨਿੱਜੀ ਸੰਪਤੀ ਡੈਸ਼ਬੋਰਡ", netTitle: "10-ਨੋਡ ਵੰਡਿਆ ਨੈੱਟਵਰਕ",
+          l1Title: "ਲੇਅਰ 1 · ਜਮ੍ਹਾਂ ਰਕਮ ਅਤੇ ਮਿਆਦ ਦਰ", l2Title: "ਲੇਅਰ 2 · ਮਿਆਦ ਪੂਰੀ ਹੋਣ 'ਤੇ ਵਿਆਜ ਅਤੇ ਜਲਦੀ ਨਿਕਾਸੀ (2%)",
+          l3Title: "ਲੇਅਰ 3 · ਜਮ੍ਹਾਂ ਕਰੋ / ਜਲਦੀ ਨਿਕਾਸੀ (2%)", pinniTitle: "ASI ਸਲਾਹਕਾਰ · ਪਿੰਨੀ",
+          snsTitle: "YouTube ਅਤੇ TikTok", termsT: "ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ", privT: "ਗੋਪਨੀਯਤਾ ਨੀਤੀ",
+          amlT: "AML / KYC", dockBank: "ਬੈਂਕ (COMING SOON)", closeBtn: "ਬੰਦ ਕਰੋ",
+          nodes: [["ਵਾਲਿਟ ਲਿੰਕ", "ਲਿੰਕ · ਸਥਿਤੀ"], ["ਟ੍ਰਾਂਸਫਰ", "ਪਤਾ · ਭੇਜੋ"], ["ਭੁਗਤਾਨ", "ਕਾਰਡ · QR"], ["ਜਮ੍ਹਾਂ", "ਮਿਆਦ · ਦਰ"], ["ਇਨਾਮ", "ਸਰਗਰਮੀ · ਲਓ"], ["ਬੁਨਿਆਦੀ ਆਮਦਨ", "UBI · ਲਓ"], ["ਸਵੈਪ", "ਸੰਪਤੀ · ਬਦਲੀ"], ["DEX ਸਵੈਪ", "ਪੂਲ · ਨਿਪਟਾਰਾ"], ["LP ਸਟੇਕਿੰਗ", "ਤਰਲਤਾ · ਲਾਕ"], ["PI ਬਕਾਇਆ", "ਲੇਜਰ · ਤਸਦੀਕ"]]
+        },
+        ne: {
+          heroTitle: "मानवता र प्रविधि सँगै रहने अर्को पुस्ताको डिजिटल वित्त",
+          qrTab: "HKWB QR कोड", patTab: "प्याटर्न लक",
+          dashTitle: "व्यक्तिगत सम्पत्ति ड्यासबोर्ड", netTitle: "१०-नोड वितरित सञ्जाल",
+          l1Title: "तह १ · जम्मा रकम र अवधि दर", l2Title: "तह २ · परिपक्वता ब्याज र समयअगावै निकासी (२%)",
+          l3Title: "तह ३ · जम्मा गर्नुहोस् / समयअगावै निकासी (२%)", pinniTitle: "ASI परामर्श · पिन्नी",
+          snsTitle: "YouTube र TikTok", termsT: "सेवाका सर्तहरू", privT: "गोपनीयता नीति",
+          amlT: "AML / KYC", dockBank: "बैंक (COMING SOON)", closeBtn: "बन्द गर्नुहोस्",
+          nodes: [["वालेट लिङ्क", "लिङ्क · स्थिति"], ["स्थानान्तरण", "ठेगाना · पठाउनुहोस्"], ["भुक्तानी", "कार्ड · QR"], ["जम्मा", "अवधि · दर"], ["पुरस्कार", "गतिविधि · दाबी"], ["आधारभूत आय", "UBI · दाबी"], ["स्वाप", "सम्पत्ति · विनिमय"], ["DEX स्वाप", "पुल · फरफारक"], ["LP स्टेकिङ", "तरलता · लक"], ["PI मौज्दात", "लेजर · प्रमाणित"]]
+        },
+        si: {
+          heroTitle: "මානව වර්ගයා සහ තාක්ෂණය එක්ව පවතින මීළඟ පරම්පරාවේ ඩිජිටල් මූල් ය",
+          qrTab: "HKWB QR කේතය", patTab: "රටා අගුල",
+          dashTitle: "පුද්ගලික වත්කම් උපකරණ පුවරුව", netTitle: "නෝඩ් 10 බෙදා හරින ලද ජාලය",
+          l1Title: "ස්තරය 1 · තැන්පතු මුදල සහ කාලසීමා අනුපාතය", l2Title: "ස්තරය 2 · කල්පිරීමේ පොලිය සහ කලින් ඉවත් වීම (2%)",
+          l3Title: "ස්තරය 3 · තැන්පත් කරන්න / කලින් ඉවත් වීම (2%)", pinniTitle: "ASI උපදේශනය · පින්නි",
+          snsTitle: "YouTube සහ TikTok", termsT: "සේවා කොන්දේසි", privT: "රහස් යතා ප් රතිපත්තිය",
+          amlT: "AML / KYC", dockBank: "බැංකුව (COMING SOON)", closeBtn: "වසන්න",
+          nodes: [["වොලට් සම්බන්ධය", "සබැඳිය · තත්ත්වය"], ["මාරු කිරීම", "ලිපිනය · යවන්න"], ["ගෙවීම", "කාඩ් · QR"], ["තැන්පතු", "කාලය · අනුපාතය"], ["ත් යාග", "ක් රියාකාරකම් · ලබාගන්න"], ["මූලික ආදායම", "UBI · ලබාගන්න"], ["ස්වැප්", "වත්කම · හුවමාරුව"], ["DEX ස්වැප්", "පූල් · පියවීම"], ["LP ස්ටේකින්", "ද් රවශීලතාව · අගුල"], ["PI ශේෂය", "ලෙජරය · තහවුරු කරන්න"]]
+        },
+        km: {
+          heroTitle: "ហិរញ្ញវត្ថុឌីជីថលជំនាន់ក្រោយ ដែលមនុស្សជាតិ និងបច្ចេកវិទ្យារួមរស់ជាមួយគ្នា",
+          qrTab: "កូដ QR HKWB", patTab: "ចាក់សោលំនាំ",
+          dashTitle: "ផ្ទាំងទ្រព្យសម្បត្តិផ្ទាល់ខ្លួន", netTitle: "បណ្តាញចែកចាយ ១០ ណូត",
+          l1Title: "ស្រទាប់ ១ · ចំនួនប្រាក់បញ្ញើ និងអត្រាតាមរយៈពេល", l2Title: "ស្រទាប់ ២ · ការប្រាក់កាលកំណត់ និងដកមុនកាល (២%)",
+          l3Title: "ស្រទាប់ ៣ · ដាក់ប្រាក់ / ដកមុនកាល (២%)", pinniTitle: "ប្រឹក្សា ASI · Pinni",
+          snsTitle: "YouTube និង TikTok", termsT: "លក្ខខណ្ឌសេវាកម្ម", privT: "គោលការណ៍ឯកជនភាព",
+          amlT: "AML / KYC", dockBank: "ធនាគារ (COMING SOON)", closeBtn: "បិទ",
+          nodes: [["ភ្ជាប់កាបូប", "តំណ · ស្ថានភាព"], ["ផ្ទេរប្រាក់", "អាសយដ្ឋាន · ផ្ញើ"], ["ទូទាត់", "កាត · QR"], ["ប្រាក់បញ្ញើ", "រយៈពេល · អត្រា"], ["រង្វាន់", "សកម្មភាព · ទទួល"], ["ចំណូលមូលដ្ឋាន", "UBI · ទទួល"], ["ប្តូរ", "ទ្រព្យសម្បត្តិ · ប្តូរ"], ["ប្តូរ DEX", "Pool · ទូទាត់"], ["LP Staking", "សាច់ប្រាក់ងាយស្រួល · ចាក់សោ"], ["សមតុល្យ PI", "បញ្ជី · ផ្ទៀងផ្ទាត់"]]
+        },
+        lo: {
+          heroTitle: "ການເງິນດິຈິຕອນຍຸກໃໝ່ ບ່ອນທີ່ມະນຸດ ແລະ ເຕັກໂນໂລຊີຢູ່ຮ່ວມກັນ",
+          qrTab: "ລະຫັດ QR HKWB", patTab: "ລັອກຮູບແບບ",
+          dashTitle: "ແຜງຊັບສິນສ່ວນຕົວ", netTitle: "ເຄືອຂ່າຍກະຈາຍ 10 ໂໜດ",
+          l1Title: "ຊັ້ນ 1 · ຈຳນວນເງິນຝາກ ແລະ ອັດຕາຕາມໄລຍະ", l2Title: "ຊັ້ນ 2 · ດອກເບ້ຍຄົບກຳນົດ ແລະ ຖອນກ່ອນກຳນົດ (2%)",
+          l3Title: "ຊັ້ນ 3 · ຝາກເງິນ / ຖອນກ່ອນກຳນົດ (2%)", pinniTitle: "ທີ່ປຶກສາ ASI · Pinni",
+          snsTitle: "YouTube ແລະ TikTok", termsT: "ເງື່ອນໄຂການບໍລິການ", privT: "ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ",
+          amlT: "AML / KYC", dockBank: "ທະນາຄານ (COMING SOON)", closeBtn: "ປິດ",
+          nodes: [["ເຊື່ອມກະເປົາ", "ລິ້ງ · ສະຖານະ"], ["ໂອນເງິນ", "ທີ່ຢູ່ · ສົ່ງ"], ["ຊຳລະ", "ບັດ · QR"], ["ເງິນຝາກ", "ໄລຍະ · ອັດຕາ"], ["ລາງວັນ", "ກິດຈະກຳ · ຮັບ"], ["ລາຍໄດ້ພື້ນຖານ", "UBI · ຮັບ"], ["ສະວັອບ", "ຊັບສິນ · ແລກ"], ["DEX ສະວັອບ", "Pool · ຊຳລະ"], ["LP Staking", "ສະພາບຄ່ອງ · ລັອກ"], ["ຍອດ PI", "ບັນຊີ · ກວດສອບ"]]
+        },
+        my: {
+          heroTitle: "လူသားနှင့်နည်းပညာ အတူယှဉ်တွဲနေထိုင်သော မျိုးဆက်သစ်ဒစ်ဂျစ်တယ်ဘဏ္ဍာရေး",
+          qrTab: "HKWB QR ကုဒ်", patTab: "ပုံစံလော့ခ်",
+          dashTitle: "ကိုယ်ပိုင်ပိုင်ဆိုင်မှု ဒက်ရှ်ဘုတ်", netTitle: "၁၀-Node ဖြန့်ဝေကွန်ရက်",
+          l1Title: "အလွှာ ၁ · အပ်ငွေပမာဏနှင့် ကာလအလိုက်နှုန်း", l2Title: "အလွှာ ၂ · သက်တမ်းပြည့်အတိုးနှင့် စောထုတ်ယူမှု (၂%)",
+          l3Title: "အလွှာ ၃ · အပ်ငွေလုပ်ဆောင် / စောထုတ်ယူမှု (၂%)", pinniTitle: "ASI အကြံပေး · Pinni",
+          snsTitle: "YouTube နှင့် TikTok", termsT: "ဝန်ဆောင်မှုစည်းမျဉ်းများ", privT: "ကိုယ်ရေးအချက်အလက်မူဝါဒ",
+          amlT: "AML / KYC", dockBank: "ဘဏ် (COMING SOON)", closeBtn: "ပိတ်ရန်",
+          nodes: [["ပိုက်ဆံအိတ်ချိတ်", "လင့်ခ် · အခြေအနေ"], ["လွှဲပြောင်း", "လိပ်စာ · ပို့ရန်"], ["ပေးချေရန်", "ကတ် · QR"], ["အပ်ငွေ", "ကာလ · နှုန်း"], ["ဆုလာဘ်များ", "လှုပ်ရှားမှု · ရယူ"], ["အခြေခံဝင်ငွေ", "UBI · ရယူ"], ["လဲလှယ်", "ပိုင်ဆိုင်မှု · လဲ"], ["DEX လဲလှယ်", "Pool · ရှင်းလင်း"], ["LP Staking", "ငွေဖြစ်လွယ်မှု · လော့ခ်"], ["PI လက်ကျန်", "စာရင်း · အတည်ပြု"]]
+        },
+        ka: {
+          heroTitle: "ახალი თაობის ციფრული ფინანსები, სადაც ადამიანი და ტექნოლოგია თანაარსებობენ",
+          qrTab: "HKWB QR კოდი", patTab: "გრაფიკული ბლოკირება",
+          dashTitle: "პირადი აქტივების დაფა", netTitle: "10-კვანძოვანი განაწილებული ქსელი",
+          l1Title: "დონე 1 · ანაბრის თანხა და ვადიანი განაკვეთი", l2Title: "დონე 2 · ვადიანი სარგებელი და ვადამდე გასვლა (2%)",
+          l3Title: "დონე 3 · ანაბრის განთავსება / ვადამდე გასვლა (2%)", pinniTitle: "ASI კონსალტინგი · პინი",
+          snsTitle: "YouTube და TikTok", termsT: "მომსახურების პირობები", privT: "კონფიდენციალურობის პოლიტიკა",
+          amlT: "AML / KYC", dockBank: "ბანკი (COMING SOON)", closeBtn: "დახურვა",
+          nodes: [["საფულის კავშირი", "ბმული · სტატუსი"], ["გადარიცხვა", "მისამართი · გაგზავნა"], ["გადახდა", "ბარათი · QR"], ["ანაბარი", "ვადა · განაკვეთი"], ["ჯილდოები", "აქტივობა · მიღება"], ["საბაზისო შემოსავალი", "UBI · მიღება"], ["გაცვლა", "აქტივი · სვოპი"], ["DEX სვოპი", "პული · ანგარიშსწორება"], ["LP სტეიკინგი", "ლიკვიდურობა · ბლოკი"], ["PI ბალანსი", "რეესტრი · შემოწმება"]]
+        },
+        hy: {
+          heroTitle: "Նոր սերնդի թվային ֆինանսներ, որտեղ մարդն ու տեխնոլոգիան համակեցության մեջ են",
+          qrTab: "HKWB QR կոդ", patTab: "Գծային կողպեք",
+          dashTitle: "Անձնական ակտիվների վահանակ", netTitle: "10 հանգույցանոց բաշխված ցանց",
+          l1Title: "Մակարդակ 1 · Ավանդի գումար և ժամկետային տոկոսադրույք", l2Title: "Մակարդակ 2 · Ժամկետային տոկոս և վաղ ելք (2%)",
+          l3Title: "Մակարդակ 3 · Կատարել ավանդ / Վաղ ելք (2%)", pinniTitle: "ASI խորհրդատվություն · Փինի",
+          snsTitle: "YouTube և TikTok", termsT: "Ծառայության պայմաններ", privT: "Գաղտնիության քաղաքականություն",
+          amlT: "AML / KYC", dockBank: "ԲԱՆԿ (COMING SOON)", closeBtn: "Փակել",
+          nodes: [["Դրամապանակի կապ", "Հղում · Կարգավիճակ"], ["Փոխանցում", "Հասցե · Ուղարկել"], ["Վճարում", "Քարտ · QR"], ["Ավանդ", "Ժամկետ · Տոկոս"], ["Պարգևներ", "Ակտիվություն · Ստանալ"], ["Հիմնական եկամուտ", "UBI · Ստանալ"], ["Փոխանակում", "Ակտիվ · Սվոպ"], ["DEX Սվոպ", "Փուլ · Կարգավորում"], ["LP Սթեյքինգ", "Իրացվելիություն · Արգելք"], ["PI Մնացորդ", "Մատյան · Ստուգում"]]
+        },
+        az: {
+          heroTitle: "İnsan və Texnologiyanın Birlikdə Yaşadığı Yeni Nəsil Rəqəmsal Maliyyə",
+          qrTab: "HKWB QR Kodu", patTab: "Naxış Kilidi",
+          dashTitle: "Şəxsi Aktivlər Paneli", netTitle: "10 Düyünlü Paylanmış Şəbəkə",
+          l1Title: "Səviyyə 1 · Depozit Məbləği və Müddət Faizi", l2Title: "Səviyyə 2 · Müddət Sonu Faiz və Erkən Çıxış (2%)",
+          l3Title: "Səviyyə 3 · Depozit Et / Erkən Çıxış (2%)", pinniTitle: "ASI Konsaltinq · Pinni",
+          snsTitle: "YouTube və TikTok", termsT: "Xidmət Şərtləri", privT: "Məxfilik Siyasəti",
+          amlT: "AML / KYC", dockBank: "BANK (COMING SOON)", closeBtn: "Bağla",
+          nodes: [["Cüzdan Bağla", "Keçid · Status"], ["Köçürmə", "Ünvan · Göndər"], ["Ödəniş", "Kart · QR"], ["Depozit", "Müddət · Faiz"], ["Mükafatlar", "Fəaliyyət · Al"], ["Əsas Gəlir", "UBI · Al"], ["Mübadilə", "Aktiv · Swap"], ["DEX Swap", "Pul · Hesablaşma"], ["LP Staking", "Likvidlik · Kilid"], ["PI Balansı", "Reyestr · Yoxla"]]
+        },
+        kk: {
+          heroTitle: "Адам мен технология қатар дамитын жаңа буын цифрлық қаржысы",
+          qrTab: "HKWB QR коды", patTab: "Таңбалы құлып",
+          dashTitle: "Жеке активтер панелі", netTitle: "10 түйінді таратылған желі",
+          l1Title: "1-деңгей · Салым сомасы және мерзімдік мөлшерлеме", l2Title: "2-деңгей · Мерзім соңындағы пайыз және ерте шығу (2%)",
+          l3Title: "3-деңгей · Салым салу / Ерте шығу (2%)", pinniTitle: "ASI кеңесі · Пинни",
+          snsTitle: "YouTube және TikTok", termsT: "Қызмет көрсету шарттары", privT: "Құпиялық саясаты",
+          amlT: "AML / KYC", dockBank: "БАНК (COMING SOON)", closeBtn: "Жабу",
+          nodes: [["Әмиянды қосу", "Сілтеме · Күйі"], ["Аударым", "Мекенжай · Жіберу"], ["Төлем", "Карта · QR"], ["Салым", "Мерзім · Мөлшерлеме"], ["Марапаттар", "Белсенділік · Алу"], ["Базалық табыс", "UBI · Алу"], ["Айырбас", "Актив · Swap"], ["DEX Swap", "Пул · Есеп"], ["LP Стейкинг", "Өтімділік · Бұғат"], ["PI Теңгерімі", "Тізілім · Тексеру"]]
+        },
+        uz: {
+          heroTitle: "Inson va Texnologiya Yonma-Yon Yaxlit Raqamli Moliya",
+          qrTab: "HKWB QR Kodi", patTab: "Naqsh Qulfi",
+          dashTitle: "Shaxsiy Aktivlar Paneli", netTitle: "10 Tugunli Taqsimlangan Tarmoq",
+          l1Title: "1-bosqich · Omonat Summasi va Muddat Foizi", l2Title: "2-bosqich · Muddat Foizi va Muddatdan Oldin Chiqish (2%)",
+          l3Title: "3-bosqich · Omonat Kiritish / Muddatdan Oldin Chiqish (2%)", pinniTitle: "ASI Konsalting · Pinni",
+          snsTitle: "YouTube va TikTok", termsT: "Xizmat Ko'rsatish Shartlari", privT: "Maxfiylik Siyosati",
+          amlT: "AML / KYC", dockBank: "BANK (COMING SOON)", closeBtn: "Yopish",
+          nodes: [["Hamyon Bog'lash", "Havola · Holat"], ["O'tkazma", "Manzil · Yuborish"], ["To'lov", "Karta · QR"], ["Omonat", "Muddat · Foiz"], ["Mukofotlar", "Faollik · Olish"], ["Asosiy Daromad", "UBI · Olish"], ["Ayirboshlash", "Aktiv · Swap"], ["DEX Swap", "Pul · Hisob-kitob"], ["LP Staking", "Likvidlik · Qulf"], ["PI Balansi", "Daftar · Tekshirish"]]
+        },
+        mn: {
+          heroTitle: "Хүн төрөлхтөн ба технологи зэрэгцэн хөгжих шинэ үеийн дижитал санхүү",
+          qrTab: "HKWB QR код", patTab: "Хээ түгжээ",
+          dashTitle: "Хувийн хөрөнгийн самбар", netTitle: "10 зангилаат тархсан сүлжээ",
+          l1Title: "1-р давхар · Хадгаламжийн дүн ба хугацааны хүү", l2Title: "2-р давхар · Хугацааны хүү ба эрт гарах (2%)",
+          l3Title: "3-р давхар · Хадгаламж хийх / Эрт гарах (2%)", pinniTitle: "ASI зөвлөгөө · Пинни",
+          snsTitle: "YouTube ба TikTok", termsT: "Үйлчилгээний нөхцөл", privT: "Нууцлалын бодлого",
+          amlT: "AML / KYC", dockBank: "БАНК (COMING SOON)", closeBtn: "Хаах",
+          nodes: [["Хэтэвч холбох", "Холбоос · Төлөв"], ["Шилжүүлэг", "Хаяг · Илгээх"], ["Төлбөр", "Карт · QR"], ["Хадгаламж", "Хугацаа · Хүү"], ["Шагнал", "Идэвх · Авах"], ["Суурь орлого", "UBI · Авах"], ["Солилцоо", "Хөрөнгө · Swap"], ["DEX Swap", "Сан · Тооцоо"], ["LP Staking", "Хөрвөх чадвар · Түгжээ"], ["PI Үлдэгдэл", "Дэвтэр · Шалгах"]]
+        },
+        sk: {
+          heroTitle: "Digitálne Financie Novej Generácie Kde Človek a Technológia Spoluexistujú",
+          qrTab: "QR Kód HKWB", patTab: "Zámok Vzorom",
+          dashTitle: "Prehľad Osobných Aktív", netTitle: "Distribuovaná Sieť 10 Uzlov",
+          l1Title: "Vrstva 1 · Výška Vkladu a Úrok Podľa Obdobia", l2Title: "Vrstva 2 · Úrok Pri Splatnosti a Predčasný Výstup (2%)",
+          l3Title: "Vrstva 3 · Vykonať Vklad / Predčasný Výstup (2%)", pinniTitle: "Poradenstvo ASI · Pinni",
+          snsTitle: "YouTube a TikTok", termsT: "Podmienky Služby", privT: "Ochrana Osobných Údajov",
+          amlT: "AML / KYC", dockBank: "BANKA (COMING SOON)", closeBtn: "Zavrieť",
+          nodes: [["Prepojiť Peňaženku", "Odkaz · Stav"], ["Prevod", "Adresa · Odoslať"], ["Platba", "Karta · QR"], ["Vklad", "Obdobie · Úrok"], ["Odmeny", "Aktivita · Vybrať"], ["Základný Príjem", "UBI · Vybrať"], ["Swap", "Aktívum · Výmena"], ["DEX Swap", "Pool · Vyrovnanie"], ["LP Staking", "Likvidita · Zámok"], ["Zostatok PI", "Kniha · Overenie"]]
+        },
+        sl: {
+          heroTitle: "Digitalne Finance Naslednje Generacije Kjer Človek in Tehnologija Sobivata",
+          qrTab: "QR Koda HKWB", patTab: "Zaklep z Vzorcem",
+          dashTitle: "Nadzorna Plošča Osebnih Sredstev", netTitle: "Porazdeljeno Omrežje 10 Vozlišč",
+          l1Title: "Raven 1 · Znesek Vloge in Obrestna Mera po Obdobju", l2Title: "Raven 2 · Obresti ob Zapadlosti in Zgodnji Izstop (2%)",
+          l3Title: "Raven 3 · Izvedi Vlog / Zgodnji Izstop (2%)", pinniTitle: "ASI Svetovanje · Pinni",
+          snsTitle: "YouTube in TikTok", termsT: "Pogoji Storitve", privT: "Politika Zasebnosti",
+          amlT: "AML / KYC", dockBank: "BANKA (COMING SOON)", closeBtn: "Zapri",
+          nodes: [["Poveži Denarnico", "Povezava · Stanje"], ["Prenos", "Naslov · Pošlji"], ["Plačilo", "Kartica · QR"], ["Vloga", "Obdobje · Obresti"], ["Nagrade", "Aktivnost · Prevzemi"], ["Osnovni Dohodek", "UBI · Prevzemi"], ["Swap", "Sredstvo · Menjava"], ["DEX Swap", "Pool · Poravnava"], ["LP Staking", "Likvidnost · Zaklep"], ["Stanje PI", "Glavna knjiga · Preveri"]]
+        },
+        hr: {
+          heroTitle: "Digitalne Financije Sljedeće Generacije Gdje Čovjek i Tehnologija Koegzistiraju",
+          qrTab: "HKWB QR Kôd", patTab: "Zaključavanje Uzorkom",
+          dashTitle: "Nadzorna Ploča Osobne Imovine", netTitle: "Distribuirana Mreža od 10 Čvorova",
+          l1Title: "Razina 1 · Iznos Pologa i Kamata po Razdoblju", l2Title: "Razina 2 · Kamata po Dospijeću i Prijevremeni Izlaz (2%)",
+          l3Title: "Razina 3 · Izvrši Polog / Prijevremeni Izlaz (2%)", pinniTitle: "ASI Savjetovanje · Pinni",
+          snsTitle: "YouTube i TikTok", termsT: "Uvjeti Korištenja", privT: "Politika Privatnosti",
+          amlT: "AML / KYC", dockBank: "BANKA (COMING SOON)", closeBtn: "Zatvori",
+          nodes: [["Poveži Novčanik", "Veza · Status"], ["Prijenos", "Adresa · Pošalji"], ["Plaćanje", "Kartica · QR"], ["Polog", "Razdoblje · Kamata"], ["Nagrade", "Aktivnost · Preuzmi"], ["Temeljni Dohodak", "UBI · Preuzmi"], ["Swap", "Imovina · Zamjena"], ["DEX Swap", "Pool · Namira"], ["LP Staking", "Likvidnost · Zaključaj"], ["Stanje PI", "Glavna knjiga · Provjeri"]]
+        },
+        sr: {
+          heroTitle: "Дигиталне финансије нове генерације где човек и технологија коегзистирају",
+          qrTab: "HKWB QR код", patTab: "Закључавање шаблоном",
+          dashTitle: "Контролна табла личне имовине", netTitle: "Дистрибуирана мрежа од 10 чворова",
+          l1Title: "Ниво 1 · Износ депозита и камата по периоду", l2Title: "Ниво 2 · Камата по доспећу и рани излазак (2%)",
+          l3Title: "Ниво 3 · Изврши депозит / Рани излазак (2%)", pinniTitle: "ASI саветовање · Пини",
+          snsTitle: "YouTube и TikTok", termsT: "Услови коришћења", privT: "Политика приватности",
+          amlT: "AML / KYC", dockBank: "БАНКА (COMING SOON)", closeBtn: "Затвори",
+          nodes: [["Повежи новчаник", "Веза · Статус"], ["Пренос", "Адреса · Пошаљи"], ["Плаћање", "Картица · QR"], ["Депозит", "Период · Камата"], ["Награде", "Активност · Преузми"], ["Основни приход", "UBI · Преузми"], ["Свап", "Имовина · Замена"], ["DEX свап", "Пул · Намира"], ["LP стејкинг", "Ликвидност · Закључај"], ["Стање PI", "Главна књига · Провери"]]
+        },
+        bg: {
+          heroTitle: "Дигитални финанси от ново поколение, където човекът и технологиите съжителстват",
+          qrTab: "HKWB QR код", patTab: "Заключване с фигура",
+          dashTitle: "Табло за лични активи", netTitle: "Разпределена мрежа от 10 възела",
+          l1Title: "Ниво 1 · Сума на депозита и лихва за период", l2Title: "Ниво 2 · Лихва на падеж и ранно излизане (2%)",
+          l3Title: "Ниво 3 · Изпълни депозит / Ранно излизане (2%)", pinniTitle: "ASI Консултации · Пини",
+          snsTitle: "YouTube и TikTok", termsT: "Общи условия", privT: "Политика за поверителност",
+          amlT: "AML / KYC", dockBank: "БАНКА (COMING SOON)", closeBtn: "Затвори",
+          nodes: [["Свържи портфейл", "Връзка · Статус"], ["Превод", "Адрес · Изпрати"], ["Плащане", "Карта · QR"], ["Депозит", "Период · Лихва"], ["Награди", "Активност · Заяви"], ["Базов доход", "UBI · Заяви"], ["Суап", "Актив · Обмяна"], ["DEX суап", "Пул · Сетълмънт"], ["LP стейкинг", "Ликвидност · Блок"], ["Баланс PI", "Регистър · Проверка"]]
+        },
+        lt: {
+          heroTitle: "Naujos Kartos Skaitmeniniai Finansai, Kuriuose Žmogus ir Technologijos Koegzistuoja",
+          qrTab: "HKWB QR Kodas", patTab: "Šablono Užraktas",
+          dashTitle: "Asmeninio Turto Skydelis", netTitle: "10 Mazgų Paskirstytasis Tinklas",
+          l1Title: "1 Sluoksnis · Indėlio Suma ir Palūkanos už Laikotarpį", l2Title: "2 Sluoksnis · Palūkanos Suėjus Terminui ir Ankstyvas Išėjimas (2%)",
+          l3Title: "3 Sluoksnis · Vykdyti Indėlį / Ankstyvas Išėjimas (2%)", pinniTitle: "ASI Konsultacijos · Pinni",
+          snsTitle: "YouTube ir TikTok", termsT: "Paslaugų Teikimo Sąlygos", privT: "Privatumo Politika",
+          amlT: "AML / KYC", dockBank: "BANKAS (COMING SOON)", closeBtn: "Uždaryti",
+          nodes: [["Susieti Piniginę", "Nuoroda · Būsena"], ["Pervedimas", "Adresas · Siųsti"], ["Mokėjimas", "Kortelė · QR"], ["Indėlis", "Laikotarpis · Palūkanos"], ["Apdovanojimai", "Veikla · Gauti"], ["Bazinės Pajamos", "UBI · Gauti"], ["Apsikeitimas", "Turtas · Swap"], ["DEX Swap", "Pool · Atsiskaitymas"], ["LP Staking", "Likvidumas · Užraktas"], ["PI Likutis", "Registras · Patikrinti"]]
+        }
+      };
+
+      LANGS_60.forEach(([code, native]) => {
+        if (FULL_PACKS[code]) return;
+        const m = LOCALE_52[code] || {};
+        FULL_PACKS[code] = buildPack({
+          heroTitle: m.heroTitle || FULL_PACKS.en.heroTitle,
+          referralLine: `ljw2358 · hkwb.world (ljw2358.github.io/HKWB) · NEXUS: ljw2358.github.io/HK-NEXUS (${native})`,
+          qrTab: m.qrTab || FULL_PACKS.en.qrTab,
+          patTab: m.patTab || FULL_PACKS.en.patTab,
+          qrBoxTitle: `${m.qrTab || FULL_PACKS.en.qrTab} · hkwb.world`,
+          qrStandby: `QR · ljw2358 (${native})`,
+          qrCheckBtn: m.qrTab || FULL_PACKS.en.qrCheckBtn,
+          qrDone: `OK · hkwb.world`,
+          patBoxTitle: `${m.patTab || FULL_PACKS.en.patTab} (1 → 2 → 5 → 8 → 9)`,
+          patStandby: `1 → 2 → 5 → 8 → 9`,
+          patResetBtn: m.patTab || FULL_PACKS.en.patResetBtn,
+          patDone: `OK · 1 → 2 → 5 → 8 → 9`,
+          patErr: `1 → 2 → 5 → 8 → 9`,
+          dashTitle: m.dashTitle || FULL_PACKS.en.dashTitle,
+          splitBar: `UBI 30% · 30% · HK 30% · ${native}`,
+          estLabel: m.dashTitle || FULL_PACKS.en.estLabel,
+          estSub: `₩ 12,840,000 · ${native}`,
+          piLabel: `Pi · ${native}`,
+          piSub: `11,778.8954 π`,
+          intLabel: (m.l2Title || FULL_PACKS.en.l2Title).split("·")[0].trim(),
+          intSub: `₩ 482,658.5782`,
+          netTitle: m.netTitle || FULL_PACKS.en.netTitle,
+          partnersBar: `MSF · Save the Children · UNHCR`,
+          nodes: m.nodes && m.nodes.length === 10 ? m.nodes : [
+            ["Wallet Link", "Link · Status"], ["Transfer", "Address · Send"], ["Pay", "Card · QR"], ["Deposit", "Term · Rate"],
+            ["Rewards", "Activity · Claim"], ["Basic Income", "UBI · Claim"], ["Swap", "Asset · Exchange"], ["DEX Swap", "Pool · Settle"],
+            ["LP Staking", "Liquidity · Lock"], ["PI Balance", "Ledger · Verify"]
+          ],
+          nodePickMsg: `${m.netTitle || FULL_PACKS.en.netTitle} · {name} ({sub})`,
+          l1Title: m.l1Title || FULL_PACKS.en.l1Title,
+          l2Title: m.l2Title || FULL_PACKS.en.l2Title,
+          l3Title: m.l3Title || FULL_PACKS.en.l3Title,
+          t1: `1M · 2~4% (${native})`,
+          t3: `3M · 3~5% (${native})`,
+          t6: `6M · 4~7% (${native})`,
+          t12: `12M · 6~9% (${native})`,
+          t24: `24M · 8~12% (${native})`,
+          t36: `36M · 10~15% (${native})`,
+          t60: `60M · 12~20% (${native})`,
+          cTerm: `{months}M · ${native}`,
+          cEst: `+{est} π`,
+          cEarly: `2% · +{early} π (${native}: {totalEarly} π)`,
+          runDeposit: (m.l3Title || FULL_PACKS.en.l3Title).split("/")[0].trim(),
+          runEarly: (m.l3Title || FULL_PACKS.en.l3Title).split("/")[1] ? (m.l3Title || FULL_PACKS.en.l3Title).split("/")[1].trim() : "2%",
+          depMsg: `{amt} π · {months}M (${native})`,
+          earlyMsg: `2% · {totalEarly} π (${native})`,
+          pinniTitle: m.pinniTitle || FULL_PACKS.en.pinniTitle,
+          pinniSub: `1~60M · ${native}`,
+          pinniB1: `${m.pinniTitle || FULL_PACKS.en.pinniTitle} · 1~60M · 30%/30%/30%`,
+          pinniB2: `11778.8954 π · +₩ 482658.3827`,
+          pinniPh: m.pinniTitle || FULL_PACKS.en.pinniPh,
+          sendBtn: native,
+          pinniReply: `${m.pinniTitle || FULL_PACKS.en.pinniTitle} · '{q}' · 30%/30%/30% · 2%`,
+          snsTitle: m.snsTitle || FULL_PACKS.en.snsTitle,
+          snsSub: `@Hyekong2026 · ${native}`,
+          supportLine: "support@hkwb.world",
+          refShort: "ljw2358",
+          termsT: m.termsT || FULL_PACKS.en.termsT,
+          termsD: `ljw2358 · hkwb.world · ${native}`,
+          privT: m.privT || FULL_PACKS.en.privT,
+          privD: `support@hkwb.world · ${native}`,
+          amlT: m.amlT || FULL_PACKS.en.amlT,
+          amlD: `AML / KYC · ${native}`,
+          dockBank: m.dockBank || FULL_PACKS.en.dockBank,
+          bankModalMsg: `${m.dockBank || FULL_PACKS.en.dockBank} · 30%/30%/30%`,
+          nexusModalMsg: `NEXUS · ljw2358.github.io/HK-NEXUS`,
+          closeBtn: m.closeBtn || FULL_PACKS.en.closeBtn
+        });
       });
 
-      const drawer = document.getElementById("sideDrawer");
-      const backdrop = document.getElementById("drawerBackdrop");
+      let activeLang = localStorage.getItem("hkwb_lang") || "ko";
+      let pickedNode = 4;
 
-      const openFn = () => {
-        drawer.classList.add("open");
-        backdrop.classList.add("open");
-      };
-      const closeFn = () => {
-        drawer.classList.remove("open");
-        backdrop.classList.remove("open");
-      };
-
-      document.getElementById("menuToggle").addEventListener("click", openFn);
-      document.getElementById("closeDrawerBtn").addEventListener("click", closeFn);
-      backdrop.addEventListener("click", closeFn);
-    }
-
-    function updateCalculator() {
-      const raw = parseFloat(document.getElementById("amountInput").value);
-      const amount = Number.isFinite(raw) && raw > 0 ? raw : 0;
-      const key = document.getElementById("termSelect").value;
-      const cfg = RATE_OPTIONS[key] || RATE_OPTIONS["web3_6m"];
-
-      const totalReturn = Math.floor(amount * (1 + cfg.rate));
-      const earlyFeeAmt = Math.floor(amount * cfg.earlyFee);
-
-      document.getElementById("resultOutput").textContent = `₩ ${totalReturn.toLocaleString("ko-KR")}`;
-      document.getElementById("earlyCancelOutput").textContent = `중도 해지(2% 적용) 기준 차감액: ₩ ${earlyFeeAmt.toLocaleString("ko-KR")}`;
-    }
-
-    function initCalculator() {
-      document.getElementById("amountInput").addEventListener("input", updateCalculator);
-      document.getElementById("termSelect").addEventListener("change", updateCalculator);
-      document.getElementById("executeSimBtn").addEventListener("click", () => {
-        const amount = parseFloat(document.getElementById("amountInput").value) || 0;
-        alert(`선택하신 금액 ₩ ${amount.toLocaleString("ko-KR")} 기준으로 예치 계산이 반영되었습니다.`);
+      const langSelect = document.getElementById("langSelect");
+      LANGS_60.forEach(([code, label], idx) => {
+        const opt = document.createElement("option");
+        opt.value = code;
+        opt.textContent = `${idx + 1}. ${label}`;
+        if (code === activeLang) opt.selected = true;
+        langSelect.appendChild(opt);
       });
-      updateCalculator();
-    }
 
-    initLanguages();
-    initDrawer();
-    initCalculator();
+      function textOf(key, vars = {}) {
+        const pack = FULL_PACKS[activeLang] || FULL_PACKS.ko;
+        let s = pack[key] !== undefined ? pack[key] : (FULL_PACKS.ko[key] || key);
+        Object.keys(vars).forEach((k) => {
+          s = s.replaceAll(`{${k}}`, String(vars[k]));
+        });
+        return s;
+      }
+
+      const ICONS_10 = ["🔗", "➤", "💳", "🏛️", "🎁", "🌱", "⇄", "⚡", "💎", "π"];
+      const grid10 = document.getElementById("grid10");
+      const nodeBanner = document.getElementById("nodeBanner");
+
+      function draw10Nodes() {
+        grid10.innerHTML = "";
+        for (let i = 1; i <= 10; i++) {
+          const name = textOf(`n${i}`);
+          const sub = textOf(`n${i}s`);
+          const card = document.createElement("div");
+          card.className = `node-card${pickedNode === i ? " selected" : ""}`;
+          card.innerHTML = `
+            <div class="node-icon">${ICONS_10[i - 1]}</div>
+            <div class="node-name">${name}</div>
+            <div class="node-sub">${sub}</div>
+          `;
+          card.addEventListener("click", () => {
+            pickedNode = i;
+            draw10Nodes();
+            nodeBanner.textContent = textOf("nodePickMsg", { name, sub });
+          });
+          grid10.appendChild(card);
+        }
+        const curName = textOf(`n${pickedNode}`);
+        const curSub = textOf(`n${pickedNode}s`);
+        nodeBanner.textContent = textOf("nodePickMsg", { name: curName, sub: curSub });
+      }
+
+      const amtInput = document.getElementById("amtInput");
+      const termSelect = document.getElementById("termSelect");
+      const calcOutput = document.getElementById("calcOutput");
+
+      function refreshCalc() {
+        const amt = Math.max(0, Number(amtInput.value) || 0);
+        const months = Number(termSelect.value) || 6;
+        const rateMap = { 1: 0.03, 3: 0.04, 6: 0.11, 12: 0.16, 24: 0.22, 36: 0.28, 60: 0.35 };
+        const est = (amt * (rateMap[months] || 0.11) * (months / 12)).toFixed(4);
+        const early = (amt * 0.02).toFixed(4);
+        const totalEarly = (amt + Number(early)).toFixed(4);
+
+        calcOutput.innerHTML = `
+          <div>${textOf("cTerm", { months })}</div>
+          <div class="line-mint">${textOf("cEst", { est })}</div>
+          <div class="line-gold">${textOf("cEarly", { early, totalEarly })}</div>
+        `;
+      }
+
+      amtInput.addEventListener("input", refreshCalc);
+      termSelect.addEventListener("change", refreshCalc);
+
+      document.getElementById("runDepositBtn").addEventListener("click", () => {
+        const amt = Math.max(0, Number(amtInput.value) || 0);
+        const months = Number(termSelect.value) || 6;
+        document.getElementById("actionBanner").textContent = textOf("depMsg", { amt, months });
+      });
+
+      document.getElementById("runEarlyBtn").addEventListener("click", () => {
+        const amt = Math.max(0, Number(amtInput.value) || 0);
+        const totalEarly = (amt + amt * 0.02).toFixed(4);
+        document.getElementById("actionBanner").textContent = textOf("earlyMsg", { totalEarly });
+      });
+
+      function setLanguage(code) {
+        activeLang = code;
+        localStorage.setItem("hkwb_lang", code);
+        document.documentElement.lang = code;
+        document.documentElement.dir = RTL.has(code) ? "rtl" : "ltr";
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          el.textContent = textOf(el.getAttribute("data-i18n"));
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+          el.placeholder = textOf(el.getAttribute("data-i18n-placeholder"));
+        });
+
+        draw10Nodes();
+        refreshCalc();
+      }
+
+      langSelect.addEventListener("change", (e) => setLanguage(e.target.value));
+
+      const qrToggle = document.getElementById("qrToggle");
+      const qrPanel = document.getElementById("qrPanel");
+      const patToggle = document.getElementById("patToggle");
+      const patPanel = document.getElementById("patPanel");
+
+      qrToggle.addEventListener("click", () => {
+        const isOpen = qrPanel.classList.toggle("open");
+        qrToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      patToggle.addEventListener("click", () => {
+        const isOpen = patPanel.classList.toggle("open");
+        patToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      document.getElementById("qrCheckBtn").addEventListener("click", () => {
+        document.getElementById("qrStatus").textContent = textOf("qrDone");
+      });
+
+      const GOAL_PAT = [1, 2, 5, 8, 9];
+      const patternGrid = document.getElementById("patternGrid");
+      const patLine = document.getElementById("patLine");
+      const patStatus = document.getElementById("patStatus");
+      let trail = [];
+      let dragging = false;
+      const xyMap = {};
+
+      for (let i = 1; i <= 9; i++) {
+        const col = (i - 1) % 3;
+        const row = Math.floor((i - 1) / 3);
+        xyMap[i] = { x: 14 + col * 65 + 24, y: 14 + row * 65 + 24 };
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "dot-node";
+        b.dataset.n = String(i);
+        b.textContent = String(i);
+        patternGrid.appendChild(b);
+      }
+
+      function renderTrail() {
+        patLine.setAttribute("points", trail.map((n) => `${xyMap[n].x},${xyMap[n].y}`).join(" "));
+        document.querySelectorAll(".dot-node").forEach((el) => {
+          el.classList.toggle("active", trail.includes(Number(el.dataset.n)));
+        });
+      }
+
+      function addDot(n) {
+        if (!n || trail.includes(n)) return;
+        trail.push(n);
+        renderTrail();
+      }
+
+      function verifyTrail() {
+        if (!trail.length) return;
+        const ok = trail.length === GOAL_PAT.length && trail.every((v, idx) => v === GOAL_PAT[idx]);
+        patStatus.textContent = ok ? textOf("patDone") : `${textOf("patErr")} (${trail.join(" → ")})`;
+      }
+
+      document.getElementById("patResetBtn").addEventListener("click", () => {
+        trail = [];
+        renderTrail();
+        patStatus.textContent = textOf("patStandby");
+      });
+
+      patternGrid.addEventListener("pointerdown", (e) => {
+        const dot = e.target.closest(".dot-node");
+        if (!dot) return;
+        dragging = true;
+        trail = [];
+        addDot(Number(dot.dataset.n));
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const hit = document.elementFromPoint(e.clientX, e.clientY);
+        const dot = hit && hit.closest ? hit.closest(".dot-node") : null;
+        if (dot && patternGrid.contains(dot)) addDot(Number(dot.dataset.n));
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (!dragging) return;
+        dragging = false;
+        verifyTrail();
+      });
+
+      const pinniThread = document.getElementById("pinniThread");
+      const pinniInput = document.getElementById("pinniInput");
+      document.getElementById("pinniSend").addEventListener("click", () => {
+        const q = pinniInput.value.trim();
+        if (!q) return;
+        const u = document.createElement("div");
+        u.className = "bubble";
+        u.style.borderLeftColor = "#38bdf8";
+        u.textContent = q;
+        pinniThread.appendChild(u);
+
+        const a = document.createElement("div");
+        a.className = "bubble";
+        a.textContent = textOf("pinniReply", { q });
+        pinniThread.appendChild(a);
+        pinniInput.value = "";
+      });
+
+      const modalBox = document.getElementById("modalBox");
+      const modalT = document.getElementById("modalT");
+      const modalP = document.getElementById("modalP");
+
+      function showModal(t, p) {
+        modalT.textContent = t;
+        modalP.textContent = p;
+        modalBox.classList.add("open");
+      }
+
+      const drawerBox = document.getElementById("drawerBox");
+      function openDrawer() {
+        drawerBox.classList.add("open");
+        drawerBox.setAttribute("aria-hidden", "false");
+      }
+      function closeDrawer() {
+        drawerBox.classList.remove("open");
+        drawerBox.setAttribute("aria-hidden", "true");
+      }
+
+      document.getElementById("menuBtn").addEventListener("click", openDrawer);
+      document.getElementById("drawerClose").addEventListener("click", closeDrawer);
+      drawerBox.addEventListener("click", (e) => {
+        if (e.target === drawerBox) closeDrawer();
+      });
+
+      document.querySelectorAll("[data-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = document.querySelector(btn.getAttribute("data-jump"));
+          closeDrawer();
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      document.getElementById("drawerWhitepaper").addEventListener("click", () => {
+        closeDrawer();
+        showModal("HKWB 백서", `${textOf("referralLine")} · ${textOf("splitBar")}`);
+      });
+
+      document.querySelectorAll("[data-policy]").forEach((el) => {
+        el.addEventListener("click", () => {
+          closeDrawer();
+          const kind = el.getAttribute("data-policy");
+          if (kind === "terms") showModal(textOf("termsT"), textOf("termsD"));
+          else if (kind === "privacy") showModal(textOf("privT"), textOf("privD"));
+          else showModal(textOf("amlT"), textOf("amlD"));
+        });
+      });
+
+      document.getElementById("dockHkwb").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("dockBank").addEventListener("click", () => {
+        showModal(textOf("dockBank"), textOf("bankModalMsg"));
+      });
+
+      document.getElementById("dockNexus").addEventListener("click", () => {
+        showModal(textOf("dockNexus"), textOf("nexusModalMsg"));
+      });
+
+      document.getElementById("modalX").addEventListener("click", () => {
+        modalBox.classList.remove("open");
+      });
+
+      modalBox.addEventListener("click", (e) => {
+        if (e.target === modalBox) modalBox.classList.remove("open");
+      });
+
+      setLanguage(activeLang);
+    })();
   </script>
 </body>
 </html>
