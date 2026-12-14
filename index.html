@@ -198,6 +198,15 @@
 
     /* 대시보드 & 3종 자산 카드 */
     .section-title { font-size: 20px; font-weight: 900; margin-bottom: 14px; color: var(--accent-gold-soft); }
+    .sub-section-heading {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--accent-gold-soft);
+      margin-top: 16px;
+      margin-bottom: 10px;
+      padding-left: 8px;
+      border-left: 3px solid var(--accent-gold);
+    }
     .asset-cards {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -287,7 +296,7 @@
       font-weight: 700; margin-bottom: 14px;
     }
     .sim-box { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-    .sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
     .sim-input, .sim-select {
       width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border-subtle);
       background: var(--bg-deep); color: var(--text-main); font-size: 14px; font-weight: 700;
@@ -354,7 +363,7 @@
     </div>
   </header>
 
-  <!-- 삼선 메뉴 드로어 (백서 · FAQ 20선 · 약관/개인정보/AML 포함, 본문에는 미노출) -->
+  <!-- 삼선 메뉴 드로어 (백서 · FAQ 20선 · 약관/개인정보/AML 포함) -->
   <div id="drawerBackdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
   <aside id="sideDrawer" class="drawer">
     <div class="drawer-header">
@@ -367,7 +376,7 @@
       <a href="#sec-support" class="drawer-link" id="navSupport" onclick="toggleDrawer(false)">ASI 컨설팅 · 삐니 &amp; 채널</a>
 
       <button type="button" class="drawer-link" id="navWhitepaperToggle" onclick="toggleDrawerPanel('drawerWhitepaperPanel')">
-        <span>HKWB 백서 (Whitepaper)</span>
+        <span id="navWhitepaperLabel">HKWB 백서 (Whitepaper)</span>
         <span>▼</span>
       </button>
       <div id="drawerWhitepaperPanel" class="drawer-subpanel">
@@ -375,7 +384,7 @@
       </div>
 
       <button type="button" class="drawer-link" id="navFaqToggle" onclick="toggleDrawerPanel('drawerFaqPanel')">
-        <span>HKWB FAQ 20선</span>
+        <span id="navFaqLabel">HKWB FAQ 20선</span>
         <span>▼</span>
       </button>
       <div id="drawerFaqPanel" class="drawer-subpanel">
@@ -383,7 +392,7 @@
       </div>
 
       <button type="button" class="drawer-link" id="navLegalToggle" onclick="toggleDrawerPanel('drawerLegalPanel')">
-        <span>이용약관 · 개인정보 · AML/KYC</span>
+        <span id="navLegalLabel">이용약관 · 개인정보 · AML/KYC</span>
         <span>▼</span>
       </button>
       <div id="drawerLegalPanel" class="drawer-subpanel">
@@ -425,7 +434,7 @@
           <span>▼</span>
         </button>
         <div id="patternBox" class="acc-body">
-          <p id="patternGuide" style="font-size:14px;">점을 누른 채 선을 그어 3개 이상 연결하세요.</p>
+          <p id="patternGuide" style="font-size:14px;">점을 누른 채 선을 그어 연결하면 연결 완료와 동시에 선이 사라집니다.</p>
           <div class="pattern-stage" id="patternStage">
             <svg class="pattern-svg" id="patternSvg">
               <line id="liveLine" class="pattern-line-live" x1="0" y1="0" x2="0" y2="0" style="display:none;" />
@@ -461,7 +470,10 @@
           <div class="asset-sub" id="accInterestSub">누적 예치 이자 실시간 반영</div>
         </div>
       </div>
+
       <div class="profit-banner" id="profitBanner">순이익 배분: 기본소득(UBI) 30% · 경영비 30% · HK 홀딩스 30% · 배당 즉시 재투자</div>
+
+      <div class="sub-section-heading" id="tenNetHeading">10대 분산 금융망</div>
       <div class="module-grid">
         <div class="module-card"><div class="module-logo mod-c1">👛</div><div class="module-name" id="mod1Name">지갑연결</div><div class="module-desc" id="mod1Desc">웹3 · 파이 지갑</div></div>
         <div class="module-card"><div class="module-logo mod-c2">💸</div><div class="module-name" id="mod2Name">송금</div><div class="module-desc" id="mod2Desc">즉시 이체</div></div>
@@ -476,26 +488,27 @@
       </div>
     </section>
 
-    <!-- 예치 계산기 -->
+    <!-- 기간별 가변 예치율 & 계산기 -->
     <section id="sec-deposit" class="panel">
-      <h2 class="section-title" id="depTitle">기간별 예치 이율 &amp; 계산기</h2>
+      <h2 class="section-title" id="depTitle">기간별 가변 예치율 &amp; 계산기</h2>
       <table>
         <thead>
           <tr>
             <th id="thPeriod">예치 기간</th>
             <th id="thBaseRate">HK-BANK 기본 이율</th>
             <th id="thWBRate">HKWB 디지털 은행 이율 (+2%)</th>
+            <th id="thVarRate">기간별 가변 예치율</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td id="p6m">6개월</td><td>4% ~ 7%</td><td>6% ~ 9%</td></tr>
-          <tr><td id="p1y">1년</td><td>6% ~ 10%</td><td>8% ~ 12%</td></tr>
-          <tr><td id="p2y">2년</td><td>9% ~ 14%</td><td>11% ~ 16%</td></tr>
-          <tr><td id="p3y">3년</td><td>12% ~ 18%</td><td>14% ~ 20%</td></tr>
-          <tr><td id="p5y">5년</td><td>15% ~ 23%</td><td>17% ~ 25%</td></tr>
+          <tr><td id="p6m">6개월</td><td>4% ~ 7%</td><td>6% ~ 9%</td><td>6.0% ~ 9.5% (가변)</td></tr>
+          <tr><td id="p1y">1년</td><td>6% ~ 10%</td><td>8% ~ 12%</td><td>8.0% ~ 12.5% (가변)</td></tr>
+          <tr><td id="p2y">2년</td><td>9% ~ 14%</td><td>11% ~ 16%</td><td>11.0% ~ 16.5% (가변)</td></tr>
+          <tr><td id="p3y">3년</td><td>12% ~ 18%</td><td>14% ~ 20%</td><td>14.0% ~ 20.5% (가변)</td></tr>
+          <tr><td id="p5y">5년</td><td>15% ~ 23%</td><td>17% ~ 25%</td><td>17.0% ~ 25.5% (가변)</td></tr>
         </tbody>
       </table>
-      <div class="rate-note" id="earlyExitNote">중도 해지 2% 적용 · 만기 이자 재투자 및 배분 안내</div>
+      <div class="rate-note" id="earlyExitNote">기간별 가변 예치율 적용 · 중도 해지 2% 적용 · 만기 이자 재투자 및 배분 안내</div>
       <div class="sim-box">
         <div class="sim-grid">
           <div>
@@ -504,13 +517,17 @@
           </div>
           <div>
             <label for="period" id="lblPeriod" style="display:block;font-size:13px;margin-bottom:6px;font-weight:700;">예치 기간</label>
-            <select id="period" class="sim-select">
-              <option value="6개월|7.5" id="opt6m">6개월 (7.5%)</option>
-              <option value="1년|10" id="opt1y" selected>1년 (10%)</option>
-              <option value="2년|13.5" id="opt2y">2년 (13.5%)</option>
-              <option value="3년|17" id="opt3y">3년 (17%)</option>
-              <option value="5년|21" id="opt5y">5년 (21%)</option>
+            <select id="period" class="sim-select" onchange="syncVariableRate()">
+              <option value="6개월|7.5|7.8" id="opt6m">6개월 (7.5%)</option>
+              <option value="1년|10|10.5" id="opt1y" selected>1년 (10%)</option>
+              <option value="2년|13.5|14.0" id="opt2y">2년 (13.5%)</option>
+              <option value="3년|17|17.5" id="opt3y">3년 (17%)</option>
+              <option value="5년|21|21.5" id="opt5y">5년 (21%)</option>
             </select>
+          </div>
+          <div>
+            <label for="varRate" id="lblVarRate" style="display:block;font-size:13px;margin-bottom:6px;font-weight:700;">기간별 가변 예치율 (%)</label>
+            <input type="number" step="0.1" id="varRate" class="sim-input" value="10.5" />
           </div>
           <div>
             <label for="amt" id="lblAmt" style="display:block;font-size:13px;margin-bottom:6px;font-weight:700;">예치 수량 (Test-π)</label>
@@ -540,7 +557,7 @@
       <h2 class="section-title" id="supTitle">ASI 컨설팅 · 삐니</h2>
       <div class="chat-log" id="chatLog">
         <div class="msg-user" id="initUserMsg">혜공 형님, 안녕?</div>
-        <div class="msg-bot" id="initBotMsg">삐니: HK BANK 기본 이율 및 웹3 +2% 이율, 중도 해지 2%, 순이익 배분(UBI 30%·경영비 30%·HK 홀딩스 30%) 기준으로 안내해 드립니다.</div>
+        <div class="msg-bot" id="initBotMsg">삐니: HK BANK 기본 이율 및 웹3 +2% 이율, 기간별 가변 예치율, 중도 해지 2%, 순이익 배분(UBI 30%·경영비 30%·HK 홀딩스 30%) 기준으로 안내해 드립니다.</div>
       </div>
       <form class="chat-form" onsubmit="sendBbiMessage(event)">
         <input type="text" id="chatInput" class="chat-input" placeholder="ASI 컨설팅 · 삐니에게 문의" />
@@ -563,9 +580,9 @@
   <footer id="footerText">문의: support@hkwb.world · 추천인: ljw2358</footer>
 
   <nav class="bottom-bar">
-    <button type="button" id="botHome" onclick="window.scrollTo({top:0,behavior:'smooth'})">홈</button>
-    <button type="button" id="botDep" onclick="location.href='#sec-deposit'">이율·지갑</button>
-    <button type="button" id="botMenu" onclick="toggleDrawer(true)">전체 메뉴</button>
+    <button type="button" id="botWB" onclick="window.scrollTo({top:0,behavior:'smooth'})">HKWB</button>
+    <button type="button" id="botBank" onclick="location.href='#sec-deposit'">BANK</button>
+    <button type="button" id="botNexus" onclick="location.href='#sec-support'">NEXUS</button>
   </nav>
 
   <script>
@@ -596,24 +613,24 @@
       ["1. 비전 & 철학", "인류와 기술이 공존하는 차세대 디지털 금융 및 포용적 기본소득 생태계 구축."],
       ["2. HKWB · HK-BANK · HK-NEXUS", "웹3 디지털 뱅크 HKWB, 웹2 인터넷 뱅킹 HK-BANK, 차세대 스마트 기기 HK-NEXUS 상호 연계."],
       ["3. 순이익 배분 구조", "순이익 기준 기본소득(UBI) 30%, 경영비 30%, HK 홀딩스 30% 배분 및 배당 즉시 재투자 원칙."],
-      ["4. 기간별 예치 이율 체계", "6개월·1년·2년·3년·5년 예치 구간별 HK-BANK 기본 이율 및 HKWB +2% 우대 이율 구조."],
-      ["5. 해지·보안·운영 기준", "중도 해지 2% 적용, 선 연결 패턴 잠금 및 AML/KYC·이용약관 기준 준수."]
+      ["4. 기간별 가변 예치율 체계", "6개월·1년·2년·3년·5년 구간별 HK-BANK 기본 이율, HKWB +2% 이율, 기간별 가변 예치율 구조."],
+      ["5. 해지·보안·운영 기준", "중도 해지 2% 적용, 연결 후 선 소거 패턴 잠금 및 AML/KYC·이용약관 기준 준수."]
     ];
 
     const FAQ_20 = [
       ["Q1. HKWB와 HK-BANK의 관계는 무엇인가요?", "HK-BANK 기본 이율 체계를 바탕으로 HKWB 디지털 은행에서는 +2% 우대 이율과 웹3 기능을 연동합니다."],
       ["Q2. 순이익 배분 비율은 어떻게 되나요?", "순이익 기준 기본소득(UBI) 30%, 경영비 30%, HK 홀딩스 30% 배분 및 배당 즉시 재투자 원칙을 안내합니다."],
-      ["Q3. 예치 기간별 기본 이율과 HKWB 이율은 어떻게 되나요?", "6개월(4~7% / 6~9%), 1년(6~10% / 8~12%), 2년(9~14% / 11~16%), 3년(12~18% / 14~20%), 5년(15~23% / 17~25%)입니다."],
+      ["Q3. 예치 기간별 이율과 가변 예치율은 어떻게 되나요?", "6개월(4~7% / 6~9% / 가변 6.0~9.5%), 1년(6~10% / 8~12% / 가변 8.0~12.5%), 2년(9~14% / 11~16% / 가변 11.0~16.5%), 3년(12~18% / 14~20% / 가변 14.0~20.5%), 5년(15~23% / 17~25% / 가변 17.0~25.5%)입니다."],
       ["Q4. 중도 해지 시 기준은 어떻게 되나요?", "약정 기간 중 해지 시 중도 해지 2% 기준이 적용됩니다."],
       ["Q5. 추천인 코드는 무엇인가요?", "추천인 코드는 ljw2358입니다."],
       ["Q6. 공식 문의 이메일은 어디인가요?", "문의 창구는 support@hkwb.world입니다."],
       ["Q7. 도메인 연결은 어떻게 구성되나요?", "DNS 레코드 및 GitHub Pages 설정을 통해 hkwb.world와 연동됩니다."],
-      ["Q8. 선 연결 패턴 잠금은 어떻게 사용하나요?", "점을 누른 채 마우스나 손가락으로 선을 그어 3개 이상 연결한 뒤 저장할 수 있습니다."],
+      ["Q8. 선 연결 패턴 잠금은 어떻게 동작하나요?", "점을 누른 채 선을 그어 연결을 마치면 그려진 선이 화면에서 사라집니다."],
       ["Q9. QR 코드는 어떤 용도인가요?", "HKWB 포털 및 추천인 파라미터(ref=ljw2358)를 빠르게 열 수 있도록 제공합니다."],
       ["Q10. 테스트 파이 지갑 시뮬레이션은 실제 자산인가요?", "화면상의 Test-π 예치 적립 및 이자 계산 시뮬레이션입니다."],
-      ["Q11. 10대 모듈에는 어떤 기능이 포함되나요?", "지갑연결, 송금, 결제, 예치, 보상, 기본소득, 스왑, DEX스왑, LP스테이킹, PI수량 모듈로 구성됩니다."],
+      ["Q11. 10대 분산 금융망에는 어떤 기능이 포함되나요?", "지갑연결, 송금, 결제, 예치, 보상, 기본소득, 스왑, DEX스왑, LP스테이킹, PI수량 모듈로 구성됩니다."],
       ["Q12. 60개국 언어 선택은 어떻게 동작하나요?", "상단 언어 선택기에서 언어를 고르면 화면 문구와 안내 텍스트가 전환됩니다."],
-      ["Q13. ASI 컨설팅 · 삐니는 어떤 안내를 하나요?", "이율 구조, 중도 해지 기준, 순이익 배분 원칙 및 채널 안내를 제공합니다."],
+      ["Q13. ASI 컨설팅 · 삐니는 어떤 안내를 하나요?", "이율 구조, 가변 예치율, 중도 해지 기준, 순이익 배분 원칙 및 채널 안내를 제공합니다."],
       ["Q14. 유튜브와 틱톡 채널은 어디서 확인하나요?", "ASI 컨설팅 · 삐니 섹션의 @Hyekong2026 버튼을 통해 바로 이동할 수 있습니다."],
       ["Q15. HK-NEXUS와도 연계되나요?", "HKWB, HK-BANK, HK-NEXUS가 상호 연계되는 생태계 구성을 지향합니다."],
       ["Q16. 배당 즉시 재투자는 무엇을 의미하나요?", "발생 배당 또는 이자 흐름을 생태계 성장과 재투자로 연결하는 원칙을 뜻합니다."],
@@ -625,12 +642,15 @@
 
     const BASE_KO = {
       drawerTitle: "HKWB 전체 메뉴", drawerClose: "닫기",
-      navDashboard: "개인 자산 대시보드", navDeposit: "기간별 예치 이율 & 테스트 월렛",
+      navDashboard: "개인 자산 대시보드", navDeposit: "기간별 가변 예치율 & 테스트 월렛",
       navSupport: "ASI 컨설팅 · 삐니 & 채널",
+      navWhitepaperLabel: "HKWB 백서 (Whitepaper)", navFaqLabel: "HKWB FAQ 20선",
+      navLegalLabel: "이용약관 · 개인정보 · AML/KYC",
       heroHeading: "인류와 기술이 공존하는 차세대 디지털 금융",
       heroConnectBtn: "HKWB 접속", heroCalcBtn: "이율 계산기",
       qrAccTitle: "HKWB QR 코드", qrDesc: "공식 포털 및 추천 코드(ljw2358) 연동",
-      patternAccTitle: "선 연결 패턴 잠금", patternGuide: "점을 누른 채 선을 그어 3개 이상 연결하세요.",
+      patternAccTitle: "선 연결 패턴 잠금",
+      patternGuide: "점을 누른 채 선을 그어 연결하면 연결 완료와 동시에 선이 사라집니다.",
       patternNone: "현재 패턴: 없음", patternCurrent: "현재 패턴: ",
       patternNeed3: "선을 그어 점 3개 이상을 연결하세요.", patternSaved: "패턴 저장 완료: ",
       btnPatternReset: "초기화", btnPatternSave: "저장",
@@ -639,40 +659,45 @@
       piAssetLabel: "파이코인 연동 자산", piAssetSub: "PI-WALLET-CONNECTED",
       accInterestLabel: "실시간 누적 이자", accInterestSub: "누적 예치 이자 실시간 반영",
       profitBanner: "순이익 배분: 기본소득(UBI) 30% · 경영비 30% · HK 홀딩스 30% · 배당 즉시 재투자",
+      tenNetHeading: "10대 분산 금융망",
       mod1Name: "지갑연결", mod1Desc: "웹3 · 파이 지갑", mod2Name: "송금", mod2Desc: "즉시 이체",
       mod3Name: "결제", mod3Desc: "가맹점 · QR", mod4Name: "예치", mod4Desc: "테스트 파이 예치",
       mod5Name: "보상", mod5Desc: "생태계 리워드", mod6Name: "기본소득", mod6Desc: "UBI 30% 배분",
       mod7Name: "스왑", mod7Desc: "자산 교환", mod8Name: "DEX스왑", mod8Desc: "탈중앙 스왑",
       mod9Name: "LP스테이킹", mod9Desc: "유동성 예치", mod10Name: "PI수량", mod10Desc: "보유 · 연동 현황",
-      depTitle: "기간별 예치 이율 & 계산기", thPeriod: "예치 기간", thBaseRate: "HK-BANK 기본 이율",
-      thWBRate: "HKWB 디지털 은행 이율 (+2%)", p6m: "6개월", p1y: "1년", p2y: "2년", p3y: "3년", p5y: "5년",
+      depTitle: "기간별 가변 예치율 & 계산기", thPeriod: "예치 기간", thBaseRate: "HK-BANK 기본 이율",
+      thWBRate: "HKWB 디지털 은행 이율 (+2%)", thVarRate: "기간별 가변 예치율",
+      p6m: "6개월", p1y: "1년", p2y: "2년", p3y: "3년", p5y: "5년",
       opt6m: "6개월 (7.5%)", opt1y: "1년 (10%)", opt2y: "2년 (13.5%)", opt3y: "3년 (17%)", opt5y: "5년 (21%)",
-      earlyExitNote: "중도 해지 2% 적용 · 만기 이자 재투자 및 배분 안내",
-      lblAddr: "지갑 주소", lblPeriod: "예치 기간", lblAmt: "예치 수량 (Test-π)",
+      earlyExitNote: "기간별 가변 예치율 적용 · 중도 해지 2% 적용 · 만기 이자 재투자 및 배분 안내",
+      lblAddr: "지갑 주소", lblPeriod: "예치 기간", lblVarRate: "기간별 가변 예치율 (%)", lblAmt: "예치 수량 (Test-π)",
       btnRunSim: "예치 실행 (테스트 지갑 적립)", vaultTitle: "테스트 파이 지갑 (Testnet Vault)",
       lblWalletBal: "지갑 잔액", lblEstReward: "예상 이자",
       simIdle: "대기 중입니다. 예치 실행을 눌러보세요.", simNeedAmt: "예치 수량을 1 이상 입력하세요.",
       simDonePrefix: "적립 완료", simInterestLabel: "예상 이자",
       supTitle: "ASI 컨설팅 · 삐니", initUserMsg: "혜공 형님, 안녕?",
-      initBotMsg: "삐니: HK BANK 기본 이율 및 웹3 +2% 이율, 중도 해지 2%, 순이익 배분(UBI 30%·경영비 30%·HK 홀딩스 30%) 기준으로 안내해 드립니다.",
+      initBotMsg: "삐니: HK BANK 기본 이율 및 웹3 +2% 이율, 기간별 가변 예치율, 중도 해지 2%, 순이익 배분(UBI 30%·경영비 30%·HK 홀딩스 30%) 기준으로 안내해 드립니다.",
       chatPlaceholder: "ASI 컨설팅 · 삐니에게 문의", btnChatSend: "전송",
       bbiReplyPrefix: "삐니: 문의하신 내용 확인했습니다. HKWB 이율 안내 및 생태계 문의는 support@hkwb.world 또는 추천인 ljw2358로도 안내됩니다.",
       snsHeading: "📺 유튜브 & 틱톡", snsSub: "ASI 컨설팅 안내 · @Hyekong2026",
       btnYoutube: "▶ YouTube @Hyekong2026", btnTiktok: "♪ TikTok @Hyekong2026",
       metaEmail: "문의: support@hkwb.world", metaRef: "추천인: ljw2358",
       footerText: "문의: support@hkwb.world · 추천인: ljw2358",
-      botHome: "홈", botDep: "이율·지갑", botMenu: "전체 메뉴"
+      botWB: "HKWB", botBank: "BANK", botNexus: "NEXUS"
     };
 
     const OVERRIDES = {
       en: {
         drawerTitle: "HKWB Full Menu", drawerClose: "Close",
-        navDashboard: "Personal Asset Dashboard", navDeposit: "Deposit Rates & Test Wallet",
+        navDashboard: "Personal Asset Dashboard", navDeposit: "Variable Deposit Rates & Test Wallet",
         navSupport: "ASI Consulting · Bbi-ni & Channels",
+        navWhitepaperLabel: "HKWB Whitepaper", navFaqLabel: "HKWB FAQ (20)",
+        navLegalLabel: "Terms · Privacy · AML/KYC",
         heroHeading: "Next-Gen Digital Finance Where Humanity & Tech Coexist",
         heroConnectBtn: "Enter HKWB", heroCalcBtn: "Rate Calculator",
         qrAccTitle: "HKWB QR Code", qrDesc: "Official portal & referral (ljw2358)",
-        patternAccTitle: "Drag Line Pattern Lock", patternGuide: "Press and drag across 3+ dots to draw a pattern.",
+        patternAccTitle: "Drag Line Pattern Lock",
+        patternGuide: "Press and drag to connect dots; drawn lines clear automatically once finished.",
         patternNone: "Current pattern: None", patternCurrent: "Current pattern: ",
         patternNeed3: "Draw a line connecting at least 3 dots.", patternSaved: "Pattern saved: ",
         btnPatternReset: "Reset", btnPatternSave: "Save",
@@ -681,28 +706,30 @@
         piAssetLabel: "Pi Coin Linked Assets", piAssetSub: "PI-WALLET-CONNECTED",
         accInterestLabel: "Real-Time Accrued Interest", accInterestSub: "Live accumulated deposit interest",
         profitBanner: "Net Profit Split: UBI 30% · Operations 30% · HK Holdings 30% · Instant Reinvestment",
+        tenNetHeading: "10-Node Distributed Finance Network",
         mod1Name: "Wallet", mod1Desc: "Web3 & Pi Wallet", mod2Name: "Transfer", mod2Desc: "Instant Send",
         mod3Name: "Pay", mod3Desc: "Merchant & QR", mod4Name: "Deposit", mod4Desc: "Test-π Vault",
         mod5Name: "Rewards", mod5Desc: "Ecosystem Rewards", mod6Name: "UBI", mod6Desc: "30% UBI Split",
         mod7Name: "Swap", mod7Desc: "Asset Swap", mod8Name: "DEX Swap", mod8Desc: "Decentralized Swap",
         mod9Name: "LP Staking", mod9Desc: "Liquidity Pool", mod10Name: "Pi Balance", mod10Desc: "Linked Holdings",
-        depTitle: "Term Deposit Rates & Calculator", thPeriod: "Term", thBaseRate: "HK-BANK Base Rate",
-        thWBRate: "HKWB Digital Bank (+2%)", p6m: "6 Months", p1y: "1 Year", p2y: "2 Years", p3y: "3 Years", p5y: "5 Years",
+        depTitle: "Variable Deposit Rates & Calculator", thPeriod: "Term", thBaseRate: "HK-BANK Base Rate",
+        thWBRate: "HKWB Digital Bank (+2%)", thVarRate: "Variable Deposit Rate",
+        p6m: "6 Months", p1y: "1 Year", p2y: "2 Years", p3y: "3 Years", p5y: "5 Years",
         opt6m: "6 Months (7.5%)", opt1y: "1 Year (10%)", opt2y: "2 Years (13.5%)", opt3y: "3 Years (17%)", opt5y: "5 Years (21%)",
-        earlyExitNote: "2% early withdrawal fee applies · Maturity reinvestment & profit split guide",
-        lblAddr: "Wallet Address", lblPeriod: "Deposit Term", lblAmt: "Amount (Test-π)",
+        earlyExitNote: "Variable deposit rate applies · 2% early withdrawal fee · Maturity reinvestment & split guide",
+        lblAddr: "Wallet Address", lblPeriod: "Deposit Term", lblVarRate: "Variable Rate (%)", lblAmt: "Amount (Test-π)",
         btnRunSim: "Execute Deposit (Credit Test Wallet)", vaultTitle: "Test Pi Wallet (Testnet Vault)",
         lblWalletBal: "Wallet Balance", lblEstReward: "Est. Interest",
         simIdle: "Ready. Click Execute Deposit to simulate.", simNeedAmt: "Enter an amount of 1 or more.",
         simDonePrefix: "Credited", simInterestLabel: "Est. Interest",
         supTitle: "ASI Consulting · Bbi-ni", initUserMsg: "Hi Hyekong Hyung-nim!",
-        initBotMsg: "Bbi-ni: Guiding you on HK-BANK base rates, Web3 +2% rates, 2% early exit, and net profit split (UBI 30% · Ops 30% · HK Holdings 30%).",
+        initBotMsg: "Bbi-ni: Guiding you on HK-BANK base rates, Web3 +2% rates, variable deposit rates, 2% early exit, and net profit split (UBI 30% · Ops 30% · HK Holdings 30%).",
         chatPlaceholder: "Ask ASI Consulting · Bbi-ni", btnChatSend: "Send",
         bbiReplyPrefix: "Bbi-ni: Got your message. For HKWB rates and ecosystem support, contact support@hkwb.world or referral ljw2358.",
         snsHeading: "📺 YouTube & TikTok", snsSub: "ASI Consulting Guide · @Hyekong2026",
         metaEmail: "Support: support@hkwb.world", metaRef: "Referral: ljw2358",
         footerText: "Support: support@hkwb.world · Referral: ljw2358",
-        botHome: "Home", botDep: "Rates·Wallet", botMenu: "Menu"
+        botWB: "HKWB", botBank: "BANK", botNexus: "NEXUS"
       }
     };
 
@@ -791,7 +818,7 @@
       const isOpen = el.style.display === "block";
       el.style.display = isOpen ? "none" : "block";
       if (!isOpen && id === "patternBox") {
-        requestAnimationFrame(drawPatternSvg);
+        clearPatternLinesOnly();
       }
     }
 
@@ -802,7 +829,7 @@
       el.textContent = sequence.length ? (d.patternCurrent + sequence.join(" → ")) : d.patternNone;
     }
 
-    // 선 연결(드래그) 패턴 잠금
+    // 선 연결(드래그) 패턴 잠금 — 연결이 끝나면 선이 사라지도록 구성
     const stage = document.getElementById("patternStage");
     const grid = document.getElementById("patternGrid");
     const svg = document.getElementById("patternSvg");
@@ -828,8 +855,15 @@
       };
     }
 
-    function drawPatternSvg() {
+    function clearPatternLinesOnly() {
       svg.querySelectorAll(".fixed-line").forEach(n => n.remove());
+      liveLine.style.display = "none";
+    }
+
+    function drawPatternSvg() {
+      clearPatternLinesOnly();
+      if (!isDrawing) return;
+
       for (let i = 0; i < sequence.length - 1; i++) {
         const a = getDotCenter(sequence[i]);
         const b = getDotCenter(sequence[i + 1]);
@@ -842,15 +876,13 @@
         svg.appendChild(line);
       }
 
-      if (isDrawing && sequence.length > 0 && pointerPos) {
+      if (sequence.length > 0 && pointerPos) {
         const last = getDotCenter(sequence[sequence.length - 1]);
         liveLine.setAttribute("x1", last.x);
         liveLine.setAttribute("y1", last.y);
         liveLine.setAttribute("x2", pointerPos.x);
         liveLine.setAttribute("y2", pointerPos.y);
         liveLine.style.display = "block";
-      } else {
-        liveLine.style.display = "none";
       }
     }
 
@@ -898,7 +930,7 @@
       if (!isDrawing) return;
       isDrawing = false;
       pointerPos = null;
-      drawPatternSvg();
+      clearPatternLinesOnly();
       updatePatternStatusText();
     }
 
@@ -922,14 +954,14 @@
       moveDrag(t.clientX, t.clientY);
     }, { passive: false });
     window.addEventListener("touchend", endDrag);
-    window.addEventListener("resize", drawPatternSvg);
+    window.addEventListener("resize", clearPatternLinesOnly);
 
     function resetPattern() {
       sequence = [];
       isDrawing = false;
       pointerPos = null;
       dotElements.forEach(el => el.classList.remove("active"));
-      drawPatternSvg();
+      clearPatternLinesOnly();
       updatePatternStatusText();
     }
 
@@ -937,10 +969,17 @@
       const d = getDict(currentLangCode);
       if (sequence.length < 3) return alert(d.patternNeed3);
       localStorage.setItem("hkwb_pattern", JSON.stringify(sequence));
+      clearPatternLinesOnly();
       alert(d.patternSaved + sequence.join(" → "));
     }
 
-    // 테스트 파이 지갑 예치 시뮬레이션
+    // 기간별 가변 예치율 연동 & 테스트 파이 지갑 시뮬레이션
+    function syncVariableRate() {
+      const parts = document.getElementById("period").value.split("|");
+      const varVal = parts[2] || "10.5";
+      document.getElementById("varRate").value = varVal;
+    }
+
     let walletTotal = Number(localStorage.getItem("hkwb_wallet") || 0);
     let lastReward = Number(localStorage.getItem("hkwb_reward") || 0);
     document.getElementById("wTotal").textContent = walletTotal.toLocaleString() + " Test-π";
@@ -949,14 +988,15 @@
     function renderSimulationOutput(info) {
       const d = getDict(currentLangCode);
       document.getElementById("simOutput").innerHTML =
-        `<strong>[${info.addr}]</strong> ${info.label}(${info.rate}%) · ${d.simDonePrefix}: <strong>${info.amt.toLocaleString()} Test-π</strong> (${d.simInterestLabel}: <strong>+${info.reward.toLocaleString()} Test-π</strong>)`;
+        `<strong>[${info.addr}]</strong> ${info.label}(가변 ${info.rate}%) · ${d.simDonePrefix}: <strong>${info.amt.toLocaleString()} Test-π</strong> (${d.simInterestLabel}: <strong>+${info.reward.toLocaleString()} Test-π</strong>)`;
     }
 
     function runSimulation() {
       const d = getDict(currentLangCode);
       const addr = document.getElementById("walletAddr").value.trim() || "TESTPI_LJ2358_01";
-      const [label, rateStr] = document.getElementById("period").value.split("|");
-      const rate = Number(rateStr) || 10;
+      const [label, rateStr, varStr] = document.getElementById("period").value.split("|");
+      const inputVar = Number(document.getElementById("varRate").value);
+      const rate = !Number.isNaN(inputVar) && inputVar > 0 ? inputVar : (Number(varStr) || Number(rateStr) || 10.5);
       const amt = Number(document.getElementById("amt").value) || 0;
       if (amt <= 0) return alert(d.simNeedAmt);
 
@@ -997,4 +1037,4 @@
     applyLanguage("ko");
   </script>
 </body>
-</html>
+</html
