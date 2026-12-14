@@ -120,7 +120,7 @@
 
     .lang-select {
       height: 40px;
-      max-width: 170px;
+      max-width: 185px;
       padding: 0 10px;
       border-radius: 11px;
       border: 1px solid rgba(255, 214, 102, 0.38);
@@ -446,7 +446,7 @@
       color: var(--text-main);
     }
 
-    /* Security Split: Contained Inside Cards */
+    /* Security Split: Contained Inside Cards with Accordion/Toggle */
     .security-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -463,6 +463,30 @@
       min-width: 0;
     }
 
+    .sec-toggle-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 214, 102, 0.3);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--gold-1);
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .sec-body {
+      display: none;
+    }
+
+    .sec-body.open {
+      display: block;
+    }
+
     .qr-canvas-wrap {
       display: inline-flex;
       align-items: center;
@@ -470,7 +494,7 @@
       padding: 10px;
       border-radius: 14px;
       background: #ffffff;
-      margin: 12px 0;
+      margin: 10px 0;
       max-width: 100%;
     }
 
@@ -486,7 +510,7 @@
       width: 200px;
       height: 200px;
       max-width: 100%;
-      margin: 12px auto 8px;
+      margin: 10px auto 8px;
       border-radius: 14px;
       background: #090e22;
       border: 1px solid rgba(255, 214, 102, 0.3);
@@ -703,7 +727,7 @@
         <span class="brand-badge">HK</span>
         <span class="brand-title" data-i18n="brandTitle">HKWB · HK-BANK</span>
       </a>
-      <select id="langSelect" class="lang-select" aria-label="60개 언어 선택"></select>
+      <select id="langSelect" class="lang-select" aria-label="70개 언어 선택"></select>
     </div>
   </header>
 
@@ -736,8 +760,9 @@
     </button>
     <div class="acc-panel" id="accPolicy">
       <div class="list-item-row"><strong>MiCA(EU 암호자산 시장 규제):</strong> 유럽연합(EU)의 암호자산 발행·공시·수탁·거래소 규제 프레임워크에 부합하는 투명한 자산 설명, 준비금 및 리스크 공시 기준을 지향합니다.</div>
+      <div class="list-item-row"><strong>CLARITY 및 미국·글로벌 디지털 자산 입법:</strong> 디지털 자산 시장 명확화(CLARITY) 법안 방향성 및 증권·상품·결제·수탁 관할 구분과 이용자 보호 입법 기준을 반영하여 컴플라이언스를 점검합니다.</div>
       <div class="list-item-row"><strong>트래블룰(Travel Rule / 자금이동규칙):</strong> 가상자산 송금 및 이전 시 발신자·수신자 식별 정보 및 자금세탁방지(AML) 검증 요건을 준수하는 컴플라이언스 절차를 적용합니다.</div>
-      <div class="list-item-row"><strong>각국 디지털 자산법:</strong> 대한민국 가상자산 이용자 보호법, 미국·일본·싱가포르 등 주요 관할권의 디지털 자산·전자금융·세법 및 소비자 보호 규정을 준수하며 운영합니다.</div>
+      <div class="list-item-row"><strong>각국 디지털 자산법:</strong> 대한민국 가상자산 이용자 보호법, EU MiCA, 미국·일본·싱가포르 등 주요 관할권의 디지털 자산·전자금융·세법 및 소비자 보호 규정을 준수하며 운영합니다.</div>
       <div class="list-item-row"><strong>수익 배분 구조:</strong> 순이익의 30% 기본소득(UBI), 30% HK홀딩스(기업 인수 및 구호단체 지원), 잔여분 운영·준비금.</div>
       <div class="list-item-row"><strong>이용약관:</strong> 본 웹 인터페이스는 디지털 금융 및 생태계 기능을 시뮬레이션·연동하는 플랫폼으로, 이용자는 관련 법령과 네트워크 규약을 준수해야 합니다.</div>
       <div class="list-item-row"><strong>개인정보처리방침:</strong> 지갑 주소, 연동 식별자, 고객 문의 내용은 서비스 제공 및 보안 검증 목적으로만 처리됩니다.</div>
@@ -878,7 +903,7 @@
       </div>
     </section>
 
-    <!-- QR Code & Pattern Lock -->
+    <!-- QR Code & Pattern Lock (Toggleable & Auto-Resetting) -->
     <section class="section-card" id="securitySection">
       <h2 class="section-heading-lg">
         <span class="section-badge-icon">🔐</span>
@@ -886,22 +911,32 @@
       </h2>
       <div class="security-grid">
         <div class="sec-box">
-          <strong style="color:var(--gold-1); font-size:15px;">QR 코드 연동</strong>
-          <p style="font-size:12.5px; color:var(--text-sub); margin-top:4px;">계정·지갑 식별 및 빠른 연동을 위한 QR 코드</p>
-          <div class="qr-canvas-wrap">
-            <canvas id="qrCanvas" width="136" height="136"></canvas>
+          <button type="button" class="sec-toggle-btn" id="toggleQrBtn" aria-expanded="true">
+            <span>📷 QR 코드 연동</span>
+            <span id="qrArrow">▲</span>
+          </button>
+          <div class="sec-body open" id="qrBody">
+            <p style="font-size:12.5px; color:var(--text-sub);">계정·지갑 식별 및 빠른 연동을 위한 QR 코드</p>
+            <div class="qr-canvas-wrap">
+              <canvas id="qrCanvas" width="136" height="136"></canvas>
+            </div>
+            <div>
+              <button type="button" class="btn-ghost" id="refreshQrBtn">QR 코드 새로고침</button>
+            </div>
+            <div id="qrStatus" style="font-size:12px; color:var(--accent-cyan); margin-top:8px;">상태: HKWB-QR-2358 활성됨</div>
           </div>
-          <div>
-            <button type="button" class="btn-ghost" id="refreshQrBtn">QR 코드 새로고침</button>
-          </div>
-          <div id="qrStatus" style="font-size:12px; color:var(--accent-cyan); margin-top:8px;">상태: HKWB-QR-2358 활성됨</div>
         </div>
 
         <div class="sec-box">
-          <strong style="color:var(--gold-1); font-size:15px;">패턴 잠금 (선 그리기 · 완료 시 초기화)</strong>
-          <p style="font-size:12.5px; color:var(--text-sub); margin-top:4px;">3×3 점을 선으로 연결하면 검증 후 자동으로 초기화됩니다.</p>
-          <canvas id="patternCanvas" class="pattern-canvas" width="200" height="200"></canvas>
-          <div id="patternStatus" style="font-size:12.5px; color:var(--gold-1); min-height:20px;">패턴을 드래그하여 연결하세요.</div>
+          <button type="button" class="sec-toggle-btn" id="togglePatternBtn" aria-expanded="true">
+            <span>✳️ 패턴 잠금 (선 그리기 · 완료 시 초기화)</span>
+            <span id="patternArrow">▲</span>
+          </button>
+          <div class="sec-body open" id="patternBody">
+            <p style="font-size:12.5px; color:var(--text-sub);">3×3 점을 선으로 연결하면 검증 후 자동으로 초기화됩니다.</p>
+            <canvas id="patternCanvas" class="pattern-canvas" width="200" height="200"></canvas>
+            <div id="patternStatus" style="font-size:12.5px; color:var(--gold-1); min-height:20px;">패턴을 드래그하여 연결하세요.</div>
+          </div>
         </div>
       </div>
     </section>
@@ -932,7 +967,7 @@
     <!-- Standard Footer -->
     <footer class="site-footer" aria-label="기본 안내 및 연락처">
       <div class="footer-line"><strong>HKWB · HK-BANK · HK-NEXUS</strong> | 문의 메일: <strong>support@hkwb.world</strong> | 공식 도메인: <strong>hkwb.world</strong></div>
-      <div class="footer-line">고객지원 운영: 24시간 ASI 상담(삐니) 및 이메일 접수 지원 · 백서 100선, FAQ 20선, MiCA·트래블룰·각국 디지털 자산법 및 약관은 좌측 상단 메뉴(☰)에서 확인하실 수 있습니다.</div>
+      <div class="footer-line">고객지원 운영: 24시간 ASI 상담(삐니) 및 이메일 접수 지원 · 백서 100선, FAQ 20선, MiCA·CLARITY·트래블룰·각국 디지털 자산법 및 약관은 좌측 상단 메뉴(☰)에서 확인하실 수 있습니다.</div>
       <div class="footer-line">© HKWB · HK-BANK Ecosystem. All rights reserved.</div>
     </footer>
   </main>
@@ -948,7 +983,7 @@
 
   <script>
     (function () {
-      // 1. 60 Languages Setup
+      // 1. 70 Languages Setup
       const languages = [
         ["ko", "한국어"], ["en", "English"], ["zh", "中文(简体)"], ["zh-TW", "中文(繁體)"], ["ja", "日本語"],
         ["es", "Español"], ["fr", "Français"], ["de", "Deutsch"], ["pt", "Português"], ["ru", "Русский"],
@@ -961,7 +996,9 @@
         ["sw", "Kiswahili"], ["am", "አማርኛ"], ["ha", "Hausa"], ["yo", "Yorùbá"], ["zu", "isiZulu"],
         ["fil", "Filipino"], ["km", "ខ្មែរ"], ["lo", "ລາວ"], ["my", "မြန်မာ"], ["ne", "नेपाली"],
         ["si", "සිංහල"], ["mn", "Монгол"], ["ka", "ქართული"], ["hy", "Հայերեն"], ["az", "Azərbaycan"],
-        ["kk", "Қазақ"], ["uz", "Oʻzbek"], ["bg", "Български"], ["hr", "Hrvatski"], ["sr", "Српски"]
+        ["kk", "Қазақ"], ["uz", "Oʻzbek"], ["bg", "Български"], ["hr", "Hrvatski"], ["sr", "Српски"],
+        ["sk", "Slovenčina"], ["sl", "Slovenščina"], ["et", "Eesti"], ["lv", "Latviešu"], ["lt", "Lietuvių"],
+        ["is", "Íslenska"], ["ga", "Gaeilge"], ["mt", "Malti"], ["af", "Afrikaans"], ["eu", "Euskara"]
       ];
 
       const i18nDict = {
@@ -994,10 +1031,10 @@
       };
 
       const langSelect = document.getElementById("langSelect");
-      languages.forEach(([code, label]) => {
+      languages.forEach(([code, label], idx) => {
         const opt = document.createElement("option");
         opt.value = code;
-        opt.textContent = `${label} (${code})`;
+        opt.textContent = `${idx + 1}. ${label} (${code})`;
         langSelect.appendChild(opt);
       });
 
@@ -1094,7 +1131,7 @@
           `LP 스테이킹 ${lp.toLocaleString()} · 연 ${apr}% · ${days}일 기준 예상 보상: +${reward.toLocaleString(undefined, { maximumFractionDigits: 4 })} (총 환산 ${(lp + reward).toLocaleString(undefined, { maximumFractionDigits: 4 })})`;
       });
 
-      // 5. QR Code Renderer
+      // 5. QR Code Renderer & Accordion Toggle
       const qrCanvas = document.getElementById("qrCanvas");
       const qrCtx = qrCanvas.getContext("2d");
       let qrSeed = 2358;
@@ -1140,7 +1177,19 @@
         renderQrCode(qrSeed);
       });
 
-      // 6. Line-drawn Pattern Lock (Auto-resets upon completion)
+      const toggleQrBtn = document.getElementById("toggleQrBtn");
+      const qrBody = document.getElementById("qrBody");
+      const qrArrow = document.getElementById("qrArrow");
+      toggleQrBtn.addEventListener("click", () => {
+        const isOpen = qrBody.classList.toggle("open");
+        toggleQrBtn.setAttribute("aria-expanded", String(isOpen));
+        qrArrow.textContent = isOpen ? "▲" : "▼";
+      });
+
+      // 6. Line-drawn Pattern Lock (Toggleable + Auto-Reset Upon Completion)
+      const togglePatternBtn = document.getElementById("togglePatternBtn");
+      const patternBody = document.getElementById("patternBody");
+      const patternArrow = document.getElementById("patternArrow");
       const pCanvas = document.getElementById("patternCanvas");
       const pCtx = pCanvas.getContext("2d");
       const pStatus = document.getElementById("patternStatus");
@@ -1248,6 +1297,13 @@
         resetPatternState();
       }
 
+      togglePatternBtn.addEventListener("click", () => {
+        const isOpen = patternBody.classList.toggle("open");
+        togglePatternBtn.setAttribute("aria-expanded", String(isOpen));
+        patternArrow.textContent = isOpen ? "▲" : "▼";
+        if (!isOpen) resetPatternState();
+      });
+
       pCanvas.addEventListener("mousedown", onPatternStart);
       window.addEventListener("mousemove", onPatternMove);
       window.addEventListener("mouseup", onPatternEnd);
@@ -1286,7 +1342,9 @@
       document.querySelectorAll(".acc-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           const panel = document.getElementById(btn.dataset.acc);
-          panel.classList.toggle("open");
+          const opened = panel.classList.toggle("open");
+          const arrowSpan = btn.querySelector("span:last-child");
+          if (arrowSpan) arrowSpan.textContent = opened ? "▲" : "▼";
         });
       });
 
@@ -1306,8 +1364,8 @@
         "AI·ASI 고객센터 '삐니'를 통한 24시간 실시간 안내 및 상담 접수",
         "HK-NEXUS 스마트 안경폰(기본·해온·라온·누리온)과 금융 앱 상호 연동",
         "경량화(30g 미만 목표), 태양광 충전, 1TB 스토리지, 헬스 모니터링 비전",
-        "글로벌 60개국어 다국어 UI 및 지역별 통화·표기 현지화 전략",
-        "MiCA(EU 규제), 트래블룰(Travel Rule) 및 각국 디지털 자산법 준수 로드맵",
+        "글로벌 70개국어 다국어 UI 및 지역별 통화·표기 현지화 전략",
+        "MiCA(EU 규제), CLARITY 등 미국·글로벌 디지털 자산 법안, 트래블룰 및 각국 디지털 자산법 준수 로드맵",
         "내부 통제, 감사 로그 기록 및 지갑·키 관리 리스크 통제 기준",
         "커뮤니티 거버넌스, 추천 네트워크 투명성 및 생태계 확장 단계",
         "장기 랜드마크 거점 구상과 지속가능한 운영·준비금 관리 원칙"
@@ -1333,12 +1391,12 @@
         ["순이익은 어떻게 배분되나요?", "순이익의 30%는 기본소득(UBI), 30%는 HK홀딩스(기업 인수 및 구호단체 지원)로 배분되고 나머지는 운영·준비금으로 활용됩니다."],
         ["삐니(ASI 고객센터)는 어떤 문의를 받나요?", "서비스 이용 방법, 예치·스왑 시뮬레이션 안내, 생태계 연동 및 일반 문의를 접수합니다."],
         ["공식 문의 이메일은 무엇인가요?", "support@hkwb.world 를 통해 문의 및 지원 접수를 안내하고 있습니다."],
-        ["60개국어 선택 메뉴는 어떻게 동작하나요?", "상단 우측 셀렉터에서 언어를 선택하면 문서 언어 속성과 주요 UI 문구가 즉시 전환됩니다."],
+        ["70개국어 선택 메뉴는 어떻게 동작하나요?", "상단 우측 셀렉터에서 언어를 선택하면 문서 언어 속성과 주요 UI 문구가 즉시 전환됩니다."],
         ["모바일과 PC 화면 모두 지원하나요?", "반응형 레이아웃을 적용해 데스크톱 브라우저와 모바일 화면 모두에서 사용할 수 있습니다."],
         ["HK-NEXUS는 어떤 프로젝트인가요?", "독립형 스마트 안경폰 컨셉으로 HKWB 및 HK-BANK와 상호 연동되도록 기획되었습니다."],
         ["테스트 지갑 주소는 나중에 실주소로 바꿀 수 있나요?", "시뮬레이션 입력란에서 테스트 지갑 값을 수정하거나 실제 연동 지갑으로 교체해 테스트할 수 있습니다."],
         ["백서 100선과 FAQ 20선은 어디서 보나요?", "좌측 상단 메뉴(☰) 버튼을 누르면 백서 100선, FAQ 20선, 정책 아코디언을 열 수 있습니다."],
-        ["MiCA와 트래블룰은 왜 중요하나요?", "글로벌 규제 정합성과 자금세탁방지(AML)·송금 투명성 기준을 충족하기 위한 핵심 요건입니다."],
+        ["MiCA, CLARITY, 트래블룰은 왜 중요하나요?", "글로벌 규제 정합성과 자금세탁방지(AML)·송금 투명성 기준을 충족하기 위한 핵심 요건입니다."],
         ["각국 디지털 자산법은 어떻게 반영되나요?", "서비스 제공 지역별 가상자산·전자금융·이용자 보호 법령에 맞춰 운영 정책을 점검합니다."],
         ["실시간 누적 이자는 어떻게 표시되나요?", "대시보드에서 실시간 적립 흐름을 확인할 수 있도록 초 단위로 갱신되는 시뮬레이션 값을 보여줍니다."],
         ["시뮬레이션 결과가 실제 수익을 보장하나요?", "아니요. 시뮬레이션 수치는 입력값과 예시 요율 기준의 참고 계산이며 실제 결과와 다를 수 있습니다."],
