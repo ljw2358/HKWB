@@ -16,8 +16,6 @@
       --cyan: #5ce1e6;
       --text-main: #f5f7ff;
       --text-muted: #a6b0d6;
-      --danger: #ff6b6b;
-      --success: #4cd97b;
       --radius-lg: 18px;
       --radius-md: 12px;
       --shadow-glow: 0 12px 30px rgba(0, 0, 0, 0.45);
@@ -30,7 +28,7 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Malgun Gothic", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", "Malgun Gothic", sans-serif;
       background: radial-gradient(circle at top left, #23164d 0%, var(--bg-navy) 42%, var(--bg-deep) 100%);
       color: var(--text-main);
       min-height: 100vh;
@@ -47,7 +45,6 @@
       font-family: inherit;
     }
 
-    /* 상단 헤더 및 네비게이션 */
     .topbar {
       position: sticky;
       top: 0;
@@ -134,7 +131,7 @@
       border-radius: 10px;
       padding: 6px 10px;
       font-size: 0.8rem;
-      max-width: 170px;
+      max-width: 190px;
     }
 
     .menu-btn {
@@ -148,7 +145,6 @@
       cursor: pointer;
     }
 
-    /* 햄버거 드로어 */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -197,7 +193,6 @@
       cursor: pointer;
     }
 
-    /* 아코디언 공용 스타일 */
     .accordion-item {
       background: rgba(20, 28, 64, 0.72);
       border: 1px solid rgba(255, 212, 82, 0.2);
@@ -238,7 +233,6 @@
       padding-top: 12px;
     }
 
-    /* 메인 컨테이너 */
     .container {
       max-width: 1180px;
       margin: 0 auto;
@@ -290,7 +284,6 @@
       justify-content: space-between;
     }
 
-    /* 3열 개인 자산 대시보드 */
     .asset-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -330,7 +323,6 @@
       color: var(--cyan);
     }
 
-    /* 10대 분산 금융망 (PC 5x2, 모바일 2열) */
     .network-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -375,7 +367,6 @@
       color: var(--gold-soft);
     }
 
-    /* 2단 워크스페이스 (예치/시뮬레이션 + QR/패턴 보안) */
     .two-col {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -452,7 +443,6 @@
       font-size: 0.84rem;
     }
 
-    /* QR + 선 그리기 패턴 잠금 */
     .security-flex {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -499,7 +489,6 @@
       color: var(--cyan);
     }
 
-    /* 테이블 스타일 */
     table {
       width: 100%;
       border-collapse: collapse;
@@ -517,7 +506,6 @@
       font-weight: 700;
     }
 
-    /* 뷰 전환 및 하단 탭 */
     .view-section {
       display: none;
     }
@@ -606,12 +594,11 @@
 
         <select id="langSelect" class="lang-select" aria-label="Language Selector" onchange="applyLanguage(this.value)"></select>
 
-        <button class="menu-btn" onclick="toggleDrawer(true)">☰ 메뉴</button>
+        <button class="menu-btn" id="menuBtn" onclick="toggleDrawer(true)">☰ 메뉴</button>
       </div>
     </div>
   </header>
 
-  <!-- 햄버거 메뉴 드로어 (백서 · FAQ · 약관/정책 중첩 아코디언) -->
   <div id="drawerBackdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
   <aside id="sideDrawer" class="drawer" aria-label="전체 메뉴">
     <div class="drawer-head">
@@ -682,10 +669,9 @@
         <h1 id="heroTitle">HKWB Web3 · HK-BANK Web2 · HK-NEXUS 통합 허브</h1>
         <div class="hero-meta" id="heroMeta">기본소득 30% · HK홀딩스 30% 배분 모델 · 테스트 지갑 시뮬레이션 모드</div>
       </div>
-      <div class="ref-chip">추천인 ID: ljw2358</div>
+      <div class="ref-chip" id="refChip">추천인 ID: ljw2358</div>
     </section>
 
-    <!-- 3열 개인 자산 대시보드 -->
     <div class="section-title">
       <span id="secAssetTitle">개인 자산 대시보드</span>
       <span style="font-size: 0.76rem; color: var(--text-muted);" id="activeLangBadge">언어: 한국어 (ko)</span>
@@ -694,35 +680,33 @@
       <div class="card">
         <div class="asset-label" id="lblAsset1">통합 신용 자산</div>
         <div class="asset-value" id="valAsset1">100,000 HK-CR</div>
-        <div class="asset-note">Web2 · Web3 통합 신용 한도 시뮬레이션</div>
+        <div class="asset-note" id="noteAsset1">Web2 · Web3 통합 신용 한도 시뮬레이션</div>
       </div>
       <div class="card">
         <div class="asset-label" id="lblAsset2">파이코인 연동 자산</div>
         <div class="asset-value" id="valAsset2">100,000 PI (TEST)</div>
-        <div class="asset-note">테스트 지갑 기준 · 실지갑 교체 준비 완료</div>
+        <div class="asset-note" id="noteAsset2">테스트 지갑 기준 · 실지갑 교체 준비 완료</div>
       </div>
       <div class="card">
         <div class="asset-label" id="lblAsset3">실시간 누적 이자</div>
         <div class="asset-value" id="valAsset3">+1,420.50 HKW</div>
-        <div class="asset-note">Web3 예치 이율 우대 (+2%p) 반영</div>
+        <div class="asset-note" id="noteAsset3">Web3 예치 이율 우대 (+2%p) 반영</div>
       </div>
     </section>
 
-    <!-- VIEW 1: HOME (HKWB Web3) -->
     <section id="view-home" class="view-section active">
       <div class="section-title">
-        <span id="secNetTitle">십대 분산 금융망 (10-Node Distributed Network)</span>
+        <span id="secNetTitle">십대 분산 금융망</span>
         <span style="font-size: 0.76rem; color: var(--text-muted);" id="selectedNodeLabel">선택 노드: 지갑연결</span>
       </div>
       <div class="network-grid" id="networkGrid"></div>
 
       <div class="two-col">
-        <!-- 예치 및 이자 시뮬레이터 -->
         <div class="card">
           <h3 style="color: var(--gold); margin-bottom: 10px;" id="simHeading">예치 · 입금 시뮬레이터 (Pi / 법정화폐 / 카드)</h3>
           <div class="form-row">
             <div>
-              <label class="field-label" for="depositMethod">예치·입금 수단</label>
+              <label class="field-label" for="depositMethod" id="lblDepositMethod">예치·입금 수단</label>
               <select id="depositMethod" class="input-control">
                 <option value="PI">파이코인 (PI)</option>
                 <option value="FIAT">법정화폐 (KRW / USD)</option>
@@ -730,7 +714,7 @@
               </select>
             </div>
             <div>
-              <label class="field-label" for="depositPeriod">예치 기간</label>
+              <label class="field-label" for="depositPeriod" id="lblDepositPeriod">예치 기간</label>
               <select id="depositPeriod" class="input-control" onchange="calculateYield()">
                 <option value="6">6개월 (기본 6~9%)</option>
                 <option value="12">12개월 (기본 9~12%)</option>
@@ -743,23 +727,22 @@
 
           <div class="form-row">
             <div>
-              <label class="field-label" for="depositAmount">예치 금액 (기본 100,000 테스트 단위)</label>
+              <label class="field-label" for="depositAmount" id="lblDepositAmount">예치 금액 (기본 100,000 테스트 단위)</label>
               <input id="depositAmount" class="input-control" type="number" value="100000" min="100" step="100" oninput="calculateYield()" />
             </div>
             <div>
-              <label class="field-label" for="secretPassphrase">비밀 패스프레이즈 (확인용)</label>
+              <label class="field-label" for="secretPassphrase" id="lblPassphrase">비밀 패스프레이즈 (확인용)</label>
               <input id="secretPassphrase" class="input-control" type="password" placeholder="예치 확정용 암호 문구 입력" />
             </div>
           </div>
 
-          <button class="btn-gold" onclick="confirmDeposit()">예치 확정 (패스프레이즈 검증)</button>
+          <button class="btn-gold" id="btnConfirmDeposit" onclick="confirmDeposit()">예치 확정 (패스프레이즈 검증)</button>
 
           <div class="sim-box" id="simResultBox"></div>
         </div>
 
-        <!-- QR 코드 + 점 없는 선 그리기 패턴 잠금 -->
         <div class="card">
-          <h3 style="color: var(--gold); margin-bottom: 10px;">QR 코드 &amp; 선 그리기 패턴 잠금 (6단계 이상)</h3>
+          <h3 style="color: var(--gold); margin-bottom: 10px;" id="secHeading">QR 코드 &amp; 선 그리기 패턴 잠금 (6단계 이상)</h3>
           <div class="security-flex">
             <div class="qr-box">
               <canvas id="qrCanvas" class="qr-canvas" width="128" height="128"></canvas>
@@ -768,13 +751,13 @@
             </div>
 
             <div>
-              <div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 6px;">
+              <div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 6px;" id="patternGuide">
                 점 없이 자유롭게 선을 긋고 떼세요 (6단계 이상 연결 시 해제·초기화)
               </div>
               <canvas id="patternCanvas" class="pattern-pad" width="240" height="168"></canvas>
               <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px; gap: 6px;">
                 <span id="patternStepCount" style="font-size: 0.76rem; color: var(--gold-soft);">획/단계: 0 / 6</span>
-                <button class="btn-outline" type="button" onclick="resetPattern()">패턴 초기화</button>
+                <button class="btn-outline" id="btnResetPattern" type="button" onclick="resetPattern()">패턴 초기화</button>
               </div>
             </div>
           </div>
@@ -782,11 +765,10 @@
         </div>
       </div>
 
-      <!-- 기간별 금리 아코디언 -->
       <div class="card">
         <div class="accordion-item" style="margin-bottom: 0;">
           <button class="accordion-trigger" onclick="toggleAccordion(this)">
-            <span><span class="gold">금리 안내표</span> 기간별 예치 이율 (HK-BANK 기준 + HKWB Web3 우대)</span>
+            <span><span class="gold" id="rateTableBadge">금리 안내표</span> <span id="rateTableTitle">기간별 예치 이율 (HK-BANK 기준 + HKWB Web3 우대)</span></span>
             <span>+</span>
           </button>
           <div class="accordion-panel open">
@@ -812,7 +794,6 @@
       </div>
     </section>
 
-    <!-- VIEW 2: RATES -->
     <section id="view-rates" class="view-section">
       <div class="card">
         <h2 style="color: var(--gold); margin-bottom: 8px;">예치 이율 및 보상 구조</h2>
@@ -837,7 +818,6 @@
       </div>
     </section>
 
-    <!-- VIEW 3: BANK (HK-BANK Web2) -->
     <section id="view-bank" class="view-section">
       <div class="card">
         <h2 style="color: var(--gold); margin-bottom: 8px;">HK-BANK (지점 없는 Web2 인터넷뱅킹)</h2>
@@ -866,7 +846,6 @@
       </div>
     </section>
 
-    <!-- VIEW 4: NEXUS (HK-NEXUS 스마트글래스폰) -->
     <section id="view-nexus" class="view-section">
       <div class="card">
         <h2 style="color: var(--gold); margin-bottom: 8px;">HK-NEXUS 독립형 스마트글래스폰</h2>
@@ -895,16 +874,14 @@
     </section>
   </main>
 
-  <!-- 하단 4탭 내비게이션 -->
   <nav class="bottom-nav" aria-label="하단 내비게이션">
-    <button class="bottom-tab active" data-tab="home" onclick="switchView('home')">홈</button>
-    <button class="bottom-tab" data-tab="rates" onclick="switchView('rates')">금리</button>
-    <button class="bottom-tab" data-tab="bank" onclick="switchView('bank')">뱅크</button>
-    <button class="bottom-tab" data-tab="nexus" onclick="switchView('nexus')">글래스</button>
+    <button class="bottom-tab active" data-tab="home" onclick="switchView('home')" id="tabHome">홈</button>
+    <button class="bottom-tab" data-tab="rates" onclick="switchView('rates')" id="tabRates">금리</button>
+    <button class="bottom-tab" data-tab="bank" onclick="switchView('bank')" id="tabBank">뱅크</button>
+    <button class="bottom-tab" data-tab="nexus" onclick="switchView('nexus')" id="tabNexus">글래스</button>
   </nav>
 
   <script>
-    // 10대 분산 금융망
     const TEN_NODES = [
       "지갑연결",
       "송금",
@@ -918,68 +895,68 @@
       "PI수량"
     ];
 
-    // 60개국어 목록 (한국어, 영어, 간체/번체 중국어, 일본어, 베트남어 포함)
+    // 1.한국어, 2.English, 3.日本語, 4.Tiếng Việt, 5.简体中文, 6.繁體中文 순서 고정 + 나머지 언어 목록
     const LANGUAGES_60 = [
-      ["ko", "한국어", "개인 자산 대시보드", "십대 분산 금융망"],
-      ["en", "English", "Personal Asset Dashboard", "10-Node Distributed Network"],
-      ["zh-CN", "简体中文", "个人资产仪表板", "十大分布式金融网络"],
-      ["zh-TW", "繁體中文", "個人資產儀表板", "十大分散式金融網路"],
-      ["ja", "日本語", "個人資産ダッシュボード", "10ノード分散金融ネットワーク"],
-      ["vi", "Tiếng Việt", "Bảng điều khiển tài sản", "Mạng tài chính phân tán 10 nút"],
-      ["es", "Español", "Panel de activos personales", "Red financiera distribuida de 10 nodos"],
-      ["fr", "Français", "Tableau de bord des actifs", "Réseau financier distribué à 10 nœuds"],
-      ["de", "Deutsch", "Persönliches Vermögens-Dashboard", "10-Knoten-Finanznetzwerk"],
-      ["ru", "Русский", "Панель личных активов", "Распределённая сеть из 10 узлов"],
-      ["ar", "العربية", "لوحة الأصول الشخصية", "شبكة مالية موزعة من 10 عقد"],
-      ["hi", "हिन्दी", "व्यक्तिगत संपत्ति डैशबोर्ड", "10-नोड वितरित वित्तीय नेटवर्क"],
-      ["pt", "Português", "Painel de ativos pessoais", "Rede financeira distribuída de 10 nós"],
-      ["it", "Italiano", "Dashboard asset personali", "Rete finanziaria distribuita a 10 nodi"],
-      ["th", "ไทย", "แดชบอร์ดสินทรัพย์ส่วนบุคคล", "เครือข่ายการเงินแบบกระจาย 10 โหนด"],
-      ["id", "Bahasa Indonesia", "Dasbor Aset Pribadi", "Jaringan Keuangan Terdistribusi 10 Node"],
-      ["ms", "Bahasa Melayu", "Papan Pemuka Aset Peribadi", "Rangkaian Kewangan Teragih 10 Nod"],
-      ["tr", "Türkçe", "Kişisel Varlık Paneli", "10 Düğümlü Dağıtık Finans Ağı"],
-      ["nl", "Nederlands", "Persoonlijk Activadashboard", "10-Knooppunt Gedistribueerd Netwerk"],
-      ["pl", "Polski", "Panel aktywów osobistych", "Rozproszona sieć finansowa 10 węzłów"],
-      ["sv", "Svenska", "Personlig tillgångspanel", "Distribuerat finansnätverk med 10 noder"],
-      ["no", "Norsk", "Personlig aktivadashbord", "10-node distribuert finansnettverk"],
-      ["da", "Dansk", "Personligt aktiv-dashboard", "10-node distribueret finansnetværk"],
-      ["fi", "Suomi", "Henkilökohtainen varallisuusnäkymä", "10 solmun hajautettu rahoitusverkko"],
-      ["cs", "Čeština", "Přehled osobních aktiv", "Distribuovaná finanční síť 10 uzlů"],
-      ["el", "Ελληνικά", "Πίνακας προσωπικών στοιχείων", "Κατανεμημένο δίκτυο 10 κόμβων"],
-      ["he", "עברית", "לוח נכסים אישי", "רשת פיננסית מבוזרת של 10 צמתים"],
-      ["fa", "فارسی", "داشبورد دارایی شخصی", "شبکه مالی توزیع شده ۱۰ گره ای"],
-      ["uk", "Українська", "Панель особистих активів", "Розподілена мережа з 10 вузлів"],
-      ["ro", "Română", "Tablou de bord active personale", "Rețea financiară distribuită cu 10 noduri"],
-      ["hu", "Magyar", "Személyes eszközök irányítópultja", "10 csomópontos elosztott pénzügyi hálózat"],
-      ["sk", "Slovenčina", "Prehľad osobných aktív", "Distribuovaná finančná sieť 10 uzlov"],
-      ["bg", "Български", "Табло за лични активи", "Разпределена финансова мрежа от 10 възела"],
-      ["hr", "Hrvatski", "Nadzorna ploča osobne imovine", "Distribuirana financijska mreža od 10 čvorova"],
-      ["sr", "Српски", "Контролна табла личне имовине", "Дистрибуирана финансијска мрежа од 10 чворова"],
-      ["sl", "Slovenščina", "Nadzorna plošča osebnih sredstev", "Porazdeljeno finančno omrežje 10 vozlišč"],
-      ["et", "Eesti", "Isiklike varade juhtpaneel", "10 sõlmega hajutatud finantsvõrk"],
-      ["lv", "Latviešu", "Personīgo aktīvu panelis", "10 mezglu sadalītais finanšu tīkls"],
-      ["lt", "Lietuvių", "Asmeninio turto skydelis", "10 mazgų paskirstytas finansų tinklas"],
-      ["fil", "Filipino", "Personal Asset Dashboard", "10-Node Distributed Financial Network"],
-      ["bn", "বাংলা", "ব্যক্তিগত সম্পদ ড্যাশবোর্ড", "১০-নোড ডিস্ট্রিবিউটেড ফাইন্যান্সিয়াল নেটওয়ার্ক"],
-      ["ta", "தமிழ்", "தனிப்பட்ட சொத்து டாஷ்போர்டு", "10-முனை பரவலாக்கப்பட்ட நிதி வலையமைப்பு"],
-      ["te", "తెలుగు", "వ్యక్తిగత ఆస్తి డాష్ బోర్డ్", "10-నోడ్ పంపిణీ ఆర్థిక నెట్ వర్క్"],
-      ["mr", "मराठी", "वैयक्तिक मालमत्ता डॅशबोर्ड", "10-नोड वितरित आर्थिक नेटवर्क"],
-      ["gu", "ગુજરાતી", "વ્યક્તિગત સંપત્તિ ડેશબોર્ડ", "10-નોડ વિતરિત નાણાકીય નેટવર્ક"],
-      ["kn", "ಕನ್ನಡ", "ವೈಯಕ್ತಿಕ ಆಸ್ತಿ ಡ್ಯಾಶ್ ಬೋರ್ಡ್", "10-ನೋಡ್ ವಿತರಿಸಿದ ಹಣಕಾಸು ಜಾಲ"],
-      ["ml", "മലയാളം", "വ്യക്തിഗത ആസ്തി ഡാഷ് ബോർഡ്", "10-നോഡ് വിതരണം ചെയ്ത സാമ്പത്തിക ശൃംഖല"],
-      ["pa", "ਪੰਜਾਬੀ", "ਨਿੱਜੀ ਸੰਪਤੀ ਡੈਸ਼ਬੋਰਡ", "10-ਨੋਡ ਵੰਡਿਆ ਵਿੱਤੀ ਨੈੱਟਵਰਕ"],
-      ["ur", "اردو", "ذاتی اثاثہ ڈیش بورڈ", "10 نوڈ تقسیم شدہ مالیاتی نیٹ ورک"],
-      ["sw", "Kiswahili", "Dashibodi ya Mali Binafsi", "Mtandao wa Fedha Uliotawanywa wa Nodi 10"],
-      ["af", "Afrikaans", "Persoonlike Bate-kontroleskerm", "10-Knoop Verspreide Finansiele Netwerk"],
-      ["zu", "isiZulu", "Ideshibhodi Yempahla Yomuntu", "Inethiwekhi Yezezimali Yama-Node Ayishumi"],
-      ["am", "አማርኛ", "የግል ንብረት ዳሽቦርድ", "የ10-ኖድ የተከፋፈለ የፋይናንስ አውታረ መረብ"],
-      ["ka", "ქართული", "პირადი აქტივების დაფა", "10-კვანძიანი განაწილებული ფინანსური ქსელი"],
-      ["hy", "Հայերեն", "Անձնական ակտիվների վահանակ", "10 հանգույցից բաղկացած բաշխված ցանց"],
-      ["az", "Azərbaycan", "Şəxsi Aktivlər Paneli", "10 Düünlü Paylanmış Maliyyə Şəbəkəsi"],
-      ["kk", "Қазақ тілі", "Жеке активтер тақтасы", "10 түйінді бөлінген қаржы желісі"],
-      ["uz", "Oʻzbek", "Shaxsiy aktivlar paneli", "10 tugunli taqsimlangan moliyaviy tarmoq"],
-      ["mn", "Монгол", "Хувийн хөрөнгийн самбар", "10 зангилаат тархсан санхүүгийн сүлжээ"],
-      ["ne", "नेपाली", "व्यक्तिगत सम्पत्ति ड्यासबोर्ड", "१०-नोड वितरित वित्तीय सञ्जाल"]
+      { code: "ko", name: "한국어", assetTitle: "개인 자산 대시보드", netTitle: "십대 분산 금융망", a1: "통합 신용 자산", a2: "파이코인 연동 자산", a3: "실시간 누적 이자", sim: "예치 · 입금 시뮬레이터 (Pi / 법정화폐 / 카드)", btnDeposit: "예치 확정 (패스프레이즈 검증)", reset: "패턴 초기화", tabs: ["홈", "금리", "뱅크", "글래스"] },
+      { code: "en", name: "English", assetTitle: "Personal Asset Dashboard", netTitle: "10-Node Distributed Network", a1: "Unified Credit Asset", a2: "Pi Linked Asset", a3: "Live Accrued Interest", sim: "Deposit Simulator (Pi / Fiat / Card)", btnDeposit: "Confirm Deposit (Passphrase Check)", reset: "Reset Pattern", tabs: ["Home", "Rates", "Bank", "Glasses"] },
+      { code: "ja", name: "日本語", assetTitle: "個人資産ダッシュボード", netTitle: "10ノード分散金融ネットワーク", a1: "統合信用資産", a2: "Pi連動資産", a3: "リアルタイム累計利息", sim: "預入シミュレーター（Pi / 法定通貨 / カード）", btnDeposit: "預入確定（パスフレーズ確認）", reset: "パターン初期化", tabs: ["ホーム", "金利", "バンク", "グラス"] },
+      { code: "vi", name: "Tiếng Việt", assetTitle: "Bảng điều khiển tài sản", netTitle: "Mạng tài chính phân tán 10 nút", a1: "Tài sản tín dụng hợp nhất", a2: "Tài sản liên kết Pi", a3: "Lãi tích lũy theo thời gian thực", sim: "Mô phỏng nạp tiền (Pi / Tiền pháp định / Thẻ)", btnDeposit: "Xác nhận nạp (Kiểm tra mật khẩu)", reset: "Đặt lại mẫu", tabs: ["Trang chủ", "Lãi suất", "Ngân hàng", "Kính"] },
+      { code: "zh-CN", name: "简体中文", assetTitle: "个人资产仪表板", netTitle: "十大分布式金融网络", a1: "综合信用资产", a2: "Pi联动资产", a3: "实时累计利息", sim: "存款模拟（Pi / 法定货币 / 银行卡）", btnDeposit: "确认存款（口令验证）", reset: "重置图案", tabs: ["首页", "利率", "银行", "眼镜"] },
+      { code: "zh-TW", name: "繁體中文", assetTitle: "個人資產儀表板", netTitle: "十大分散式金融網路", a1: "綜合信用資產", a2: "Pi聯動資產", a3: "即時累計利息", sim: "存款模擬（Pi / 法定貨幣 / 信用卡）", btnDeposit: "確認存款（密語驗證）", reset: "重設圖案", tabs: ["首頁", "利率", "銀行", "眼鏡"] },
+      { code: "es", name: "Español", assetTitle: "Panel de activos personales", netTitle: "Red financiera distribuida de 10 nodos" },
+      { code: "fr", name: "Français", assetTitle: "Tableau de bord des actifs", netTitle: "Réseau financier distribué à 10 nœuds" },
+      { code: "de", name: "Deutsch", assetTitle: "Persönliches Vermögens-Dashboard", netTitle: "10-Knoten-Finanznetzwerk" },
+      { code: "ru", name: "Русский", assetTitle: "Панель личных активов", netTitle: "Распределённая сеть из 10 узлов" },
+      { code: "ar", name: "العربية", assetTitle: "لوحة الأصول الشخصية", netTitle: "شبكة مالية موزعة من 10 عقد" },
+      { code: "hi", name: "हिन्दी", assetTitle: "व्यक्तिगत संपत्ति डैशबोर्ड", netTitle: "10-नोड वितरित वित्तीय नेटवर्क" },
+      { code: "pt", name: "Português", assetTitle: "Painel de ativos pessoais", netTitle: "Rede financeira distribuída de 10 nós" },
+      { code: "it", name: "Italiano", assetTitle: "Dashboard asset personali", netTitle: "Rete finanziaria distribuita a 10 nodi" },
+      { code: "th", name: "ไทย", assetTitle: "แดชบอร์ดสินทรัพย์ส่วนบุคคล", netTitle: "เครือข่ายการเงินแบบกระจาย 10 โหนด" },
+      { code: "id", name: "Bahasa Indonesia", assetTitle: "Dasbor Aset Pribadi", netTitle: "Jaringan Keuangan Terdistribusi 10 Node" },
+      { code: "ms", name: "Bahasa Melayu", assetTitle: "Papan Pemuka Aset Peribadi", netTitle: "Rangkaian Kewangan Teragih 10 Nod" },
+      { code: "tr", name: "Türkçe", assetTitle: "Kişisel Varlık Paneli", netTitle: "10 Düğümlü Dağıtık Finans Ağı" },
+      { code: "nl", name: "Nederlands", assetTitle: "Persoonlijk Activadashboard", netTitle: "10-Knooppunt Gedistribueerd Netwerk" },
+      { code: "pl", name: "Polski", assetTitle: "Panel aktywów osobistych", netTitle: "Rozproszona sieć finansowa 10 węzłów" },
+      { code: "sv", name: "Svenska", assetTitle: "Personlig tillgångspanel", netTitle: "Distribuerat finansnätverk med 10 noder" },
+      { code: "no", name: "Norsk", assetTitle: "Personlig aktivadashbord", netTitle: "10-node distribuert finansnettverk" },
+      { code: "da", name: "Dansk", assetTitle: "Personligt aktiv-dashboard", netTitle: "10-node distribueret finansnetværk" },
+      { code: "fi", name: "Suomi", assetTitle: "Henkilökohtainen varallisuusnäkymä", netTitle: "10 solmun hajautettu rahoitusverkko" },
+      { code: "cs", name: "Čeština", assetTitle: "Přehled osobních aktiv", netTitle: "Distribuovaná finanční síť 10 uzlů" },
+      { code: "el", name: "Ελληνικά", assetTitle: "Πίνακας προσωπικών στοιχείων", netTitle: "Κατανεμημένο δίκτυο 10 κόμβων" },
+      { code: "he", name: "עברית", assetTitle: "לוח נכסים אישי", netTitle: "רשת פיננסית מבוזרת של 10 צמתים" },
+      { code: "fa", name: "فارسی", assetTitle: "داشبورد دارایی شخصی", netTitle: "شبکه مالی توزیع شده ۱۰ گره ای" },
+      { code: "uk", name: "Українська", assetTitle: "Панель особистих активів", netTitle: "Розподілена мережа з 10 вузлів" },
+      { code: "ro", name: "Română", assetTitle: "Tablou de bord active personale", netTitle: "Rețea financiară distribuită cu 10 noduri" },
+      { code: "hu", name: "Magyar", assetTitle: "Személyes eszközök irányítópultja", netTitle: "10 csomópontos elosztott pénzügyi hálózat" },
+      { code: "sk", name: "Slovenčina", assetTitle: "Prehľad osobných aktív", netTitle: "Distribuovaná finančná sieť 10 uzlov" },
+      { code: "bg", name: "Български", assetTitle: "Табло за лични активи", netTitle: "Разпределена финансова мрежа от 10 възела" },
+      { code: "hr", name: "Hrvatski", assetTitle: "Nadzorna ploča osobne imovine", netTitle: "Distribuirana financijska mreža od 10 čvorova" },
+      { code: "sr", name: "Српски", assetTitle: "Контролна табла личне имовине", netTitle: "Дистрибуирана финансијска мрежа од 10 чворова" },
+      { code: "sl", name: "Slovenščina", assetTitle: "Nadzorna plošča osebnih sredstev", netTitle: "Porazdeljeno finančno omrežje 10 vozlišč" },
+      { code: "et", name: "Eesti", assetTitle: "Isiklike varade juhtpaneel", netTitle: "10 sõlmega hajutatud finantsvõrk" },
+      { code: "lv", name: "Latviešu", assetTitle: "Personīgo aktīvu panelis", netTitle: "10 mezglu sadalītais finanšu tīkls" },
+      { code: "lt", name: "Lietuvių", assetTitle: "Asmeninio turto skydelis", netTitle: "10 mazgų paskirstytas finansų tinklas" },
+      { code: "fil", name: "Filipino", assetTitle: "Personal Asset Dashboard", netTitle: "10-Node Distributed Financial Network" },
+      { code: "bn", name: "বাংলা", assetTitle: "ব্যক্তিগত সম্পদ ড্যাশবোর্ড", netTitle: "১০-নোড ডিস্ট্রিবিউটেড ফাইন্যান্সিয়াল নেটওয়ার্ক" },
+      { code: "ta", name: "தமிழ்", assetTitle: "தனிப்பட்ட சொத்து டாஷ்போர்டு", netTitle: "10-முனை பரவலாக்கப்பட்ட நிதி வலையமைப்பு" },
+      { code: "te", name: "తెలుగు", assetTitle: "వ్యక్తిగత ఆస్తి డాష్ బోర్డ్", netTitle: "10-నోడ్ పంపిణీ ఆర్థిక నెట్ వర్క్" },
+      { code: "mr", name: "मराठी", assetTitle: "वैयक्तिक मालमत्ता डॅशबोर्ड", netTitle: "10-नोड वितरित आर्थिक नेटवर्क" },
+      { code: "gu", name: "ગુજરાતી", assetTitle: "વ્યક્તિગત સંપત્તિ ડેશબોર્ડ", netTitle: "10-નોડ વિતરિત નાણાકીય નેટવર્ક" },
+      { code: "kn", name: "ಕನ್ನಡ", assetTitle: "ವೈಯಕ್ತಿಕ ಆಸ್ತಿ ಡ್ಯಾಶ್ ಬೋರ್ಡ್", netTitle: "10-ನೋಡ್ ವಿತರಿಸಿದ ಹಣಕಾಸು ಜಾಲ" },
+      { code: "ml", name: "മലയാളം", assetTitle: "വ്യക്തിഗത ആസ്തി ഡാഷ് ബോർഡ്", netTitle: "10-നോഡ് വിതരണം ചെയ്ത സാമ്പത്തിക ശൃംഖല" },
+      { code: "pa", name: "ਪੰਜਾਬੀ", assetTitle: "ਨਿੱਜੀ ਸੰਪਤੀ ਡੈਸ਼ਬੋਰਡ", netTitle: "10-ਨੋਡ ਵੰਡਿਆ ਵਿੱਤੀ ਨੈੱਟਵਰਕ" },
+      { code: "ur", name: "اردو", assetTitle: "ذاتی اثاثہ ڈیش بورڈ", netTitle: "10 نوڈ تقسیم شدہ مالیاتی نیٹ ورک" },
+      { code: "sw", name: "Kiswahili", assetTitle: "Dashibodi ya Mali Binafsi", netTitle: "Mtandao wa Fedha Uliotawanywa wa Nodi 10" },
+      { code: "af", name: "Afrikaans", assetTitle: "Persoonlike Bate-kontroleskerm", netTitle: "10-Knoop Verspreide Finansiele Netwerk" },
+      { code: "zu", name: "isiZulu", assetTitle: "Ideshibhodi Yempahla Yomuntu", netTitle: "Inethiwekhi Yezezimali Yama-Node Ayishumi" },
+      { code: "am", name: "አማርኛ", assetTitle: "የግል ንብረት ዳሽቦርድ", netTitle: "የ10-ኖድ የተከፋፈለ የፋይናንስ አውታረ መረብ" },
+      { code: "ka", name: "ქართული", assetTitle: "პირადი აქტივების დაფა", netTitle: "10-კვანძიანი განაწილებული ფინანსური ქსელი" },
+      { code: "hy", name: "Հայերեն", assetTitle: "Անձնական ակտիվների վահանակ", netTitle: "10 հանգույցից բաղկացած բաշխված ցանց" },
+      { code: "az", name: "Azərbaycan", assetTitle: "Şəxsi Aktivlər Paneli", netTitle: "10 Düünlü Paylanmış Maliyyə Şəbəkəsi" },
+      { code: "kk", name: "Қазақ тілі", assetTitle: "Жеке активтер тақтасы", netTitle: "10 түйінді бөлінген қаржы желісі" },
+      { code: "uz", name: "Oʻzbek", assetTitle: "Shaxsiy aktivlar paneli", netTitle: "10 tugunli taqsimlangan moliyaviy tarmoq" },
+      { code: "mn", name: "Монгол", assetTitle: "Хувийн хөрөнгийн самбар", netTitle: "10 зангилаат тархсан санхүүгийн сүлжээ" },
+      { code: "ne", name: "नेपाली", assetTitle: "व्यक्तिगत सम्पत्ति ड्यासबोर्ड", netTitle: "१०-नोड वितरित वित्तीय सञ्जाल" }
     ];
 
     let selectedNode = TEN_NODES[0];
@@ -988,19 +965,35 @@
       const sel = document.getElementById("langSelect");
       const savedLang = localStorage.getItem("hkwb_lang") || "ko";
       sel.innerHTML = LANGUAGES_60.map(
-        ([code, name]) => `<option value="${code}">${name} (${code})</option>`
+        (item, index) => `<option value="${item.code}">${index + 1}. ${item.name} (${item.code})</option>`
       ).join("");
-      sel.value = savedLang;
-      applyLanguage(savedLang);
+      sel.value = LANGUAGES_60.some((item) => item.code === savedLang) ? savedLang : "ko";
+      applyLanguage(sel.value);
     }
 
     function applyLanguage(code) {
       localStorage.setItem("hkwb_lang", code);
-      const entry = LANGUAGES_60.find(([c]) => c === code) || LANGUAGES_60[0];
-      document.documentElement.lang = entry[0];
-      document.getElementById("secAssetTitle").textContent = entry[2];
-      document.getElementById("secNetTitle").textContent = entry[3];
-      document.getElementById("activeLangBadge").textContent = `언어: ${entry[1]} (${entry[0]})`;
+      const item = LANGUAGES_60.find((x) => x.code === code) || LANGUAGES_60[0];
+      const base = LANGUAGES_60[0];
+      const enFallback = LANGUAGES_60[1];
+
+      document.documentElement.lang = item.code;
+      document.getElementById("secAssetTitle").textContent = item.assetTitle || enFallback.assetTitle;
+      document.getElementById("secNetTitle").textContent = item.netTitle || enFallback.netTitle;
+      document.getElementById("activeLangBadge").textContent = `${item.name} (${item.code})`;
+
+      document.getElementById("lblAsset1").textContent = item.a1 || base.a1;
+      document.getElementById("lblAsset2").textContent = item.a2 || base.a2;
+      document.getElementById("lblAsset3").textContent = item.a3 || base.a3;
+      document.getElementById("simHeading").textContent = item.sim || base.sim;
+      document.getElementById("btnConfirmDeposit").textContent = item.btnDeposit || base.btnDeposit;
+      document.getElementById("btnResetPattern").textContent = item.reset || base.reset;
+
+      const tabs = item.tabs || base.tabs;
+      document.getElementById("tabHome").textContent = tabs[0];
+      document.getElementById("tabRates").textContent = tabs[1];
+      document.getElementById("tabBank").textContent = tabs[2];
+      document.getElementById("tabNexus").textContent = tabs[3];
     }
 
     function renderNetworkNodes() {
@@ -1083,7 +1076,6 @@
       if (sign) sign.textContent = !isOpen ? "−" : "+";
     }
 
-    // 테스트 QR 패턴 렌더링
     function drawTestQR() {
       const canvas = document.getElementById("qrCanvas");
       const ctx = canvas.getContext("2d");
@@ -1108,7 +1100,6 @@
       }
     }
 
-    // 점 없는 자유 선 그리기 패턴 잠금 (6단계 이상 연결 시 해제 후 자동 초기화)
     let isDrawing = false;
     let strokeSteps = 0;
     let lastPt = null;
@@ -1190,7 +1181,6 @@
       updateStepUI();
     }
 
-    // 초기화 실행
     initLanguageSelect();
     renderNetworkNodes();
     calculateYield();
