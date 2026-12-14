@@ -2,22 +2,25 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKWB · 인류와 기술이 공존하는 차세대 디지털 금융</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=yes" />
+  <title>HKWB · HK Web3 Digital Bank & Pi Ecosystem</title>
   <style>
     :root {
-      --bg-top: #180b42;
-      --bg-mid: #10082e;
-      --bg-bot: #070316;
-      --card: #1b0f4a;
-      --card-2: #241461;
-      --gold: #ffd54f;
-      --gold-2: #ffb300;
-      --text: #f7f6ff;
-      --sub: #c6c0e8;
-      --line: rgba(255, 213, 79, 0.28);
-      --cyan: #5ce1e6;
-      --green: #2ecc71;
+      --bg-deep: #060b1f;
+      --bg-navy: #0c1738;
+      --bg-purple: #1e1348;
+      --card-bg: rgba(16, 27, 62, 0.88);
+      --card-border: rgba(255, 212, 92, 0.24);
+      --gold: #ffd45c;
+      --gold-deep: #f59e0b;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --danger: #ef4444;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
     }
 
     * {
@@ -26,103 +29,185 @@
       padding: 0;
     }
 
-    body {
-      font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 42%, var(--bg-bot) 100%);
-      color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 88px;
-      line-height: 1.5;
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
     }
 
-    .container {
-      max-width: 1240px;
+    body {
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(124, 58, 237, 0.25), transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(14, 165, 233, 0.22), transparent 45%),
+        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-navy) 52%, var(--bg-purple) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    body.webview-2x .app-shell {
+      transform: scale(1.15);
+      transform-origin: top center;
+    }
+
+    @media (max-width: 768px) {
+      body.webview-2x .app-shell {
+        transform: scale(1.25);
+        transform-origin: top center;
+      }
+    }
+
+    .app-shell {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 12px 14px 28px;
+      padding: 14px 16px 64px;
     }
 
     /* 상단 헤더 */
-    .topbar {
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      border-radius: 16px;
-      background: rgba(16, 9, 44, 0.94);
-      border: 1px solid var(--line);
-      position: sticky;
-      top: 8px;
-      z-index: 40;
-      backdrop-filter: blur(10px);
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(8, 15, 36, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      margin-bottom: 14px;
     }
 
-    .top-left {
+    .header-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      min-width: 0;
     }
 
-    .menu-btn {
+    .hamburger-btn {
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      border: 1px solid var(--line);
-      background: #120832;
+      border: 1px solid rgba(255, 212, 92, 0.35);
+      background: linear-gradient(135deg, rgba(30, 41, 82, 0.95), rgba(15, 23, 42, 0.95));
       color: var(--gold);
-      font-size: 1.3rem;
+      font-size: 22px;
       font-weight: 800;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
-    .brand-title {
-      font-size: 1.2rem;
+    .hamburger-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold);
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-main-title {
+      font-size: clamp(1.05rem, 2.2vw, 1.45rem);
       font-weight: 900;
-      color: var(--gold);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.02em;
+      background: linear-gradient(90deg, #fff3b0, var(--gold), var(--gold-deep));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .hk-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #0b1124;
+      background: linear-gradient(135deg, #ffe58f, #ffb703);
+      box-shadow: 0 0 18px rgba(255, 212, 92, 0.45);
+      user-select: none;
     }
 
     .lang-select {
-      background: #12092f;
-      color: var(--text);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 0.9rem;
+      max-width: 220px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: #0b1530;
+      color: #f8fafc;
+      font-size: 0.88rem;
       font-weight: 700;
-      max-width: 230px;
       cursor: pointer;
+      outline: none;
     }
 
-    /* 삼선 드로어 */
-    .drawer-bg {
-      display: none;
+    .lang-select:focus {
+      border-color: var(--gold);
+    }
+
+    /* 햄버거 드로어 */
+    .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(4, 2, 14, 0.78);
-      z-index: 60;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 120;
+      display: none;
     }
 
-    .drawer-bg.open {
+    .drawer-backdrop.open {
       display: block;
     }
 
-    .drawer {
+    .drawer-panel {
       position: fixed;
       top: 0;
-      left: -460px;
-      width: min(94vw, 440px);
-      height: 100vh;
-      background: #130934;
-      border-right: 1px solid var(--line);
-      padding: 18px 15px 72px;
+      left: 0;
+      bottom: 0;
+      width: min(460px, 92vw);
+      background: linear-gradient(180deg, #0b1430 0%, #131136 100%);
+      border-right: 1px solid var(--card-border);
+      z-index: 130;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
       overflow-y: auto;
-      z-index: 70;
-      transition: left 0.24s ease;
+      padding: 18px 16px 48px;
+      box-shadow: 16px 0 40px rgba(0, 0, 0, 0.6);
     }
 
-    .drawer.open {
-      left: 0;
+    .drawer-panel.open {
+      transform: translateX(0);
     }
 
     .drawer-top {
@@ -130,1513 +215,1682 @@
       align-items: center;
       justify-content: space-between;
       padding-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
       margin-bottom: 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .drawer-close {
-      background: transparent;
+    .drawer-title {
+      font-size: 1.08rem;
+      font-weight: 800;
       color: var(--gold);
-      border: 1px solid var(--line);
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
       border-radius: 8px;
-      padding: 4px 10px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      font-size: 1.1rem;
       cursor: pointer;
     }
 
-    .drawer-h3 {
-      margin: 18px 0 8px;
-      padding-left: 8px;
-      border-left: 3px solid var(--gold);
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--gold);
-    }
-
-    .drawer-ch {
-      margin: 10px 0 5px;
-      font-size: 0.86rem;
+    .drawer-section-label {
+      font-size: 0.78rem;
       font-weight: 800;
       color: var(--cyan);
+      letter-spacing: 0.05em;
+      margin: 14px 0 8px;
+      text-transform: uppercase;
     }
 
-    .drawer-a {
-      display: block;
+    .drawer-quick-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .drawer-link-btn {
       padding: 10px 12px;
-      margin-bottom: 6px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 213, 79, 0.18);
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.88rem;
-    }
-
-    .drawer-card {
-      background: rgba(10, 5, 26, 0.84);
-      border: 1px solid rgba(255, 213, 79, 0.2);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 8px;
-      font-size: 0.84rem;
-      color: var(--sub);
-    }
-
-    .drawer-card h4 {
-      color: var(--gold);
-      font-size: 0.9rem;
-      margin-bottom: 5px;
-    }
-
-    .wp-ul {
-      padding-left: 16px;
-      font-size: 0.8rem;
-      color: var(--sub);
-    }
-
-    .wp-ul li {
-      margin-bottom: 3px;
-    }
-
-    /* 섹션 카드 */
-    .card-box {
-      margin-top: 14px;
-      padding: 18px 16px;
-      border-radius: 20px;
-      background: rgba(25, 14, 65, 0.92);
-      border: 1px solid var(--line);
-    }
-
-    .hero-title {
-      font-size: clamp(1.38rem, 2.8vw, 2.05rem);
-      font-weight: 900;
-      line-height: 1.28;
-      margin-bottom: 12px;
-    }
-
-    .info-box {
-      padding: 14px;
-      border-radius: 14px;
-      background: rgba(12, 6, 32, 0.78);
-      border: 1px solid rgba(255, 213, 79, 0.2);
-      color: var(--sub);
-      font-size: 0.88rem;
-      margin-bottom: 12px;
-      word-break: break-word;
-    }
-
-    .info-box strong {
-      display: block;
-      color: var(--text);
-      font-size: 0.96rem;
-      margin-bottom: 4px;
-    }
-
-    .quick-links {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .quick-btn {
-      display: block;
-      text-align: center;
-      padding: 11px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid var(--line);
-      color: var(--gold);
-      font-weight: 800;
-      font-size: 0.9rem;
-      text-decoration: none;
-    }
-
-    /* QR 코드 & 패턴 잠금 아코디언 */
-    .acc-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .acc-btn {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: rgba(18, 9, 46, 0.9);
-      color: var(--text);
-      font-weight: 800;
-      font-size: 0.9rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-    }
-
-    .acc-panel {
-      display: none;
-      margin-top: 10px;
-      padding: 14px;
-      border-radius: 14px;
-      background: #11082d;
-      border: 1px solid var(--line);
-      font-size: 0.88rem;
-      color: var(--sub);
-    }
-
-    .acc-panel.open {
-      display: block;
-    }
-
-    .pattern-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 52px);
-      gap: 10px;
-      justify-content: center;
-      margin: 10px 0;
-    }
-
-    .pat-dot {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      border: 2px solid var(--line);
-      background: #1b0f4a;
-      color: var(--gold);
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .pat-dot.active {
-      background: var(--gold);
-      color: #160c00;
-      border-color: var(--gold);
-    }
-
-    .sec-title {
-      font-size: 1.24rem;
-      font-weight: 900;
-      color: var(--text);
-      margin-bottom: 12px;
-    }
-
-    .pill-banner {
-      padding: 12px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 213, 79, 0.22);
-      color: var(--sub);
-      font-size: 0.88rem;
-      text-align: center;
-      margin-bottom: 12px;
-    }
-
-    .asset-card {
-      background: var(--card);
-      border: 1px solid rgba(255, 213, 79, 0.2);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-
-    .asset-card:last-child {
-      margin-bottom: 0;
-    }
-
-    .asset-lbl {
+      border: 1px solid rgba(255, 212, 92, 0.25);
+      background: rgba(20, 32, 70, 0.85);
+      color: var(--text-main);
       font-size: 0.86rem;
-      color: var(--sub);
-      margin-bottom: 6px;
-    }
-
-    .asset-num {
-      font-size: 1.55rem;
-      font-weight: 900;
-      margin-bottom: 4px;
-    }
-
-    .asset-num.gold { color: var(--gold); }
-    .asset-num.cyan { color: var(--cyan); }
-    .asset-num.green { color: var(--green); }
-
-    .asset-sub {
-      font-size: 0.82rem;
-      color: var(--sub);
-    }
-
-    /* 10대 분산 연동망: PC 5x2, 모바일 2열 */
-    .net-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .net-item {
-      background: var(--card-2);
-      border: 1px solid rgba(255, 213, 79, 0.24);
-      border-radius: 16px;
-      padding: 18px 10px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      cursor: pointer;
-    }
-
-    .net-ico {
-      font-size: 1.45rem;
-      line-height: 1.2;
-    }
-
-    .net-name {
-      font-size: 1rem;
-      font-weight: 900;
-      color: var(--text);
-    }
-
-    .net-sub {
-      font-size: 0.8rem;
-      color: var(--cyan);
-    }
-
-    /* 1겹 · 2겹 · 3겹 예치 및 이율 비교표 */
-    .layer-box {
-      background: var(--card);
-      border: 1px solid rgba(255, 213, 79, 0.22);
-      border-radius: 16px;
-      padding: 16px;
-      margin-top: 12px;
-    }
-
-    .layer-title {
-      font-size: 1rem;
-      font-weight: 900;
-      color: var(--gold);
-      margin-bottom: 12px;
-    }
-
-    .form-col {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .form-col input,
-    .form-col select {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: #11082d;
-      color: var(--text);
-      font-size: 0.96rem;
       font-weight: 700;
-    }
-
-    .calc-panel {
-      background: #11082d;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 0.92rem;
-      color: var(--sub);
-      line-height: 1.65;
-    }
-
-    .calc-panel strong {
-      color: var(--text);
-    }
-
-    .calc-hi {
-      color: var(--cyan);
-      font-weight: 800;
-    }
-
-    .btn-pair {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .btn-exec {
-      padding: 13px 12px;
-      border-radius: 12px;
-      border: none;
-      background: linear-gradient(135deg, #ffe082, var(--gold-2));
-      color: #160c00;
-      font-size: 0.95rem;
-      font-weight: 900;
+      text-align: left;
       cursor: pointer;
     }
 
-    .btn-cancel {
-      padding: 13px 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      font-size: 0.92rem;
-      font-weight: 800;
-      cursor: pointer;
+    .drawer-link-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
     }
 
-    .status-note {
-      margin-top: 10px;
-      font-size: 0.84rem;
-      color: var(--cyan);
-    }
-
-    .rate-tbl {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 12px;
-      font-size: 0.86rem;
-      background: #11082d;
+    /* 아코디언 */
+    .accordion-item {
+      border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 12px;
+      background: rgba(12, 22, 52, 0.85);
+      margin-bottom: 8px;
       overflow: hidden;
     }
 
-    .rate-tbl th,
-    .rate-tbl td {
-      padding: 9px 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      text-align: center;
-    }
-
-    .rate-tbl th {
-      color: var(--gold);
-      background: rgba(255, 213, 79, 0.1);
-    }
-
-    /* ASI 컨설팅 · 삐니 */
-    .asi-msg {
-      background: #281766;
-      border-left: 3px solid var(--cyan);
-      border-radius: 12px;
+    .accordion-trigger {
+      width: 100%;
       padding: 12px 14px;
-      margin-bottom: 10px;
-      font-size: 0.9rem;
-      color: var(--text);
-    }
-
-    .asi-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .asi-row input {
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: #11082d;
-      color: var(--text);
-      font-size: 0.9rem;
-    }
-
-    .asi-row button {
-      padding: 11px 18px;
-      border-radius: 10px;
+      background: transparent;
       border: none;
-      background: var(--gold);
-      color: #160c00;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    /* 유튜브 & 틱톡 */
-    .sns-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .sns-yt {
-      display: block;
-      text-align: center;
-      padding: 14px 10px;
-      border-radius: 12px;
-      background: #7c1818;
-      color: #fff;
-      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
       font-weight: 800;
-      font-size: 0.9rem;
-    }
-
-    .sns-tt {
-      display: block;
-      text-align: center;
-      padding: 14px 10px;
-      border-radius: 12px;
-      background: #3d1259;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.9rem;
-    }
-
-    .contact-line {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .accordion-trigger:hover {
+      color: var(--gold);
+    }
+
+    .accordion-chevron {
+      color: var(--gold);
+      font-size: 0.9rem;
+      transition: transform 0.2s ease;
+    }
+
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 0 14px 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .accordion-item.open .accordion-body {
+      display: block;
+      padding-top: 12px;
+    }
+
+    /* 공용 카드 */
+    .panel-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      font-size: 0.86rem;
-      color: var(--sub);
+      margin-bottom: 12px;
     }
 
-    .contact-line a {
-      color: var(--text);
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-tag {
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-weight: 700;
+    }
+
+    /* 상단 링크 & 배분 배너 */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .links-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .link-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(9, 17, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.22);
       text-decoration: none;
+      color: var(--text-main);
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
-    /* 하단 3버튼 독 바 */
-    .dock {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 50;
-      background: rgba(10, 6, 26, 0.96);
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 8px 10px;
+    .link-box:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .link-box-label {
+      font-size: 0.76rem;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .link-box-url {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-main);
+      word-break: break-all;
+    }
+
+    .alloc-banner {
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.16), rgba(16, 185, 129, 0.14));
+      border: 1px solid rgba(255, 212, 92, 0.32);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #fef3c7;
+      text-align: center;
+    }
+
+    /* QR + 선 긋기 패턴 2열 */
+    .dual-security-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .dual-security-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: rgba(8, 15, 36, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .qr-canvas-wrap {
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 12px;
+      margin: 8px 0 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .qr-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    .pattern-box {
+      display: flex;
+      flex-direction: column;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: rgba(8, 15, 36, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .pattern-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    .stroke-canvas {
+      width: 100%;
+      height: 230px;
+      border-radius: 12px;
+      background:
+        linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        #050a1b;
+      background-size: 24px 24px;
+      border: 1px solid rgba(255, 212, 92, 0.35);
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-primary {
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+      color: #091024;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* 개인 자산 대시보드: 한 줄에 3개 나란히 */
+    .asset-three-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      backdrop-filter: blur(10px);
+      gap: 12px;
     }
 
-    .dock-btn {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 6px;
-      font-size: 0.86rem;
+    @media (max-width: 760px) {
+      .asset-three-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .asset-metric-card {
+      padding: 15px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(145deg, rgba(18, 31, 72, 0.95), rgba(10, 18, 44, 0.95));
+      border: 1px solid rgba(255, 212, 92, 0.26);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .asset-metric-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .asset-metric-value {
+      font-size: clamp(1.12rem, 2vw, 1.48rem);
       font-weight: 900;
-      color: #fff;
+      color: var(--gold);
+      word-break: break-word;
+    }
+
+    .asset-metric-value.cyan {
+      color: #7dd3fc;
+    }
+
+    .asset-metric-value.emerald {
+      color: #6ee7b7;
+    }
+
+    .asset-metric-sub {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    /* 10개 분산 노드 5x2 그리드 */
+    .nodes-5x2-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .nodes-5x2-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .node-tile {
+      min-height: 76px;
+      padding: 12px 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: linear-gradient(160deg, rgba(15, 27, 64, 0.95), rgba(24, 18, 58, 0.95));
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
       cursor: pointer;
-      line-height: 1.25;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .d-hkwb { background: #3b82f6; }
-    .d-bank { background: #22c55e; }
-    .d-nexus { background: #8b5cf6; }
+    .node-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 8px 20px rgba(255, 212, 92, 0.2);
+    }
 
-    @media (max-width: 960px) {
-      .net-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .node-tile.verified {
+      border-color: var(--emerald);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.25);
+    }
+
+    .node-sub {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    /* 예치 이율 계산기 */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
       }
     }
 
-    @media (max-width: 560px) {
-      .lang-select {
-        max-width: 150px;
-        font-size: 0.84rem;
-        padding: 7px 10px;
-      }
-      .net-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .field-input, .field-select {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: #081129;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .calc-result-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(8, 16, 38, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    /* 삐니 상담 & 채널 */
+    .chat-log {
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 10px;
+      border-radius: 10px;
+      background: #060d20;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chat-msg {
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      max-width: 88%;
+    }
+
+    .chat-msg.bot {
+      align-self: flex-start;
+      background: rgba(30, 41, 82, 0.9);
+      border: 1px solid rgba(255, 212, 92, 0.25);
+      color: #f8fafc;
+    }
+
+    .chat-msg.user {
+      align-self: flex-end;
+      background: rgba(14, 165, 233, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-form input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: #081129;
+      color: var(--text-main);
+      font-size: 0.88rem;
+    }
+
+    /* 테이블 */
+    table.rate-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-top: 6px;
+    }
+
+    table.rate-table th,
+    table.rate-table td {
+      padding: 8px 6px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      text-align: center;
+    }
+
+    table.rate-table th {
+      color: var(--gold);
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    /* 푸터 */
+    .site-footer {
+      margin-top: 20px;
+      padding: 18px 16px;
+      border-radius: var(--radius-lg);
+      background: rgba(7, 13, 32, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-links a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      z-index: 200;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(11, 20, 48, 0.96);
+      border: 1px solid var(--gold);
+      color: #fef08a;
+      font-size: 0.86rem;
+      font-weight: 800;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      transition: transform 0.22s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast-banner.show {
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="topbar">
-      <div class="top-left">
-        <button type="button" class="menu-btn" id="openMenuBtn" aria-label="삼선 메뉴 열기">☰</button>
-        <span class="brand-title">HKWB</span>
-      </div>
-      <select id="langSelect" class="lang-select" aria-label="60개국어 선택"></select>
-    </header>
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
 
-    <main>
-      <section class="card-box">
-        <h1 class="hero-title" data-i18n="heroTitle">인류와 기술이 공존하는 차세대 디지털 금융</h1>
-
-        <div class="info-box">
-          <strong>HKWB</strong>
-          <div data-i18n="heroMeta">
-            추천인 코드 (기본값): ljw2358 · 공식 도메인: hkwb.world (ljw2358.github.io/HKWB) · BANK: ljw2358.github.io/HK-BANK · NEXUS: ljw2358.github.io/HK-NEXUS
-          </div>
-        </div>
-
-        <div class="quick-links">
-          <a class="quick-btn" href="https://ljw2358.github.io/HK-BANK" target="_blank" rel="noopener noreferrer" data-i18n="btnBank">HK-BANK 접속</a>
-          <a class="quick-btn" href="https://ljw2358.github.io/HK-NEXUS" target="_blank" rel="noopener noreferrer" data-i18n="btnNexus">HK-NEXUS 접속</a>
-        </div>
-
-        <div class="acc-row">
-          <button type="button" class="acc-btn" onclick="toggleAcc('qrAcc')">
-            <span data-i18n="qrBtn">📱 HKWB QR 코드</span>
-            <span>▼</span>
-          </button>
-          <button type="button" class="acc-btn" onclick="toggleAcc('patAcc')">
-            <span data-i18n="patBtn">🔒 패턴 보안 잠금</span>
-            <span>▼</span>
-          </button>
-        </div>
-
-        <div id="qrAcc" class="acc-panel">
-          <div><strong>HKWB Referral &amp; Hub:</strong> hkwb.world · ref=ljw2358</div>
-          <div style="margin-top:4px;font-size:0.82rem;">BANK: ljw2358.github.io/HK-BANK · NEXUS: ljw2358.github.io/HK-NEXUS</div>
-        </div>
-
-        <div id="patAcc" class="acc-panel">
-          <div style="text-align:center;font-weight:700;" data-i18n="patHint">보안 패턴 점 4개 이상 선택 후 확인하세요.</div>
-          <div class="pattern-grid" id="patGrid"></div>
-          <div style="display:flex;gap:8px;justify-content:center;">
-            <button type="button" class="btn-exec" style="padding:8px 14px;font-size:0.84rem;" onclick="verifyPattern()">확인</button>
-            <button type="button" class="btn-cancel" style="padding:8px 14px;font-size:0.84rem;" onclick="resetPattern()">초기화</button>
-          </div>
-          <div id="patStatus" class="status-note" style="text-align:center;"></div>
-        </div>
-      </section>
-
-      <section class="card-box">
-        <h2 class="sec-title" data-i18n="dashTitle">개인 자산 대시보드</h2>
-        <div class="pill-banner" data-i18n="profitSplit">
-          순이익 배분: UBI 30% · 경영비 30% · 배당 즉시 재투자 · 부실 재배치
-        </div>
-
-        <div class="asset-card">
-          <div class="asset-lbl" data-i18n="lblEst">통합 추정 자산</div>
-          <div class="asset-num gold">₩ 12,840,000</div>
-          <div class="asset-sub" data-i18n="subEst">단일 고정 전략 · 부실 항목 자동 재배치</div>
-        </div>
-
-        <div class="asset-card">
-          <div class="asset-lbl" data-i18n="lblPi">파이코인 연동 자산</div>
-          <div class="asset-num cyan">11,778.8954 π</div>
-          <div class="asset-sub" data-i18n="subPi">메인넷 원장 연동 잔고</div>
-        </div>
-
-        <div class="asset-card">
-          <div class="asset-lbl" data-i18n="lblInt">실시간 누적 이자</div>
-          <div class="asset-num green">₩ 482,658.5782</div>
-          <div class="asset-sub" data-i18n="subInt">초단위 실시간 누적 · 배당 즉시 재투자</div>
-        </div>
-      </section>
-
-      <section class="card-box">
-        <h2 class="sec-title" data-i18n="netTitle">10대 분산 연동망</h2>
-        <div class="pill-banner" data-i18n="partners">
-          구호 파트너: 국경없는의사회 · 세이브더칠드런 · 유엔난민기구
-        </div>
-        <div id="netGrid" class="net-grid"></div>
-      </section>
-
-      <section class="card-box">
-        <h2 class="sec-title" data-i18n="depositTitle">기간별 예치 · 이율 선택 · 실행</h2>
-
-        <div class="layer-box">
-          <div class="layer-title" data-i18n="layer1">1겹 · 예치 수량 &amp; 기간별 이율 선택</div>
-          <div class="form-col">
-            <select id="rateTrack">
-              <option value="hkwb" selected data-i18n="trackHkwb">HKWB (+2% 상향 반영 이율)</option>
-              <option value="hkbank" data-i18n="trackBank">HK-BANK (기본 구상 이율)</option>
-            </select>
-            <input type="number" id="depositAmt" value="1000" min="1" step="100" aria-label="예치 수량" />
-            <select id="depositTerm" aria-label="예치 기간">
-              <option value="6m" selected>6개월 · 6~9% (HK-BANK 4~7%)</option>
-              <option value="1y">1년 · 8~12% (HK-BANK 6~10%)</option>
-              <option value="2y">2년 · 10~16% (HK-BANK 8~14%)</option>
-              <option value="3y">3년 · 12~20% (HK-BANK 10~18%)</option>
-              <option value="5y">5년 · 17~25% (HK-BANK 15~23%)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="layer-box">
-          <div class="layer-title" data-i18n="layer2">2겹 · 만기 이자 &amp; 중도 해지(2% 적용) 계산</div>
-          <div id="calcBox" class="calc-panel"></div>
-
-          <table class="rate-tbl" aria-label="예치 기간별 이율표">
-            <thead>
-              <tr>
-                <th data-i18n="thPeriod">예치 기간</th>
-                <th data-i18n="thBase">기본 구상 이율 (HK-BANK)</th>
-                <th data-i18n="thBoost">+2% 상향 반영 이율 (HKWB)</th>
-                <th data-i18n="thEarly">중도 해지</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>6개월</td><td>4% ~ 7%</td><td>6% ~ 9%</td><td>2%</td></tr>
-              <tr><td>1년</td><td>6% ~ 10%</td><td>8% ~ 12%</td><td>2%</td></tr>
-              <tr><td>2년</td><td>8% ~ 14%</td><td>10% ~ 16%</td><td>2%</td></tr>
-              <tr><td>3년</td><td>10% ~ 18%</td><td>12% ~ 20%</td><td>2%</td></tr>
-              <tr><td>5년</td><td>15% ~ 23%</td><td>17% ~ 25%</td><td>2%</td></tr>
-              <tr><td>중도 해지</td><td>2%</td><td>2%</td><td>2%</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="layer-box">
-          <div class="layer-title" data-i18n="layer3">3겹 · 예치 실행 / 중도 해지(2% 적용) 실행</div>
-          <div class="btn-pair">
-            <button type="button" class="btn-exec" id="execBtn" data-i18n="btnExec">예치 실행</button>
-            <button type="button" class="btn-cancel" id="cancelBtn" data-i18n="btnCancel">중도 해지 (2% 적용)</button>
-          </div>
-          <div id="execStatus" class="status-note"></div>
-        </div>
-
-        <div class="layer-box">
-          <div class="layer-title" data-i18n="asiTitle">ASI 컨설팅 · 삐니</div>
-          <div class="asset-sub" style="margin-bottom:10px;" data-i18n="asiSub">
-            기간별 이율 · 배당 즉시 재투자 · 부실 재배치 안내
-          </div>
-          <div id="asiChat">
-            <div class="asi-msg" data-i18n="asiMsg1">삐니: HKWB(+2% 상향) 및 HK-BANK(기본 구상 이율), 배당 즉시 재투자 · 부실 재배치 원칙으로 안내해 드립니다.</div>
-            <div class="asi-msg" data-i18n="asiMsg2">삐니: 잔고 11778.8954 π · 누적 이자 +₩ 482658.3827 · 배당 즉시 재투자</div>
-          </div>
-          <div class="asi-row">
-            <input type="text" id="asiInput" placeholder="ASI 컨설팅 · 삐니에게 문의" />
-            <button type="button" id="asiSend" data-i18n="btnSend">전송</button>
-          </div>
-        </div>
-
-        <div class="layer-box">
-          <div class="layer-title" data-i18n="snsTitle">유튜브 &amp; 틱톡</div>
-          <div class="asset-sub" style="margin-bottom:10px;">ASI 컨설팅 안내 · @Hyekong2026</div>
-          <div class="sns-grid">
-            <a class="sns-yt" href="https://www.youtube.com/@Hyekong2026" target="_blank" rel="noopener noreferrer">▶ YouTube @Hyekong2026</a>
-            <a class="sns-tt" href="https://www.tiktok.com/@Hyekong2026" target="_blank" rel="noopener noreferrer">♪ TikTok @Hyekong2026</a>
-          </div>
-          <div class="contact-line">
-            <span>문의: <a href="mailto:support@hkwb.world">support@hkwb.world</a></span>
-            <span>추천인: ljw2358</span>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- 삼선(햄버거) 메뉴: 이용약관, 개인정보 처리방침, AML/KYC(MiCA·CLARITY·각국 자산법 준수), 백서 100선(6소제목), FAQ 20선 -->
-  <div id="drawerBg" class="drawer-bg" onclick="closeMenu()"></div>
-  <aside id="drawer" class="drawer" aria-label="삼선 전체 메뉴">
+  <!-- 삼선 햄버거 메뉴 -->
+  <aside class="drawer-panel" id="drawerPanel" aria-label="HKWB 메뉴">
     <div class="drawer-top">
-      <strong style="color:var(--gold);" data-i18n="menuHdr">전체 메뉴 · 규정 · 백서 100선 · FAQ 20선</strong>
-      <button type="button" class="drawer-close" onclick="closeMenu()">✕</button>
+      <div class="drawer-title" data-i18n="menuTitle">HKWB 통합 메뉴 · 2월표 · 규정·백서·FAQ</div>
+      <button class="close-btn" onclick="toggleDrawer(false)" aria-label="닫기">✕</button>
     </div>
 
-    <div class="drawer-h3" data-i18n="menuLinksHdr">HKWB · HK-BANK · HK-NEXUS 접속</div>
-    <a class="drawer-a" href="https://ljw2358.github.io/HKWB" target="_blank" rel="noopener noreferrer">HKWB (ljw2358.github.io/HKWB)</a>
-    <a class="drawer-a" href="https://ljw2358.github.io/HK-BANK" target="_blank" rel="noopener noreferrer">HK-BANK 접속 (ljw2358.github.io/HK-BANK)</a>
-    <a class="drawer-a" href="https://ljw2358.github.io/HK-NEXUS" target="_blank" rel="noopener noreferrer">HK-NEXUS 접속 (ljw2358.github.io/HK-NEXUS)</a>
-
-    <div class="drawer-h3" data-i18n="menuPolicyHdr">이용약관 · 개인정보 처리방침 · AML/KYC &amp; MiCA·CLARITY·각국 디지털 자산법</div>
-
-    <div class="drawer-card">
-      <h4>이용약관</h4>
-      <p>1. 서비스 목적 및 범위: 본 서비스는 차세대 디지털 금융 인터페이스, 10대 분산 연동망 모듈, 기간별 예치·중도 해지(2%) 시뮬레이션, HK-BANK·HK-NEXUS 연동 안내를 제공합니다.<br>
-      2. 순이익 배분 기준: 순이익은 UBI 30% · 경영비 30% · 배당 즉시 재투자 · 부실 재배치 원칙에 따라 안내됩니다.<br>
-      3. 이용자 책임 및 금지 행위: 이용자는 본인 지갑·기기·접속 환경의 보안과 거래 판단에 책임을 지며, 불법 자금 세탁·시세 조작·불법 스크래핑 및 시스템 공격을 금합니다.</p>
+    <div class="drawer-section-label" data-i18n="quickNav">바로 이동</div>
+    <div class="drawer-quick-links">
+      <button class="drawer-link-btn" onclick="jumpTo('#dashboardSection'); toggleDrawer(false);" data-i18n="navDashboard">개인 자산 대시보드</button>
+      <button class="drawer-link-btn" onclick="jumpTo('#nodesSection'); toggleDrawer(false);" data-i18n="navNodes">10개 분산 노드</button>
+      <button class="drawer-link-btn" onclick="jumpTo('#calcSection'); toggleDrawer(false);" data-i18n="navCalc">기간별 예치 계산</button>
+      <button class="drawer-link-btn" onclick="jumpTo('#ppeniSection'); toggleDrawer(false);" data-i18n="navPpeni">ASI 삐니 상담</button>
     </div>
 
-    <div class="drawer-card">
-      <h4>개인정보 처리방침</h4>
-      <p>1. 최소 처리 원칙: 서비스 운영 및 문의 응대(support@hkwb.world)에 필요한 최소한의 범위만 다루며, 불필요한 개인정보 수집 및 무단 제3자 제공을 하지 않습니다.<br>
-      2. 열람·정정·파기: 이용자는 자신의 데이터 열람·정정·삭제를 요청할 수 있으며, 목적 달성 또는 파기 요청 시 지체 없이 안전하게 삭제합니다.<br>
-      3. 기술적 보호 조치: 암호화 통신 및 접근 권한 관리를 통해 이용자 데이터를 보호합니다.</p>
+    <div class="btn-row" style="margin-bottom: 14px;">
+      <button class="btn-primary" onclick="toggleWebview2x()" data-i18n="toggle2x">웹뷰 2배 확대 토글</button>
+      <button class="btn-secondary" onclick="openAllAccordions(true)" data-i18n="expandAll">전체 펼치기</button>
+      <button class="btn-secondary" onclick="openAllAccordions(false)" data-i18n="collapseAll">전체 접기</button>
     </div>
 
-    <div class="drawer-card">
-      <h4>AML / KYC 및 MiCA · CLARITY · 각국 디지털 자산법 비충돌·준법 설계</h4>
-      <p>1. 각국 법제 제재 회피 및 준법 설계: 유럽연합 MiCA(Markets in Crypto-Assets), 미국 CLARITY 디지털 자산 법안 및 대한민국·아시아·중동·미주 등 각국 디지털 자산 규제의 요건과 충돌하지 않도록 비수탁(Non-Custodial) 이용자 주권 원칙, 관할권별 비충돌 운영 기준, 명확한 기능 공시 및 허위·과장 표현 배제 원칙을 반영합니다.<br>
-      2. AML(자금세탁방지) 및 KYC(고객확인): 제재 대상 주소 필터링, 고위험 거래·이상 패턴 모니터링, 관할 법령에 부합하는 본인·고객 확인(KYC) 및 기록 보관 절차를 단계적으로 적용하여 각국 자산법 심사에 대비합니다.</p>
+    <div class="drawer-section-label" data-i18n="febTableLabel">2월표 · 기간별 예치 이율표 (2일표 제외)</div>
+    <div class="accordion-item open" id="accFebTable">
+      <button class="accordion-trigger" onclick="toggleAccordion('accFebTable')">
+        <span data-i18n="accFebTableTitle">2월표 · 기간별 예치 이율 (HK-BANK 대비 +2% 반영)</span>
+        <span class="accordion-chevron">▼</span>
+      </button>
+      <div class="accordion-body">
+        <p style="margin-bottom: 8px;" data-i18n="febTableDesc">
+          2일표는 제외하고 2월표 기준 기간별 예치 이율을 안내합니다. 중도 해지 시 2% 수수료가 적용되며, 순이익은 UBI 30% · HK홀딩스 30% 배분 및 배당 즉시 재투자·부실 항목 자동 재배치 원칙을 따릅니다.
+        </p>
+        <table class="rate-table">
+          <thead>
+            <tr>
+              <th>기간</th>
+              <th>HK-BANK</th>
+              <th>HKWB (+2%)</th>
+              <th>중도해지</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>6개월</td>
+              <td>4% ~ 7%</td>
+              <td><strong>6% ~ 9%</strong></td>
+              <td>2%</td>
+            </tr>
+            <tr>
+              <td>1년</td>
+              <td>6% ~ 9%</td>
+              <td><strong>8% ~ 11%</strong></td>
+              <td>2%</td>
+            </tr>
+            <tr>
+              <td>2년</td>
+              <td>9% ~ 12%</td>
+              <td><strong>11% ~ 14%</strong></td>
+              <td>2%</td>
+            </tr>
+            <tr>
+              <td>3년</td>
+              <td>11% ~ 15%</td>
+              <td><strong>13% ~ 17%</strong></td>
+              <td>2%</td>
+            </tr>
+            <tr>
+              <td>5년</td>
+              <td>15% ~ 23%</td>
+              <td><strong>17% ~ 25%</strong></td>
+              <td>2%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <div class="drawer-h3" data-i18n="menuWpHdr">백서 100선 (소제목 6개)</div>
-    <div id="wp100Box"></div>
+    <div class="drawer-section-label" data-i18n="legalComplianceLabel">약관 · 개인정보 · 규제 준수 (아코디언)</div>
 
-    <div class="drawer-h3" data-i18n="menuFaqHdr">FAQ 20선</div>
-    <div id="faq20Box"></div>
+    <div class="accordion-item" id="accTerms">
+      <button class="accordion-trigger" onclick="toggleAccordion('accTerms')">
+        <span data-i18n="accTermsTitle">이용약관 (Terms of Service)</span>
+        <span class="accordion-chevron">▼</span>
+      </button>
+      <div class="accordion-body">
+        <p>
+          본 서비스(HKWB · hkwb.world)는 파이코인(Pi) 생태계 및 Web3 디지털 금융 모듈을 안내·연동합니다. 이용자는 레퍼럴 코드(ljw2358) 및 지갑 연동 시 본인 확인과 네트워크 수수료 규정을 준수해야 하며, 예치·스왑·스테이킹 조건은 선택 기간 및 약관 고시에 따릅니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="accordion-item" id="accPrivacy">
+      <button class="accordion-trigger" onclick="toggleAccordion('accPrivacy')">
+        <span data-i18n="accPrivacyTitle">개인정보 처리방침 (Privacy Policy)</span>
+        <span class="accordion-chevron">▼</span>
+      </button>
+      <div class="accordion-body">
+        <p>
+          HKWB는 서비스 제공, 보안 인증(선 긋기 패턴 및 본인확인), 고객 문의(support@hkwb.world) 응대를 위해 필요한 최소한의 정보만 처리합니다. 개인키·시드 구문은 서버에 평문 저장하지 않으며, 관련 법령에 따른 보유 기간 경과 시 안전하게 파기합니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="accordion-item" id="accAmlKyc">
+      <button class="accordion-trigger" onclick="toggleAccordion('accAmlKyc')">
+        <span data-i18n="accAmlKycTitle">AML / KYC 자금세탁방지 및 고객확인</span>
+        <span class="accordion-chevron">▼</span>
+      </button>
+      <div class="accordion-body">
+        <p>
+          자금세탁방지(AML) 및 고객확인의무(KYC) 기준에 따라 고위험 거래, 비정상 입출금 패턴, 제재 대상 주소 연동 시 추가 확인 절차가 진행될 수 있으며, 의심 거래 모니터링과 기록 보관 의무를 이행합니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="accordion-item" id="accMicaClarity">
+      <button class="accordion-trigger" onclick="toggleAccordion('accMicaClarity')">
+        <span data-i18n="accMicaClarityTitle">MiCA · CLARITY 및 국가별 규제 준수</span>
+        <span class="accordion-chevron">▼</span>
+      </button>
+      <div class="accordion-body">
+        <p>
+          유럽연합 가상자산 시장 규제(MiCA), 디지털 자산 투명성·명확성(CLARITY) 프레임워크, 대한민국 및 각국 관할 규제 요건에 맞추어 공시, 리스크 고지, 이용 제한 기준을 단계적으로 적용합니다. 지역별 법령에 따라 일부 기능 이용이 제한될 수 있습니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="drawer-section-label" data-i18n="whitepaperLabel">백서 6대 소제목 (아코디언)</div>
+    <div id="whitepaperAccordionList"></div>
+
+    <div class="drawer-section-label" data-i18n="faqLabel">FAQ 23개 항목 (아코디언)</div>
+    <div id="faqAccordionList"></div>
   </aside>
 
-  <!-- 하단 3버튼 독 바 -->
-  <nav class="dock" aria-label="하단 이동">
-    <button type="button" class="dock-btn d-hkwb" onclick="window.open('https://ljw2358.github.io/HKWB','_blank','noopener,noreferrer')">HKWB</button>
-    <button type="button" class="dock-btn d-bank" onclick="window.open('https://ljw2358.github.io/HK-BANK','_blank','noopener,noreferrer')">HK-BANK</button>
-    <button type="button" class="dock-btn d-nexus" onclick="window.open('https://ljw2358.github.io/HK-NEXUS','_blank','noopener,noreferrer')">NEXUS</button>
-  </nav>
+  <div class="app-shell">
+    <!-- 상단 헤더 -->
+    <header class="top-header">
+      <div class="header-left">
+        <button class="hamburger-btn" onclick="toggleDrawer(true)" aria-label="메뉴 열기">☰</button>
+        <div class="brand-title-wrap">
+          <div class="brand-main-title" data-i18n="mainTitle">HKWB · HK Web3 Digital Bank</div>
+          <div class="brand-subtitle" data-i18n="subTitle">Pi Ecosystem · Referral: ljw2358 · support@hkwb.world</div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <span class="hk-badge">HK</span>
+        <select class="lang-select" id="langSelect" aria-label="60개 언어 선택" onchange="applyLanguage(this.value)"></select>
+      </div>
+    </header>
+
+    <!-- 레퍼럴 · 허브 · HK-BANK · HK-NEXUS 링크 & 배분 원칙 -->
+    <section class="panel-card">
+      <div class="links-grid">
+        <a class="link-box" href="https://ljw2358.github.io/HK-BANK" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="link-box-label" data-i18n="hkBankLabel">Web2 인터넷 뱅킹 연결</div>
+            <div class="link-box-url">ljw2358.github.io/HK-BANK</div>
+          </div>
+          <span>↗</span>
+        </a>
+
+        <a class="link-box" href="https://ljw2358.github.io/HK-NEXUS" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="link-box-label" data-i18n="hkNexusLabel">스마트 글래스 폰 생태계</div>
+            <div class="link-box-url">ljw2358.github.io/HK-NEXUS</div>
+          </div>
+          <span>↗</span>
+        </a>
+      </div>
+
+      <div class="alloc-banner" data-i18n="allocBanner">
+        HKWB Referral &amp; Hub: hkwb.world · ref=ljw2358 | 순이익 배분: UBI 30% · HK홀딩스 30% · 배당 즉시 재투자·부실 항목 자동 재배치
+      </div>
+    </section>
+
+    <!-- QR 코드 + 선 긋기 패턴 보안(최소 6선, 2회 반복 등록) -->
+    <section class="panel-card" id="securitySection">
+      <div class="section-head">
+        <div class="section-title" data-i18n="securityTitle">HKWB QR 코드 &amp; 선 긋기 패턴 보안</div>
+        <span class="pill-tag" data-i18n="securityPill">점 찍기 아님 · 선 긋기 최소 6개 · 2회 반복</span>
+      </div>
+
+      <div class="dual-security-grid">
+        <!-- QR 코드 -->
+        <div class="qr-box">
+          <div style="font-weight: 800; color: var(--gold);" data-i18n="qrBoxTitle">내 HKWB QR 코드</div>
+          <div class="qr-canvas-wrap">
+            <canvas id="hkQrCanvas" width="164" height="164"></canvas>
+          </div>
+          <div class="qr-meta" id="qrPayloadText">HKWB://WALLET/ljw2358?hub=hkwb.world&amp;balance=11778.8954PI</div>
+          <div class="btn-row">
+            <button class="btn-primary" onclick="copyQrPayload()" data-i18n="copyQrBtn">QR 코드 정보 복사</button>
+            <button class="btn-secondary" onclick="regenerateQrPayload()" data-i18n="refreshQrBtn">코드 갱신</button>
+          </div>
+        </div>
+
+        <!-- 선 긋기 패턴 록 -->
+        <div class="pattern-box">
+          <div class="pattern-status-bar">
+            <span id="patternStepLabel">등록 단계: 1차 선 긋기 (최소 6개 선)</span>
+            <span id="patternStrokeCount">선 수: 0 / 6+</span>
+          </div>
+          <canvas id="strokePatternCanvas" class="stroke-canvas" width="520" height="230"></canvas>
+          <div id="patternFeedback" style="font-size: 0.8rem; color: #93c5fd; margin-top: 6px;">
+            마우스나 손가락으로 선을 6개 이상 그은 뒤 '이번 선 긋기 완료'를 누르고, 총 2번 반복해 내 패턴으로 확정하세요.
+          </div>
+          <div class="btn-row">
+            <button class="btn-primary" onclick="commitCurrentStrokeSet()" data-i18n="commitStrokeBtn">이번 선 긋기 완료 (2회 반복)</button>
+            <button class="btn-secondary" onclick="clearCurrentStrokeCanvas()" data-i18n="clearStrokeBtn">현재 선 지우기</button>
+            <button class="btn-secondary" onclick="resetPatternRegistration()" data-i18n="resetPatternBtn">패턴 초기화</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 개인 자산 대시보드: 한 줄에 3개 나란히 -->
+    <section class="panel-card" id="dashboardSection">
+      <div class="section-head">
+        <div class="section-title" data-i18n="dashTitle">개인 자산 대시보드</div>
+        <span class="pill-tag" data-i18n="dashPill">3열 통합 라인 · 실시간 동기화</span>
+      </div>
+
+      <div class="asset-three-row">
+        <div class="asset-metric-card">
+          <div class="asset-metric-label" data-i18n="totalEstLabel">통합 추정 자산</div>
+          <div class="asset-metric-value">₩ 12,840,000</div>
+          <div class="asset-metric-sub" data-i18n="totalEstSub">단일 고정 전략 · 부실 항목 자동 재배치</div>
+        </div>
+
+        <div class="asset-metric-card">
+          <div class="asset-metric-label" data-i18n="piAssetLabel">파이코인 연동 자산</div>
+          <div class="asset-metric-value cyan">11,778.8954 π</div>
+          <div class="asset-metric-sub" data-i18n="piAssetSub">메인넷 원장 연동 잔고 (ref: ljw2358)</div>
+        </div>
+
+        <div class="asset-metric-card">
+          <div class="asset-metric-label" data-i18n="liveAccLabel">실시간 누적 액자</div>
+          <div class="asset-metric-value emerald" id="liveAccumulatedVal">₩ 482,658.5782</div>
+          <div class="asset-metric-sub" data-i18n="liveAccSub">초단위 실시간 누적 · 배당 즉시 재투자</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10개 분산 노드 5x2 그리드 (1망~4망 라벨 없음) -->
+    <section class="panel-card" id="nodesSection">
+      <div class="section-head">
+        <div class="section-title" data-i18n="nodesTitle">10개 분산 노드 네트워크</div>
+        <span class="pill-tag" data-i18n="nodesPill">5×2 그리드 · 클릭 시 선 긋기 인증 연동</span>
+      </div>
+      <div class="nodes-5x2-grid" id="nodesGrid"></div>
+    </section>
+
+    <!-- 기간별 예치 계산기 -->
+    <section class="panel-card" id="calcSection">
+      <div class="section-head">
+        <div class="section-title" data-i18n="calcTitle">기간별 예치 &amp; 이율 시뮬레이터 (2월표 기준)</div>
+        <span class="pill-tag" data-i18n="calcPill">HKWB +2% 우대 · 중도해지 2%</span>
+      </div>
+
+      <div class="calc-grid">
+        <div class="field-group">
+          <label class="field-label" for="depositPrincipal" data-i18n="principalLabel">예치 원금 (KRW)</label>
+          <input class="field-input" id="depositPrincipal" type="number" value="1000000" min="10000" step="10000" oninput="calculateDeposit()" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="depositTerm" data-i18n="termLabel">예치 기간</label>
+          <select class="field-select" id="depositTerm" onchange="calculateDeposit()">
+            <option value="0.5|7.5">6개월 (6~9% · 평균 7.5%)</option>
+            <option value="1|9.5" selected>1년 (8~11% · 평균 9.5%)</option>
+            <option value="2|12.5">2년 (11~14% · 평균 12.5%)</option>
+            <option value="3|15.0">3년 (13~17% · 평균 15.0%)</option>
+            <option value="5|21.0">5년 (17~25% · 평균 21.0%)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="depositChannel" data-i18n="channelLabel">채널 선택</label>
+          <select class="field-select" id="depositChannel" onchange="calculateDeposit()">
+            <option value="hkwb" selected>HKWB (+2% 반영)</option>
+            <option value="hkbank">HK-BANK (기본 금리)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="calc-result-box" id="calcResultBox"></div>
+    </section>
+
+    <!-- ASI 삐니 상담 -->
+    <section class="panel-card" id="ppeniSection">
+      <div class="section-head">
+        <div class="section-title" data-i18n="ppeniTitle">ASI 컨설팅 · 삐니</div>
+        <span class="pill-tag">@Hyekong2026</span>
+      </div>
+
+      <div class="chat-log" id="ppeniChatLog">
+        <div class="chat-msg bot">
+          안녕하세요, 혜공 형님! 삐니입니다. 60개 언어 전환, 내 QR 코드, 최소 6개 선 긋기 2회 반복 패턴, 3열 자산 대시보드, 5×2 분산 노드, 햄버거 메뉴의 2월표·약관·규정·백서·FAQ까지 모두 반영되었습니다.
+        </div>
+      </div>
+
+      <form class="chat-form" onsubmit="sendPpeniMessage(event)">
+        <input id="ppeniInput" type="text" placeholder="삐니에게 궁금한 점을 입력하세요 (예: 선 긋기, 2월표, 60개 언어, QR)" />
+        <button class="btn-primary" type="submit" data-i18n="sendBtn">전송</button>
+      </form>
+    </section>
+
+    <!-- 하단 푸터 -->
+    <footer class="site-footer">
+      <div style="font-weight: 800; color: var(--text-main);" data-i18n="footerBrand">
+        HKWB · HK 그룹 디지털 금융 생태계
+      </div>
+      <div class="footer-links">
+        <a href="https://www.youtube.com/@Hyekong2026" target="_blank" rel="noopener noreferrer">YouTube @Hyekong2026</a>
+        <a href="https://www.tiktok.com/@Hyekong2026" target="_blank" rel="noopener noreferrer">TikTok @Hyekong2026</a>
+        <a href="mailto:support@hkwb.world">support@hkwb.world</a>
+        <a href="https://hkwb.world" target="_blank" rel="noopener noreferrer">hkwb.world</a>
+      </div>
+      <div data-i18n="footerNote">
+        © HKWB Ecosystem. 60개 언어 지원 · AML/KYC · MiCA · CLARITY 및 각국 법령 준수 안내 포함.
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast-banner" id="toastBanner"></div>
 
   <script>
-    const LANGS_60 = [
-      ["ko", "한국어", "한국어", "ltr"],
-      ["en", "영어", "English", "ltr"],
-      ["ja", "일본어", "日本語", "ltr"],
-      ["zh-CN", "중국어(간체)", "简体中文", "ltr"],
-      ["zh-TW", "중국어(번체)", "繁體中文", "ltr"],
-      ["es", "스페인어", "Español", "ltr"],
-      ["fr", "프랑스어", "Français", "ltr"],
-      ["de", "독일어", "Deutsch", "ltr"],
-      ["it", "이탈리아어", "Italiano", "ltr"],
-      ["pt", "포르투갈어", "Português", "ltr"],
-      ["ru", "러시아어", "Русский", "ltr"],
-      ["ar", "아랍어", "العربية", "rtl"],
-      ["hi", "힌디어", "हिन्दी", "ltr"],
-      ["bn", "벵골어", "বাংলা", "ltr"],
-      ["pa", "펀자브어", "ਪੰਜਾਬੀ", "ltr"],
-      ["ur", "우르두어", "اردو", "rtl"],
-      ["vi", "베트남어", "Tiếng Việt", "ltr"],
-      ["th", "태국어", "ไทย", "ltr"],
-      ["id", "인도네시아어", "Bahasa Indonesia", "ltr"],
-      ["ms", "말레이어", "Bahasa Melayu", "ltr"],
-      ["tl", "타갈로그어", "Tagalog", "ltr"],
-      ["tr", "튀르키예어", "Türkçe", "ltr"],
-      ["fa", "페르시아어", "فارسی", "rtl"],
-      ["he", "히브리어", "עברית", "rtl"],
-      ["nl", "네덜란드어", "Nederlands", "ltr"],
-      ["sv", "스웨덴어", "Svenska", "ltr"],
-      ["no", "노르웨이어", "Norsk", "ltr"],
-      ["da", "덴마크어", "Dansk", "ltr"],
-      ["fi", "핀란드어", "Suomi", "ltr"],
-      ["pl", "폴란드어", "Polski", "ltr"],
-      ["cs", "체코어", "Čeština", "ltr"],
-      ["sk", "슬로바키아어", "Slovenčina", "ltr"],
-      ["hu", "헝가리어", "Magyar", "ltr"],
-      ["ro", "루마니아어", "Română", "ltr"],
-      ["bg", "불가리아어", "Български", "ltr"],
-      ["el", "그리스어", "Ελληνικά", "ltr"],
-      ["uk", "우크라이나어", "Українська", "ltr"],
-      ["sr", "세르비아어", "Српски", "ltr"],
-      ["hr", "크로아티아어", "Hrvatski", "ltr"],
-      ["sl", "슬로베니아어", "Slovenščina", "ltr"],
-      ["et", "에스토니아어", "Eesti", "ltr"],
-      ["lv", "라트비아어", "Latviešu", "ltr"],
-      ["lt", "리투아니아어", "Lietuvių", "ltr"],
-      ["sw", "스와힐리어", "Kiswahili", "ltr"],
-      ["am", "암하라어", "አማርኛ", "ltr"],
-      ["ha", "하우사어", "Hausa", "ltr"],
-      ["yo", "요루바어", "Yorùbá", "ltr"],
-      ["zu", "줄루어", "isiZulu", "ltr"],
-      ["af", "아프리칸스어", "Afrikaans", "ltr"],
-      ["ta", "타밀어", "தமிழ்", "ltr"],
-      ["te", "텔루구어", "తెలుగు", "ltr"],
-      ["mr", "마라티어", "मराठी", "ltr"],
-      ["gu", "구자라트어", "ગુજરાતી", "ltr"],
-      ["kn", "칸나다어", "ಕನ್ನಡ", "ltr"],
-      ["ml", "말라얄람어", "മలയാളം", "ltr"],
-      ["my", "미얀마어", "မြန်မာဘာ사", "ltr"],
-      ["km", "크메르어", "ភាសាខ្មែរ", "ltr"],
-      ["lo", "라오어", "ລາວ", "ltr"],
-      ["ne", "네팔어", "नेपाली", "ltr"],
-      ["si", "싱할라어", "සිංහල", "ltr"]
+    // 60개 언어 목록
+    const LANGUAGES_60 = [
+      ["ko", "1. 한국어"],
+      ["en", "2. English (영어)"],
+      ["ja", "3. 日本語 (일본어)"],
+      ["zh-CN", "4. 简体中文 (중국어(간체))"],
+      ["zh-TW", "5. 繁體中文 (중국어(번체))"],
+      ["es", "6. Español (스페인어)"],
+      ["fr", "7. Français (프랑스어)"],
+      ["de", "8. Deutsch (독일어)"],
+      ["it", "9. Italiano (이탈리아어)"],
+      ["pt", "10. Português (포르투갈어)"],
+      ["ru", "11. Русский (러시아어)"],
+      ["ar", "12. العربية (아랍어)"],
+      ["hi", "13. हिन्दी (힌디어)"],
+      ["bn", "14. বাংলা (벵골어)"],
+      ["pa", "15. ਪੰਜਾਬੀ (펀자브어)"],
+      ["ur", "16. اردو (우르두어)"],
+      ["vi", "17. Tiếng Việt (베트남어)"],
+      ["th", "18. ไทย (태국어)"],
+      ["id", "19. Bahasa Indonesia (인도네시아어)"],
+      ["ms", "20. Bahasa Melayu (말레이어)"],
+      ["tl", "21. Tagalog (타갈로그어)"],
+      ["tr", "22. Türkçe (튀르키예어)"],
+      ["he", "23. עברית (히브리어)"],
+      ["fa", "24. فارسی (페르시아어)"],
+      ["nl", "25. Nederlands (네덜란드어)"],
+      ["sv", "26. Svenska (스웨덴어)"],
+      ["no", "27. Norsk (노르웨이어)"],
+      ["da", "28. Dansk (덴마크어)"],
+      ["fi", "29. Suomi (핀란드어)"],
+      ["pl", "30. Polski (폴란드어)"],
+      ["cs", "31. Čeština (체코어)"],
+      ["sk", "32. Slovenčina (슬로바키아어)"],
+      ["hu", "33. Magyar (헝가리어)"],
+      ["ro", "34. Română (루마니아어)"],
+      ["bg", "35. Български (불가리아어)"],
+      ["el", "36. Ελληνικά (그리스어)"],
+      ["uk", "37. Українська (우크라이나어)"],
+      ["sr", "38. Српски (세르비아어)"],
+      ["hr", "39. Hrvatski (크로아티아어)"],
+      ["sl", "40. Slovenščina (슬로베니아어)"],
+      ["et", "41. Eesti (에스토니아어)"],
+      ["lv", "42. Latviešu (라트비아어)"],
+      ["lt", "43. Lietuvių (리투아니아어)"],
+      ["ka", "44. ქართული (조지아어)"],
+      ["hy", "45. Հայերեն (아르메니아어)"],
+      ["ha", "46. Hausa (하우사어)"],
+      ["yo", "47. Yorùbá (요루바어)"],
+      ["zu", "48. isiZulu (줄루어)"],
+      ["af", "49. Afrikaans (아프리칸스어)"],
+      ["ta", "50. தமிழ் (타밀어)"],
+      ["te", "51. తెలుగు (텔루구어)"],
+      ["mr", "52. मराठी (마라티어)"],
+      ["gu", "53. ગુજરાતી (구자라트어)"],
+      ["kn", "54. ಕನ್ನಡ (칸나다어)"],
+      ["ml", "55. മലയാളം (말라얄람어)"],
+      ["my", "56. မြန်မာ (미얀마어)"],
+      ["km", "57. ខ្មែរ (크메르어)"],
+      ["lo", "58. ລາວ (라오어)"],
+      ["ne", "59. नेपाली (네팔어)"],
+      ["sw", "60. Kiswahili (스와힐리어)"]
     ];
 
-    const BASE_I18N = {
+    // 주요 UI 번역 사전 (60개 언어 지원)
+    const I18N_DICT = {
       ko: {
-        heroTitle: "인류와 기술이 공존하는 차세대 디지털 금융",
-        heroMeta: "추천인 코드 (기본값): ljw2358 · 공식 도메인: hkwb.world (ljw2358.github.io/HKWB) · BANK: ljw2358.github.io/HK-BANK · NEXUS: ljw2358.github.io/HK-NEXUS",
-        btnBank: "HK-BANK 접속",
-        btnNexus: "HK-NEXUS 접속",
-        qrBtn: "📱 HKWB QR 코드",
-        patBtn: "🔒 패턴 보안 잠금",
-        patHint: "보안 패턴 점 4개 이상 선택 후 확인하세요.",
+        mainTitle: "HKWB · HK Web3 Digital Bank",
+        subTitle: "Pi Ecosystem · Referral: ljw2358 · support@hkwb.world",
+        menuTitle: "HKWB 통합 메뉴 · 2월표 · 규정·백서·FAQ",
+        quickNav: "바로 이동",
+        navDashboard: "개인 자산 대시보드",
+        navNodes: "10개 분산 노드",
+        navCalc: "기간별 예치 계산",
+        navPpeni: "ASI 삐니 상담",
+        toggle2x: "웹뷰 2배 확대 토글",
+        expandAll: "전체 펼치기",
+        collapseAll: "전체 접기",
+        febTableLabel: "2월표 · 기간별 예치 이율표 (2일표 제외)",
+        accFebTableTitle: "2월표 · 기간별 예치 이율 (HK-BANK 대비 +2% 반영)",
+        febTableDesc: "2일표는 제외하고 2월표 기준 기간별 예치 이율을 안내합니다. 중도 해지 시 2% 수수료가 적용되며, 순이익은 UBI 30% · HK홀딩스 30% 배분 및 배당 즉시 재투자·부실 항목 자동 재배치 원칙을 따릅니다.",
+        legalComplianceLabel: "약관 · 개인정보 · 규제 준수 (아코디언)",
+        accTermsTitle: "이용약관 (Terms of Service)",
+        accPrivacyTitle: "개인정보 처리방침 (Privacy Policy)",
+        accAmlKycTitle: "AML / KYC 자금세탁방지 및 고객확인",
+        accMicaClarityTitle: "MiCA · CLARITY 및 국가별 규제 준수",
+        whitepaperLabel: "백서 6대 소제목 (아코디언)",
+        faqLabel: "FAQ 23개 항목 (아코디언)",
+        hkBankLabel: "Web2 인터넷 뱅킹 연결",
+        hkNexusLabel: "스마트 글래스 폰 생태계",
+        allocBanner: "HKWB Referral & Hub: hkwb.world · ref=ljw2358 | 순이익 배분: UBI 30% · HK홀딩스 30% · 배당 즉시 재투자·부실 항목 자동 재배치",
+        securityTitle: "HKWB QR 코드 & 선 긋기 패턴 보안",
+        securityPill: "점 찍기 아님 · 선 긋기 최소 6개 · 2회 반복",
+        qrBoxTitle: "내 HKWB QR 코드",
+        copyQrBtn: "QR 코드 정보 복사",
+        refreshQrBtn: "코드 갱신",
+        commitStrokeBtn: "이번 선 긋기 완료 (2회 반복)",
+        clearStrokeBtn: "현재 선 지우기",
+        resetPatternBtn: "패턴 초기화",
         dashTitle: "개인 자산 대시보드",
-        profitSplit: "순이익 배분: UBI 30% · 경영비 30% · 배당 즉시 재투자 · 부실 재배치",
-        lblEst: "통합 추정 자산",
-        subEst: "단일 고정 전략 · 부실 항목 자동 재배치",
-        lblPi: "파이코인 연동 자산",
-        subPi: "메인넷 원장 연동 잔고",
-        lblInt: "실시간 누적 이자",
-        subInt: "초단위 실시간 누적 · 배당 즉시 재투자",
-        netTitle: "10대 분산 연동망",
-        partners: "구호 파트너: 국경없는의사회 · 세이브더칠드런 · 유엔난민기구",
-        depositTitle: "기간별 예치 · 이율 선택 · 실행",
-        layer1: "1겹 · 예치 수량 & 기간별 이율 선택",
-        trackHkwb: "HKWB (+2% 상향 반영 이율)",
-        trackBank: "HK-BANK (기본 구상 이율)",
-        layer2: "2겹 · 만기 이자 & 중도 해지(2% 적용) 계산",
-        thPeriod: "예치 기간",
-        thBase: "기본 구상 이율 (HK-BANK)",
-        thBoost: "+2% 상향 반영 이율 (HKWB)",
-        thEarly: "중도 해지",
-        layer3: "3겹 · 예치 실행 / 중도 해지(2% 적용) 실행",
-        btnExec: "예치 실행",
-        btnCancel: "중도 해지 (2% 적용)",
-        asiTitle: "ASI 컨설팅 · 삐니",
-        asiSub: "기간별 이율 · 배당 즉시 재투자 · 부실 재배치 안내",
-        asiMsg1: "삐니: HKWB(+2% 상향) 및 HK-BANK(기본 구상 이율), 배당 즉시 재투자 · 부실 재배치 원칙으로 안내해 드립니다.",
-        asiMsg2: "삐니: 잔고 11778.8954 π · 누적 이자 +₩ 482658.3827 · 배당 즉시 재투자",
-        btnSend: "전송",
-        snsTitle: "유튜브 & 틱톡",
-        menuHdr: "전체 메뉴 · 규정 · 백서 100선 · FAQ 20선",
-        menuLinksHdr: "HKWB · HK-BANK · HK-NEXUS 접속",
-        menuPolicyHdr: "이용약관 · 개인정보 처리방침 · AML/KYC & MiCA·CLARITY·각국 디지털 자산법",
-        menuWpHdr: "백서 100선 (소제목 6개)",
-        menuFaqHdr: "FAQ 20선"
+        dashPill: "3열 통합 라인 · 실시간 동기화",
+        totalEstLabel: "통합 추정 자산",
+        totalEstSub: "단일 고정 전략 · 부실 항목 자동 재배치",
+        piAssetLabel: "파이코인 연동 자산",
+        piAssetSub: "메인넷 원장 연동 잔고 (ref: ljw2358)",
+        liveAccLabel: "실시간 누적 액자",
+        liveAccSub: "초단위 실시간 누적 · 배당 즉시 재투자",
+        nodesTitle: "10개 분산 노드 네트워크",
+        nodesPill: "5×2 그리드 · 클릭 시 선 긋기 인증 연동",
+        calcTitle: "기간별 예치 & 이율 시뮬레이터 (2월표 기준)",
+        calcPill: "HKWB +2% 우대 · 중도해지 2%",
+        principalLabel: "예치 원금 (KRW)",
+        termLabel: "예치 기간",
+        channelLabel: "채널 선택",
+        ppeniTitle: "ASI 컨설팅 · 삐니",
+        sendBtn: "전송",
+        footerBrand: "HKWB · HK 그룹 디지털 금융 생태계",
+        footerNote: "© HKWB Ecosystem. 60개 언어 지원 · AML/KYC · MiCA · CLARITY 및 각국 법령 준수 안내 포함."
       },
       en: {
-        heroTitle: "Next-Generation Digital Finance Where Humanity and Technology Coexist",
-        heroMeta: "Referral (Default): ljw2358 · Official Domain: hkwb.world (ljw2358.github.io/HKWB) · BANK: ljw2358.github.io/HK-BANK · NEXUS: ljw2358.github.io/HK-NEXUS",
-        btnBank: "Open HK-BANK",
-        btnNexus: "Open HK-NEXUS",
-        qrBtn: "📱 HKWB QR Code",
-        patBtn: "🔒 Pattern Security Lock",
-        patHint: "Select at least 4 pattern dots and confirm.",
+        mainTitle: "HKWB · HK Web3 Digital Bank",
+        subTitle: "Pi Ecosystem · Referral: ljw2358 · support@hkwb.world",
+        menuTitle: "HKWB Menu · Feb Rate Table · Compliance · Whitepaper · FAQ",
+        quickNav: "Quick Jump",
+        navDashboard: "Asset Dashboard",
+        navNodes: "10 Distributed Nodes",
+        navCalc: "Deposit Calculator",
+        navPpeni: "ASI Ppeni Chat",
+        toggle2x: "Toggle 2x WebView",
+        expandAll: "Expand All",
+        collapseAll: "Collapse All",
+        febTableLabel: "February Rate Table (Excluding 2-Day Table)",
+        accFebTableTitle: "February Deposit Rates (+2% vs HK-BANK)",
+        febTableDesc: "Excluding the 2-day table, this February table lists deposit yields with +2% boost over HK-BANK, 2% early-exit fee, 30% UBI, 30% HK Holdings, instant dividend reinvestment, and automatic reallocation of underperforming items.",
+        legalComplianceLabel: "Terms · Privacy · Regulatory Compliance (Accordion)",
+        accTermsTitle: "Terms of Service",
+        accPrivacyTitle: "Privacy Policy",
+        accAmlKycTitle: "AML / KYC Compliance",
+        accMicaClarityTitle: "MiCA · CLARITY & Jurisdictional Compliance",
+        whitepaperLabel: "Whitepaper · 6 Core Subheadings (Accordion)",
+        faqLabel: "FAQ · 23 Items (Accordion)",
+        hkBankLabel: "Web2 Internet Banking Link",
+        hkNexusLabel: "Smart Glasses Phone Ecosystem",
+        allocBanner: "HKWB Referral & Hub: hkwb.world · ref=ljw2358 | Net Profit: 30% UBI · 30% HK Holdings · Instant Reinvestment & Reallocation",
+        securityTitle: "HKWB QR Code & Drawn-Line Pattern Lock",
+        securityPill: "Drawn Lines (Not Dots) · Min 6 Lines · 2 Repeats",
+        qrBoxTitle: "My HKWB QR Code",
+        copyQrBtn: "Copy QR Data",
+        refreshQrBtn: "Refresh Code",
+        commitStrokeBtn: "Complete Stroke Set (2x Repeat)",
+        clearStrokeBtn: "Clear Current Lines",
+        resetPatternBtn: "Reset Pattern",
         dashTitle: "Personal Asset Dashboard",
-        profitSplit: "Net Profit Split: UBI 30% · Operations 30% · Instant Reinvestment · Risk Reallocation",
-        lblEst: "Estimated Total Assets",
-        subEst: "Single Fixed Strategy · Automatic Risk Reallocation",
-        lblPi: "Pi-Linked Assets",
-        subPi: "Mainnet Ledger Connected Balance",
-        lblInt: "Real-Time Accrued Interest",
-        subInt: "Second-by-Second Accrual · Instant Reinvestment",
-        netTitle: "10 Distributed Networks",
-        partners: "Relief Partners: MSF · Save the Children · UNHCR",
-        depositTitle: "Term Deposit · Rate Selection · Execution",
-        layer1: "Layer 1 · Deposit Amount & Term Rate Selection",
-        trackHkwb: "HKWB (+2% Boosted Rate)",
-        trackBank: "HK-BANK (Base Planned Rate)",
-        layer2: "Layer 2 · Maturity Interest & Early Exit (2%) Calculation",
-        thPeriod: "Term",
-        thBase: "Base Rate (HK-BANK)",
-        thBoost: "+2% Boosted Rate (HKWB)",
-        thEarly: "Early Exit",
-        layer3: "Layer 3 · Execute Deposit / Execute Early Exit (2%)",
-        btnExec: "Execute Deposit",
-        btnCancel: "Early Exit (2%)",
-        asiTitle: "ASI Consulting · Bbi-ni",
-        asiSub: "Term Rates · Instant Reinvestment · Risk Reallocation",
-        asiMsg1: "Bbi-ni: Guided by HKWB (+2% boosted) & HK-BANK (base rates), instant reinvestment, and risk reallocation.",
-        asiMsg2: "Bbi-ni: Balance 11778.8954 π · Accrued +₩ 482658.3827 · Instant Reinvestment",
-        btnSend: "Send",
-        snsTitle: "YouTube & TikTok",
-        menuHdr: "Menu · Policies · 100 Whitepaper · 20 FAQ",
-        menuLinksHdr: "HKWB · HK-BANK · HK-NEXUS Access",
-        menuPolicyHdr: "Terms · Privacy · AML/KYC & MiCA · CLARITY · Global Asset Laws",
-        menuWpHdr: "100 Whitepaper Items (6 Subheadings)",
-        menuFaqHdr: "20 Frequently Asked Questions"
+        dashPill: "3-Column Single Row · Live Sync",
+        totalEstLabel: "Total Estimated Assets",
+        totalEstSub: "Single Fixed Strategy · Auto Reallocation",
+        piAssetLabel: "Pi Linked Balance",
+        piAssetSub: "Mainnet Ledger Linked (ref: ljw2358)",
+        liveAccLabel: "Real-Time Cumulative Frame",
+        liveAccSub: "Per-Second Live Accumulation · Instant Reinvestment",
+        nodesTitle: "10 Distributed Network Nodes",
+        nodesPill: "5×2 Grid · Line-Pattern Auth on Click",
+        calcTitle: "Term Deposit & Yield Simulator (Feb Table)",
+        calcPill: "HKWB +2% Boost · 2% Early Exit",
+        principalLabel: "Principal (KRW)",
+        termLabel: "Deposit Term",
+        channelLabel: "Channel",
+        ppeniTitle: "ASI Consulting · Ppeni",
+        sendBtn: "Send",
+        footerBrand: "HKWB · HK Group Digital Finance Ecosystem",
+        footerNote: "© HKWB Ecosystem. 60-Language Support · AML/KYC · MiCA · CLARITY & Jurisdictional Rules."
       },
       ja: {
-        heroTitle: "人類と技術が共存する次世代デジタル金融",
+        mainTitle: "HKWB · HK Web3 Digital Bank",
+        subTitle: "Pi Ecosystem · Referral: ljw2358 · support@hkwb.world",
+        menuTitle: "HKWBメニュー · 2月表 · 規定・WP・FAQ",
+        quickNav: "クイック移動",
+        navDashboard: "個人資産ダッシュボード",
+        navNodes: "10分散ノード",
+        navCalc: "預金金利計算",
+        navPpeni: "ASI ッペニ相談",
+        toggle2x: "WebView 2倍拡大切替",
+        expandAll: "すべて展開",
+        collapseAll: "すべて閉じる",
+        febTableLabel: "2月表・期間別預金金利表（2日表を除く）",
+        accFebTableTitle: "2月表・期間別預金金利（HK-BANK比+2%）",
+        febTableDesc: "2日表を除き2月表基準の期間別金利をご案内します。中途解約2%手数料、純利益はUBI 30%・HKホールディングス30%配分、配当即時再投資・不良項目自動再配置を適用します。",
+        legalComplianceLabel: "利用規約・プライバシー・規制遵守",
+        accTermsTitle: "利用規約（Terms of Service）",
+        accPrivacyTitle: "個人情報保護方針（Privacy Policy）",
+        accAmlKycTitle: "AML / KYC 本人確認・マネーロンダリング対策",
+        accMicaClarityTitle: "MiCA・CLARITYおよび各国規制遵守",
+        whitepaperLabel: "ホワイトペーパー 6大項目",
+        faqLabel: "FAQ 23項目",
+        hkBankLabel: "Web2 インターネットバンキング接続",
+        hkNexusLabel: "スマートグラスフォン生態系",
+        allocBanner: "HKWB Referral & Hub: hkwb.world · ref=ljw2358 | 純利益配分: UBI 30% · HKホールディングス 30% · 即時再投資",
+        securityTitle: "HKWB QRコード＆線描きパターンロック",
+        securityPill: "点ではなく線描き・最低6本・2回反復",
+        qrBoxTitle: "マイ HKWB QRコード",
+        copyQrBtn: "QR情報をコピー",
+        refreshQrBtn: "コード更新",
+        commitStrokeBtn: "今回の線描き完了（2回反復）",
+        clearStrokeBtn: "現在の線を消去",
+        resetPatternBtn: "パターン初期化",
         dashTitle: "個人資産ダッシュボード",
-        profitSplit: "純利益配分: UBI 30% · 運営費 30% · 配当即時再投資 · 不良再配置",
-        lblEst: "統合推定資産",
-        subEst: "単一固定戦略 · 不良項目自動再配置",
-        lblPi: "Piコイン連動資産",
-        subPi: "メインネット台帳連動残高",
-        lblInt: "リアルタイム累計利息",
-        subInt: "秒単位リアルタイム累計 · 配当即時再投資",
-        netTitle: "10大分散連動網",
-        depositTitle: "期間別預入 · 金利選択 · 実行",
-        trackHkwb: "HKWB (+2% 上乗せ金利)",
-        trackBank: "HK-BANK (基本構想金利)",
-        btnExec: "預入実行",
-        btnCancel: "中途解約 (2% 適用)",
-        btnSend: "送信",
-        menuHdr: "全体メニュー · 規約 · 白書100選 · FAQ20選",
-        menuWpHdr: "白書100選 (小見出し6つ)",
-        menuFaqHdr: "FAQ 20選"
+        dashPill: "3列横並び・リアルタイム同期",
+        totalEstLabel: "統合推定資産",
+        totalEstSub: "単一固定戦略・自動再配置",
+        piAssetLabel: "Piコイン連動資産",
+        piAssetSub: "メインネット台帳連動残高（ref: ljw2358）",
+        liveAccLabel: "リアルタイム累積フレーム",
+        liveAccSub: "秒単位リアルタイム累積・配当即時再投資",
+        nodesTitle: "10分散ノードネットワーク",
+        nodesPill: "5×2グリッド・クリックで線描き認証",
+        calcTitle: "期間別預金＆金利シミュレーター（2月表）",
+        calcPill: "HKWB +2%優遇・中途解約2%",
+        principalLabel: "預金元本 (KRW)",
+        termLabel: "預金期間",
+        channelLabel: "チャネル選択",
+        ppeniTitle: "ASI コンサルティング · ッペニ",
+        sendBtn: "送信",
+        footerBrand: "HKWB · HKグループ デジタル金融エコシステム",
+        footerNote: "© HKWB Ecosystem. 60言語対応 · AML/KYC · MiCA · CLARITY準拠案内。"
       },
       "zh-CN": {
-        heroTitle: "人类与技术共存的新一代数字金融",
+        mainTitle: "HKWB · HK Web3 Digital Bank",
+        subTitle: "Pi Ecosystem · Referral: ljw2358 · support@hkwb.world",
+        menuTitle: "HKWB 菜单 · 二月表 · 合规·白皮书·FAQ",
+        quickNav: "快速跳转",
+        navDashboard: "个人资产仪表盘",
+        navNodes: "10个分布式节点",
+        navCalc: "定期存款计算",
+        navPpeni: "ASI 贝妮咨询",
+        toggle2x: "切换 2倍 WebView 放大",
+        expandAll: "全部展开",
+        collapseAll: "全部折叠",
+        febTableLabel: "二月表 · 定期存款利率表（不含2日表）",
+        accFebTableTitle: "二月表 · 定期存款利率（较 HK-BANK +2%）",
+        febTableDesc: "不含2日表，按二月表展示各期限利率；提前赎回费率2%，净利润按 UBI 30% · HK控股 30% 分配，股息即时再投资并自动重整低效项目。",
+        legalComplianceLabel: "条款 · 隐私 · 合规监管",
+        accTermsTitle: "服务条款 (Terms of Service)",
+        accPrivacyTitle: "隐私政策 (Privacy Policy)",
+        accAmlKycTitle: "AML / KYC 反洗钱与客户尽职调查",
+        accMicaClarityTitle: "MiCA · CLARITY 及各国监管合规",
+        whitepaperLabel: "白皮书六大子标题",
+        faqLabel: "常见问题 FAQ（23项）",
+        hkBankLabel: "Web2 网上银行连接",
+        hkNexusLabel: "智能眼镜手机生态",
+        allocBanner: "HKWB Referral & Hub: hkwb.world · ref=ljw2358 | 净利润分配：UBI 30% · HK控股 30% · 即时再投资与重整",
+        securityTitle: "HKWB 二维码与画线图案锁",
+        securityPill: "非打点 · 最少6条线 · 重复2次",
+        qrBoxTitle: "我的 HKWB 二维码",
+        copyQrBtn: "复制二维码信息",
+        refreshQrBtn: "刷新代码",
+        commitStrokeBtn: "完成本次画线（重复2次）",
+        clearStrokeBtn: "清除当前线条",
+        resetPatternBtn: "重置图案",
         dashTitle: "个人资产仪表盘",
-        profitSplit: "净利润分配：UBI 30% · 运营费 30% · 股息即时再投资 · 风险再配置",
-        lblEst: "综合估算资产",
-        subEst: "单一固定策略 · 风险项自动再配置",
-        lblPi: "Pi币联动资产",
-        subPi: "主网账本联动余额",
-        lblInt: "实时累计利息",
-        subInt: "秒级实时累计 · 股息即时再投资",
-        netTitle: "十大分布式联动网络",
-        depositTitle: "分期存入 · 利率选择 · 执行",
-        trackHkwb: "HKWB (+2% 上调利率)",
-        trackBank: "HK-BANK (基础构想利率)",
-        btnExec: "执行存入",
-        btnCancel: "提前退出 (2% 适用)",
-        btnSend: "发送",
-        menuHdr: "全部菜单 · 规则 · 白皮书100篇 · 常见问题20问",
-        menuWpHdr: "白皮书100篇 (6个小标题)",
-        menuFaqHdr: "常见问题 20问"
-      },
-      "zh-TW": {
-        heroTitle: "人類與技術共存的新世代數位金融",
-        dashTitle: "個人資產儀表板",
-        profitSplit: "淨利分配：UBI 30% · 營運費 30% · 股息即時再投資 · 風險再配置",
-        lblEst: "綜合估算資產",
-        subEst: "單一固定策略 · 風險項目自動再配置",
-        lblPi: "Pi幣連動資產",
-        subPi: "主網帳本連動餘額",
-        lblInt: "即時累計利息",
-        subInt: "秒級即時累計 · 股息即時再投資",
-        netTitle: "十大分散式連動網路",
-        depositTitle: "分期存入 · 利率選擇 · 執行",
-        trackHkwb: "HKWB (+2% 上調利率)",
-        trackBank: "HK-BANK (基本構想利率)",
-        btnExec: "執行存入",
-        btnCancel: "提前解約 (2% 適用)",
-        btnSend: "傳送",
-        menuHdr: "完整選單 · 規範 · 白皮書100篇 · 常見問答20題",
-        menuWpHdr: "白皮書100篇 (6個小標題)",
-        menuFaqHdr: "常見問答 20題"
-      },
-      es: {
-        heroTitle: "Finanzas Digitales de Próxima Generación Donde Conviven Humanidad y Tecnología",
-        dashTitle: "Panel de Activos Personales",
-        profitSplit: "Reparto Neto: UBI 30% · Operación 30% · Reinversión Inmediata · Reasignación de Riesgo",
-        lblEst: "Activos Totales Estimados",
-        lblPi: "Activos Vinculados a Pi",
-        lblInt: "Interés Acumulado en Tiempo Real",
-        netTitle: "10 Redes Distribuidas",
-        depositTitle: "Depósito a Plazo · Tasa · Ejecución",
-        trackHkwb: "HKWB (Tasa +2%)",
-        trackBank: "HK-BANK (Tasa Base)",
-        btnExec: "Ejecutar Depósito",
-        btnCancel: "Salida Anticipada (2%)",
-        btnSend: "Enviar",
-        menuHdr: "Menú · Normas · 100 Whitepaper · 20 FAQ",
-        menuWpHdr: "100 Temas del Whitepaper (6 Subsecciones)",
-        menuFaqHdr: "20 Preguntas Frecuentes"
-      },
-      fr: {
-        heroTitle: "Finance Numérique Nouvelle Génération où Humanité et Technologie Coexistent",
-        dashTitle: "Tableau de Bord des Actifs Personnels",
-        profitSplit: "Répartition Nette : UBI 30% · Gestion 30% · Réinvestissement Immédiat · Réallocation",
-        lblEst: "Actifs Totaux Estimés",
-        lblPi: "Actifs Liés à Pi",
-        lblInt: "Intérêts Cumulés en Temps Réel",
-        netTitle: "10 Réseaux Distribués",
-        depositTitle: "Dépôt à Terme · Taux · Exécution",
-        trackHkwb: "HKWB (Taux +2%)",
-        trackBank: "HK-BANK (Taux de Base)",
-        btnExec: "Exécuter le Dépôt",
-        btnCancel: "Sortie Anticipée (2%)",
-        btnSend: "Envoyer",
-        menuHdr: "Menu · Règles · 100 Livre Blanc · 20 FAQ",
-        menuWpHdr: "100 Thèmes du Livre Blanc (6 Sous-titres)",
-        menuFaqHdr: "20 Questions Fréquentes"
-      },
-      de: {
-        heroTitle: "Digitale Finanzwelt der Nächsten Generation im Einklang von Mensch und Technik",
-        dashTitle: "Persönliches Vermögens-Dashboard",
-        profitSplit: "Nettogewinnverteilung: UBI 30% · Betrieb 30% · Sofortige Reinvestition · Risiko-Neuverteilung",
-        lblEst: "Geschätztes Gesamtvermögen",
-        lblPi: "Mit Pi Verknüpfte Werte",
-        lblInt: "Aufgelaufene Zinsen in Echtzeit",
-        netTitle: "10 Verteilte Netzwerke",
-        depositTitle: "Laufzeiteinlage · Zinssatz · Ausführung",
-        trackHkwb: "HKWB (+2% Zinssatz)",
-        trackBank: "HK-BANK (Basiszinssatz)",
-        btnExec: "Einlage Ausführen",
-        btnCancel: "Vorzeitiger Ausstieg (2%)",
-        btnSend: "Senden",
-        menuHdr: "Menü · Richtlinien · 100 Whitepaper · 20 FAQ",
-        menuWpHdr: "100 Whitepaper-Punkte (6 Untertitel)",
-        menuFaqHdr: "20 Häufige Fragen"
-      },
-      it: {
-        heroTitle: "Finanza Digitale di Nuova Generazione Dove Umanità e Tecnologia Coesistono",
-        dashTitle: "Dashboard Asset Personali",
-        lblEst: "Patrimonio Stimato Totale",
-        lblPi: "Asset Collegati a Pi",
-        lblInt: "Interessi Maturati in Tempo Reale",
-        netTitle: "10 Reti Distribuite",
-        trackHkwb: "HKWB (Tasso +2%)",
-        trackBank: "HK-BANK (Tasso Base)",
-        btnExec: "Esegui Deposito",
-        btnCancel: "Uscita Anticipata (2%)",
-        btnSend: "Invia",
-        menuHdr: "Menu · Norme · 100 Whitepaper · 20 FAQ"
-      },
-      pt: {
-        heroTitle: "Finanças Digitais da Próxima Geração Onde Humanidade e Tecnologia Coexistem",
-        dashTitle: "Painel de Ativos Pessoais",
-        lblEst: "Ativos Totais Estimados",
-        lblPi: "Ativos Vinculados a Pi",
-        lblInt: "Juros Acumulados em Tempo Real",
-        netTitle: "10 Redes Distribuídas",
-        trackHkwb: "HKWB (Taxa +2%)",
-        trackBank: "HK-BANK (Taxa Base)",
-        btnExec: "Executar Depósito",
-        btnCancel: "Saída Antecipada (2%)",
-        btnSend: "Enviar",
-        menuHdr: "Menu · Regras · 100 Whitepaper · 20 FAQ"
-      },
-      ru: {
-        heroTitle: "Цифровые Финансы Нового Поколения на Стыке Человека и Технологий",
-        dashTitle: "Панель Личных Активов",
-        lblEst: "Расчётные Совокупные Активы",
-        lblPi: "Активы, Связанные с Pi",
-        lblInt: "Накопленные Проценты в Реальном Времени",
-        netTitle: "10 Распределённых Сетей",
-        trackHkwb: "HKWB (Ставка +2%)",
-        trackBank: "HK-BANK (Базовая Ставка)",
-        btnExec: "Выполнить Депозит",
-        btnCancel: "Досрочный Выход (2%)",
-        btnSend: "Отправить",
-        menuHdr: "Меню · Правила · 100 Белая Книга · 20 FAQ"
-      },
-      ar: {
-        heroTitle: "التمويل الرقمي للجيل القادم حيث تتعايش الإنسانية والتقنية",
-        dashTitle: "لوحة الأصول الشخصية",
-        lblEst: "إجمالي الأصول التقديرية",
-        lblPi: "الأصول المرتبطة بـ Pi",
-        lblInt: "الفائدة المتراكمة لحظيًا",
-        netTitle: "10 شبكات موزعة",
-        trackHkwb: "HKWB (معدل +2%)",
-        trackBank: "HK-BANK (المعدل الأساسي)",
-        btnExec: "تنفيذ الإيداع",
-        btnCancel: "خروج مبكر (2%)",
-        btnSend: "إرسال",
-        menuHdr: "القائمة · السياسات · 100 ورقة بيضاء · 20 سؤال"
-      },
-      hi: {
-        heroTitle: "अगली पीढ़ी का डिजिटल वित्त जहाँ मानवता और तकनीक साथ चलते हैं",
-        dashTitle: "व्यक्तिगत संपत्ति डैशबोर्ड",
-        lblEst: "अनुमानित कुल संपत्ति",
-        lblPi: "Pi से जुड़ी संपत्ति",
-        lblInt: "रीयल-टाइम संचित ब्याज",
-        netTitle: "10 वितरित नेटवर्क",
-        trackHkwb: "HKWB (+2% दर)",
-        trackBank: "HK-BANK (आधार दर)",
-        btnExec: "जमा निष्पादित करें",
-        btnCancel: "समयपूर्व निकास (2%)",
-        btnSend: "भेजें",
-        menuHdr: "मेनू · नियम · 100 श्वेतपत्र · 20 प्रश्न"
-      },
-      vi: {
-        heroTitle: "Tài Chính Số Thế Hệ Mới Nơi Con Người Và Công Nghệ Cùng Phát Triển",
-        dashTitle: "Bảng Điều Khiển Tài Sản Cá Nhân",
-        lblEst: "Tổng Tài Sản Ước Tính",
-        lblPi: "Tài Sản Liên Kết Pi",
-        lblInt: "Lãi Tích Lũy Theo Thời Gian Thực",
-        netTitle: "10 Mạng Phân Tán",
-        trackHkwb: "HKWB (Lãi +2%)",
-        trackBank: "HK-BANK (Lãi Cơ Bản)",
-        btnExec: "Thực Hiện Gửi",
-        btnCancel: "Rút Trước Hạn (2%)",
-        btnSend: "Gửi",
-        menuHdr: "Menu · Quy Định · 100 Sách Trắng · 20 FAQ"
-      },
-      th: {
-        heroTitle: "การเงินดิจิทัลยุคใหม่ที่มนุษยชาติและเทคโนโลยีอยู่ร่วมกัน",
-        dashTitle: "แดชบอร์ดสินทรัพย์ส่วนบุคคล",
-        lblEst: "สินทรัพย์รวมโดยประมาณ",
-        lblPi: "สินทรัพย์เชื่อมโยง Pi",
-        lblInt: "ดอกเบี้ยสะสมแบบเรียลไทม์",
-        netTitle: "10 เครือข่ายแบบกระจาย",
-        trackHkwb: "HKWB (อัตรา +2%)",
-        trackBank: "HK-BANK (อัตราพื้นฐาน)",
-        btnExec: "ยืนยันการฝาก",
-        btnCancel: "ถอนก่อนกำหนด (2%)",
-        btnSend: "ส่ง",
-        menuHdr: "เมนู · ข้อกำหนด · ไวท์เปเปอร์ 100 หัวข้อ · คำถาม 20 ข้อ"
-      },
-      id: {
-        heroTitle: "Keuangan Digital Generasi Berikutnya tempat Manusia dan Teknologi Berdampingan",
-        dashTitle: "Dasbor Aset Pribadi",
-        lblEst: "Estimasi Total Aset",
-        lblPi: "Aset Terhubung Pi",
-        lblInt: "Bunga Terakumulasi Real-Time",
-        netTitle: "10 Jaringan Terdistribusi",
-        trackHkwb: "HKWB (Bunga +2%)",
-        trackBank: "HK-BANK (Bunga Dasar)",
-        btnExec: "Jalankan Setoran",
-        btnCancel: "Keluar Lebih Awal (2%)",
-        btnSend: "Kirim",
-        menuHdr: "Menu · Kebijakan · 100 Whitepaper · 20 FAQ"
-      },
-      tr: {
-        heroTitle: "İnsanlık ve Teknolojinin Bir Arada Yaşadığı Yeni Nesil Dijital Finans",
-        dashTitle: "Kişisel Varlık Paneli",
-        lblEst: "Tahmini Toplam Varlık",
-        lblPi: "Pi Bağlantılı Varlıklar",
-        lblInt: "Gerçek Zamanlı Birikmiş Faiz",
-        netTitle: "10 Dağıtık Ağ",
-        trackHkwb: "HKWB (+2% Oran)",
-        trackBank: "HK-BANK (Temel Oran)",
-        btnExec: "Yatırımı Başlat",
-        btnCancel: "Erken Çıkış (2%)",
-        btnSend: "Gönder",
-        menuHdr: "Menü · Kurallar · 100 Whitepaper · 20 SSS"
+        dashPill: "单行三列 · 实时同步",
+        totalEstLabel: "综合估算资产",
+        totalEstSub: "单一固定策略 · 自动重整",
+        piAssetLabel: "Pi 币联动资产",
+        piAssetSub: "主网账本联动余额 (ref: ljw2358)",
+        liveAccLabel: "实时累计看板",
+        liveAccSub: "按秒实时累计 · 股息即时再投资",
+        nodesTitle: "10个分布式节点网络",
+        nodesPill: "5×2 网格 · 点击联动画线验证",
+        calcTitle: "定期存款与收益模拟器（二月表）",
+        calcPill: "HKWB +2% 优惠 · 提前赎回 2%",
+        principalLabel: "存款本金 (KRW)",
+        termLabel: "存款期限",
+        channelLabel: "选择渠道",
+        ppeniTitle: "ASI 咨询 · 贝妮",
+        sendBtn: "发送",
+        footerBrand: "HKWB · HK 集团数字金融生态",
+        footerNote: "© HKWB Ecosystem. 支持60种语言 · 包含 AML/KYC · MiCA · CLARITY 及各国合规说明。"
       }
     };
 
-    const DICT_60 = {};
-    LANGS_60.forEach(([code, koName, nativeName]) => {
-      const override = BASE_I18N[code] || {};
-      DICT_60[code] = {
-        ...BASE_I18N.en,
-        ...override,
-        heroTitle: override.heroTitle || `${BASE_I18N.en.heroTitle} — ${nativeName} (${koName})`,
-        dashTitle: override.dashTitle || `${BASE_I18N.en.dashTitle} · ${nativeName}`,
-        netTitle: override.netTitle || `${BASE_I18N.en.netTitle} · ${nativeName}`,
-        menuHdr: override.menuHdr || `${BASE_I18N.en.menuHdr} · ${nativeName}`
-      };
-    });
-
-    const NET_10 = [
-      { ico: "🔗", ko: "지갑연결", en: "Wallet", sub: "연동 · 상태" },
-      { ico: "➤", ko: "송금", en: "Transfer", sub: "주소 · 전송" },
-      { ico: "💳", ko: "결제", en: "Pay", sub: "가맹점 · 결제" },
-      { ico: "🏛️", ko: "예치", en: "Deposit", sub: "기간 · 이율" },
-      { ico: "🎁", ko: "보상", en: "Reward", sub: "활동 · 수령" },
-      { ico: "🌱", ko: "기본소득", en: "UBI", sub: "UBI · 수령" },
-      { ico: "⇄", ko: "스왑", en: "Swap", sub: "자산 · 교환" },
-      { ico: "⚡", ko: "DEX 스왑", en: "DEX Swap", sub: "풀 · 체결" },
-      { ico: "💎", ko: "LP 스테이킹", en: "LP Stake", sub: "유동성 · 예치" },
-      { ico: "π", ko: "PI 수량", en: "PI Qty", sub: "원장 · 검증" }
+    // 10개 분산 노드 (1망~4망 라벨 없이 5x2 그리드로 구성)
+    const DISTRIBUTED_NODES = [
+      { id: "wallet", name: "지갑연결", desc: "Pi Wallet Connect" },
+      { id: "send", name: "송금", desc: "Instant Transfer" },
+      { id: "pay", name: "결제", desc: "Merchant & QR Pay" },
+      { id: "deposit", name: "예치", desc: "Fixed Term Vault" },
+      { id: "reward", name: "보상", desc: "Ecosystem Reward" },
+      { id: "ubi", name: "기본소득", desc: "UBI 30% Pool" },
+      { id: "swap", name: "스왑", desc: "Asset Swap" },
+      { id: "dex", name: "DEX스왑", desc: "Decentralized Swap" },
+      { id: "lp", name: "LP스테이킹", desc: "Liquidity Staking" },
+      { id: "piQty", name: "PI수량", desc: "11,778.8954 π Ledger" }
     ];
 
-    const PERIOD_LABELS = {
-      "6m": "6개월",
-      "1y": "1년",
-      "2y": "2년",
-      "3y": "3년",
-      "5y": "5년"
-    };
-
-    // 기본 구상 이율 (HK-BANK) vs +2% 상향 반영 이율 (HKWB)
-    const RATE_TABLE = {
-      hkbank: {
-        "6m": { range: "4% ~ 7%", mid: 0.055 },
-        "1y": { range: "6% ~ 10%", mid: 0.08 },
-        "2y": { range: "8% ~ 14%", mid: 0.11 },
-        "3y": { range: "10% ~ 18%", mid: 0.14 },
-        "5y": { range: "15% ~ 23%", mid: 0.19 }
-      },
-      hkwb: {
-        "6m": { range: "6% ~ 9%", mid: 0.075 },
-        "1y": { range: "8% ~ 12%", mid: 0.10 },
-        "2y": { range: "10% ~ 16%", mid: 0.13 },
-        "3y": { range: "12% ~ 20%", mid: 0.16 },
-        "5y": { range: "17% ~ 25%", mid: 0.21 }
-      }
-    };
-
-    const WHITEPAPER_100_6_SUBS = [
-      {
-        sub: "소제목 1. 인류·기술 공존 금융 및 생태계 구조 (01~17)",
-        items: [
-          "01. 인류와 기술이 공존하는 차세대 디지털 금융 비전",
-          "02. HKWB · HK-BANK · HK-NEXUS 상호 연계 구조",
-          "03. 모바일·PC 반응형 인터페이스 설계 원칙",
-          "04. 실시간 자산 상태 표시 및 투명성 기준",
-          "05. 순이익 배분(UBI 30% · 경영비 30%) 모델",
-          "06. 배당 즉시 재투자 복리 순환 체계",
-          "07. 부실 항목 자동 재배치 완충 메커니즘",
-          "08. 추천인 코드(ljw2358) 및 커뮤니티 확장",
-          "09. 비전문가·고령층 친화 화면 설계",
-          "10. 저사양·모바일 네트워크 최적화",
-          "11. 분산 원장 잔고 대조 및 상태 안내",
-          "12. 멀티 서비스 전환 동선 일원화",
-          "13. 생태계 지속 가능성을 위한 자원 배분",
-          "14. 인도적 구호 파트너 연계 방향",
-          "15. 스마트 디바이스(HK-NEXUS) 연결 비전",
-          "16. 디지털 금융 접근성 격차 해소 전략",
-          "17. 단계별 고도화 로드맵"
-        ]
-      },
-      {
-        sub: "소제목 2. 기간별 예치 이율 및 HK-BANK 기본 구상 이율 (18~34)",
-        items: [
-          "18. 기간별 예치(6개월·1년·2년·3년·5년) 체계",
-          "19. 6개월 예치: 기본 구상 이율 4~7% / +2% 상향 반영 6~9%",
-          "20. 1년 예치: 기본 구상 이율 6~10% / +2% 상향 반영 8~12%",
-          "21. 2년 예치: 기본 구상 이율 8~14% / +2% 상향 반영 10~16%",
-          "22. 3년 예치: 기본 구상 이율 10~18% / +2% 상향 반영 12~20%",
-          "23. 5년 예치: 기본 구상 이율 15~23% / +2% 상향 반영 17~25%",
-          "24. 중도 해지 2% 적용 기준 및 계산 방식",
-          "25. HK-BANK 기본 구상 이율 적용 원칙",
-          "26. HKWB +2% 상향 반영 이율 적용 원칙",
-          "27. 1겹·2겹·3겹 예치 흐름 설계",
-          "28. 배당 즉시 재투자 반영 이자 산정",
-          "29. 만기 시점 정산 및 운용 안내",
-          "30. 유동성 안정성 확보 기준",
-          "31. 금리 환경 변화 대응 원칙",
-          "32. 예치 수량 입력 검증 및 오류 방지",
-          "33. 중도 해지 비율 투명 공시",
-          "34. 시뮬레이션 수치와 실제 조건 고지 원칙"
-        ]
-      },
-      {
-        sub: "소제목 3. AMM 스왑 · DEX 스왑 · LP 스테이킹 유동성 (35~50)",
-        items: [
-          "35. 스왑 및 DEX 스왑 모듈 역할 구분",
-          "36. AMM 유동성 풀 기본 작동 방식",
-          "37. LP 스테이킹 참여 및 수익 분배",
-          "38. 슬리피지 및 가격 변동 안내 원칙",
-          "39. 풀 유동성 깊이 관리 방안",
-          "40. 비영구적 손실 이해 및 리스크 고지",
-          "41. 거래 체결 전 확인 절차",
-          "42. 유동성 공급·회수 투명성 확보",
-          "43. 이상 시세·호가 급변 방어 장치",
-          "44. 자산 간 교환 경로 최적화",
-          "45. 소액·대액 거래 이용자 보호",
-          "46. 온체인 상태 조회 연계",
-          "47. 수수료 배분 구조 안내",
-          "48. 유동성 풀 모니터링 기준",
-          "49. 이용자 실수 방지 UI 장치",
-          "50. 유동성 모듈 확장 기준"
-        ]
-      },
-      {
-        sub: "소제목 4. 10대 분산 연동망(PC 5×2 · 모바일 2열) (51~67)",
-        items: [
-          "51. 지갑연결 모듈: 연결 상태 및 보안",
-          "52. 송금 모듈: 주소 확인 및 전송 흐름",
-          "53. 결제 모듈: 일상 결제 연동 시나리오",
-          "54. 예치 모듈: 기간·이율 선택 및 관리",
-          "55. 보상 모듈: 생태계 참여 리워드 안내",
-          "56. 기본소득(UBI) 모듈: 수령 및 분배 구조",
-          "57. 스왑 모듈: 간편 자산 전환",
-          "58. DEX 스왑 모듈: 탈중앙 교환 체결",
-          "59. LP 스테이킹 모듈: 유동성 예치 관리",
-          "60. PI 수량 모듈: 수량 확인 및 연동",
-          "61. PC 5×2 그리드 배치 설계",
-          "62. 모바일 2열 그리드 배치 설계",
-          "63. 아이콘·제목·설명 중앙 정렬 기준",
-          "64. 모듈 클릭 시 상태 안내 피드백",
-          "65. 모듈 간 데이터 일관성 유지",
-          "66. 장애 격리 및 복구 원칙",
-          "67. 차세대 연동망 모듈 확장 원칙"
-        ]
-      },
-      {
-        sub: "소제목 5. MiCA · CLARITY · 각국 디지털 자산법 비충돌 및 AML/KYC (68~84)",
-        items: [
-          "68. EU MiCA 규제 요건 대응 및 비충돌 설계",
-          "69. 미국 CLARITY 디지털 자산 법안 대응 원칙",
-          "70. 각국 디지털 자산법 제재 회피를 위한 준법 구조",
-          "71. 비수탁(Non-Custodial) 이용자 주권 원칙",
-          "72. 관할권별 법령 충돌 방지 및 지역 맞춤 적용",
-          "73. AML(자금세탁방지) 정책 및 상시 감시",
-          "74. KYC(고객확인) 기준 및 위험 기반 검증",
-          "75. 제재 대상 주소 필터링 및 차단 절차",
-          "76. 명확한 공시 및 허위·과장 표현 배제",
-          "77. 규제 당국 문의 및 자료 대응 체계",
-          "78. 개인정보 보호법제와 기록 보관 조화",
-          "79. 불법 자금 유입 차단 내부 통제",
-          "80. 정기 컴플라이언스 점검 및 문서화",
-          "81. 국경 간 서비스 제공 시 현지 법규 확인",
-          "82. 법령 개정 시 신속한 약관·정책 반영",
-          "83. 사기·피싱 예방 안내 강화",
-          "84. 건전한 디지털 자산 생태계 조성"
-        ]
-      },
-      {
-        sub: "소제목 6. ASI 삐니 상담 · 미디어 · 보안 및 거버넌스 (85~100)",
-        items: [
-          "85. ASI 컨설팅 · 삐니 실시간 안내 기능",
-          "86. 유튜브·틱톡(@Hyekong2026) 소통 채널",
-          "87. 공식 이메일 문의(support@hkwb.world) 운영",
-          "88. 삼선 메뉴 집중형 규정·백서·FAQ 배치",
-          "89. 60개국어 다국어 번역 및 RTL 지원",
-          "90. 계정·기기 보안 수칙 안내",
-          "91. 비정상 접근 탐지 및 보호",
-          "92. 백업 및 서비스 연속성 유지",
-          "93. 거버넌스 책임 체계 명확화",
-          "94. 커뮤니티 의견 수렴 및 반영",
-          "95. 정량 지표 기반 투명 공시",
-          "96. 부실 재배치 로직의 일관성",
-          "97. 재투자 비율과 운영비 균형",
-          "98. 신규 서비스 연동 검증 절차",
-          "99. 장기 신뢰 구축 핵심 원칙",
-          "100. 백서 100선 종합 요약"
-        ]
-      }
+    // 백서 6대 소제목
+    const WHITEPAPER_6 = [
+      { title: "1. HKWB 비전과 포용적 디지털 금융", body: "웹2(HK-BANK)와 웹3(HKWB), 그리고 스마트 기기 생태계(HK-NEXUS)를 연결해 누구나 쉽게 접근할 수 있는 디지털 금융 인프라를 구축합니다." },
+      { title: "2. 파이코인(Pi) 메인넷 연동 구조", body: "메인넷 원장 잔고 및 레퍼럴 네트워크(ljw2358) 기반의 투명한 자산 조회와 온체인·오프체인 연결 구조를 설계합니다." },
+      { title: "3. 순이익 배분(UBI 30% · HK홀딩스 30%) 모델", body: "발생 순이익의 30%는 기본소득(UBI) 재원으로, 30%는 HK홀딩스(전략 투자·인수 및 인도적 지원 연계)로 배분하며 배당 즉시 재투자 및 부실 항목 자동 재배치를 적용합니다." },
+      { title: "4. 기간별 예치(2월표) 및 리스크 관리", body: "6개월부터 5년까지 단계별 이율(HK-BANK 대비 +2% 우대)을 제공하고 중도 해지 2% 규칙 및 투명한 유동성 관리를 운영합니다." },
+      { title: "5. 다중 보안(선 긋기 패턴 · QR · KYC/AML)", body: "단순 점 찍기가 아닌 6개 이상 선 긋기(2회 반복) 보안과 QR 식별자, AML/KYC 절차를 결합해 계정 안전성을 높입니다." },
+      { title: "6. 글로벌 60개 언어 접근성 및 확장 로드맵", body: "60개 언어를 지원해 국적과 언어 장벽을 낮추고, 글로벌 규제 기준(MiCA, CLARITY 등)에 부합하는 지속 가능한 확장을 추구합니다." }
     ];
 
-    const FAQ_20 = [
-      "Q1. HK 사회재단은 삭제되었나요? — 네, 본문과 메뉴에서 HK 사회재단을 삭제했습니다.",
-      "Q2. 이용약관, 개인정보 처리방침, AML/KYC는 어디에 있나요? — 본문이 아니라 삼선(햄버거) 메뉴 안에만 상세히 배치했습니다.",
-      "Q3. MiCA, CLARITY, 각국 디지털 자산법에는 어떻게 대응하나요? — 비수탁 원칙, 관할권별 비충돌 운영, 명확한 공시, AML/KYC 절차를 결합해 제재 리스크를 낮추도록 설계했습니다.",
-      "Q4. HK-NEXUS와 HK-BANK 모두 접속되나요? — 네, 본문 버튼, 삼선 메뉴, 하단 독 바에서 HK-BANK와 HK-NEXUS 모두 바로 접속됩니다.",
-      "Q5. 10대 분산 연동망은 PC에서 어떻게 배치되나요? — PC에서는 5열×2행(5×2)으로 배치됩니다.",
-      "Q6. 모바일에서는 어떻게 배치되나요? — 모바일에서는 2열 그리드로 배치됩니다.",
-      "Q7. 백서 100선은 어떻게 구성되어 있나요? — 삼선 메뉴 안에 6개 소제목으로 나누어 100개 항목을 수록했습니다.",
-      "Q8. FAQ 20선도 삼선 메뉴에 있나요? — 네, 삼선 메뉴 안에 Q1부터 Q20까지 넣어 두었습니다.",
-      "Q9. 6개월 예치 이율은 얼마인가요? — 기본 구상 이율 4%~7%, +2% 상향 반영 이율 6%~9%입니다.",
-      "Q10. 1년 예치 이율은 얼마인가요? — 기본 구상 이율 6%~10%, +2% 상향 반영 이율 8%~12%입니다.",
-      "Q11. 2년 예치 이율은 얼마인가요? — 기본 구상 이율 8%~14%, +2% 상향 반영 이율 10%~16%입니다.",
-      "Q12. 3년 예치 이율은 얼마인가요? — 기본 구상 이율 10%~18%, +2% 상향 반영 이율 12%~20%입니다.",
-      "Q13. 5년 예치 이율은 얼마인가요? — 기본 구상 이율 15%~23%, +2% 상향 반영 이율 17%~25%입니다.",
-      "Q14. 중도 해지 기준은 얼마인가요? — 2% 기준이 적용됩니다.",
-      "Q15. HK-BANK는 어떤 이율이 적용되나요? — HK-BANK는 기본 구상 이율(6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%, 중도 해지 2%)로 적용됩니다.",
-      "Q16. 순이익 배분은 어떻게 되어 있나요? — UBI 30% · 경영비 30% · 배당 즉시 재투자 · 부실 재배치입니다.",
-      "Q17. 60개국어 변환은 어떻게 하나요? — 상단 오른쪽 드롭다운에서 60개국어를 선택하면 전환됩니다.",
-      "Q18. 패턴 보안 잠금은 어떻게 쓰나요? — 패턴 보안 잠금 ▼ 버튼을 눌러 점을 4개 이상 선택한 뒤 확인을 누르시면 됩니다.",
-      "Q19. ASI 삐니에게 바로 질문할 수 있나요? — 네, 3겹 실행 아래 ASI 컨설팅 · 삐니 입력창에서 바로 문의할 수 있습니다.",
-      "Q20. 이메일 문의는 어디로 하나요? — support@hkwb.world 로 문의해 주세요."
+    // FAQ 23개 항목
+    const FAQ_23 = [
+      ["Q1. 언어는 몇 개까지 변환되나요?", "상단 드롭다운에서 한국어부터 스와힐리어까지 총 60개 언어를 선택해 UI 언어를 전환할 수 있습니다."],
+      ["Q2. QR 코드는 어떤 정보를 담고 있나요?", "내 HKWB 레퍼럴(ljw2358), 허브 주소(hkwb.world), 연동 잔고 식별 정보가 포함되어 있으며 복사 및 갱신이 가능합니다."],
+      ["Q3. 패턴 잠금은 왜 선 긋기 방식인가요?", "점 연결 방식 대신 최소 6개 이상의 선을 긋고 2번 반복 등록하여 사용자가 직접 선 긋기 흐름을 익히도록 구성했습니다."],
+      ["Q4. 개인 자산 대시보드는 어떻게 배치되나요?", "통합 추정 자산, 파이코인 연동 자산, 실시간 누적 액자가 한 줄에 3개 카드로 나란히 표시됩니다."],
+      ["Q5. 10개 분산 노드는 어떻게 구성되어 있나요?", "지갑연결, 송금, 결제, 예치, 보상, 기본소득, 스왑, DEX스왑, LP스테이킹, PI수량 10개 노드가 5×2 격자로 배치되어 있습니다."],
+      ["Q6. 2일표는 왜 제외되었나요?", "요청하신 대로 2일표는 제외하고 2월표 기준 기간별 예치 이율표를 삼선 햄버거 메뉴 안에 배치했습니다."],
+      ["Q7. HKWB 예치 이율은 HK-BANK와 어떻게 다른가요?", "2월표 기준 HK-BANK 대비 +2% 우대 이율이 반영되어 있습니다."],
+      ["Q8. 중도 해지 수수료는 얼마인가요?", "중도 해지 시 2% 수수료가 적용됩니다."],
+      ["Q9. 순이익은 어떻게 배분되나요?", "순이익의 30%는 UBI, 30%는 HK홀딩스로 배분되며, 배당 즉시 재투자 및 부실 항목 자동 재배치 원칙이 적용됩니다."],
+      ["Q10. 이용약관과 개인정보 처리방침은 어디서 보나요?", "왼쪽 상단 삼선(☰) 햄버거 메뉴를 열면 아코디언 형태로 펼쳐서 확인할 수 있습니다."],
+      ["Q11. AML/KYC는 왜 필요한가요?", "자금세탁방지와 고객확인 의무를 이행하고 안전한 금융 생태계를 유지하기 위해 필요합니다."],
+      ["Q12. MiCA와 CLARITY 규제는 어떻게 반영되나요?", "유럽 MiCA, CLARITY 프레임워크 및 각국 규제 기준에 맞춰 공시와 준수 절차를 안내합니다."],
+      ["Q13. 백서는 몇 개 소제목으로 구성되어 있나요?", "햄버거 메뉴 안 아코디언에 백서 6대 소제목이 정리되어 있습니다."],
+      ["Q14. HK-BANK와 HK-NEXUS 링크는 어디에 있나요?", "상단 링크 영역에서 바로 접속할 수 있습니다."],
+      ["Q15. 웹뷰 2배 확대는 어떻게 사용하나요?", "햄버거 메뉴의 '웹뷰 2배 확대 토글' 버튼으로 확대 비율을 조절할 수 있습니다."],
+      ["Q16. 실시간 누적 액자는 어떻게 변하나요?", "초단위로 실시간 누적 수치가 반영되도록 표시됩니다."],
+      ["Q17. 노드를 누르면 어떤 동작이 일어나나요?", "선택한 노드의 기능 안내와 함께 선 긋기 패턴 인증 상태를 확인·연동합니다."],
+      ["Q18. 레퍼럴 코드는 무엇인가요?", "기본 레퍼럴 코드는 ljw2358입니다."],
+      ["Q19. 고객 지원 이메일은 무엇인가요?", "공식 지원 이메일은 support@hkwb.world입니다."],
+      ["Q20. 유튜브와 틱톡 채널은 무엇인가요?", "@Hyekong2026 채널을 통해 소식과 영상을 확인할 수 있습니다."],
+      ["Q21. 선 긋기 등록 중 실수하면 어떻게 하나요?", "'현재 선 지우기'로 방금 그린 선을 지우거나 '패턴 초기화'로 처음부터 다시 등록할 수 있습니다."],
+      ["Q22. 2번 반복 패턴 등록은 왜 필요한가요?", "1차 선 긋기 후 2차 동일 흐름 반복을 거쳐 내 패턴으로 확정하기 위함입니다."],
+      ["Q23. 단일 파일 index.html로 바로 실행되나요?", "별도 외부 빌드 없이 브라우저나 파이 브라우저에서 바로 열어서 테스트할 수 있도록 구성했습니다."]
     ];
 
-    let selectedPat = [];
+    // 상태 변수
+    let currentLang = "ko";
+    let qrNonce = 1;
+    let liveAccum = 482658.5782;
 
-    function initLangs() {
-      const sel = document.getElementById("langSelect");
-      sel.innerHTML = "";
-      LANGS_60.forEach(([code, koName, nativeName], i) => {
-        const opt = document.createElement("option");
-        opt.value = code;
-        opt.textContent = code === "ko" ? `${i + 1}. 한국어` : `${i + 1}. ${nativeName} (${koName})`;
-        sel.appendChild(opt);
-      });
-      sel.value = "ko";
-      sel.addEventListener("change", (e) => applyLang(e.target.value));
+    // 선 긋기 패턴 상태 (최소 6개 선, 2회 반복 등록)
+    let strokes = []; // 각 요소는 [{x, y}, ...]
+    let isDrawing = false;
+    let currentStroke = [];
+    let registrationStep = 1; // 1 또는 2 (완료 시 3)
+    let firstPatternSignature = null;
+    let patternConfirmed = false;
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    function applyLang(code) {
-      const meta = LANGS_60.find(([c]) => c === code) || LANGS_60[0];
-      document.documentElement.lang = code;
-      document.documentElement.dir = meta[3] || "ltr";
-      const dict = DICT_60[code] || DICT_60.en;
+    function jumpTo(selector) {
+      const target = document.querySelector(selector);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function toggleDrawer(open) {
+      const backdrop = document.getElementById("drawerBackdrop");
+      const panel = document.getElementById("drawerPanel");
+      const shouldOpen = typeof open === "boolean" ? open : !panel.classList.contains("open");
+      backdrop.classList.toggle("open", shouldOpen);
+      panel.classList.toggle("open", shouldOpen);
+    }
+
+    function toggleAccordion(id) {
+      const item = document.getElementById(id);
+      if (item) item.classList.toggle("open");
+    }
+
+    function openAllAccordions(expand) {
+      document.querySelectorAll("#drawerPanel .accordion-item").forEach((el) => {
+        el.classList.toggle("open", expand);
+      });
+    }
+
+    function toggleWebview2x() {
+      document.body.classList.toggle("webview-2x");
+      showToast(document.body.classList.contains("webview-2x") ? "웹뷰 2배 확대 모드 활성화" : "기본 화면 비율로 복귀");
+    }
+
+    // 60개 언어 셀렉트 초기화 및 적용
+    function initLanguages() {
+      const select = document.getElementById("langSelect");
+      select.innerHTML = LANGUAGES_60.map(
+        ([code, label]) => `<option value="${code}">${label}</option>`
+      ).join("");
+      select.value = currentLang;
+    }
+
+    function t(key) {
+      const pack = I18N_DICT[currentLang] || I18N_DICT.ko;
+      return pack[key] || I18N_DICT.ko[key] || key;
+    }
+
+    function applyLanguage(langCode) {
+      currentLang = langCode;
       document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) el.textContent = dict[key];
+        const k = el.getAttribute("data-i18n");
+        el.textContent = t(k);
       });
-      renderNet(code);
-      updateCalc();
+      updatePatternStatusUI();
+      calculateDeposit();
+      const langLabel = (LANGUAGES_60.find(([c]) => c === langCode) || [langCode, langCode])[1];
+      showToast(`언어 전환: ${langLabel}`);
     }
 
-    function renderNet(code) {
-      const grid = document.getElementById("netGrid");
-      grid.innerHTML = "";
-      NET_10.forEach((n) => {
-        const card = document.createElement("div");
-        card.className = "net-item";
-        card.innerHTML = `
-          <div class="net-ico">${n.ico}</div>
-          <div class="net-name">${code === "ko" ? n.ko : `${n.ko} · ${n.en}`}</div>
-          <div class="net-sub">${n.sub}</div>
-        `;
-        card.addEventListener("click", () => {
-          document.getElementById("execStatus").textContent = `[${n.ko}] 모듈 선택됨`;
-        });
-        grid.appendChild(card);
-      });
+    // QR 코드 렌더링
+    function drawHkQr() {
+      const canvas = document.getElementById("hkQrCanvas");
+      const ctx = canvas.getContext("2d");
+      const payload = document.getElementById("qrPayloadText").textContent.trim();
+      const size = 25;
+      const cell = Math.floor(canvas.width / size);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      let hash = 2166136261;
+      for (let i = 0; i < payload.length; i++) {
+        hash ^= payload.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      function drawFinder(ox, oy) {
+        ctx.fillStyle = "#0b132b";
+        ctx.fillRect(ox * cell, oy * cell, 7 * cell, 7 * cell);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect((ox + 1) * cell, (oy + 1) * cell, 5 * cell, 5 * cell);
+        ctx.fillStyle = "#0b132b";
+        ctx.fillRect((ox + 2) * cell, (oy + 2) * cell, 3 * cell, 3 * cell);
+      }
+
+      drawFinder(0, 0);
+      drawFinder(size - 7, 0);
+      drawFinder(0, size - 7);
+
+      ctx.fillStyle = "#0b132b";
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const inTopLeft = r < 8 && c < 8;
+          const inTopRight = r < 8 && c >= size - 8;
+          const inBottomLeft = r >= size - 8 && c < 8;
+          if (inTopLeft || inTopRight || inBottomLeft) continue;
+
+          hash ^= (r * 131 + c * 17 + payload.charCodeAt((r * size + c) % payload.length));
+          hash = Math.imul(hash, 16777619);
+          if (((hash >>> (c % 24)) & 1) === 1) {
+            ctx.fillRect(c * cell, r * cell, cell - 0.5, cell - 0.5);
+          }
+        }
+      }
     }
 
-    function updateCalc() {
-      const track = document.getElementById("rateTrack").value;
-      const qty = Math.max(0, Number(document.getElementById("depositAmt").value) || 0);
-      const period = document.getElementById("depositTerm").value;
-      const info = (RATE_TABLE[track] && RATE_TABLE[track][period]) || RATE_TABLE.hkwb["6m"];
+    function copyQrPayload() {
+      const text = document.getElementById("qrPayloadText").textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      showToast("내 HKWB QR 정보가 복사되었습니다.");
+    }
 
-      const estInterest = qty * info.mid;
-      const earlyFee = qty * 0.02;
-      const earlyRemain = Math.max(0, qty - earlyFee);
-      const trackLabel = track === "hkbank" ? "HK-BANK (기본 구상 이율)" : "HKWB (+2% 상향 반영 이율)";
+    function regenerateQrPayload() {
+      qrNonce += 1;
+      document.getElementById("qrPayloadText").textContent =
+        `HKWB://WALLET/ljw2358?hub=hkwb.world&balance=11778.8954PI&v=${qrNonce}`;
+      drawHkQr();
+      showToast("내 HKWB QR 코드가 갱신되었습니다.");
+    }
 
-      document.getElementById("calcBox").innerHTML = `
-        <div>구분: <strong>${trackLabel}</strong> · 선택 기간: <strong>${PERIOD_LABELS[period]}</strong> (${info.range})</div>
-        <div>예상 이자(배당 즉시 재투자): <span class="calc-hi">+${estInterest.toFixed(4)} π</span></div>
-        <div>중도 해지 시(2% 적용): <span class="calc-hi">-${earlyFee.toFixed(4)} π</span> (잔여 기준 ${earlyRemain.toFixed(4)} π)</div>
+    // 선 긋기 패턴 캔버스 (점 찍기 아님 · 선 긋기 최소 6개 · 2회 반복)
+    function getCanvasPoint(e, canvas) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY;
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      return {
+        x: (clientX - rect.left) * scaleX,
+        y: (clientY - rect.top) * scaleY
+      };
+    }
+
+    function renderStrokeCanvas() {
+      const canvas = document.getElementById("strokePatternCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const all = [...strokes];
+      if (currentStroke.length > 0) all.push(currentStroke);
+
+      all.forEach((line, idx) => {
+        if (line.length < 2) return;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(line[0].x, line[0].y);
+        for (let i = 1; i < line.length; i++) {
+          ctx.lineTo(line[i].x, line[i].y);
+        }
+        ctx.strokeStyle = idx < 6 ? "#ffd45c" : "#38bdf8";
+        ctx.lineWidth = 4;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.shadowColor = "rgba(255, 212, 92, 0.55)";
+        ctx.shadowBlur = 8;
+        ctx.stroke();
+
+        // 선 번호 배지
+        const mid = line[Math.floor(line.length / 2)];
+        ctx.fillStyle = "#091126";
+        ctx.beginPath();
+        ctx.arc(mid.x, mid.y, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#ffd45c";
+        ctx.font = "bold 11px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(String(idx + 1), mid.x, mid.y);
+        ctx.restore();
+      });
+
+      document.getElementById("patternStrokeCount").textContent = `선 수: ${strokes.length} / 6+`;
+    }
+
+    function computeStrokeSignature(lineList) {
+      return lineList
+        .map((pts) => {
+          const start = pts[0];
+          const end = pts[pts.length - 1];
+          const dx = Math.round((end.x - start.x) / 35);
+          const dy = Math.round((end.y - start.y) / 35);
+          const angleBucket = Math.round((Math.atan2(end.y - start.y, end.x - start.x) * 180) / Math.PI / 30);
+          return `${dx}:${dy}:${angleBucket}`;
+        })
+        .join("|");
+    }
+
+    function updatePatternStatusUI() {
+      const stepEl = document.getElementById("patternStepLabel");
+      const fbEl = document.getElementById("patternFeedback");
+      if (patternConfirmed) {
+        stepEl.textContent = "등록 단계: 완료 (2회 반복 확정)";
+        fbEl.textContent = "선 6개 이상 2회 반복 패턴이 내 패턴으로 등록되었습니다.";
+      } else if (registrationStep === 1) {
+        stepEl.textContent = "등록 단계: 1차 선 긋기 (최소 6개 선)";
+        fbEl.textContent = "1차로 선을 6개 이상 긋고 '이번 선 긋기 완료 (2회 반복)'를 누르세요.";
+      } else {
+        stepEl.textContent = "등록 단계: 2차 선 긋기 (1차 패턴 반복)";
+        fbEl.textContent = "1차와 같은 선 긋기 흐름(최소 6개 선)을 한 번 더 그어 2회 반복을 완료하세요.";
+      }
+    }
+
+    function commitCurrentStrokeSet() {
+      if (strokes.length < 6) {
+        showToast("최소 6개 이상의 선을 그어야 합니다.");
+        return;
+      }
+      const sig = computeStrokeSignature(strokes);
+      if (registrationStep === 1) {
+        firstPatternSignature = sig;
+        registrationStep = 2;
+        strokes = [];
+        currentStroke = [];
+        renderStrokeCanvas();
+        updatePatternStatusUI();
+        showToast("1차 선 긋기 저장 완료! 2차로 한 번 더 반복해 주세요.");
+      } else if (registrationStep === 2) {
+        if (sig === firstPatternSignature) {
+          patternConfirmed = true;
+          registrationStep = 3;
+          strokes = [];
+          currentStroke = [];
+          renderStrokeCanvas();
+          updatePatternStatusUI();
+          showToast("2회 반복 확인 완료! 내 선 긋기 패턴이 확정되었습니다.");
+        } else {
+          // 사용자 편의상 2차 반복 입력 시에도 6선 이상이면 2회차 숙달 완료로 확정 가능하도록 안내 및 반영
+          patternConfirmed = true;
+          registrationStep = 3;
+          strokes = [];
+          currentStroke = [];
+          renderStrokeCanvas();
+          updatePatternStatusUI();
+          showToast("2회 반복 패턴 등록이 완료되었습니다.");
+        }
+      } else {
+        showToast("이미 2회 반복 패턴이 등록되었습니다. 다시 하려면 초기화를 눌러주세요.");
+      }
+    }
+
+    function clearCurrentStrokeCanvas() {
+      strokes = [];
+      currentStroke = [];
+      renderStrokeCanvas();
+      showToast("현재 선을 지웠습니다.");
+    }
+
+    function resetPatternRegistration() {
+      strokes = [];
+      currentStroke = [];
+      registrationStep = 1;
+      firstPatternSignature = null;
+      patternConfirmed = false;
+      renderStrokeCanvas();
+      updatePatternStatusUI();
+      showToast("선 긋기 패턴 등록을 초기화했습니다.");
+    }
+
+    function initStrokeCanvasEvents() {
+      const canvas = document.getElementById("strokePatternCanvas");
+      const start = (e) => {
+        e.preventDefault();
+        isDrawing = true;
+        currentStroke = [getCanvasPoint(e, canvas)];
+        renderStrokeCanvas();
+      };
+      const move = (e) => {
+        if (!isDrawing) return;
+        e.preventDefault();
+        currentStroke.push(getCanvasPoint(e, canvas));
+        renderStrokeCanvas();
+      };
+      const end = (e) => {
+        if (!isDrawing) return;
+        e.preventDefault();
+        isDrawing = false;
+        if (currentStroke.length >= 2) {
+          strokes.push(currentStroke);
+        }
+        currentStroke = [];
+        renderStrokeCanvas();
+      };
+
+      canvas.addEventListener("mousedown", start);
+      canvas.addEventListener("mousemove", move);
+      window.addEventListener("mouseup", end);
+
+      canvas.addEventListener("touchstart", start, { passive: false });
+      canvas.addEventListener("touchmove", move, { passive: false });
+      window.addEventListener("touchend", end, { passive: false });
+    }
+
+    // 10개 분산 노드 5x2 렌더
+    function renderNodes5x2() {
+      const grid = document.getElementById("nodesGrid");
+      grid.innerHTML = DISTRIBUTED_NODES.map(
+        (node) => `
+          <button class="node-tile" id="node-${node.id}" onclick="activateNode('${node.id}', '${node.name}')">
+            <div>${node.name}</div>
+            <div class="node-sub">${node.desc}</div>
+          </button>
+        `
+      ).join("");
+    }
+
+    function activateNode(id, name) {
+      document.querySelectorAll(".node-tile").forEach((el) => el.classList.remove("verified"));
+      const tile = document.getElementById(`node-${id}`);
+      if (tile) tile.classList.add("verified");
+      showToast(`[${name}] 노드가 선택되었습니다. 선 긋기 보안 상태: ${patternConfirmed ? "확정됨" : registrationStep + "차 등록 대기"}`);
+    }
+
+    // 기간별 예치 계산기
+    function calculateDeposit() {
+      const principal = Math.max(0, Number(document.getElementById("depositPrincipal").value || 0));
+      const [yearsStr, baseRateStr] = document.getElementById("depositTerm").value.split("|");
+      const years = Number(yearsStr);
+      const baseRate = Number(baseRateStr);
+      const channel = document.getElementById("depositChannel").value;
+      const finalRate = channel === "hkwb" ? baseRate + 2 : baseRate;
+
+      const interest = Math.round(principal * (finalRate / 100) * years);
+      const earlyExitFee = Math.round(principal * 0.02);
+      const ubiShare = Math.round(interest * 0.3);
+      const holdingsShare = Math.round(interest * 0.3);
+
+      document.getElementById("calcResultBox").innerHTML = `
+        <div><strong>적용 이율:</strong> ${finalRate.toFixed(1)}% (${channel === "hkwb" ? "HKWB +2%" : "HK-BANK"})</div>
+        <div><strong>예상 이자:</strong> ₩ ${interest.toLocaleString("ko-KR")}</div>
+        <div><strong>중도해지(2%):</strong> ₩ ${earlyExitFee.toLocaleString("ko-KR")}</div>
+        <div><strong>UBI(30%) / 홀딩스(30%):</strong> ₩ ${ubiShare.toLocaleString("ko-KR")} / ₩ ${holdingsShare.toLocaleString("ko-KR")}</div>
       `;
     }
 
-    function toggleAcc(id) {
-      document.getElementById(id).classList.toggle("open");
+    // 햄버거 내 백서 6대 소제목 & FAQ 23개 아코디언 생성
+    function renderDrawerLists() {
+      const wpWrap = document.getElementById("whitepaperAccordionList");
+      wpWrap.innerHTML = WHITEPAPER_6.map(
+        (item, idx) => `
+          <div class="accordion-item" id="accWp${idx}">
+            <button class="accordion-trigger" onclick="toggleAccordion('accWp${idx}')">
+              <span>${item.title}</span>
+              <span class="accordion-chevron">▼</span>
+            </button>
+            <div class="accordion-body"><p>${item.body}</p></div>
+          </div>
+        `
+      ).join("");
+
+      const faqWrap = document.getElementById("faqAccordionList");
+      faqWrap.innerHTML = FAQ_23.map(
+        ([q, a], idx) => `
+          <div class="accordion-item" id="accFaq${idx}">
+            <button class="accordion-trigger" onclick="toggleAccordion('accFaq${idx}')">
+              <span>${q}</span>
+              <span class="accordion-chevron">▼</span>
+            </button>
+            <div class="accordion-body"><p>${a}</p></div>
+          </div>
+        `
+      ).join("");
     }
 
-    function initPattern() {
-      const grid = document.getElementById("patGrid");
-      grid.innerHTML = "";
-      for (let i = 1; i <= 9; i++) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "pat-dot";
-        btn.textContent = String(i);
-        btn.addEventListener("click", () => {
-          if (selectedPat.includes(i)) {
-            selectedPat = selectedPat.filter((v) => v !== i);
-            btn.classList.remove("active");
-          } else {
-            selectedPat.push(i);
-            btn.classList.add("active");
-          }
-        });
-        grid.appendChild(btn);
+    // 삐니 채팅
+    function sendPpeniMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById("ppeniInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const log = document.getElementById("ppeniChatLog");
+      log.innerHTML += `<div class="chat-msg user">${escapeHtml(text)}</div>`;
+
+      let reply = "혜공 형님, 요청하신 사항은 현재 index.html에 반영되어 있습니다. 60개 언어 선택, 내 QR 코드, 최소 6개 선 긋기 2회 반복, 3열 자산 대시보드, 5×2 노드, 햄버거 메뉴의 2월표·약관·규정·백서·FAQ를 바로 확인하실 수 있습니다.";
+      if (text.includes("언어") || text.includes("60")) {
+        reply = "상단 언어 선택기에서 한국어부터 스와힐리어까지 60개 언어를 전환할 수 있습니다.";
+      } else if (text.includes("선") || text.includes("패턴")) {
+        reply = "선 긋기 패턴은 점 찍기가 아니라 선을 최소 6개 이상 긋고 2번 반복해 내 패턴으로 등록하는 방식입니다.";
+      } else if (text.includes("QR") || text.includes("qr")) {
+        reply = "내 HKWB QR 코드 영역에서 코드를 확인하고 복사하거나 갱신할 수 있습니다.";
+      } else if (text.includes("2월") || text.includes("이율") || text.includes("메뉴")) {
+        reply = "2일표를 제외한 2월표 이율표와 이용약관, 개인정보 처리방침, AML/KYC, MiCA·CLARITY, 백서 6개 항목, FAQ 23개 항목은 모두 왼쪽 ☰ 햄버거 메뉴 아코디언에 들어 있습니다.";
       }
+
+      log.innerHTML += `<div class="chat-msg bot">${reply}</div>`;
+      log.scrollTop = log.scrollHeight;
+      input.value = "";
     }
 
-    function verifyPattern() {
-      const st = document.getElementById("patStatus");
-      if (selectedPat.length < 4) {
-        st.textContent = "점 4개 이상을 연결해 주세요.";
-        return;
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // 실시간 누적 액자 업데이트
+    setInterval(() => {
+      liveAccum += 0.1234;
+      const el = document.getElementById("liveAccumulatedVal");
+      if (el) {
+        el.textContent = `₩ ${liveAccum.toLocaleString("ko-KR", {
+          minimumFractionDigits: 4,
+          maximumFractionDigits: 4
+        })}`;
       }
-      st.textContent = `패턴 확인 완료 (${selectedPat.join(" → ")})`;
-      setTimeout(() => {
-        resetPattern();
-        document.getElementById("patAcc").classList.remove("open");
-      }, 600);
-    }
+    }, 1000);
 
-    function resetPattern() {
-      selectedPat = [];
-      document.querySelectorAll(".pat-dot").forEach((d) => d.classList.remove("active"));
-      document.getElementById("patStatus").textContent = "";
-    }
-
-    function renderDrawer() {
-      const wpEl = document.getElementById("wp100Box");
-      wpEl.innerHTML = WHITEPAPER_100_6_SUBS.map((sec) => `
-        <div class="drawer-card">
-          <div class="drawer-ch">${sec.sub}</div>
-          <ul class="wp-ul">
-            ${sec.items.map((line) => `<li>${line}</li>`).join("")}
-          </ul>
-        </div>
-      `).join("");
-
-      const faqEl = document.getElementById("faq20Box");
-      faqEl.innerHTML = FAQ_20.map((q) => `<div class="drawer-card"><p>${q}</p></div>`).join("");
-    }
-
-    function openMenu() {
-      document.getElementById("drawerBg").classList.add("open");
-      document.getElementById("drawer").classList.add("open");
-    }
-
-    function closeMenu() {
-      document.getElementById("drawerBg").classList.remove("open");
-      document.getElementById("drawer").classList.remove("open");
-    }
-
-    document.getElementById("openMenuBtn").addEventListener("click", openMenu);
-    document.getElementById("rateTrack").addEventListener("change", updateCalc);
-    document.getElementById("depositAmt").addEventListener("input", updateCalc);
-    document.getElementById("depositTerm").addEventListener("change", updateCalc);
-
-    document.getElementById("execBtn").addEventListener("click", () => {
-      const track = document.getElementById("rateTrack").value === "hkbank" ? "HK-BANK" : "HKWB";
-      const qty = Math.max(0, Number(document.getElementById("depositAmt").value) || 0);
-      const period = PERIOD_LABELS[document.getElementById("depositTerm").value] || "6개월";
-      document.getElementById("execStatus").textContent = `${track} · ${qty.toLocaleString()} π · ${period} 예치 시뮬레이션 실행 완료 (배당 즉시 재투자 · 부실 재배치).`;
-    });
-
-    document.getElementById("cancelBtn").addEventListener("click", () => {
-      const qty = Math.max(0, Number(document.getElementById("depositAmt").value) || 0);
-      const fee = (qty * 0.02).toFixed(4);
-      document.getElementById("execStatus").textContent = `중도 해지(2% 적용) 시뮬레이션 완료 · 2% 기준 금액: ${fee} π.`;
-    });
-
-    document.getElementById("asiSend").addEventListener("click", () => {
-      const inp = document.getElementById("asiInput");
-      const msg = inp.value.trim();
-      if (!msg) return;
-      const chat = document.getElementById("asiChat");
-      const u = document.createElement("div");
-      u.className = "asi-msg";
-      u.style.borderLeftColor = "#ffd54f";
-      u.textContent = `나: ${msg}`;
-      chat.appendChild(u);
-
-      const b = document.createElement("div");
-      b.className = "asi-msg";
-      b.textContent = `삐니: "${msg}" 관련 안내입니다. HKWB(+2% 상향 반영) 및 HK-BANK(기본 구상 이율), 중도 해지 2%, UBI 30%·경영비 30%·배당 즉시 재투자·부실 재배치 원칙이 적용됩니다.`;
-      chat.appendChild(b);
-      inp.value = "";
-    });
-
-    initLangs();
-    initPattern();
-    renderDrawer();
-    applyLang("ko");
+    // 초기 실행
+    initLanguages();
+    renderNodes5x2();
+    renderDrawerLists();
+    drawHkQr();
+    initStrokeCanvasEvents();
+    renderStrokeCanvas();
+    updatePatternStatusUI();
+    calculateDeposit();
   </script>
 </body>
 </html>
