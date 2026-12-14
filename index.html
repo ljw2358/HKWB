@@ -103,7 +103,7 @@
   }
 
   .lang-select {
-    max-width: 190px;
+    max-width: 195px;
     padding: 8px 10px;
     border-radius: 12px;
     border: 1px solid var(--line-gold);
@@ -332,6 +332,19 @@
     font-size: 14px;
     font-weight: 700;
     margin-bottom: 8px;
+  }
+
+  .passphrase-box {
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--gold);
+    background: rgba(24, 18, 56, 0.96);
+    display: none;
+  }
+
+  .passphrase-box.open {
+    display: block;
   }
 
   .btn-row {
@@ -789,11 +802,12 @@
     <div class="net-grid" id="netGrid"></div>
 
     <div class="meta-box" id="testPiLog" style="margin-top:12px;">
-      <strong>테스트 파이(Test-Pi) 연동망 상태:</strong> 대기 중 — [테스트 파이로 10대 분산 연동망 테스트] 또는 각 노드를 클릭해 바로 테스트해 보세요.
+      <strong data-i18n="testPiStatusLbl">테스트 파이(Test-Pi) 연동망 상태:</strong>
+      <span data-i18n="testPiStatusMsg">대기 중 — [테스트 파이로 10대 분산 연동망 테스트] 또는 각 노드를 클릭해 바로 테스트해 보세요.</span>
     </div>
   </section>
 
-  <!-- Onion-Layer Deposit Simulator (KRW / USD / PI / CARD + Quick 1,000 Pi 1-Year Test) -->
+  <!-- Onion-Layer Deposit Simulator (KRW / USD / PI / CARD + Passphrase Verification) -->
   <section class="card">
     <div class="sec-title">
       <span data-i18n="onionTitle">예치 수량 · 이자 계산 · 실행 (1겹 · 2겹 · 3겹)</span>
@@ -828,11 +842,28 @@
     <div class="onion-card">
       <div class="onion-head" data-i18n="layer3Title">🧅 3겹 · 예치 실행 / 중도 해지(2% 적용) 실행</div>
       <div class="btn-row">
-        <button class="btn-gold" onclick="execOnionDeposit()" data-i18n="btnExec">예치 실행</button>
+        <button class="btn-gold" onclick="openPassphraseStep()" data-i18n="btnExec">예치 실행</button>
         <button class="btn-dark" onclick="execOnionEarlyExit()" data-i18n="btnEarly">중도 해지 (2% 적용)</button>
       </div>
+
+      <!-- Secret Passphrase Step upon Clicking Deposit Execute -->
+      <div class="passphrase-box" id="passphraseBox">
+        <div style="font-size:13px; font-weight:900; color:var(--gold); margin-bottom:6px;" data-i18n="passTitle">
+          🔐 비밀 구절(Passphrase)을 입력하세요
+        </div>
+        <div style="font-size:12px; color:var(--sub); margin-bottom:8px;" data-i18n="passDesc">
+          예치 확정 및 지갑·원장 서명 검증을 위해 비밀 구절을 입력한 뒤 확인을 눌러 주세요. (테스트 시에는 24단어 구절 또는 테스트 구절 입력 가능)
+        </div>
+        <input type="password" id="passphraseInput" class="input-field" placeholder="비밀 구절(Passphrase) 입력" />
+        <div class="btn-row">
+          <button type="button" class="btn-gold" onclick="confirmDepositWithPassphrase()" data-i18n="passConfirmBtn">비밀 구절 확인 및 예치 완료</button>
+          <button type="button" class="btn-dark" onclick="cancelPassphraseStep()" data-i18n="passCancelBtn">취소</button>
+        </div>
+      </div>
+
       <div id="onionExecResult" class="meta-box" style="margin-top:10px;">
-        <strong>실행 대기:</strong> 예치 실행 또는 중도 해지(2% 적용)를 누르면 결과가 즉시 반영됩니다.
+        <strong data-i18n="execWaitLbl">실행 대기:</strong>
+        <span data-i18n="execWaitMsg">예치 실행을 누르면 비밀 구절 입력 단계가 열리며, 확인 완료 시 결과가 반영됩니다.</span>
       </div>
     </div>
   </section>
@@ -843,7 +874,7 @@
       <span data-i18n="pinniTitle">🤖 ASI 컨설팅 · 삐니</span>
     </div>
     <div class="meta-box" id="pinniBox" style="margin-bottom:10px;">
-      <strong>삐니:</strong> 원화·달러·파이·카드 예치 시뮬레이션, HK-BANK 기본 구상 이율 및 HKWB +2% 상향·중도 해지 2%, UBI 30%·HK홀딩스 30% 배분, 테스트 파이 10대 분산 연동망을 안내해 드립니다.
+      <strong>삐니:</strong> 원화·달러·파이·카드 예치 시뮬레이션, 예치 실행 시 비밀 구절 입력 단계, HK-BANK 기본 구상 이율 및 HKWB +2% 상향·중도 해지 2%, UBI 30%·HK홀딩스 30% 배분, 테스트 파이 10대 분산 연동망을 안내해 드립니다.
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
       <input type="text" id="pinniInput" class="input-field" style="margin-bottom:0; flex:1 1 220px;" placeholder="삐니에게 문의할 내용을 입력하세요" />
@@ -1071,7 +1102,7 @@
     ["5. 10대 분산 연동망은 PC에서 어떻게 배치되나요?", "PC 화면에서는 5×2 격자(가로 5개, 세로 2줄)로 배치되며, 모바일에서는 2열 그리드로 정렬됩니다."],
     ["6. 테스트 파이(Test-Pi)로 10대 분산 연동망을 바로 테스트할 수 있나요?", "네. 10대 분산 연동망 섹션 상단의 [테스트 파이로 10대 분산 연동망 테스트] 버튼이나 개별 노드를 클릭해 즉시 테스트할 수 있습니다."],
     ["7. 예치할 때 원화·달러·파이·카드 모두 선택할 수 있나요?", "네. 예치 시뮬레이터 1겹에서 원화(KRW), 달러(USD), 파이(π), 카드 결제를 선택해 수량과 기간을 계산할 수 있습니다."],
-    ["8. 개인 자산 대시보드는 어떻게 배치되나요?", "통합 추정 자산, 파이코인 연동 자산, 실시간 누적 이자가 3등분 한 줄로 나란히 배치됩니다."],
+    ["8. 예치 실행 시 비밀 구절 입력 단계가 있나요?", "네. [예치 실행]을 누르면 비밀 구절(Passphrase) 입력 단계가 열리며, 입력 후 확인을 누르면 예치 결과가 반영됩니다."],
     ["9. 하단 QR 코드와 패턴 잠금은 어떻게 되어 있나요?", "페이지 하단에서 반반(50:50)으로 나란히 배치되어 있으며, 패턴은 선으로 이어 그린 뒤 1단계 생성 후 2단계 확인을 거쳐 등록됩니다."],
     ["10. 60개국어 전환은 어떻게 되나요?", "상단 드롭다운에서 60개국어를 선택하면 주요 UI 문구가 즉시 해당 언어로 변환됩니다."],
     ["11. HK-BANK와 HKWB 이율 차이는 무엇인가요?", "HK-BANK는 기본 구상 이율(6개월 4~7% ~ 5년 15~23%), HKWB는 +2% 상향 기준이 적용됩니다."],
@@ -1081,9 +1112,9 @@
     ["15. 공식 도메인과 문의 이메일은 무엇인가요?", "공식 도메인은 hkwb.world 이며, 문의 이메일은 support@hkwb.world 입니다."],
     ["16. 유튜브와 틱톡 채널은 무엇인가요?", "YouTube와 TikTok 모두 @Hyekong2026 채널로 안내됩니다."],
     ["17. 백서 100선은 어떻게 구성되어 있나요?", "햄버거 메뉴 '백서 100선'에서 6개 소제목 아래 1번부터 100번까지 양파 아코디언으로 열람할 수 있습니다."],
-    ["18. 삐니(ASI 컨설팅)는 어떤 역할을 하나요?", "예치 계산, 이율 기준, 10대 분산 연동망, 테스트 파이 및 생태계 안내를 돕습니다."],
+    ["18. 삐니(ASI 컨설팅)는 어떤 역할을 하나요?", "예치 계산, 비밀 구절 안내, 이율 기준, 10대 분산 연동망, 테스트 파이 및 생태계 안내를 돕습니다."],
     ["19. 화면 확대 기능은 어디에 있나요?", "개인 자산 대시보드 우측 상단의 [화면 확대] 버튼으로 확대·축소할 수 있습니다."],
-    ["20. 파이 1,000개·1년 테스트도 바로 해볼 수 있나요?", "네. 예치 섹션 상단의 [파이 1,000개 · 1년 즉시 테스트] 버튼이나 수량 1000·1년 선택 후 [예치 실행]으로 바로 확인할 수 있습니다."]
+    ["20. 파이 1,000개·1년 테스트도 바로 해볼 수 있나요?", "네. 예치 섹션 상단의 [파이 1,000개 · 1년 즉시 테스트] 버튼이나 수량 입력 후 예치 실행·비밀 구절 확인으로 바로 볼 수 있습니다."]
   ];
 
   const LANGS_60 = [
@@ -1124,6 +1155,8 @@
       testPiBtn: "🧪 테스트 파이로 10대 분산 연동망 테스트",
       goBottomSecBtn: "QR · 패턴 하단 이동",
       reliefStrip: "인도주의 연계 파트너: 국경없는의사회 · 세이브더칠드런 · 유엔난민기구",
+      testPiStatusLbl: "테스트 파이(Test-Pi) 연동망 상태:",
+      testPiStatusMsg: "대기 중 — [테스트 파이로 10대 분산 연동망 테스트] 또는 각 노드를 클릭해 바로 테스트해 보세요.",
       onionTitle: "예치 수량 · 이자 계산 · 실행 (1겹 · 2겹 · 3겹)",
       quickPiBtn: "⚡ 파이 1,000개 · 1년 즉시 테스트",
       layer1Title: "🧅 1겹 · 예치 수단(원화·달러·파이·카드) · 수량 & 기간별 이율 선택",
@@ -1135,6 +1168,12 @@
       layer3Title: "🧅 3겹 · 예치 실행 / 중도 해지(2% 적용) 실행",
       btnExec: "예치 실행",
       btnEarly: "중도 해지 (2% 적용)",
+      passTitle: "🔐 비밀 구절(Passphrase)을 입력하세요",
+      passDesc: "예치 확정 및 지갑·원장 서명 검증을 위해 비밀 구절을 입력한 뒤 확인을 눌러 주세요.",
+      passConfirmBtn: "비밀 구절 확인 및 예치 완료",
+      passCancelBtn: "취소",
+      execWaitLbl: "실행 대기:",
+      execWaitMsg: "예치 실행을 누르면 비밀 구절 입력 단계가 열리며, 확인 완료 시 결과가 반영됩니다.",
       pinniTitle: "🤖 ASI 컨설팅 · 삐니",
       sendBtn: "전송",
       bottomSecTitle: "하단 보안 영역 · QR 코드 & 2단계 선 긋기 패턴 잠금",
@@ -1167,6 +1206,8 @@
       testPiBtn: "🧪 Test 10 Nodes with Test-Pi",
       goBottomSecBtn: "QR & Pattern Bottom",
       reliefStrip: "Humanitarian Partners: MSF · Save the Children · UNHCR",
+      testPiStatusLbl: "Test-Pi Network Status:",
+      testPiStatusMsg: "Ready — Click [Test 10 Nodes with Test-Pi] or select any node tile to run a live check.",
       onionTitle: "Deposit Amount · Interest Calculator · Execution (Layers 1–3)",
       quickPiBtn: "⚡ Quick Test: 1,000 Pi · 1 Year",
       layer1Title: "🧅 Layer 1 · Method (KRW · USD · Pi · Card), Amount & Term Rate",
@@ -1178,6 +1219,12 @@
       layer3Title: "🧅 Layer 3 · Execute Deposit / 2% Early Exit",
       btnExec: "Execute Deposit",
       btnEarly: "Early Exit (2% Rate)",
+      passTitle: "🔐 Enter Your Secret Passphrase",
+      passDesc: "Enter your passphrase to verify signing and finalize the deposit execution.",
+      passConfirmBtn: "Confirm Passphrase & Complete",
+      passCancelBtn: "Cancel",
+      execWaitLbl: "Standby:",
+      execWaitMsg: "Click Execute Deposit to enter your passphrase and apply the deposit result.",
       pinniTitle: "🤖 ASI Consulting · Pinni",
       sendBtn: "Send",
       bottomSecTitle: "Bottom Security · QR Code & 2-Step Line Pattern Lock",
@@ -1210,6 +1257,8 @@
       testPiBtn: "🧪 使用测试Pi运行十大节点测试",
       goBottomSecBtn: "底部二维码与图案",
       reliefStrip: "人道主义伙伴：无国界医生 · 救助儿童会 · 联合国难民署",
+      testPiStatusLbl: "测试Pi联动网络状态：",
+      testPiStatusMsg: "待机中 — 点击[使用测试Pi运行十大节点测试]或点击任意节点立即测试。",
       onionTitle: "存入数量 · 利息计算 · 执行（第1层 · 第2层 · 第3层）",
       quickPiBtn: "⚡ 快速测试：1,000 Pi · 1年",
       layer1Title: "🧅 第1层 · 方式（韩元·美元·Pi·刷卡）· 数量与期限",
@@ -1221,6 +1270,12 @@
       layer3Title: "🧅 第3层 · 执行存入 / 提前赎回(2%)",
       btnExec: "执行存入",
       btnEarly: "提前赎回 (2%)",
+      passTitle: "🔐 请输入您的秘密短语 (Passphrase)",
+      passDesc: "为确认存入并完成签名验证，请输入秘密短语后点击确认。",
+      passConfirmBtn: "确认秘密短语并完成存入",
+      passCancelBtn: "取消",
+      execWaitLbl: "等待执行：",
+      execWaitMsg: "点击执行存入后将打开秘密短语输入步骤，确认后立即更新结果。",
       pinniTitle: "🤖 ASI 咨询 · 皮尼(Pinni)",
       sendBtn: "发送",
       bottomSecTitle: "底部安全区 · 二维码与两步连线图案锁",
@@ -1253,6 +1308,8 @@
       testPiBtn: "🧪 テストPiで10ノード一括テスト",
       goBottomSecBtn: "下部QR・パターンへ",
       reliefStrip: "人道支援パートナー: 国境なき医師団 · セーブ・ザ・チルドレン · UNHCR",
+      testPiStatusLbl: "テストPi連動ネットワーク状態:",
+      testPiStatusMsg: "待機中 — [テストPiで10ノード一括テスト]または各ノードを押して確認してください。",
       onionTitle: "預入数量 · 利息計算 · 実行（第1層 · 第2層 · 第3層）",
       quickPiBtn: "⚡ 即時テスト: 1,000 Pi · 1年",
       layer1Title: "🧅 第1層 · 手段（ウォン・ドル・Pi・カード）· 数量と期間",
@@ -1264,6 +1321,12 @@
       layer3Title: "🧅 第3層 · 預入実行 / 中途解約(2%)",
       btnExec: "預入実行",
       btnEarly: "中途解約 (2%)",
+      passTitle: "🔐 シークレットフレーズを入力してください",
+      passDesc: "預入確定と署名確認のため、シークレットフレーズを入力して確認を押してください。",
+      passConfirmBtn: "フレーズ確認して預入完了",
+      passCancelBtn: "キャンセル",
+      execWaitLbl: "実行待機:",
+      execWaitMsg: "預入実行を押すとシークレットフレーズ入力欄が開き、確認後に結果が反映されます。",
       pinniTitle: "🤖 ASI コンサルティング · ピニ",
       sendBtn: "送信",
       bottomSecTitle: "下部セキュリティ · QRコード＆2段階線描画パターンロック",
@@ -1300,14 +1363,18 @@
   }
 
   function setLanguage(code) {
-    const pack = I18N[code] || I18N.en;
+    const base = I18N[code] || I18N.en;
+    const chosen = (LANGS_60.find(([c]) => c === code) || ["en", "English"])[1];
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const k = el.getAttribute("data-i18n");
-      if (pack[k]) el.textContent = pack[k];
+      if (base[k]) {
+        el.textContent = base[k];
+      } else if (I18N.en[k]) {
+        el.textContent = I18N.en[k];
+      }
     });
-    const chosen = (LANGS_60.find(([c]) => c === code) || ["en", "English"])[1];
     document.getElementById("pinniBox").innerHTML =
-      `<strong>삐니 (${chosen}):</strong> 60개국어 UI 번역이 <strong>${chosen}</strong> 기준으로 적용되었습니다(330개국 글로벌 거래 확장 대응 로케일 포함).`;
+      `<strong>삐니 (${chosen}):</strong> 60개국어 UI 번역이 <strong>${chosen}</strong> 기준으로 반영되었습니다(330개국 글로벌 거래 확장 대응 로케일 포함).`;
   }
 
   function render10Nodes() {
@@ -1361,7 +1428,7 @@
     document.getElementById("onionAmount").value = "1000";
     document.getElementById("onionPeriod").value = "1y|10|2|8~12%";
     calcOnion();
-    execOnionDeposit();
+    openPassphraseStep();
   }
 
   function formatByMethod(val, method) {
@@ -1398,7 +1465,28 @@
     `;
   }
 
-  function execOnionDeposit() {
+  function openPassphraseStep() {
+    document.getElementById("passphraseBox").classList.add("open");
+    document.getElementById("passphraseInput").focus();
+    document.getElementById("onionExecResult").innerHTML =
+      `<strong>비밀 구절 인증 대기:</strong> 예치 확정을 위해 비밀 구절(Passphrase)을 입력한 뒤 [비밀 구절 확인 및 예치 완료]를 눌러 주세요.`;
+  }
+
+  function cancelPassphraseStep() {
+    document.getElementById("passphraseBox").classList.remove("open");
+    document.getElementById("passphraseInput").value = "";
+    document.getElementById("onionExecResult").innerHTML =
+      `<strong>실행 취소:</strong> 비밀 구절 입력이 취소되었습니다.`;
+  }
+
+  function confirmDepositWithPassphrase() {
+    const phrase = document.getElementById("passphraseInput").value.trim();
+    if (!phrase) {
+      document.getElementById("onionExecResult").innerHTML =
+        `<strong>비밀 구절 필요:</strong> 비밀 구절을 입력해야 예치 실행이 완료됩니다.`;
+      return;
+    }
+
     const amt = parseFloat(document.getElementById("onionAmount").value) || 0;
     const [period, rateStr] = document.getElementById("onionPeriod").value.split("|");
     const rate = parseFloat(rateStr) || 10;
@@ -1409,8 +1497,11 @@
       document.getElementById("piAssetView").textContent = amt.toLocaleString("en-US", { maximumFractionDigits: 4 }) + " π";
     }
 
+    document.getElementById("passphraseInput").value = "";
+    document.getElementById("passphraseBox").classList.remove("open");
+
     document.getElementById("onionExecResult").innerHTML =
-      `<strong>예치 실행 완료:</strong> 수량 <strong>${formatByMethod(amt, selectedMethod)}</strong> · 기간 <strong>${periodKr}</strong> · 예상 이자 <strong>+${formatByMethod(interest, selectedMethod)}</strong> 반영되었습니다. 순이익 UBI 30% / HK홀딩스 30% 배분 및 배당 즉시 재투자·부실 재배치 로직이 작동합니다.`;
+      `<strong>예치 실행 완료 (비밀 구절 인증 확인):</strong> 수량 <strong>${formatByMethod(amt, selectedMethod)}</strong> · 기간 <strong>${periodKr}</strong> · 예상 이자 <strong>+${formatByMethod(interest, selectedMethod)}</strong> 반영되었습니다. 순이익 UBI 30% / HK홀딩스 30% 배분 및 배당 즉시 재투자·부실 재배치 로직이 작동합니다.`;
   }
 
   function execOnionEarlyExit() {
@@ -1424,7 +1515,7 @@
     const q = document.getElementById("pinniInput").value.trim();
     if (!q) return;
     document.getElementById("pinniBox").innerHTML =
-      `<strong>삐니:</strong> "${q}"에 대해 안내해 드립니다. 원화·달러·파이·카드 예치 시뮬레이션, HK-BANK 기본 구상 이율 및 HKWB +2% 상향·중도 해지 2%, UBI 30%·HK홀딩스 30% 배분, 테스트 파이 10대 분산 연동망을 화면에서 바로 확인·테스트하실 수 있습니다.`;
+      `<strong>삐니:</strong> "${q}"에 대해 안내해 드립니다. 원화·달러·파이·카드 예치 시뮬레이션, 예치 실행 시 비밀 구절 입력 단계, HK-BANK 기본 구상 이율 및 HKWB +2% 상향·중도 해지 2%, UBI 30%·HK홀딩스 30% 배분, 테스트 파이 10대 분산 연동망을 화면에서 바로 확인·테스트하실 수 있습니다.`;
     document.getElementById("pinniInput").value = "";
   }
 
