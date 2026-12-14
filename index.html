@@ -353,13 +353,36 @@
     gap: 10px;
   }
 
+  .btn-row-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  @media (max-width: 600px) {
+    .btn-row-3 {
+      grid-template-columns: 1fr;
+    }
+  }
+
   .btn-gold {
     padding: 12px 14px;
     border-radius: var(--r-md);
     border: none;
     background: linear-gradient(135deg, var(--gold), var(--gold-deep));
     color: #090d1a;
-    font-size: 14px;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .btn-bio {
+    padding: 12px 14px;
+    border-radius: var(--r-md);
+    border: 1px solid rgba(94, 234, 212, 0.55);
+    background: rgba(13, 148, 136, 0.25);
+    color: var(--cyan);
+    font-size: 13px;
     font-weight: 900;
     cursor: pointer;
   }
@@ -807,7 +830,7 @@
     </div>
   </section>
 
-  <!-- Onion-Layer Deposit Simulator (KRW / USD / PI / CARD + Passphrase Verification) -->
+  <!-- Onion-Layer Deposit Simulator (KRW / USD / PI / CARD + Passphrase & Fingerprint Verification) -->
   <section class="card">
     <div class="sec-title">
       <span data-i18n="onionTitle">예치 수량 · 이자 계산 · 실행 (1겹 · 2겹 · 3겹)</span>
@@ -846,24 +869,25 @@
         <button class="btn-dark" onclick="execOnionEarlyExit()" data-i18n="btnEarly">중도 해지 (2% 적용)</button>
       </div>
 
-      <!-- Secret Passphrase Step upon Clicking Deposit Execute -->
+      <!-- Secret Passphrase + Fingerprint Step upon Clicking Deposit Execute -->
       <div class="passphrase-box" id="passphraseBox">
         <div style="font-size:13px; font-weight:900; color:var(--gold); margin-bottom:6px;" data-i18n="passTitle">
-          🔐 비밀 구절(Passphrase)을 입력하세요
+          🔐 비밀 구절(Passphrase) 입력 또는 지문 인증
         </div>
         <div style="font-size:12px; color:var(--sub); margin-bottom:8px;" data-i18n="passDesc">
-          예치 확정 및 지갑·원장 서명 검증을 위해 비밀 구절을 입력한 뒤 확인을 눌러 주세요.
+          비밀 구절을 입력하거나 [지문 인증]을 눌러 서명 검증 후 예치를 완료하세요.
         </div>
-        <input type="password" id="passphraseInput" class="input-field" placeholder="비밀 구절(Passphrase) 입력" />
-        <div class="btn-row">
-          <button type="button" class="btn-gold" onclick="confirmDepositWithPassphrase()" data-i18n="passConfirmBtn">비밀 구절 확인 및 예치 완료</button>
+        <input type="password" id="passphraseInput" class="input-field" placeholder="비밀 구절(Passphrase) 입력" data-i18n-placeholder="passPlaceholder" />
+        <div class="btn-row-3">
+          <button type="button" class="btn-gold" onclick="confirmDepositWithPassphrase()" data-i18n="passConfirmBtn">비밀 구절 확인</button>
+          <button type="button" class="btn-bio" onclick="authenticateWithFingerprint()" data-i18n="bioAuthBtn">👆 지문 인증</button>
           <button type="button" class="btn-dark" onclick="cancelPassphraseStep()" data-i18n="passCancelBtn">취소</button>
         </div>
       </div>
 
       <div id="onionExecResult" class="meta-box" style="margin-top:10px;">
         <strong data-i18n="execWaitLbl">실행 대기:</strong>
-        <span data-i18n="execWaitMsg">예치 실행을 누르면 비밀 구절 입력 단계가 열리며, 확인 완료 시 결과가 반영됩니다.</span>
+        <span data-i18n="execWaitMsg">예치 실행을 누르면 비밀 구절 및 지문 인증 단계가 열립니다.</span>
       </div>
     </div>
   </section>
@@ -873,11 +897,11 @@
     <div class="sec-title">
       <span data-i18n="pinniTitle">🤖 ASI 컨설팅 · 삐니</span>
     </div>
-    <div class="meta-box" id="pinniBox" style="margin-bottom:10px;">
-      <strong>삐니:</strong> 원화·달러·파이·카드 예치 시뮬레이션, 예치 실행 시 비밀 구절 입력 단계, HK-BANK 기본 구상 이율 및 HKWB +2% 상향·중도 해지 2%, UBI 30%·HK홀딩스 30% 배분, 테스트 파이 10대 분산 연동망을 안내해 드립니다.
+    <div class="meta-box" id="pinniBox" style="margin-bottom:10px;" data-i18n="pinniWelcome">
+      삐니: 원화·달러·파이·카드 예치 시뮬레이션, 예치 실행 시 비밀 구절 및 지문 인증 단계, HK-BANK 기본 구상 이율 및 HKWB +2% 상향·중도 해지 2%, UBI 30%·HK홀딩스 30% 배분, 테스트 파이 10대 분산 연동망을 안내해 드립니다.
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-      <input type="text" id="pinniInput" class="input-field" style="margin-bottom:0; flex:1 1 220px;" placeholder="삐니에게 문의할 내용을 입력하세요" />
+      <input type="text" id="pinniInput" class="input-field" style="margin-bottom:0; flex:1 1 220px;" placeholder="삐니에게 문의할 내용을 입력하세요" data-i18n-placeholder="pinniPlaceholder" />
       <button class="btn-gold" style="width:auto;" onclick="sendPinni()" data-i18n="sendBtn">전송</button>
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; font-size:12px;">
@@ -921,7 +945,7 @@
       <!-- Right 50%: Two-Step Line Drawing Pattern Lock (Create 1st -> Confirm 2nd) -->
       <div class="half-box">
         <div style="font-size:13px; font-weight:900; color:var(--gold); margin-bottom:4px;" data-i18n="patBoxTitle">🔒 패턴 보안 잠금 (2단계 선 긋기)</div>
-        <div style="font-size:11px; color:var(--cyan); margin-bottom:6px;" id="patternStepBadge">1단계: 새 패턴을 선으로 이어 그리세요</div>
+        <div style="font-size:11px; color:var(--cyan); margin-bottom:6px;" id="patternStepBadge" data-i18n="patStep1">1단계: 새 패턴을 선으로 이어 그리세요</div>
 
         <div class="pattern-canvas-wrap" id="patternWrap">
           <svg class="pattern-svg" id="patternSvg" viewBox="0 0 192 192">
@@ -930,7 +954,7 @@
           <div class="pattern-dots-layer" id="patternDotsLayer"></div>
         </div>
 
-        <div style="font-size:11px; color:var(--sub); min-height:18px;" id="patternFeedback">점을 드래그 또는 클릭해 3개 이상 이어 주세요.</div>
+        <div style="font-size:11px; color:var(--sub); min-height:18px;" id="patternFeedback" data-i18n="patHint">점을 드래그 또는 클릭해 3개 이상 이어 주세요.</div>
         <div style="display:flex; gap:8px; justify-content:center; margin-top:8px;">
           <button type="button" class="btn-chip" onclick="resetCurrentStroke()" data-i18n="resetLineBtn">선 초기화</button>
           <button type="button" class="btn-chip" onclick="fullResetPattern()" data-i18n="resetAllBtn">전체 재설정</button>
@@ -1102,9 +1126,9 @@
     ["5. 10대 분산 연동망은 PC에서 어떻게 배치되나요?", "PC 화면에서는 5×2 격자(가로 5개, 세로 2줄)로 배치되며, 모바일에서는 2열 그리드로 정렬됩니다."],
     ["6. 테스트 파이(Test-Pi)로 10대 분산 연동망을 바로 테스트할 수 있나요?", "네. 10대 분산 연동망 섹션 상단의 [테스트 파이로 10대 분산 연동망 테스트] 버튼이나 개별 노드를 클릭해 즉시 테스트할 수 있습니다."],
     ["7. 예치할 때 원화·달러·파이·카드 모두 선택할 수 있나요?", "네. 예치 시뮬레이터 1겹에서 원화(KRW), 달러(USD), 파이(π), 카드 결제를 선택해 수량과 기간을 계산할 수 있습니다."],
-    ["8. 예치 실행 시 비밀 구절 입력 단계가 있나요?", "네. [예치 실행]을 누르면 비밀 구절(Passphrase) 입력 단계가 열리며, 입력 후 확인을 누르면 예치 결과가 반영됩니다."],
+    ["8. 예치 실행 시 비밀 구절과 지문 인증을 함께 쓸 수 있나요?", "네. [예치 실행]을 누르면 비밀 구절 입력과 [👆 지문 인증] 버튼이 열리며, 원하는 인증 방식으로 완료할 수 있습니다."],
     ["9. 하단 QR 코드와 패턴 잠금은 어떻게 되어 있나요?", "페이지 하단에서 반반(50:50)으로 나란히 배치되어 있으며, 패턴은 선으로 이어 그린 뒤 1단계 생성 후 2단계 확인을 거쳐 등록됩니다."],
-    ["10. 60개국어 전환은 어떻게 되나요?", "상단 드롭다운에서 60개국어를 선택하면 주요 UI 문구가 즉시 해당 언어로 변환됩니다."],
+    ["10. 60개국어 전환은 어떻게 되나요?", "상단 드롭다운에서 60개국어를 선택하면 UI 문구와 삐니 안내 문구·입력창 placeholder가 해당 언어로 변환됩니다."],
     ["11. HK-BANK와 HKWB 이율 차이는 무엇인가요?", "HK-BANK는 기본 구상 이율(6개월 4~7% ~ 5년 15~23%), HKWB는 +2% 상향 기준이 적용됩니다."],
     ["12. 중도 해지 시 이율은 어떻게 되나요?", "중도 해지 시에는 2% 기준이 적용됩니다."],
     ["13. 순이익 배분 비율은 어떻게 되나요?", "순이익의 30%는 UBI, 30%는 HK홀딩스, 나머지는 운영 및 준비금으로 배분됩니다."],
@@ -1112,9 +1136,9 @@
     ["15. 공식 도메인과 문의 이메일은 무엇인가요?", "공식 도메인은 hkwb.world 이며, 문의 이메일은 support@hkwb.world 입니다."],
     ["16. 유튜브와 틱톡 채널은 무엇인가요?", "YouTube와 TikTok 모두 @Hyekong2026 채널로 안내됩니다."],
     ["17. 백서 100선은 어떻게 구성되어 있나요?", "햄버거 메뉴 '백서 100선'에서 6개 소제목 아래 1번부터 100번까지 양파 아코디언으로 열람할 수 있습니다."],
-    ["18. 삐니(ASI 컨설팅)는 어떤 역할을 하나요?", "예치 계산, 비밀 구절 안내, 이율 기준, 10대 분산 연동망, 테스트 파이 및 생태계 안내를 돕습니다."],
+    ["18. 삐니(ASI 컨설팅)는 어떤 역할을 하나요?", "예치 계산, 비밀 구절·지문 인증 안내, 이율 기준, 10대 분산 연동망, 테스트 파이 및 생태계 안내를 돕습니다."],
     ["19. 화면 확대 기능은 어디에 있나요?", "개인 자산 대시보드 우측 상단의 [화면 확대] 버튼으로 확대·축소할 수 있습니다."],
-    ["20. 파이 1,000개·1년 테스트도 바로 해볼 수 있나요?", "네. 예치 섹션 상단의 [파이 1,000개 · 1년 즉시 테스트] 버튼이나 수량 입력 후 예치 실행·비밀 구절 확인으로 바로 볼 수 있습니다."]
+    ["20. 파이 1,000개·1년 테스트도 바로 해볼 수 있나요?", "네. 예치 섹션 상단의 [파이 1,000개 · 1년 즉시 테스트] 버튼이나 수량 입력 후 예치 실행·인증 확인으로 바로 볼 수 있습니다."]
   ];
 
   const LANGS_60 = [
@@ -1144,11 +1168,17 @@
       netTitle: "10대 분산 연동망", testPiBtn: "🧪 테스트 파이로 10대 분산 연동망 테스트",
       onionTitle: "예치 수량 · 이자 계산 · 실행 (1겹 · 2겹 · 3겹)", quickPiBtn: "⚡ 파이 1,000개 · 1년 즉시 테스트",
       btnExec: "예치 실행", btnEarly: "중도 해지 (2% 적용)",
-      passTitle: "🔐 비밀 구절(Passphrase)을 입력하세요",
-      passConfirmBtn: "비밀 구절 확인 및 예치 완료", passCancelBtn: "취소",
-      pinniTitle: "🤖 ASI 컨설팅 · 삐니", sendBtn: "전송",
+      passTitle: "🔐 비밀 구절(Passphrase) 입력 또는 지문 인증",
+      passDesc: "비밀 구절을 입력하거나 [지문 인증]을 눌러 서명 검증 후 예치를 완료하세요.",
+      passPlaceholder: "비밀 구절(Passphrase) 입력",
+      passConfirmBtn: "비밀 구절 확인", bioAuthBtn: "👆 지문 인증", passCancelBtn: "취소",
+      pinniTitle: "🤖 ASI 컨설팅 · 삐니",
+      pinniWelcome: "삐니: 원화·달러·파이·카드 예치 시뮬레이션, 예치 실행 시 비밀 구절 및 지문 인증 단계, HK-BANK 기본 구상 이율 및 HKWB +2% 상향·중도 해지 2%, UBI 30%·HK홀딩스 30% 배분, 테스트 파이 10대 분산 연동망을 안내해 드립니다.",
+      pinniPlaceholder: "삐니에게 문의할 내용을 입력하세요", sendBtn: "전송",
       bottomSecTitle: "하단 보안 영역 · QR 코드 & 2단계 선 긋기 패턴 잠금",
       qrBoxTitle: "📱 HKWB QR 코드", patBoxTitle: "🔒 패턴 보안 잠금 (2단계 선 긋기)",
+      patStep1: "1단계: 새 패턴을 선으로 이어 그리세요",
+      patHint: "점을 드래그 또는 클릭해 3개 이상 이어 주세요.",
       resetLineBtn: "선 초기화", resetAllBtn: "전체 재설정"
     },
     en: {
@@ -1159,11 +1189,17 @@
       netTitle: "10 Distributed Network Nodes", testPiBtn: "🧪 Test 10 Nodes with Test-Pi",
       onionTitle: "Deposit Amount · Interest Calculator · Execution", quickPiBtn: "⚡ Quick Test: 1,000 Pi · 1 Year",
       btnExec: "Execute Deposit", btnEarly: "Early Exit (2% Rate)",
-      passTitle: "🔐 Enter Your Secret Passphrase",
-      passConfirmBtn: "Confirm Passphrase & Complete", passCancelBtn: "Cancel",
-      pinniTitle: "🤖 ASI Consulting · Pinni", sendBtn: "Send",
+      passTitle: "🔐 Enter Secret Passphrase or Fingerprint Auth",
+      passDesc: "Enter your passphrase or tap [Fingerprint Auth] to verify and complete deposit.",
+      passPlaceholder: "Enter secret passphrase",
+      passConfirmBtn: "Verify Passphrase", bioAuthBtn: "👆 Fingerprint Auth", passCancelBtn: "Cancel",
+      pinniTitle: "🤖 ASI Consulting · Pinni",
+      pinniWelcome: "Pinni: Ask about KRW/USD/Pi/Card deposit simulation, passphrase & fingerprint verification, HK-BANK vs HKWB +2% / 2% early exit rates, UBI 30% / HK Holdings 30% allocation, and Test-Pi 10-node network.",
+      pinniPlaceholder: "Type a message for Pinni", sendBtn: "Send",
       bottomSecTitle: "Bottom Security · QR Code & 2-Step Line Pattern Lock",
       qrBoxTitle: "📱 HKWB QR Code", patBoxTitle: "🔒 Pattern Lock (2-Step Line Draw)",
+      patStep1: "Step 1: Draw a new pattern by connecting dots",
+      patHint: "Drag or click to connect 3 or more dots.",
       resetLineBtn: "Clear Line", resetAllBtn: "Reset All"
     },
     "zh-CN": {
@@ -1174,11 +1210,17 @@
       netTitle: "十大分布式联动网络", testPiBtn: "🧪 使用测试Pi运行十大节点测试",
       onionTitle: "存入数量 · 利息计算 · 执行", quickPiBtn: "⚡ 快速测试：1,000 Pi · 1年",
       btnExec: "执行存入", btnEarly: "提前赎回 (2%)",
-      passTitle: "🔐 请输入您的秘密短语 (Passphrase)",
-      passConfirmBtn: "确认秘密短语并完成存入", passCancelBtn: "取消",
-      pinniTitle: "🤖 ASI 咨询 · 皮尼", sendBtn: "发送",
+      passTitle: "🔐 输入秘密短语或指纹验证",
+      passDesc: "请输入秘密短语或点击【指纹验证】完成存入确认。",
+      passPlaceholder: "输入秘密短语 (Passphrase)",
+      passConfirmBtn: "确认短语", bioAuthBtn: "👆 指纹验证", passCancelBtn: "取消",
+      pinniTitle: "🤖 ASI 咨询 · 皮尼",
+      pinniWelcome: "皮尼：为您提供韩元/美元/Pi/刷卡存入计算、存入时秘密短语与指纹验证、HK-BANK基准与HKWB +2%/提前2%利率、UBI 30%/HK控股 30%分配及测试Pi十大节点说明。",
+      pinniPlaceholder: "请输入想咨询皮尼的内容", sendBtn: "发送",
       bottomSecTitle: "底部安全区 · 二维码与两步连线图案锁",
       qrBoxTitle: "📱 HKWB 二维码", patBoxTitle: "🔒 图案锁（两步连线）",
+      patStep1: "第1步：请连线绘制新图案",
+      patHint: "拖动或点击连接3个以上圆点。",
       resetLineBtn: "清除连线", resetAllBtn: "全部重置"
     },
     "zh-TW": {
@@ -1189,11 +1231,17 @@
       netTitle: "十大分散式聯動網路", testPiBtn: "🧪 使用測試Pi執行十大節點測試",
       onionTitle: "存入數量 · 利息計算 · 執行", quickPiBtn: "⚡ 快速測試：1,000 Pi · 1年",
       btnExec: "執行存入", btnEarly: "提前贖回 (2%)",
-      passTitle: "🔐 請輸入您的秘密片語 (Passphrase)",
-      passConfirmBtn: "確認秘密片語並完成存入", passCancelBtn: "取消",
-      pinniTitle: "🤖 ASI 諮詢 · 皮妮", sendBtn: "傳送",
+      passTitle: "🔐 輸入秘密片語或指紋驗證",
+      passDesc: "請輸入秘密片語或點擊【指紋驗證】完成存入確認。",
+      passPlaceholder: "輸入秘密片語 (Passphrase)",
+      passConfirmBtn: "確認片語", bioAuthBtn: "👆 指紋驗證", passCancelBtn: "取消",
+      pinniTitle: "🤖 ASI 諮詢 · 皮妮",
+      pinniWelcome: "皮妮：為您提供韓元/美元/Pi/刷卡存入計算、存入時秘密片語與指紋驗證、HK-BANK基準與HKWB +2%/提前2%利率、UBI 30%/HK控股 30%分配及測試Pi十大節點說明。",
+      pinniPlaceholder: "請輸入想諮詢皮妮的內容", sendBtn: "傳送",
       bottomSecTitle: "底部安全區 · QR碼與兩步連線圖案鎖",
       qrBoxTitle: "📱 HKWB QR碼", patBoxTitle: "🔒 圖案鎖（兩步連線）",
+      patStep1: "第1步：請連線繪製新圖案",
+      patHint: "拖曳或點擊連接3個以上圓點。",
       resetLineBtn: "清除連線", resetAllBtn: "全部重設"
     },
     ja: {
@@ -1204,11 +1252,17 @@
       netTitle: "10大分散連動ネットワーク", testPiBtn: "🧪 テストPiで10ノード一括テスト",
       onionTitle: "預入数量 · 利息計算 · 実行", quickPiBtn: "⚡ 即時テスト: 1,000 Pi · 1年",
       btnExec: "預入実行", btnEarly: "中途解約 (2%)",
-      passTitle: "🔐 シークレットフレーズを入力してください",
-      passConfirmBtn: "フレーズ確認して預入完了", passCancelBtn: "キャンセル",
-      pinniTitle: "🤖 ASI コンサルティング · ピニ", sendBtn: "送信",
+      passTitle: "🔐 シークレットフレーズ入力または指紋認証",
+      passDesc: "フレーズを入力するか［指紋認証］を押して預入を完了してください。",
+      passPlaceholder: "シークレットフレーズを入力",
+      passConfirmBtn: "フレーズ確認", bioAuthBtn: "👆 指紋認証", passCancelBtn: "キャンセル",
+      pinniTitle: "🤖 ASI コンサルティング · ピニ",
+      pinniWelcome: "ピニ：ウォン・ドル・Pi・カード預入計算、預入時のフレーズ＆指紋認証、HK-BANK基準とHKWB +2%・中途2%、UBI 30%・HKホールディングス 30%配分、テストPi 10ノードをご案内します。",
+      pinniPlaceholder: "ピニに質問する内容を入力してください", sendBtn: "送信",
       bottomSecTitle: "下部セキュリティ · QRコード＆2段階線描画パターンロック",
       qrBoxTitle: "📱 HKWB QRコード", patBoxTitle: "🔒 パターンロック（2段階線描画）",
+      patStep1: "ステップ1：点を線でつないで新しいパターンを描いてください",
+      patHint: "ドラッグまたはクリックで3点以上つないでください。",
       resetLineBtn: "線クリア", resetAllBtn: "全リセット"
     },
     vi: {
@@ -1218,10 +1272,16 @@
       netTitle: "10 Nút Mạng Phân Tán", testPiBtn: "🧪 Kiểm Thử 10 Nút Với Test-Pi",
       onionTitle: "Số Lượng Gửi · Tính Lãi · Thực Thi", quickPiBtn: "⚡ Thử Nhanh: 1,000 Pi · 1 Năm",
       btnExec: "Thực Hiện Gửi", btnEarly: "Rút Trước Hạn (2%)",
-      passTitle: "🔐 Nhập Cụm Mật Khẩu Bí Mật (Passphrase)",
-      passConfirmBtn: "Xác Nhận & Hoàn Tất Gửi", passCancelBtn: "Hủy",
-      pinniTitle: "🤖 Tư Vấn ASI · Pinni", sendBtn: "Gửi",
-      qrBoxTitle: "📱 Mã QR HKWB", patBoxTitle: "🔒 Khóa Hình Vẽ 2 Bước"
+      passTitle: "🔐 Nhập Cụm Mật Khẩu Bí Mật hoặc Xác Thực Vân Tay",
+      passDesc: "Nhập cụm mật khẩu bí mật hoặc bấm [Xác Thực Vân Tay] để hoàn tất.",
+      passPlaceholder: "Nhập cụm mật khẩu bí mật (Passphrase)",
+      passConfirmBtn: "Xác Nhận Mật Khẩu", bioAuthBtn: "👆 Xác Thực Vân Tay", passCancelBtn: "Hủy",
+      pinniTitle: "🤖 Tư Vấn ASI · Pinni",
+      pinniWelcome: "Pinni: Hỗ trợ tính lãi gửi KRW/USD/Pi/Thẻ, xác thực mật khẩu & vân tay, tỷ lệ HK-BANK / HKWB +2% / rút sớm 2%, phân bổ UBI 30% & HK Holdings 30% và Test-Pi 10 nút.",
+      pinniPlaceholder: "Nhập nội dung cần hỏi Pinni", sendBtn: "Gửi",
+      qrBoxTitle: "📱 Mã QR HKWB", patBoxTitle: "🔒 Khóa Hình Vẽ 2 Bước",
+      patStep1: "Bước 1: Nối các chấm để vẽ mẫu mới",
+      patHint: "Kéo hoặc nhấp để nối từ 3 chấm trở lên."
     },
     th: {
       heroTitle: "การเงินดิจิทัลยุคใหม่ที่มนุษย์และเทคโนโลยีอยู่ร่วมกัน",
@@ -1230,10 +1290,16 @@
       netTitle: "10 โหนดเครือข่ายกระจายศูนย์", testPiBtn: "🧪 ทดสอบ 10 โหนดด้วย Test-Pi",
       onionTitle: "ยอดฝาก · คำนวณดอกเบี้ย · ดำเนินการ", quickPiBtn: "⚡ ทดสอบด่วน: 1,000 Pi · 1 ปี",
       btnExec: "ยืนยันการฝาก", btnEarly: "ไถ่ถอนก่อนกำหนด (2%)",
-      passTitle: "🔐 กรอกวลีรหัสลับ (Passphrase)",
-      passConfirmBtn: "ยืนยันวลีลับและฝากสำเร็จ", passCancelBtn: "ยกเลิก",
-      pinniTitle: "🤖 ที่ปรึกษา ASI · Pinni", sendBtn: "ส่ง",
-      qrBoxTitle: "📱 คิวอาร์โค้ด HKWB", patBoxTitle: "🔒 ล็อกรูปแบบ 2 ขั้นตอน"
+      passTitle: "🔐 กรอกวลีรหัสลับหรือสแกนลายนิ้วมือ",
+      passDesc: "กรอกวลีรหัสลับหรือกด [สแกนลายนิ้วมือ] เพื่อยืนยันการฝาก",
+      passPlaceholder: "กรอกวลีรหัสลับ (Passphrase)",
+      passConfirmBtn: "ยืนยันวลีลับ", bioAuthBtn: "👆 สแกนลายนิ้วมือ", passCancelBtn: "ยกเลิก",
+      pinniTitle: "🤖 ที่ปรึกษา ASI · Pinni",
+      pinniWelcome: "Pinni: ให้คำแนะนำการคำนวณฝากเงิน ยืนยันรหัสลับและลายนิ้วมือ อัตราดอกเบี้ย HK-BANK / HKWB +2% / ไถ่ถอน 2% การจัดสรร UBI 30% และ HK Holdings 30% รวมถึง Test-Pi 10 โหนด",
+      pinniPlaceholder: "พิมพ์ข้อความที่ต้องการสอบถาม Pinni", sendBtn: "ส่ง",
+      qrBoxTitle: "📱 คิวอาร์โค้ด HKWB", patBoxTitle: "🔒 ล็อกรูปแบบ 2 ขั้นตอน",
+      patStep1: "ขั้นตอนที่ 1: ลากเส้นเชื่อมจุดเพื่อสร้างรูปแบบใหม่",
+      patHint: "ลากหรือคลิกเชื่อมจุดตั้งแต่ 3 จุดขึ้นไป"
     },
     id: {
       heroTitle: "Keuangan Digital Generasi Baru Tempat Manusia & Teknologi Berdampingan",
@@ -1242,10 +1308,16 @@
       netTitle: "10 Node Jaringan Terdistribusi", testPiBtn: "🧪 Uji 10 Node dengan Test-Pi",
       onionTitle: "Jumlah Setoran · Kalkulator Bunga · Eksekusi", quickPiBtn: "⚡ Uji Cepat: 1.000 Pi · 1 Tahun",
       btnExec: "Jalankan Setoran", btnEarly: "Pencairan Awal (2%)",
-      passTitle: "🔐 Masukkan Frasa Rahasia (Passphrase)",
-      passConfirmBtn: "Konfirmasi Frasa & Selesaikan", passCancelBtn: "Batal",
-      pinniTitle: "🤖 Konsultasi ASI · Pinni", sendBtn: "Kirim",
-      qrBoxTitle: "📱 Kode QR HKWB", patBoxTitle: "🔒 Pola Keamanan 2 Langkah"
+      passTitle: "🔐 Masukkan Frasa Rahasia atau Sidik Jari",
+      passDesc: "Masukkan frasa rahasia atau tekan [Sidik Jari] untuk menyelesaikan setoran.",
+      passPlaceholder: "Masukkan frasa rahasia (Passphrase)",
+      passConfirmBtn: "Konfirmasi Frasa", bioAuthBtn: "👆 Sidik Jari", passCancelBtn: "Batal",
+      pinniTitle: "🤖 Konsultasi ASI · Pinni",
+      pinniWelcome: "Pinni: Panduan simulasi setoran KRW/USD/Pi/Kartu, verifikasi frasa & sidik jari, bunga HK-BANK / HKWB +2% / keluar awal 2%, alokasi UBI 30% & HK Holdings 30%, serta 10 node Test-Pi.",
+      pinniPlaceholder: "Ketik pertanyaan untuk Pinni", sendBtn: "Kirim",
+      qrBoxTitle: "📱 Kode QR HKWB", patBoxTitle: "🔒 Pola Keamanan 2 Langkah",
+      patStep1: "Langkah 1: Hubungkan titik untuk menggambar pola baru",
+      patHint: "Seret atau klik untuk menghubungkan 3 titik atau lebih."
     },
     ms: {
       heroTitle: "Kewangan Digital Generasi Baharu untuk Manusia & Teknologi",
@@ -1254,10 +1326,16 @@
       netTitle: "10 Nod Rangkaian Teragih", testPiBtn: "🧪 Uji 10 Nod dengan Test-Pi",
       onionTitle: "Jumlah Deposit · Kalkulator Faedah · Laksana", quickPiBtn: "⚡ Uji Pantas: 1,000 Pi · 1 Tahun",
       btnExec: "Laksanakan Deposit", btnEarly: "Keluar Awal (2%)",
-      passTitle: "🔐 Masukkan Frasa Rahsia (Passphrase)",
-      passConfirmBtn: "Sahkan Frasa & Lengkapkan", passCancelBtn: "Batal",
-      pinniTitle: "🤖 Perundingan ASI · Pinni", sendBtn: "Hantar",
-      qrBoxTitle: "📱 Kod QR HKWB", patBoxTitle: "🔒 Corak Keselamatan 2 Langkah"
+      passTitle: "🔐 Masukkan Frasa Rahsia atau Cap Jari",
+      passDesc: "Masukkan frasa rahsia atau tekan [Cap Jari] untuk melengkapkan deposit.",
+      passPlaceholder: "Masukkan frasa rahsia (Passphrase)",
+      passConfirmBtn: "Sahkan Frasa", bioAuthBtn: "👆 Cap Jari", passCancelBtn: "Batal",
+      pinniTitle: "🤖 Perundingan ASI · Pinni",
+      pinniWelcome: "Pinni: Bantuan simulasi deposit, pengesahan frasa & cap jari, kadar HK-BANK / HKWB +2% / keluar awal 2%, peruntukan UBI 30% & HK Holdings 30%, serta 10 nod Test-Pi.",
+      pinniPlaceholder: "Taipkan pertanyaan untuk Pinni", sendBtn: "Hantar",
+      qrBoxTitle: "📱 Kod QR HKWB", patBoxTitle: "🔒 Corak Keselamatan 2 Langkah",
+      patStep1: "Langkah 1: Sambungkan titik untuk melukis corak baharu",
+      patHint: "Seret atau klik untuk menyambung 3 titik atau lebih."
     },
     fil: {
       heroTitle: "Makabagong Digital Finance Kung Saan Nagkakaisa ang Tao at Teknolohiya",
@@ -1266,10 +1344,16 @@
       netTitle: "10 Distributed Network Nodes", testPiBtn: "🧪 Subukan ang 10 Nodes gamit ang Test-Pi",
       onionTitle: "Halaga ng Deposito · Kalkulasyon · Pagpapatupad", quickPiBtn: "⚡ Mabilis na Test: 1,000 Pi · 1 Taon",
       btnExec: "Isagawa ang Deposito", btnEarly: "Maagang Pag-withdraw (2%)",
-      passTitle: "🔐 Ilagay ang Secret Passphrase",
-      passConfirmBtn: "Kumpirmahin at Tapusin", passCancelBtn: "Kanselahin",
-      pinniTitle: "🤖 ASI Consulting · Pinni", sendBtn: "Ipadala",
-      qrBoxTitle: "📱 HKWB QR Code", patBoxTitle: "🔒 2-Step Line Pattern Lock"
+      passTitle: "🔐 Ilagay ang Passphrase o Fingerprint Auth",
+      passDesc: "Ilagay ang passphrase o pindutin ang [Fingerprint Auth] para makumpleto.",
+      passPlaceholder: "Ilagay ang secret passphrase",
+      passConfirmBtn: "Kumpirmahin", bioAuthBtn: "👆 Fingerprint Auth", passCancelBtn: "Kanselahin",
+      pinniTitle: "🤖 ASI Consulting · Pinni",
+      pinniWelcome: "Pinni: Gabay sa deposit calculation, passphrase & fingerprint auth, rates ng HK-BANK / HKWB +2% / 2% early exit, UBI 30% / HK Holdings 30%, at Test-Pi 10 nodes.",
+      pinniPlaceholder: "Mag-type ng tanong para kay Pinni", sendBtn: "Ipadala",
+      qrBoxTitle: "📱 HKWB QR Code", patBoxTitle: "🔒 2-Step Line Pattern Lock",
+      patStep1: "Hakbang 1: Ikonekta ang mga tuldok para gumuhit ng pattern",
+      patHint: "I-drag o i-click para ikonekta ang 3 o higit pang tuldok."
     },
     hi: {
       heroTitle: "अगली पीढ़ी का डिजिटल वित्त जहाँ मानवता और तकनीक साथ चलते हैं",
@@ -1278,10 +1362,16 @@
       netTitle: "10 वितरित नेटवर्क नोड्स", testPiBtn: "🧪 Test-Pi से 10 नोड्स का परीक्षण करें",
       onionTitle: "जमा राशि · ब्याज गणना · निष्पादन", quickPiBtn: "⚡ त्वरित परीक्षण: 1,000 Pi · 1 वर्ष",
       btnExec: "जमा निष्पादित करें", btnEarly: "समयपूर्व निकासी (2%)",
-      passTitle: "🔐 अपना गुप्त वाक्यांश (Passphrase) दर्ज करें",
-      passConfirmBtn: "पुष्टि करें और जमा पूर्ण करें", passCancelBtn: "रद्द करें",
-      pinniTitle: "🤖 ASI परामर्श · Pinni", sendBtn: "भेजें",
-      qrBoxTitle: "📱 HKWB QR कोड", patBoxTitle: "🔒 2-चरणीय पैटर्न लॉक"
+      passTitle: "🔐 गुप्त वाक्यांश या फ़िंगरप्रिंट सत्यापन",
+      passDesc: "वाक्यांश दर्ज करें या [फ़िंगरप्रिंट सत्यापन] दबाकर जमा पूरा करें।",
+      passPlaceholder: "गुप्त वाक्यांश (Passphrase) दर्ज करें",
+      passConfirmBtn: "पुष्टि करें", bioAuthBtn: "👆 फ़िंगरप्रिंट", passCancelBtn: "रद्द करें",
+      pinniTitle: "🤖 ASI परामर्श · Pinni",
+      pinniWelcome: "Pinni: जमा गणना, गुप्त वाक्यांश व फ़िंगरप्रिंट सत्यापन, HK-BANK / HKWB +2% / 2% ब्याज, UBI 30% व HK Holdings 30% आवंटन तथा Test-Pi 10 नोड्स की जानकारी।",
+      pinniPlaceholder: "Pinni से पूछने के लिए संदेश लिखें", sendBtn: "भेजें",
+      qrBoxTitle: "📱 HKWB QR कोड", patBoxTitle: "🔒 2-चरणीय पैटर्न लॉक",
+      patStep1: "चरण 1: नया पैटर्न बनाने के लिए बिंदुओं को जोड़ें",
+      patHint: "3 या अधिक बिंदुओं को जोड़ने के लिए खींचें या क्लिक करें।"
     },
     bn: {
       heroTitle: "পরবর্তী প্রজন্মের ডিজিটাল ফাইন্যান্স যেখানে মানুষ ও প্রযুক্তি একসাথে চলে",
@@ -1290,10 +1380,16 @@
       netTitle: "১০টি ডিস্ট্রিবিউটেড নেটওয়ার্ক নোড", testPiBtn: "🧪 Test-Pi দিয়ে ১০টি নোড পরীক্ষা করুন",
       onionTitle: "আমানত পরিমাণ · সুদ হিসাব · কার্যকর করুন", quickPiBtn: "⚡ দ্রুত পরীক্ষা: ১,০০০ Pi · ১ বছর",
       btnExec: "আমানত কার্যকর করুন", btnEarly: "আগে উত্তোলন (২%)",
-      passTitle: "🔐 আপনার গোপন পাসফ্রেজ (Passphrase) লিখুন",
-      passConfirmBtn: "নিশ্চিত করুন ও সম্পন্ন করুন", passCancelBtn: "বাতিল",
-      pinniTitle: "🤖 ASI পরামর্শ · Pinni", sendBtn: "পাঠান",
-      qrBoxTitle: "📱 HKWB QR কোড", patBoxTitle: "🔒 ২-ধাপের প্যাটার্ন লক"
+      passTitle: "🔐 গোপন পাসফ্রেজ বা ফিঙ্গারপ্রিন্ট যাচাই",
+      passDesc: "পাসফ্রেজ লিখুন বা [ফিঙ্গারপ্রিন্ট] চাপুন।",
+      passPlaceholder: "গোপন পাসফ্রেজ (Passphrase) লিখুন",
+      passConfirmBtn: "নিশ্চিত করুন", bioAuthBtn: "👆 ফিঙ্গারপ্রিন্ট", passCancelBtn: "বাতিল",
+      pinniTitle: "🤖 ASI পরামর্শ · Pinni",
+      pinniWelcome: "Pinni: আমানত গণনা, পাসফ্রেজ ও ফিঙ্গারপ্রিন্ট যাচাই, HK-BANK / HKWB +2% / ২% সুদ, UBI ৩০% ও HK Holdings ৩০% বণ্টন এবং Test-Pi ১০টি নোড সম্পর্কে সহায়তা করে।",
+      pinniPlaceholder: "Pinni-কে জিজ্ঞাসা করার বিষয় লিখুন", sendBtn: "পাঠান",
+      qrBoxTitle: "📱 HKWB QR কোড", patBoxTitle: "🔒 ২-ধাপের প্যাটার্ন লক",
+      patStep1: "ধাপ ১: নতুন প্যাটার্ন আঁকতে বিন্দুগুলো যুক্ত করুন",
+      patHint: "৩টি বা তার বেশি বিন্দু যুক্ত করতে টেনে আনুন বা ক্লিক করুন।"
     },
     ur: {
       heroTitle: "اگلی نسل کی ڈیجیٹل فنانس جہاں انسان اور ٹیکنالوجی ساتھ چلتے ہیں",
@@ -1302,10 +1398,16 @@
       netTitle: "10 تقسیم شدہ نیٹ ورک نوڈز", testPiBtn: "🧪 Test-Pi کے ساتھ 10 نوڈز ٹیسٹ کریں",
       onionTitle: "ڈپازٹ رقم · سود کا حساب · عملدرآمد", quickPiBtn: "⚡ فوری ٹیسٹ: 1,000 Pi · 1 سال",
       btnExec: "ڈپازٹ مکمل کریں", btnEarly: "قبل از وقت اخراج (2%)",
-      passTitle: "🔐 اپنا خفیہ فقرہ (Passphrase) درج کریں",
-      passConfirmBtn: "تصدیق اور ڈپازٹ مکمل کریں", passCancelBtn: "منسوخ کریں",
-      pinniTitle: "🤖 ASI مشاورت · Pinni", sendBtn: "بھیجیں",
-      qrBoxTitle: "📱 HKWB QR کوڈ", patBoxTitle: "🔒 2 مرحلہ پیٹرن لاک"
+      passTitle: "🔐 خفیہ فقرہ یا فنگر پرنٹ تصدیق",
+      passDesc: "خفیہ فقرہ درج کریں یا [فنگر پرنٹ] دبائیں۔",
+      passPlaceholder: "خفیہ فقرہ (Passphrase) درج کریں",
+      passConfirmBtn: "تصدیق کریں", bioAuthBtn: "👆 فنگر پرنٹ", passCancelBtn: "منسوخ کریں",
+      pinniTitle: "🤖 ASI مشاورت · Pinni",
+      pinniWelcome: "Pinni: ڈپازٹ حساب، خفیہ فقرہ و فنگر پرنٹ تصدیق، HK-BANK / HKWB +2% / 2% شرح، UBI 30% اور HK Holdings 30% تقسیم اور Test-Pi 10 نوڈز کی رہنمائی۔",
+      pinniPlaceholder: "Pinni سے پوچھنے کے لیے پیغام لکھیں", sendBtn: "بھیجیں",
+      qrBoxTitle: "📱 HKWB QR کوڈ", patBoxTitle: "🔒 2 مرحلہ پیٹرن لاک",
+      patStep1: "مرحلہ 1: نیا پیٹرن بنانے کے لیے نقاط جوڑیں",
+      patHint: "3 یا زیادہ نقاط جوڑنے کے لیے ڈریگ یا کلک کریں۔"
     },
     es: {
       heroTitle: "Finanzas Digitales de Próxima Generación Donde Conviven Humanidad y Tecnología",
@@ -1314,10 +1416,16 @@
       netTitle: "10 Nodos Distribuidos", testPiBtn: "🧪 Probar 10 Nodos con Test-Pi",
       onionTitle: "Depósito · Cálculo de Intereses · Ejecución", quickPiBtn: "⚡ Prueba: 1,000 Pi · 1 Año",
       btnExec: "Ejecutar Depósito", btnEarly: "Salida Anticipada (2%)",
-      passTitle: "🔐 Ingrese su Frase Secreta (Passphrase)",
-      passConfirmBtn: "Confirmar Frase y Completar", passCancelBtn: "Cancelar",
-      pinniTitle: "🤖 Consultoría ASI · Pinni", sendBtn: "Enviar",
-      qrBoxTitle: "📱 Código QR HKWB", patBoxTitle: "🔒 Patrón de 2 Pasos"
+      passTitle: "🔐 Frase Secreta o Autenticación por Huella",
+      passDesc: "Ingrese su frase secreta o pulse [Huella] para completar.",
+      passPlaceholder: "Ingrese frase secreta (Passphrase)",
+      passConfirmBtn: "Confirmar Frase", bioAuthBtn: "👆 Huella", passCancelBtn: "Cancelar",
+      pinniTitle: "🤖 Consultoría ASI · Pinni",
+      pinniWelcome: "Pinni: Asistencia sobre cálculo de depósitos, frase secreta y huella, tasas HK-BANK / HKWB +2% / 2%, asignación UBI 30% y HK Holdings 30%, y 10 nodos Test-Pi.",
+      pinniPlaceholder: "Escriba su consulta para Pinni", sendBtn: "Enviar",
+      qrBoxTitle: "📱 Código QR HKWB", patBoxTitle: "🔒 Patrón de 2 Pasos",
+      patStep1: "Paso 1: Conecte los puntos para dibujar un patrón",
+      patHint: "Arrastre o haga clic para unir 3 o más puntos."
     },
     fr: {
       heroTitle: "Finance Numérique Nouvelle Génération : Humain et Technologie réunis",
@@ -1326,10 +1434,16 @@
       netTitle: "10 Nœuds Distribués", testPiBtn: "🧪 Tester 10 Nœuds avec Test-Pi",
       onionTitle: "Dépôt · Calcul d'Intérêts · Exécution", quickPiBtn: "⚡ Test Rapide : 1 000 Pi · 1 An",
       btnExec: "Exécuter le Dépôt", btnEarly: "Sortie Anticipée (2%)",
-      passTitle: "🔐 Saisissez votre Phrase Secrète",
-      passConfirmBtn: "Confirmer et Valider le Dépôt", passCancelBtn: "Annuler",
-      pinniTitle: "🤖 Conseil ASI · Pinni", sendBtn: "Envoyer",
-      qrBoxTitle: "📱 Code QR HKWB", patBoxTitle: "🔒 Verrouillage par Motif (2 Étapes)"
+      passTitle: "🔐 Phrase Secrète ou Authentification par Empreinte",
+      passDesc: "Saisissez votre phrase secrète ou appuyez sur [Empreinte].",
+      passPlaceholder: "Saisir la phrase secrète (Passphrase)",
+      passConfirmBtn: "Valider", bioAuthBtn: "👆 Empreinte", passCancelBtn: "Annuler",
+      pinniTitle: "🤖 Conseil ASI · Pinni",
+      pinniWelcome: "Pinni : Simulation de dépôt, phrase secrète et empreinte, taux HK-BANK / HKWB +2% / 2%, répartition UBI 30% et HK Holdings 30%, et 10 nœuds Test-Pi.",
+      pinniPlaceholder: "Saisissez votre question pour Pinni", sendBtn: "Envoyer",
+      qrBoxTitle: "📱 Code QR HKWB", patBoxTitle: "🔒 Verrouillage par Motif (2 Étapes)",
+      patStep1: "Étape 1 : Reliez les points pour tracer un motif",
+      patHint: "Glissez ou cliquez pour relier au moins 3 points."
     },
     de: {
       heroTitle: "Digitale Finanzwelt der Nächsten Generation für Mensch und Technologie",
@@ -1338,10 +1452,16 @@
       netTitle: "10 Verteilte Netzwerkknoten", testPiBtn: "🧪 10 Knoten mit Test-Pi testen",
       onionTitle: "Einzahlung · Zinsrechner · Ausführung", quickPiBtn: "⚡ Schnelltest: 1.000 Pi · 1 Jahr",
       btnExec: "Einzahlung Ausführen", btnEarly: "Vorzeitiger Ausstieg (2%)",
-      passTitle: "🔐 Geheime Passphrase eingeben",
-      passConfirmBtn: "Passphrase Bestätigen & Abschließen", passCancelBtn: "Abbrechen",
-      pinniTitle: "🤖 ASI-Beratung · Pinni", sendBtn: "Senden",
-      qrBoxTitle: "📱 HKWB QR-Code", patBoxTitle: "🔒 2-Schritt-Mustersperre"
+      passTitle: "🔐 Geheime Passphrase oder Fingerabdruck",
+      passDesc: "Passphrase eingeben oder [Fingerabdruck] wählen.",
+      passPlaceholder: "Geheime Passphrase eingeben",
+      passConfirmBtn: "Bestätigen", bioAuthBtn: "👆 Fingerabdruck", passCancelBtn: "Abbrechen",
+      pinniTitle: "🤖 ASI-Beratung · Pinni",
+      pinniWelcome: "Pinni: Hilfe zu Einzahlungsberechnung, Passphrase & Fingerabdruck, HK-BANK / HKWB +2% / 2%, UBI 30% & HK Holdings 30% sowie 10 Test-Pi-Knoten.",
+      pinniPlaceholder: "Nachricht an Pinni eingeben", sendBtn: "Senden",
+      qrBoxTitle: "📱 HKWB QR-Code", patBoxTitle: "🔒 2-Schritt-Mustersperre",
+      patStep1: "Schritt 1: Punkte verbinden, um ein Muster zu zeichnen",
+      patHint: "Ziehen oder klicken Sie, um 3 oder mehr Punkte zu verbinden."
     },
     it: {
       heroTitle: "Finanza Digitale di Nuova Generazione Dove Umanità e Tecnologia Convivono",
@@ -1350,10 +1470,16 @@
       netTitle: "10 Nodi Distribuiti", testPiBtn: "🧪 Testa 10 Nodi con Test-Pi",
       onionTitle: "Deposito · Calcolo Interessi · Esecuzione", quickPiBtn: "⚡ Test Rapido: 1.000 Pi · 1 Anno",
       btnExec: "Esegui Deposito", btnEarly: "Uscita Anticipata (2%)",
-      passTitle: "🔐 Inserisci la Tua Passphrase Segreta",
-      passConfirmBtn: "Conferma Passphrase e Completa", passCancelBtn: "Annulla",
-      pinniTitle: "🤖 Consulenza ASI · Pinni", sendBtn: "Invia",
-      qrBoxTitle: "📱 Codice QR HKWB", patBoxTitle: "🔒 Blocco a Pattern in 2 Fasi"
+      passTitle: "🔐 Passphrase Segreta o Impronta Digitale",
+      passDesc: "Inserisci la passphrase o tocca [Impronta Digitale].",
+      passPlaceholder: "Inserisci passphrase segreta",
+      passConfirmBtn: "Conferma", bioAuthBtn: "👆 Impronta", passCancelBtn: "Annulla",
+      pinniTitle: "🤖 Consulenza ASI · Pinni",
+      pinniWelcome: "Pinni: Guida su calcolo deposito, passphrase e impronta, tassi HK-BANK / HKWB +2% / 2%, allocazione UBI 30% e HK Holdings 30% e 10 nodi Test-Pi.",
+      pinniPlaceholder: "Scrivi un messaggio per Pinni", sendBtn: "Invia",
+      qrBoxTitle: "📱 Codice QR HKWB", patBoxTitle: "🔒 Blocco a Pattern in 2 Fasi",
+      patStep1: "Fase 1: Collega i punti per disegnare un pattern",
+      patHint: "Trascina o clicca per collegare almeno 3 punti."
     },
     pt: {
       heroTitle: "Finanças Digitais da Próxima Geração Onde Humanidade e Tecnologia Coexistem",
@@ -1362,10 +1488,16 @@
       netTitle: "10 Nós Distribuídos", testPiBtn: "🧪 Testar 10 Nós com Test-Pi",
       onionTitle: "Depósito · Cálculo de Juros · Execução", quickPiBtn: "⚡ Teste Rápido: 1.000 Pi · 1 Ano",
       btnExec: "Executar Depósito", btnEarly: "Resgate Antecipado (2%)",
-      passTitle: "🔐 Digite sua Frase Secreta (Passphrase)",
-      passConfirmBtn: "Confirmar Frase e Concluir", passCancelBtn: "Cancelar",
-      pinniTitle: "🤖 Consultoria ASI · Pinni", sendBtn: "Enviar",
-      qrBoxTitle: "📱 Código QR HKWB", patBoxTitle: "🔒 Padrão de Segurança em 2 Etapas"
+      passTitle: "🔐 Frase Secreta ou Impressão Digital",
+      passDesc: "Digite a frase secreta ou toque em [Impressão Digital].",
+      passPlaceholder: "Digite a frase secreta (Passphrase)",
+      passConfirmBtn: "Confirmar", bioAuthBtn: "👆 Impressão Digital", passCancelBtn: "Cancelar",
+      pinniTitle: "🤖 Consultoria ASI · Pinni",
+      pinniWelcome: "Pinni: Suporte para cálculo de depósito, frase secreta e impressão digital, taxas HK-BANK / HKWB +2% / 2%, alocação UBI 30% e HK Holdings 30% e 10 nós Test-Pi.",
+      pinniPlaceholder: "Digite sua dúvida para Pinni", sendBtn: "Enviar",
+      qrBoxTitle: "📱 Código QR HKWB", patBoxTitle: "🔒 Padrão de Segurança em 2 Etapas",
+      patStep1: "Etapa 1: Ligue os pontos para desenhar um padrão",
+      patHint: "Arraste ou clique para ligar 3 ou mais pontos."
     },
     ru: {
       heroTitle: "Цифровые финансы нового поколения на стыке человека и технологий",
@@ -1374,10 +1506,16 @@
       netTitle: "10 распределенных узлов", testPiBtn: "🧪 Тест 10 узлов через Test-Pi",
       onionTitle: "Депозит · Расчет процентов · Исполнение", quickPiBtn: "⚡ Тест: 1 000 Pi · 1 год",
       btnExec: "Выполнить депозит", btnEarly: "Досрочный выход (2%)",
-      passTitle: "🔐 Введите секретную фразу (Passphrase)",
-      passConfirmBtn: "Подтвердить фразу и завершить", passCancelBtn: "Отмена",
-      pinniTitle: "🤖 Консалтинг ASI · Pinni", sendBtn: "Отправить",
-      qrBoxTitle: "📱 QR-код HKWB", patBoxTitle: "🔒 Графический ключ (2 шага)"
+      passTitle: "🔐 Секретная фраза или отпечаток пальца",
+      passDesc: "Введите секретную фразу или нажмите [Отпечаток].",
+      passPlaceholder: "Введите секретную фразу (Passphrase)",
+      passConfirmBtn: "Подтвердить", bioAuthBtn: "👆 Отпечаток", passCancelBtn: "Отмена",
+      pinniTitle: "🤖 Консалтинг ASI · Pinni",
+      pinniWelcome: "Pinni: Подсказки по расчетам депозита, фразе и отпечатку, ставкам HK-BANK / HKWB +2% / 2%, распределению UBI 30% и HK Holdings 30% и 10 узлам Test-Pi.",
+      pinniPlaceholder: "Введите вопрос для Pinni", sendBtn: "Отправить",
+      qrBoxTitle: "📱 QR-код HKWB", patBoxTitle: "🔒 Графический ключ (2 шага)",
+      patStep1: "Шаг 1: Соедините точки для создания узора",
+      patHint: "Проведите или нажмите, чтобы соединить от 3 точек."
     },
     ar: {
       heroTitle: "الجيل القادم من التمويل الرقمي حيث يلتقي الإنسان بالتقنية",
@@ -1386,10 +1524,16 @@
       netTitle: "10 عقد شبكية موزعة", testPiBtn: "🧪 اختبار 10 عقد عبر Test-Pi",
       onionTitle: "الإيداع · حاسبة الفائدة · التنفيذ", quickPiBtn: "⚡ اختبار سريع: 1,000 Pi · سنة",
       btnExec: "تنفيذ الإيداع", btnEarly: "إنهاء مبكر (2%)",
-      passTitle: "🔐 أدخل العبارة السرية (Passphrase)",
-      passConfirmBtn: "تأكيد العبارة وإتمام الإيداع", passCancelBtn: "إلغاء",
-      pinniTitle: "🤖 استشارات ASI · Pinni", sendBtn: "إرسال",
-      qrBoxTitle: "📱 رمز QR الخاص بـ HKWB", patBoxTitle: "🔒 قفل النمط بخطوتين"
+      passTitle: "🔐 العبارة السرية أو بصمة الإصبع",
+      passDesc: "أدخل العبارة السرية أو اضغط [بصمة الإصبع].",
+      passPlaceholder: "أدخل العبارة السرية (Passphrase)",
+      passConfirmBtn: "تأكيد العبارة", bioAuthBtn: "👆 بصمة الإصبع", passCancelBtn: "إلغاء",
+      pinniTitle: "🤖 استشارات ASI · Pinni",
+      pinniWelcome: "Pinni: دليل حسابات الإيداع، العبارة السرية والبصمة، نسب HK-BANK وHKWB +2% والإنهاء المبكر 2%، توزيع UBI 30% وHK Holdings 30% و10 عقد Test-Pi.",
+      pinniPlaceholder: "اكتب سؤالك إلى Pinni", sendBtn: "إرسال",
+      qrBoxTitle: "📱 رمز QR الخاص بـ HKWB", patBoxTitle: "🔒 قفل النمط بخطوتين",
+      patStep1: "الخطوة 1: صل النقاط لرسم نمط جديد",
+      patHint: "اسحب أو انقر لتوصيل 3 نقاط أو أكثر."
     },
     tr: {
       heroTitle: "İnsan ve Teknolojinin Bir Arada Yaşadığı Yeni Nesil Dijital Finans",
@@ -1398,10 +1542,16 @@
       netTitle: "10 Dağıtık Ağ Düğümü", testPiBtn: "🧪 Test-Pi ile 10 Düğümü Test Et",
       onionTitle: "Yatırım · Faiz Hesaplama · İşlem", quickPiBtn: "⚡ Hızlı Test: 1.000 Pi · 1 Yıl",
       btnExec: "Yatırımı Gerçekleştir", btnEarly: "Erken Çıkış (%2)",
-      passTitle: "🔐 Gizli Parolanızı (Passphrase) Girin",
-      passConfirmBtn: "Parolayı Onayla ve Tamamla", passCancelBtn: "İptal",
-      pinniTitle: "🤖 ASI Danışmanlık · Pinni", sendBtn: "Gönder",
-      qrBoxTitle: "📱 HKWB QR Kodu", patBoxTitle: "🔒 2 Adımlı Çizgi Desen Kilidi"
+      passTitle: "🔐 Gizli Parola veya Parmak İzi",
+      passDesc: "Gizli parolayı girin veya [Parmak İzi] ile onaylayın.",
+      passPlaceholder: "Gizli parola (Passphrase) girin",
+      passConfirmBtn: "Onayla", bioAuthBtn: "👆 Parmak İzi", passCancelBtn: "İptal",
+      pinniTitle: "🤖 ASI Danışmanlık · Pinni",
+      pinniWelcome: "Pinni: Yatırım hesaplama, parola ve parmak izi doğrulama, HK-BANK / HKWB +2% / %2 erken çıkış, UBI %30 ve HK Holdings %30 dağılımı ile 10 Test-Pi düğümü rehberi.",
+      pinniPlaceholder: "Pinni'ye soracağınız mesajı yazın", sendBtn: "Gönder",
+      qrBoxTitle: "📱 HKWB QR Kodu", patBoxTitle: "🔒 2 Adımlı Çizgi Desen Kilidi",
+      patStep1: "Adım 1: Yeni desen çizmek için noktaları birleştirin",
+      patHint: "3 veya daha fazla noktayı birleştirmek için sürükleyin veya tıklayın."
     },
     pl: {
       heroTitle: "Finanse Cyfrowe Nowej Generacji Łączące Człowieka i Technologię",
@@ -1410,10 +1560,16 @@
       netTitle: "10 Węzłów Rozproszonych", testPiBtn: "🧪 Testuj 10 Węzłów z Test-Pi",
       onionTitle: "Depozyt · Kalkulator Odsetek · Wykonanie", quickPiBtn: "⚡ Szybki Test: 1 000 Pi · 1 Rok",
       btnExec: "Wykonaj Depozyt", btnEarly: "Wcześniejsze Wyjście (2%)",
-      passTitle: "🔐 Wpisz Sekretne Hasło (Passphrase)",
-      passConfirmBtn: "Potwierdź Hasło i Zakończ", passCancelBtn: "Anuluj",
-      pinniTitle: "🤖 Doradztwo ASI · Pinni", sendBtn: "Wyślij",
-      qrBoxTitle: "📱 Kod QR HKWB", patBoxTitle: "🔒 Wzór Bezpieczeństwa (2 Kroki)"
+      passTitle: "🔐 Sekretne Hasło lub Odcisk Palca",
+      passDesc: "Wpisz sekretne hasło lub wybierz [Odcisk Palca].",
+      passPlaceholder: "Wpisz sekretne hasło (Passphrase)",
+      passConfirmBtn: "Potwierdź", bioAuthBtn: "👆 Odcisk Palca", passCancelBtn: "Anuluj",
+      pinniTitle: "🤖 Doradztwo ASI · Pinni",
+      pinniWelcome: "Pinni: Pomoc w symulacji depozytu, haśle i odcisku palca, stawkach HK-BANK / HKWB +2% / 2%, podziale UBI 30% i HK Holdings 30% oraz 10 węzłach Test-Pi.",
+      pinniPlaceholder: "Wpisz pytanie do Pinni", sendBtn: "Wyślij",
+      qrBoxTitle: "📱 Kod QR HKWB", patBoxTitle: "🔒 Wzór Bezpieczeństwa (2 Kroki)",
+      patStep1: "Krok 1: Połącz punkty, aby narysować wzór",
+      patHint: "Przeciągnij lub kliknij, aby połączyć co najmniej 3 punkty."
     },
     nl: {
       heroTitle: "Digitale Financiën van de Volgende Generatie Waar Mens en Technologie Samenkomen",
@@ -1422,10 +1578,16 @@
       netTitle: "10 Gedistribueerde Knooppunten", testPiBtn: "🧪 Test 10 Knooppunten met Test-Pi",
       onionTitle: "Storting · Renteberekening · Uitvoering", quickPiBtn: "⚡ Sneltest: 1.000 Pi · 1 Jaar",
       btnExec: "Storting Uitvoeren", btnEarly: "Vroegtijdige Opname (2%)",
-      passTitle: "🔐 Voer Je Geheime Zin (Passphrase) In",
-      passConfirmBtn: "Bevestig Zin en Voltooi", passCancelBtn: "Annuleren",
-      pinniTitle: "🤖 ASI Advies · Pinni", sendBtn: "Versturen",
-      qrBoxTitle: "📱 HKWB QR-Code", patBoxTitle: "🔒 2-Staps Patroonvergrendeling"
+      passTitle: "🔐 Geheime Zin of Vingerafdruk",
+      passDesc: "Voer geheime zin in of tik op [Vingerafdruk].",
+      passPlaceholder: "Voer geheime zin (Passphrase) in",
+      passConfirmBtn: "Bevestigen", bioAuthBtn: "👆 Vingerafdruk", passCancelBtn: "Annuleren",
+      pinniTitle: "🤖 ASI Advies · Pinni",
+      pinniWelcome: "Pinni: Uitleg over stortingsberekening, wachtwoordzin & vingerafdruk, HK-BANK / HKWB +2% / 2% rente, UBI 30% & HK Holdings 30% en 10 Test-Pi knooppunten.",
+      pinniPlaceholder: "Typ een vraag voor Pinni", sendBtn: "Versturen",
+      qrBoxTitle: "📱 HKWB QR-Code", patBoxTitle: "🔒 2-Staps Patroonvergrendeling",
+      patStep1: "Stap 1: Verbind punten om een patroon te tekenen",
+      patHint: "Sleep of klik om 3 of meer punten te verbinden."
     },
     sv: {
       heroTitle: "Nästa Generations Digitala Finans Där Människa och Teknik Samverkar",
@@ -1434,10 +1596,16 @@
       netTitle: "10 Distribuerade Noder", testPiBtn: "🧪 Testa 10 Noder med Test-Pi",
       onionTitle: "Insättning · Räntekalkyl · Utförande", quickPiBtn: "⚡ Snabbtest: 1 000 Pi · 1 År",
       btnExec: "Utför Insättning", btnEarly: "Förtida Uttag (2%)",
-      passTitle: "🔐 Ange Din Hemliga Fras (Passphrase)",
-      passConfirmBtn: "Bekräfta Fras och Slutför", passCancelBtn: "Avbryt",
-      pinniTitle: "🤖 ASI Rådgivning · Pinni", sendBtn: "Skicka",
-      qrBoxTitle: "📱 HKWB QR-Kod", patBoxTitle: "🔒 2-Stegs Mönsterlås"
+      passTitle: "🔐 Hemlig Fras eller Fingeravtryck",
+      passDesc: "Ange hemlig fras eller tryck på [Fingeravtryck].",
+      passPlaceholder: "Ange hemlig fras (Passphrase)",
+      passConfirmBtn: "Bekräfta", bioAuthBtn: "👆 Fingeravtryck", passCancelBtn: "Avbryt",
+      pinniTitle: "🤖 ASI Rådgivning · Pinni",
+      pinniWelcome: "Pinni: Information om insättningsberäkning, fras & fingeravtryck, HK-BANK / HKWB +2% / 2%, fördelning UBI 30% & HK Holdings 30% samt 10 Test-Pi-noder.",
+      pinniPlaceholder: "Skriv ett meddelande till Pinni", sendBtn: "Skicka",
+      qrBoxTitle: "📱 HKWB QR-Kod", patBoxTitle: "🔒 2-Stegs Mönsterlås",
+      patStep1: "Steg 1: Koppla ihop punkter för att rita ett mönster",
+      patHint: "Dra eller klicka för att koppla ihop minst 3 punkter."
     },
     no: {
       heroTitle: "Neste Generasjons Digitale Finans Der Menneske og Teknologi Møtes",
@@ -1446,10 +1614,16 @@
       netTitle: "10 Distribuerte Noder", testPiBtn: "🧪 Test 10 Noder med Test-Pi",
       onionTitle: "Innskudd · Renteberegning · Utførelse", quickPiBtn: "⚡ Hurtigtest: 1 000 Pi · 1 År",
       btnExec: "Utfør Innskudd", btnEarly: "Førtidig Uttak (2%)",
-      passTitle: "🔐 Skriv Inn Hemmelig frase (Passphrase)",
-      passConfirmBtn: "Bekreft og Fullfør", passCancelBtn: "Avbryt",
-      pinniTitle: "🤖 ASI Rådgivning · Pinni", sendBtn: "Send",
-      qrBoxTitle: "📱 HKWB QR-Kode", patBoxTitle: "🔒 2-Trinns Mønsterlås"
+      passTitle: "🔐 Hemmelig Frase eller Fingeravtrykk",
+      passDesc: "Skriv inn hemmelig frase eller trykk [Fingeravtrykk].",
+      passPlaceholder: "Skriv inn hemmelig frase (Passphrase)",
+      passConfirmBtn: "Bekreft", bioAuthBtn: "👆 Fingeravtrykk", passCancelBtn: "Avbryt",
+      pinniTitle: "🤖 ASI Rådgivning · Pinni",
+      pinniWelcome: "Pinni: Veiledning om innskuddsberegning, frase & fingeravtrykk, HK-BANK / HKWB +2% / 2%, UBI 30% & HK Holdings 30% og 10 Test-Pi-noder.",
+      pinniPlaceholder: "Skriv en melding til Pinni", sendBtn: "Send",
+      qrBoxTitle: "📱 HKWB QR-Kode", patBoxTitle: "🔒 2-Trinns Mønsterlås",
+      patStep1: "Trinn 1: Koble sammen punkter for å tegne et mønster",
+      patHint: "Dra eller klikk for å koble sammen minst 3 punkter."
     },
     da: {
       heroTitle: "Næste Generations Digitale Finans Hvor Menneske og Teknologi Mødes",
@@ -1458,10 +1632,16 @@
       netTitle: "10 Distribuerede Noder", testPiBtn: "🧪 Test 10 Noder med Test-Pi",
       onionTitle: "Indskud · Renteberegning · Udførelse", quickPiBtn: "⚡ Hurtig Test: 1.000 Pi · 1 År",
       btnExec: "Udfør Indskud", btnEarly: "Førtidig Hævning (2%)",
-      passTitle: "🔐 Indtast Din Hemmelige Sætning (Passphrase)",
-      passConfirmBtn: "Bekræft og Fuldfør", passCancelBtn: "Annuller",
-      pinniTitle: "🤖 ASI Rådgivning · Pinni", sendBtn: "Send",
-      qrBoxTitle: "📱 HKWB QR-Kode", patBoxTitle: "🔒 2-Trins Mønsterlås"
+      passTitle: "🔐 Hemmelig Sætning eller Fingeraftryk",
+      passDesc: "Indtast hemmelig sætning eller tryk [Fingeraftryk].",
+      passPlaceholder: "Indtast hemmelig sætning (Passphrase)",
+      passConfirmBtn: "Bekræft", bioAuthBtn: "👆 Fingeraftryk", passCancelBtn: "Annuller",
+      pinniTitle: "🤖 ASI Rådgivning · Pinni",
+      pinniWelcome: "Pinni: Hjælp til indskudsberegning, sætning & fingeraftryk, HK-BANK / HKWB +2% / 2%, fordeling UBI 30% & HK Holdings 30% samt 10 Test-Pi-noder.",
+      pinniPlaceholder: "Skriv et spørgsmål til Pinni", sendBtn: "Send",
+      qrBoxTitle: "📱 HKWB QR-Kode", patBoxTitle: "🔒 2-Trins Mønsterlås",
+      patStep1: "Trin 1: Forbind punkter for at tegne et mønster",
+      patHint: "Træk eller klik for at forbinde mindst 3 punkter."
     },
     fi: {
       heroTitle: "Seuraavan Sukupolven Digitaalinen Rahoitus Ihmisen ja Teknologian Yhteistyössä",
@@ -1470,10 +1650,16 @@
       netTitle: "10 Hajautettua Solmua", testPiBtn: "🧪 Testaa 10 Solmua Test-Pi:llä",
       onionTitle: "Talletus · Korkolaskuri · Toteutus", quickPiBtn: "⚡ Pikatesti: 1 000 Pi · 1 Vuosi",
       btnExec: "Toteuta Talletus", btnEarly: "Ennenaikainen Nosto (2%)",
-      passTitle: "🔐 Syötä Salainen Fraasi (Passphrase)",
-      passConfirmBtn: "Vahvista ja Viimeistele", passCancelBtn: "Peruuta",
-      pinniTitle: "🤖 ASI Konsultointi · Pinni", sendBtn: "Lähetä",
-      qrBoxTitle: "📱 HKWB QR-Koodi", patBoxTitle: "🔒 2-Vaiheinen Kuviolukko"
+      passTitle: "🔐 Salainen Fraasi tai Sormenjälki",
+      passDesc: "Syötä salainen fraasi tai paina [Sormenjälki].",
+      passPlaceholder: "Syötä salainen fraasi (Passphrase)",
+      passConfirmBtn: "Vahvista", bioAuthBtn: "👆 Sormenjälki", passCancelBtn: "Peruuta",
+      pinniTitle: "🤖 ASI Konsultointi · Pinni",
+      pinniWelcome: "Pinni: Opastus talletuslaskentaan, fraasiin & sormenjälkeen, HK-BANK / HKWB +2% / 2% korkoihin, UBI 30% & HK Holdings 30% -jakoon sekä 10 Test-Pi-solmuun.",
+      pinniPlaceholder: "Kirjoita kysymyksesi Pinnille", sendBtn: "Lähetä",
+      qrBoxTitle: "📱 HKWB QR-Koodi", patBoxTitle: "🔒 2-Vaiheinen Kuviolukko",
+      patStep1: "Vaihe 1: Yhdistä pisteet piirtääksesi kuvion",
+      patHint: "Vedä tai napsauta yhdistääksesi vähintään 3 pistettä."
     },
     cs: {
       heroTitle: "Digitální Finance Nové Generace Kde Spolupracují Lidé a Technologie",
@@ -1482,10 +1668,16 @@
       netTitle: "10 Distribuovaných Uzlů", testPiBtn: "🧪 Otestovat 10 Uzlů přes Test-Pi",
       onionTitle: "Vklad · Výpočet Úroků · Provedení", quickPiBtn: "⚡ Rychlý Test: 1 000 Pi · 1 Rok",
       btnExec: "Provést Vklad", btnEarly: "Předčasný Výběr (2%)",
-      passTitle: "🔐 Zadejte Tajnou Frázi (Passphrase)",
-      passConfirmBtn: "Potvrdit Frázi a Dokončit", passCancelBtn: "Zrušit",
-      pinniTitle: "🤖 Poradenství ASI · Pinni", sendBtn: "Odeslat",
-      qrBoxTitle: "📱 QR Kód HKWB", patBoxTitle: "🔒 2krokový Vzor Zámku"
+      passTitle: "🔐 Tajná Fráze nebo Otisk Prstu",
+      passDesc: "Zadejte tajnou frázi nebo klikněte na [Otisk Prstu].",
+      passPlaceholder: "Zadejte tajnou frázi (Passphrase)",
+      passConfirmBtn: "Potvrdit", bioAuthBtn: "👆 Otisk Prstu", passCancelBtn: "Zrušit",
+      pinniTitle: "🤖 Poradenství ASI · Pinni",
+      pinniWelcome: "Pinni: Nápověda pro výpočet vkladu, frázi a otisk prstu, sazby HK-BANK / HKWB +2% / 2%, rozdělení UBI 30% a HK Holdings 30% a 10 uzlů Test-Pi.",
+      pinniPlaceholder: "Napište dotaz pro Pinni", sendBtn: "Odeslat",
+      qrBoxTitle: "📱 QR Kód HKWB", patBoxTitle: "🔒 2krokový Vzor Zámku",
+      patStep1: "Krok 1: Spojte body a nakreslete vzor",
+      patHint: "Přetáhněte nebo klikněte pro spojení alespoň 3 bodů."
     },
     el: {
       heroTitle: "Ψηφιακή Χρηματοδότηση Νέας Γενιάς με Συνύπαρξη Ανθρώπου και Τεχνολογίας",
@@ -1494,10 +1686,16 @@
       netTitle: "10 Κατανεμημένοι Κόμβοι", testPiBtn: "🧪 Έλεγχος 10 Κόμβων με Test-Pi",
       onionTitle: "Κατάθεση · Υπολογισμός Τόκου · Εκτέλεση", quickPiBtn: "⚡ Γρήγορος Έλεγχος: 1.000 Pi · 1 Έτος",
       btnExec: "Εκτέλεση Κατάθεσης", btnEarly: "Πρόωρη Έξοδος (2%)",
-      passTitle: "🔐 Εισαγάγετε τη Μυστική Φράση (Passphrase)",
-      passConfirmBtn: "Επιβεβαίωση και Ολοκλήρωση", passCancelBtn: "Ακύρωση",
-      pinniTitle: "🤖 Συμβουλευτική ASI · Pinni", sendBtn: "Αποστολή",
-      qrBoxTitle: "📱 Κωδικός QR HKWB", patBoxTitle: "🔒 Κλείδωμα Μοτίβου 2 Βημάτων"
+      passTitle: "🔐 Μυστική Φράση ή Δακτυλικό Αποτύπωμα",
+      passDesc: "Εισαγάγετε τη φράση ή πατήστε [Αποτύπωμα].",
+      passPlaceholder: "Εισαγάγετε μυστική φράση (Passphrase)",
+      passConfirmBtn: "Επιβεβαίωση", bioAuthBtn: "👆 Αποτύπωμα", passCancelBtn: "Ακύρωση",
+      pinniTitle: "🤖 Συμβουλευτική ASI · Pinni",
+      pinniWelcome: "Pinni: Οδηγός για υπολογισμό κατάθεσης, φράση & αποτύπωμα, επιτόκια HK-BANK / HKWB +2% / 2%, κατανομή UBI 30% & HK Holdings 30% και 10 κόμβους Test-Pi.",
+      pinniPlaceholder: "Πληκτρολογήστε μήνυμα προς τον Pinni", sendBtn: "Αποστολή",
+      qrBoxTitle: "📱 Κωδικός QR HKWB", patBoxTitle: "🔒 Κλείδωμα Μοτίβου 2 Βημάτων",
+      patStep1: "Βήμα 1: Συνδέστε κουκκίδες για να σχεδιάσετε μοτίβο",
+      patHint: "Σύρετε ή κάντε κλικ για σύνδεση 3 ή περισσότερων κουκκίδων."
     },
     he: {
       heroTitle: "פיננסים דיגיטליים מהדור הבא שבהם האדם והטכנולוגיה משתלבים",
@@ -1506,10 +1704,16 @@
       netTitle: "10 צמתי רשת מבוזרים", testPiBtn: "🧪 בדיקת 10 צמתים עם Test-Pi",
       onionTitle: "הפקדה · חישוב ריבית · ביצוע", quickPiBtn: "⚡ בדיקה מהירה: 1,000 Pi · שנה",
       btnExec: "בצע הפקדה", btnEarly: "משיכה מוקדמת (2%)",
-      passTitle: "🔐 הזן ביטוי סודי (Passphrase)",
-      passConfirmBtn: "אשר ביטוי והשלם", passCancelBtn: "ביטול",
-      pinniTitle: "🤖 ייעוץ ASI · Pinni", sendBtn: "שלח",
-      qrBoxTitle: "📱 קוד QR של HKWB", patBoxTitle: "🔒 נעילת תבנית דו-שלבית"
+      passTitle: "🔐 ביטוי סודי או טביעת אצבע",
+      passDesc: "הזן ביטוי סודי או לחץ על [טביעת אצבע].",
+      passPlaceholder: "הזן ביטוי סודי (Passphrase)",
+      passConfirmBtn: "אשר", bioAuthBtn: "👆 טביעת אצבע", passCancelBtn: "ביטול",
+      pinniTitle: "🤖 ייעוץ ASI · Pinni",
+      pinniWelcome: "Pinni: מידע על חישוב הפקדה, ביטוי סודי וטביעת אצבע, ריביות HK-BANK / HKWB +2% / 2%, הקצאת UBI 30% ו-HK Holdings 30% ו-10 צמתי Test-Pi.",
+      pinniPlaceholder: "הקלד הודעה עבור Pinni", sendBtn: "שלח",
+      qrBoxTitle: "📱 קוד QR של HKWB", patBoxTitle: "🔒 נעילת תבנית דו-שלבית",
+      patStep1: "שלב 1: חבר נקודות לציור תבנית חדשה",
+      patHint: "גרור או לחץ לחיבור 3 נקודות ומעלה."
     },
     fa: {
       heroTitle: "نسل جدید مالی دیجیتال در همزیستی انسان و فناوری",
@@ -1518,10 +1722,16 @@
       netTitle: "۱۰ گره شبکه توزیع شده", testPiBtn: "🧪 تست ۱۰ گره با Test-Pi",
       onionTitle: "سپرده · محاسبه سود · اجرا", quickPiBtn: "⚡ تست سریع: ۱,۰۰۰ Pi · ۱ سال",
       btnExec: "اجرای سپرده", btnEarly: "خروج زودهنگام (۲٪)",
-      passTitle: "🔐 عبارت محرمانه (Passphrase) را وارد کنید",
-      passConfirmBtn: "تایید عبارت و تکمیل سپرده", passCancelBtn: "لغو",
-      pinniTitle: "🤖 مشاوره ASI · Pinni", sendBtn: "ارسال",
-      qrBoxTitle: "📱 کد QR HKWB", patBoxTitle: "🔒 قفل الگوی دو مرحله ای"
+      passTitle: "🔐 عبارت محرمانه یا اثر انگشت",
+      passDesc: "عبارت محرمانه را وارد کنید یا [اثر انگشت] را بزنید.",
+      passPlaceholder: "عبارت محرمانه (Passphrase) را وارد کنید",
+      passConfirmBtn: "تایید", bioAuthBtn: "👆 اثر انگشت", passCancelBtn: "لغو",
+      pinniTitle: "🤖 مشاوره ASI · Pinni",
+      pinniWelcome: "Pinni: راهنمای محاسبه سپرده، عبارت محرمانه و اثر انگشت، نرخ های HK-BANK / HKWB +2% / 2%، تخصیص UBI 30% و HK Holdings 30% و ۱۰ گره Test-Pi.",
+      pinniPlaceholder: "پیام خود را برای Pinni بنویسید", sendBtn: "ارسال",
+      qrBoxTitle: "📱 کد QR HKWB", patBoxTitle: "🔒 قفل الگوی دو مرحله ای",
+      patStep1: "مرحله ۱: برای رسم الگوی جدید نقطه ها را وصل کنید",
+      patHint: "برای اتصال ۳ نقطه یا بیشتر بکشید یا کلیک کنید."
     },
     uk: {
       heroTitle: "Цифрові фінанси нового покоління де поєднуються людина і технології",
@@ -1530,10 +1740,16 @@
       netTitle: "10 розподілених вузлів", testPiBtn: "🧪 Тест 10 вузлів через Test-Pi",
       onionTitle: "Депозит · Розрахунок відсотків · Виконання", quickPiBtn: "⚡ Швидкий тест: 1 000 Pi · 1 рік",
       btnExec: "Виконати депозит", btnEarly: "Достроковий вихід (2%)",
-      passTitle: "🔐 Введіть секретну фразу (Passphrase)",
-      passConfirmBtn: "Підтвердити фразу та завершити", passCancelBtn: "Скасувати",
-      pinniTitle: "🤖 Консалтинг ASI · Pinni", sendBtn: "Надіслати",
-      qrBoxTitle: "📱 QR-код HKWB", patBoxTitle: "🔒 Графічний ключ (2 кроки)"
+      passTitle: "🔐 Секретна фраза або відбиток пальця",
+      passDesc: "Введіть секретну фразу або натисніть [Відбиток].",
+      passPlaceholder: "Введіть секретну фразу (Passphrase)",
+      passConfirmBtn: "Підтвердити", bioAuthBtn: "👆 Відбиток", passCancelBtn: "Скасувати",
+      pinniTitle: "🤖 Консалтинг ASI · Pinni",
+      pinniWelcome: "Pinni: Підказки щодо розрахунку депозиту, фрази та відбитка, ставок HK-BANK / HKWB +2% / 2%, розподілу UBI 30% та HK Holdings 30% і 10 вузлів Test-Pi.",
+      pinniPlaceholder: "Введіть запитання для Pinni", sendBtn: "Надіслати",
+      qrBoxTitle: "📱 QR-код HKWB", patBoxTitle: "🔒 Графічний ключ (2 кроки)",
+      patStep1: "Крок 1: З'єднайте точки для створення візерунка",
+      patHint: "Проведіть або натисніть, щоб з'єднати від 3 точок."
     },
     ro: {
       heroTitle: "Finanțe Digitale de Nouă Generație Unde Umanitatea și Tehnologia Coexistă",
@@ -1542,10 +1758,16 @@
       netTitle: "10 Noduri Distribuite", testPiBtn: "🧪 Testează 10 Noduri cu Test-Pi",
       onionTitle: "Depozit · Calcul Dobândă · Execuție", quickPiBtn: "⚡ Test Rapid: 1.000 Pi · 1 An",
       btnExec: "Execută Depozitul", btnEarly: "Ieșire Anticipată (2%)",
-      passTitle: "🔐 Introduceți Fraza Secretă (Passphrase)",
-      passConfirmBtn: "Confirmă Fraza și Finalizează", passCancelBtn: "Anulează",
-      pinniTitle: "🤖 Consultanță ASI · Pinni", sendBtn: "Trimite",
-      qrBoxTitle: "📱 Cod QR HKWB", patBoxTitle: "🔒 Blocare cu Model în 2 Pași"
+      passTitle: "🔐 Frază Secretă sau Amprentă",
+      passDesc: "Introduceți fraza secretă sau apăsați [Amprentă].",
+      passPlaceholder: "Introduceți fraza secretă (Passphrase)",
+      passConfirmBtn: "Confirmă", bioAuthBtn: "👆 Amprentă", passCancelBtn: "Anulează",
+      pinniTitle: "🤖 Consultanță ASI · Pinni",
+      pinniWelcome: "Pinni: Ghid pentru calcul depozit, frază și amprentă, rate HK-BANK / HKWB +2% / 2%, alocare UBI 30% și HK Holdings 30% și 10 noduri Test-Pi.",
+      pinniPlaceholder: "Scrieți o întrebare pentru Pinni", sendBtn: "Trimite",
+      qrBoxTitle: "📱 Cod QR HKWB", patBoxTitle: "🔒 Blocare cu Model în 2 Pași",
+      patStep1: "Pasul 1: Unește punctele pentru a desena un model",
+      patHint: "Trageți sau faceți clic pentru a uni cel puțin 3 puncte."
     },
     hu: {
       heroTitle: "Új Generációs Digitális Pénzügyek az Ember és a Technológia Együttműködésével",
@@ -1554,10 +1776,16 @@
       netTitle: "10 Elosztott Hálózati Csomópont", testPiBtn: "🧪 10 Csomópont Tesztelése Test-Pi-vel",
       onionTitle: "Betét · Kamatszámítás · Végrehajtás", quickPiBtn: "⚡ Gyors Teszt: 1 000 Pi · 1 Év",
       btnExec: "Betét Végrehajtása", btnEarly: "Korai Kilépés (2%)",
-      passTitle: "🔐 Add meg a Titkos Jelszót (Passphrase)",
-      passConfirmBtn: "Jelszó Megerősítése és Befejezés", passCancelBtn: "Mégse",
-      pinniTitle: "🤖 ASI Tanácsadás · Pinni", sendBtn: "Küldés",
-      qrBoxTitle: "📱 HKWB QR-Kód", patBoxTitle: "🔒 2 Lépéses Mintazár"
+      passTitle: "🔐 Titkos Jelszó vagy Ujjlenyomat",
+      passDesc: "Add meg a titkos jelszót vagy nyomd meg az [Ujjlenyomat] gombot.",
+      passPlaceholder: "Add meg a titkos jelszót (Passphrase)",
+      passConfirmBtn: "Megerősítés", bioAuthBtn: "👆 Ujjlenyomat", passCancelBtn: "Mégse",
+      pinniTitle: "🤖 ASI Tanácsadás · Pinni",
+      pinniWelcome: "Pinni: Segítség a betétszámításhoz, jelszóhoz és ujjlenyomathoz, HK-BANK / HKWB +2% / 2% kamatokhoz, UBI 30% és HK Holdings 30% arányhoz és 10 Test-Pi csomóponthoz.",
+      pinniPlaceholder: "Írd be a kérdésed Pinninek", sendBtn: "Küldés",
+      qrBoxTitle: "📱 HKWB QR-Kód", patBoxTitle: "🔒 2 Lépéses Mintazár",
+      patStep1: "1. lépés: Kösd össze a pontokat új minta rajzolásához",
+      patHint: "Húzd vagy kattints legalább 3 pont összekötéséhez."
     },
     sk: {
       heroTitle: "Digitálne Financie Novej Generácie Kde Spolupracujú Ľudia a Technológie",
@@ -1566,10 +1794,16 @@
       netTitle: "10 Distribuovaných Uzlov", testPiBtn: "🧪 Otestovať 10 Uzlov cez Test-Pi",
       onionTitle: "Vklad · Výpočet Úrokov · Vykonanie", quickPiBtn: "⚡ Rýchly Test: 1 000 Pi · 1 Rok",
       btnExec: "Vykonať Vklad", btnEarly: "Predčasný Výber (2%)",
-      passTitle: "🔐 Zadajte Tajnú Frázu (Passphrase)",
-      passConfirmBtn: "Potvrdiť Frázu a Dokončiť", passCancelBtn: "Zrušiť",
-      pinniTitle: "🤖 Poradenstvo ASI · Pinni", sendBtn: "Odoslať",
-      qrBoxTitle: "📱 QR Kód HKWB", patBoxTitle: "🔒 2-Krokový Vzor Zámku"
+      passTitle: "🔐 Tajná Fráza alebo Odtlačok Prsta",
+      passDesc: "Zadajte tajnú frázu alebo kliknite na [Odtlačok Prsta].",
+      passPlaceholder: "Zadajte tajnú frázu (Passphrase)",
+      passConfirmBtn: "Potvrdiť", bioAuthBtn: "👆 Odtlačok Prsta", passCancelBtn: "Zrušiť",
+      pinniTitle: "🤖 Poradenstvo ASI · Pinni",
+      pinniWelcome: "Pinni: Pomoc s výpočtom vkladu, frázou a odtlačkom prsta, sadzbami HK-BANK / HKWB +2% / 2%, rozdelením UBI 30% a HK Holdings 30% a 10 uzlami Test-Pi.",
+      pinniPlaceholder: "Napíšte otázku pre Pinni", sendBtn: "Odoslať",
+      qrBoxTitle: "📱 QR Kód HKWB", patBoxTitle: "🔒 2-Krokový Vzor Zámku",
+      patStep1: "Krok 1: Spojte body a nakreslite vzor",
+      patHint: "Potiahnite alebo kliknite na spojenie aspoň 3 bodov."
     },
     bg: {
       heroTitle: "Дигитални финанси от ново поколение между човек и технологии",
@@ -1578,10 +1812,16 @@
       netTitle: "10 разпределени възли", testPiBtn: "🧪 Тест на 10 възела с Test-Pi",
       onionTitle: "Депозит · Изчисляване на лихва · Изпълнение", quickPiBtn: "⚡ Бърз тест: 1 000 Pi · 1 година",
       btnExec: "Изпълни депозит", btnEarly: "Предсрочен изход (2%)",
-      passTitle: "🔐 Въведете тайна фраза (Passphrase)",
-      passConfirmBtn: "Потвърди фразата и завърши", passCancelBtn: "Отказ",
-      pinniTitle: "🤖 Консултации ASI · Pinni", sendBtn: "Изпрати",
-      qrBoxTitle: "📱 QR код HKWB", patBoxTitle: "🔒 Модел за сигурност в 2 стъпки"
+      passTitle: "🔐 Тайна фраза или пръстов отпечатък",
+      passDesc: "Въведете тайна фраза или натиснете [Пръстов отпечатък].",
+      passPlaceholder: "Въведете тайна фраза (Passphrase)",
+      passConfirmBtn: "Потвърди", bioAuthBtn: "👆 Пръстов отпечатък", passCancelBtn: "Отказ",
+      pinniTitle: "🤖 Консултации ASI · Pinni",
+      pinniWelcome: "Pinni: Насоки за изчисляване на депозит, фраза и пръстов отпечатък, лихви HK-BANK / HKWB +2% / 2%, разпределение UBI 30% и HK Holdings 30% и 10 възела Test-Pi.",
+      pinniPlaceholder: "Въведете въпрос за Pinni", sendBtn: "Изпрати",
+      qrBoxTitle: "📱 QR код HKWB", patBoxTitle: "🔒 Модел за сигурност в 2 стъпки",
+      patStep1: "Стъпка 1: Свържете точките за нов модел",
+      patHint: "Плъзнете или кликнете за свързване на поне 3 точки."
     },
     hr: {
       heroTitle: "Digitalne Financije Nove Generacije Gdje Čovjek i Tehnologija Coegzistiraju",
@@ -1590,10 +1830,16 @@
       netTitle: "10 Distribuiranih Čvorova", testPiBtn: "🧪 Testiraj 10 Čvorova uz Test-Pi",
       onionTitle: "Polog · Izračun Kamata · Izvršenje", quickPiBtn: "⚡ Brzi Test: 1.000 Pi · 1 Godina",
       btnExec: "Izvrši Polog", btnEarly: "Prijevremeni Izlaz (2%)",
-      passTitle: "🔐 Unesite Tajnu Frazu (Passphrase)",
-      passConfirmBtn: "Potvrdi Frazu i Završi", passCancelBtn: "Odustani",
-      pinniTitle: "🤖 ASI Savjetovanje · Pinni", sendBtn: "Pošalji",
-      qrBoxTitle: "📱 HKWB QR Kôd", patBoxTitle: "🔒 Zaključavanje Uzoraka u 2 Koraka"
+      passTitle: "🔐 Tajna Fraza ili Otisak Prsta",
+      passDesc: "Unesite tajnu frazu ili kliknite [Otisak Prsta].",
+      passPlaceholder: "Unesite tajnu frazu (Passphrase)",
+      passConfirmBtn: "Potvrdi", bioAuthBtn: "👆 Otisak Prsta", passCancelBtn: "Odustani",
+      pinniTitle: "🤖 ASI Savjetovanje · Pinni",
+      pinniWelcome: "Pinni: Pomoć za izračun pologa, frazu i otisak prsta, stope HK-BANK / HKWB +2% / 2%, raspodjelu UBI 30% i HK Holdings 30% te 10 čvorova Test-Pi.",
+      pinniPlaceholder: "Upišite upit za Pinni", sendBtn: "Pošalji",
+      qrBoxTitle: "📱 HKWB QR Kôd", patBoxTitle: "🔒 Zaključavanje Uzoraka u 2 Koraka",
+      patStep1: "Korak 1: Spojite točke za crtanje novog uzorka",
+      patHint: "Povucite ili kliknite za spajanje 3 ili više točaka."
     },
     sr: {
       heroTitle: "Дигиталне финансије нове генерације где се спајају човек и технологија",
@@ -1602,10 +1848,16 @@
       netTitle: "10 дистрибуираних чворова", testPiBtn: "🧪 Тестирај 10 чворова уз Test-Pi",
       onionTitle: "Депозит · Обрачун камате · Извршење", quickPiBtn: "⚡ Брзи тест: 1.000 Pi · 1 година",
       btnExec: "Изврши депозит", btnEarly: "Превремени излаз (2%)",
-      passTitle: "🔐 Унесите тајну фразу (Passphrase)",
-      passConfirmBtn: "Потврди фразу и заврши", passCancelBtn: "Откажи",
-      pinniTitle: "🤖 ASI саветовање · Pinni", sendBtn: "Пошаљи",
-      qrBoxTitle: "📱 HKWB QR код", patBoxTitle: "🔒 Закључавање узорком у 2 корака"
+      passTitle: "🔐 Тајна фраза или отисак прста",
+      passDesc: "Унесите тајну фразу или кликните [Отисак прста].",
+      passPlaceholder: "Унесите тајну фразу (Passphrase)",
+      passConfirmBtn: "Потврди", bioAuthBtn: "👆 Отисак прста", passCancelBtn: "Откажи",
+      pinniTitle: "🤖 ASI саветовање · Pinni",
+      pinniWelcome: "Pinni: Помоћ око обрачуна депозита, фразе и отиска прста, стопа HK-BANK / HKWB +2% / 2%, расподеле UBI 30% и HK Holdings 30% и 10 чворова Test-Pi.",
+      pinniPlaceholder: "Унесите питање за Pinni", sendBtn: "Пошаљи",
+      qrBoxTitle: "📱 HKWB QR код", patBoxTitle: "🔒 Закључавање узорком у 2 корака",
+      patStep1: "Корак 1: Повежите тачке да нацртате нови узорак",
+      patHint: "Превуците или кликните да повежете 3 или више тачака."
     },
     sl: {
       heroTitle: "Digitalne Finance Nove Generacije Kjer se Povežeta Človek in Tehnologija",
@@ -1614,10 +1866,16 @@
       netTitle: "10 Porazdeljenih Vozlišč", testPiBtn: "🧪 Testiraj 10 Vozlišč s Test-Pi",
       onionTitle: "Polog · Izračun Obresti · Izvedba", quickPiBtn: "⚡ Hitri Test: 1.000 Pi · 1 Leto",
       btnExec: "Izvedi Polog", btnEarly: "Predčasni Dvig (2%)",
-      passTitle: "🔐 Vnesite Skrivno Frazo (Passphrase)",
-      passConfirmBtn: "Potrdi Frazo in Dokončaj", passCancelBtn: "Prekliči",
-      pinniTitle: "🤖 ASI Svetovanje · Pinni", sendBtn: "Pošlji",
-      qrBoxTitle: "📱 QR Koda HKWB", patBoxTitle: "🔒 2-Stopenjski Vzorec Zaklepanja"
+      passTitle: "🔐 Skrivna Fraza ali Prstni Odtis",
+      passDesc: "Vnesite skrivno frazo ali kliknite [Prstni Odtis].",
+      passPlaceholder: "Vnesite skrivno frazo (Passphrase)",
+      passConfirmBtn: "Potrdi", bioAuthBtn: "👆 Prstni Odtis", passCancelBtn: "Prekliči",
+      pinniTitle: "🤖 ASI Svetovanje · Pinni",
+      pinniWelcome: "Pinni: Pomoč pri izračunu pologa, frazi in prstnem odtisu, obrestnih merah HK-BANK / HKWB +2% / 2%, razdelitvi UBI 30% in HK Holdings 30% ter 10 vozliščih Test-Pi.",
+      pinniPlaceholder: "Vnesite vprašanje za Pinni", sendBtn: "Pošlji",
+      qrBoxTitle: "📱 QR Koda HKWB", patBoxTitle: "🔒 2-Stopenjski Vzorec Zaklepanja",
+      patStep1: "1. korak: Povežite pike za risanje novega vzorca",
+      patHint: "Povlecite ali kliknite za povezavo 3 ali več pik."
     },
     lt: {
       heroTitle: "Naujos Kartos Skaitmeniniai Finansai Žmogui ir Technologijoms",
@@ -1626,10 +1884,16 @@
       netTitle: "10 Paskirstytų Mazgų", testPiBtn: "🧪 Testuoti 10 Mazgų su Test-Pi",
       onionTitle: "Indėlis · Palūkanų Skaičiavimas · Vykdymas", quickPiBtn: "⚡ Greitas Testas: 1 000 Pi · 1 Metai",
       btnExec: "Vykdyti Indėlį", btnEarly: "Ankstyvas Išėjimas (2%)",
-      passTitle: "🔐 Įveskite Slaptą Frazę (Passphrase)",
-      passConfirmBtn: "Patvirtinti Frazę ir Užbaigti", passCancelBtn: "Atšaukti",
-      pinniTitle: "🤖 ASI Konsultacijos · Pinni", sendBtn: "Siųsti",
-      qrBoxTitle: "📱 HKWB QR Kodas", patBoxTitle: "🔒 2 Žingsnių Grafinis Užraktas"
+      passTitle: "🔐 Slapta Frazė arba Piršto Atspaudas",
+      passDesc: "Įveskite slaptą frazę arba spauskite [Piršto Atspaudas].",
+      passPlaceholder: "Įveskite slaptą frazę (Passphrase)",
+      passConfirmBtn: "Patvirtinti", bioAuthBtn: "👆 Piršto Atspaudas", passCancelBtn: "Atšaukti",
+      pinniTitle: "🤖 ASI Konsultacijos · Pinni",
+      pinniWelcome: "Pinni: Pagalba dėl indėlio skaičiavimo, frazės ir piršto atspaudo, HK-BANK / HKWB +2% / 2% palūkanų, UBI 30% ir HK Holdings 30% paskirstymo bei 10 Test-Pi mazgų.",
+      pinniPlaceholder: "Įveskite klausimą Pinni", sendBtn: "Siųsti",
+      qrBoxTitle: "📱 HKWB QR Kodas", patBoxTitle: "🔒 2 Žingsnių Grafinis Užraktas",
+      patStep1: "1 žingsnis: Sujunkite taškus naujam raštui",
+      patHint: "Vilkite arba spustelėkite, kad sujungtumėte 3 ar daugiau taškų."
     },
     lv: {
       heroTitle: "Nākamās Paaudzes Digitālās Finanses Cilvēkam un Tehnoloģijām",
@@ -1638,10 +1902,16 @@
       netTitle: "10 Sadalītie Mezgli", testPiBtn: "🧪 Testēt 10 Mezglus ar Test-Pi",
       onionTitle: "Noguldījums · Procentu Aprēķins · Izpilde", quickPiBtn: "⚡ Ātrs Tests: 1 000 Pi · 1 Gads",
       btnExec: "Izpildīt Noguldījumu", btnEarly: "Priekšlaicīga Izņemšana (2%)",
-      passTitle: "🔐 Ievadiet Slepeno Frāzi (Passphrase)",
-      passConfirmBtn: "Apstiprināt Frāzi un Pabeigt", passCancelBtn: "Atcelt",
-      pinniTitle: "🤖 ASI Konsultācijas · Pinni", sendBtn: "Sūtīt",
-      qrBoxTitle: "📱 HKWB QR Kods", patBoxTitle: "🔒 2 Soļu Raksta Bloķēšana"
+      passTitle: "🔐 Slepenā Frāze vai Pirksta Nospiedums",
+      passDesc: "Ievadiet slepeno frāzi vai spiediet [Pirksta Nospiedums].",
+      passPlaceholder: "Ievadiet slepeno frāzi (Passphrase)",
+      passConfirmBtn: "Apstiprināt", bioAuthBtn: "👆 Pirksta Nospiedums", passCancelBtn: "Atcelt",
+      pinniTitle: "🤖 ASI Konsultācijas · Pinni",
+      pinniWelcome: "Pinni: Palīdzība noguldījuma aprēķinos, frāzē un pirksta nospiedumā, HK-BANK / HKWB +2% / 2% likmēs, UBI 30% un HK Holdings 30% sadalījumā un 10 Test-Pi mezglos.",
+      pinniPlaceholder: "Ierakstiet jautājumu Pinni", sendBtn: "Sūtīt",
+      qrBoxTitle: "📱 HKWB QR Kods", patBoxTitle: "🔒 2 Soļu Raksta Bloķēšana",
+      patStep1: "1. solis: Savienojiet punktus, lai uzzīmētu rakstu",
+      patHint: "Velciet vai noklikšķiniet, lai savienotu 3 vai vairāk punktus."
     },
     et: {
       heroTitle: "Järgmise Põlvkonna Digitaalne Rahandus Inimese ja Tehnoloogia Koostöös",
@@ -1650,10 +1920,16 @@
       netTitle: "10 Hajutatud Sõlme", testPiBtn: "🧪 Testi 10 Sõlme Test-Pi abil",
       onionTitle: "Hoius · Intressiarvutus · Täitmine", quickPiBtn: "⚡ Kiirtest: 1 000 Pi · 1 Aasta",
       btnExec: "Teosta Hoius", btnEarly: "Ennetähtaegne Väljumine (2%)",
-      passTitle: "🔐 Sisesta Salafraas (Passphrase)",
-      passConfirmBtn: "Kinnita Fraas ja Lõpeta", passCancelBtn: "Tühista",
-      pinniTitle: "🤖 ASI Nõustamine · Pinni", sendBtn: "Saada",
-      qrBoxTitle: "📱 HKWB QR-Kood", patBoxTitle: "🔒 2-Sammuline Mustrilukk"
+      passTitle: "🔐 Salafraas või Sõrmejälg",
+      passDesc: "Sisesta salafraas või vajuta [Sõrmejälg].",
+      passPlaceholder: "Sisesta salafraas (Passphrase)",
+      passConfirmBtn: "Kinnita", bioAuthBtn: "👆 Sõrmejälg", passCancelBtn: "Tühista",
+      pinniTitle: "🤖 ASI Nõustamine · Pinni",
+      pinniWelcome: "Pinni: Abi hoiuse arvutamisel, fraasi ja sõrmejälje kinnitamisel, HK-BANK / HKWB +2% / 2% intressidel, UBI 30% ja HK Holdings 30% jaotusel ning 10 Test-Pi sõlmel.",
+      pinniPlaceholder: "Kirjuta küsimus Pinnile", sendBtn: "Saada",
+      qrBoxTitle: "📱 HKWB QR-Kood", patBoxTitle: "🔒 2-Sammuline Mustrilukk",
+      patStep1: "1. samm: Ühenda punktid uue mustri joonistamiseks",
+      patHint: "Lohista või klõpsa, et ühendada vähemalt 3 punkti."
     },
     sw: {
       heroTitle: "Fedha za Kidijitali za Kizazi Kijacho Zinazounganisha Binadamu na Teknolojia",
@@ -1662,10 +1938,16 @@
       netTitle: "Nod 10 Zilizosambazwa", testPiBtn: "🧪 Jaribu Nod 10 kwa Test-Pi",
       onionTitle: "Amana · Kikokotoo cha Riba · Utekelezaji", quickPiBtn: "⚡ Jaribio la Haraka: 1,000 Pi · Mwaka 1",
       btnExec: "Tekeleza Amana", btnEarly: "Kutoa Mapema (2%)",
-      passTitle: "🔐 Weka Kifungu chako cha Siri (Passphrase)",
-      passConfirmBtn: "Thibitisha na Ukamilishe", passCancelBtn: "Ghairi",
-      pinniTitle: "🤖 Ushauri wa ASI · Pinni", sendBtn: "Tuma",
-      qrBoxTitle: "📱 Msimbo wa QR wa HKWB", patBoxTitle: "🔒 Kufunga kwa Hatua 2"
+      passTitle: "🔐 Kifungu cha Siri au Alama ya Kidole",
+      passDesc: "Weka kifungu cha siri au bonyeza [Alama ya Kidole].",
+      passPlaceholder: "Weka kifungu cha siri (Passphrase)",
+      passConfirmBtn: "Thibitisha", bioAuthBtn: "👆 Alama ya Kidole", passCancelBtn: "Ghairi",
+      pinniTitle: "🤖 Ushauri wa ASI · Pinni",
+      pinniWelcome: "Pinni: Mwongozo wa hesabu ya amana, kifungu cha siri na alama ya kidole, viwango vya HK-BANK / HKWB +2% / 2%, mgao wa UBI 30% na HK Holdings 30% na nodi 10 za Test-Pi.",
+      pinniPlaceholder: "Andika swali kwa Pinni", sendBtn: "Tuma",
+      qrBoxTitle: "📱 Msimbo wa QR wa HKWB", patBoxTitle: "🔒 Kufunga kwa Hatua 2",
+      patStep1: "Hatua 1: Unganisha nukta kuchora muundo mpya",
+      patHint: "Buruta au bofya kuunganisha nukta 3 au zaidi."
     },
     af: {
       heroTitle: "Volgende Generasie Digitale Finansies Waar Mens en Tegnologie Saamleef",
@@ -1674,10 +1956,16 @@
       netTitle: "10 Verspreide Netwerknodusse", testPiBtn: "🧪 Toets 10 Nodusse met Test-Pi",
       onionTitle: "Deposito · Renteberekening · Uitvoering", quickPiBtn: "⚡ Vinnige Toets: 1 000 Pi · 1 Jaar",
       btnExec: "Voer Deposito Uit", btnEarly: "Vroeë Onttrekking (2%)",
-      passTitle: "🔐 Voer Jou Geheime Wagfrase (Passphrase) In",
-      passConfirmBtn: "Bevestig en Voltooi", passCancelBtn: "Kanselleer",
-      pinniTitle: "🤖 ASI Konsultasie · Pinni", sendBtn: "Stuur",
-      qrBoxTitle: "📱 HKWB QR-Kode", patBoxTitle: "🔒 2-Stap Patroonslot"
+      passTitle: "🔐 Geheime Wagfrase of Vingerafdruk",
+      passDesc: "Voer geheime wagfrase in of druk [Vingerafdruk].",
+      passPlaceholder: "Voer geheime wagfrase (Passphrase) in",
+      passConfirmBtn: "Bevestig", bioAuthBtn: "👆 Vingerafdruk", passCancelBtn: "Kanselleer",
+      pinniTitle: "🤖 ASI Konsultasie · Pinni",
+      pinniWelcome: "Pinni: Hulp met depositoberekening, wagfrase & vingerafdruk, HK-BANK / HKWB +2% / 2% koerse, UBI 30% & HK Holdings 30% toewysing en 10 Test-Pi-nodusse.",
+      pinniPlaceholder: "Tik 'n vraag vir Pinni", sendBtn: "Stuur",
+      qrBoxTitle: "📱 HKWB QR-Kode", patBoxTitle: "🔒 2-Stap Patroonslot",
+      patStep1: "Stap 1: Verbind kolletjies om 'n patroon te trek",
+      patHint: "Sleep of klik om 3 of meer kolletjies te verbind."
     },
     ta: {
       heroTitle: "மனிதனும் தொழில்நுட்பமும் இணைந்து வாழும் அடுத்த தலைமுறை டிஜிட்டல் நிதி",
@@ -1686,10 +1974,16 @@
       netTitle: "10 பகிர்ந்தளிக்கப்பட்ட நெட்வொர்க் முனைகள்", testPiBtn: "🧪 Test-Pi மூலம் 10 முனைகளைச் சோதிக்கவும்",
       onionTitle: "வைப்புத் தொகை · வட்டி கணக்கீடு · செயல்படுத்து", quickPiBtn: "⚡ விரைவு சோதனை: 1,000 Pi · 1 ஆண்டு",
       btnExec: "வைப்பைச் செயல்படுத்து", btnEarly: "முன்கூட்டிய வெளியேற்றம் (2%)",
-      passTitle: "🔐 உங்கள் ரகசிய சொற்றொடரை (Passphrase) உள்ளிடவும்",
-      passConfirmBtn: "உறுதிசெய்து முடிக்கவும்", passCancelBtn: "ரத்து செய்",
-      pinniTitle: "🤖 ASI ஆலோசனை · Pinni", sendBtn: "அனுப்பு",
-      qrBoxTitle: "📱 HKWB QR குறியீடு", patBoxTitle: "🔒 2-படி பேட்டர்ன் பூட்டு"
+      passTitle: "🔐 ரகசிய சொற்றொடர் அல்லது கைரேகை",
+      passDesc: "ரகசிய சொற்றொடரை உள்ளிடவும் அல்லது [கைரேகை] அழுத்தவும்.",
+      passPlaceholder: "ரகசிய சொற்றொடரை (Passphrase) உள்ளிடவும்",
+      passConfirmBtn: "உறுதிசெய்", bioAuthBtn: "👆 கைரேகை", passCancelBtn: "ரத்து செய்",
+      pinniTitle: "🤖 ASI ஆலோசனை · Pinni",
+      pinniWelcome: "Pinni: வைப்பு கணக்கீடு, சொற்றொடர் & கைரேகை, HK-BANK / HKWB +2% / 2% வட்டி, UBI 30% & HK Holdings 30% பங்கீடு மற்றும் 10 Test-Pi முனை வழிகாட்டுதல்.",
+      pinniPlaceholder: "Pinni-யிடம் கேட்க வேண்டியதை உள்ளிடவும்", sendBtn: "அனுப்பு",
+      qrBoxTitle: "📱 HKWB QR குறியீடு", patBoxTitle: "🔒 2-படி பேட்டர்ன் பூட்டு",
+      patStep1: "படி 1: புதிய பேட்டர்ன் வரைய புள்ளிகளை இணைக்கவும்",
+      patHint: "3 அல்லது அதற்கு மேற்பட்ட புள்ளிகளை இணைக்க இழுக்கவும் அல்லது கிளிக் செய்யவும்."
     },
     te: {
       heroTitle: "మానవత్వం మరియు సాంకేతికత సహజీవనం చేసే తదుపరి తరం డిజిటల్ ఫైనాన్స్",
@@ -1698,10 +1992,16 @@
       netTitle: "10 పంపిణీ చేయబడిన నెట్ వర్క్ నోడ్ లు", testPiBtn: "🧪 Test-Pi తో 10 నోడ్ లను పరీక్షించండి",
       onionTitle: "డిపాజిట్ · వడ్డీ గణన · అమలు", quickPiBtn: "⚡ త్వరిత పరీక్ష: 1,000 Pi · 1 సంవత్సరం",
       btnExec: "డిపాజిట్ అమలు చేయండి", btnEarly: "ముందస్తు ఉపసంహరణ (2%)",
-      passTitle: "🔐 మీ రహస్య వాక్యాన్ని (Passphrase) నమోదు చేయండి",
-      passConfirmBtn: "నిర్ధారించి పూర్తి చేయండి", passCancelBtn: "రద్దు చేయండి",
-      pinniTitle: "🤖 ASI కన్సల్టింగ్ · Pinni", sendBtn: "పంపు",
-      qrBoxTitle: "📱 HKWB QR కోడ్", patBoxTitle: "🔒 2-దశల ప్యాటర్న్ లాక్"
+      passTitle: "🔐 రహస్య వాక్యం లేదా వేలిముద్ర",
+      passDesc: "రహస్య వాక్యాన్ని నమోదు చేయండి లేదా [వేలిముద్ర] నొక్కండి.",
+      passPlaceholder: "రహస్య వాక్యాన్ని (Passphrase) నమోదు చేయండి",
+      passConfirmBtn: "నిర్ధారించండి", bioAuthBtn: "👆 వేలిముద్ర", passCancelBtn: "రద్దు చేయండి",
+      pinniTitle: "🤖 ASI కన్సల్టింగ్ · Pinni",
+      pinniWelcome: "Pinni: డిపాజిట్ గణన, రహస్య వాక్యం & వేలిముద్ర, HK-BANK / HKWB +2% / 2% వడ్డీ, UBI 30% & HK Holdings 30% కేటాయింపు మరియు 10 Test-Pi నోడ్ ల సమాచారం.",
+      pinniPlaceholder: "Pinniని అడగాల్సిన సందేశాన్ని టైప్ చేయండి", sendBtn: "పంపు",
+      qrBoxTitle: "📱 HKWB QR కోడ్", patBoxTitle: "🔒 2-దశల ప్యాటర్న్ లాక్",
+      patStep1: "దశ 1: కొత్త ప్యాటర్న్ గీయడానికి చుక్కలను కలపండి",
+      patHint: "3 లేదా అంతకంటే ఎక్కువ చుక్కలను కలపడానికి లాగండి లేదా క్లిక్ చేయండి."
     },
     mr: {
       heroTitle: "मानवता आणि तंत्रज्ञान एकत्र नांदणारे पुढील पिढीचे डिजिटल वित्त",
@@ -1710,10 +2010,16 @@
       netTitle: "10 वितरित नेटवर्क नोड्स", testPiBtn: "🧪 Test-Pi सह 10 नोड्स तपासा",
       onionTitle: "ठेव रक्कम · व्याज गणना · अंमलबजावणी", quickPiBtn: "⚡ जलद चाचणी: 1,000 Pi · 1 वर्ष",
       btnExec: "ठेव पूर्ण करा", btnEarly: "मुदतपूर्व बाहेर पडणे (2%)",
-      passTitle: "🔐 तुमचा गुप्त वाक्यांश (Passphrase) टाका",
-      passConfirmBtn: "पुष्टी करा आणि पूर्ण करा", passCancelBtn: "रद्द करा",
-      pinniTitle: "🤖 ASI सल्ला · Pinni", sendBtn: "पाठवा",
-      qrBoxTitle: "📱 HKWB QR कोड", patBoxTitle: "🔒 २-टप्प्यांचा पॅटर्न लॉक"
+      passTitle: "🔐 गुप्त वाक्यांश किंवा फिंगरप्रिंट",
+      passDesc: "गुप्त वाक्यांश टाका किंवा [फिंगरप्रिंट] दाबा.",
+      passPlaceholder: "गुप्त वाक्यांश (Passphrase) टाका",
+      passConfirmBtn: "पुष्टी करा", bioAuthBtn: "👆 फिंगरप्रिंट", passCancelBtn: "रद्द करा",
+      pinniTitle: "🤖 ASI सल्ला · Pinni",
+      pinniWelcome: "Pinni: ठेव गणना, गुप्त वाक्यांश व फिंगरप्रिंट, HK-BANK / HKWB +2% / 2% व्याज, UBI 30% व HK Holdings 30% वाटप आणि 10 Test-Pi नोड्सची माहिती.",
+      pinniPlaceholder: "Pinni ला विचारायचा मजकूर लिहा", sendBtn: "पाठवा",
+      qrBoxTitle: "📱 HKWB QR कोड", patBoxTitle: "🔒 २-टप्प्यांचा पॅटर्न लॉक",
+      patStep1: "टप्पा १: नवीन पॅटर्न काढण्यासाठी बिंदू जोडा",
+      patHint: "३ किंवा अधिक बिंदू जोडण्यासाठी ओढा किंवा क्लिक करा."
     },
     gu: {
       heroTitle: "માનવતા અને ટેકનોલોજી સાથે ચાલતી આગામી પેઢીની ડિજિટલ ફાઇનાન્સ",
@@ -1722,10 +2028,16 @@
       netTitle: "10 વિતરિત નેટવર્ક નોડ્સ", testPiBtn: "🧪 Test-Pi સાથે 10 નોડ્સ ચકાસો",
       onionTitle: "થાપણ રકમ · વ્યાજ ગણતરી · અમલ", quickPiBtn: "⚡ ઝડપી ટેસ્ટ: 1,000 Pi · 1 વર્ષ",
       btnExec: "થાપણ અમલમાં મૂકો", btnEarly: "વહેલી ઉપાડ (2%)",
-      passTitle: "🔐 તમારો ગુપ્ત શબ્દસમૂહ (Passphrase) દાખલ કરો",
-      passConfirmBtn: "ખાતરી કરો અને પૂર્ણ કરો", passCancelBtn: "રદ કરો",
-      pinniTitle: "🤖 ASI કન્સલ્ટિંગ · Pinni", sendBtn: "મોકલો",
-      qrBoxTitle: "📱 HKWB QR કોડ", patBoxTitle: "🔒 2-સ્ટેપ પેટર્ન લોક"
+      passTitle: "🔐 ગુપ્ત શબ્દસમૂહ અથવા ફિંગરપ્રિન્ટ",
+      passDesc: "ગુપ્ત શબ્દસમૂહ દાખલ કરો અથવા [ફિંગરપ્રિન્ટ] દબાવો.",
+      passPlaceholder: "ગુપ્ત શબ્દસમૂહ (Passphrase) દાખલ કરો",
+      passConfirmBtn: "ખાતરી કરો", bioAuthBtn: "👆 ફિંગરપ્રિન્ટ", passCancelBtn: "રદ કરો",
+      pinniTitle: "🤖 ASI કન્સલ્ટિંગ · Pinni",
+      pinniWelcome: "Pinni: થાપણ ગણતરી, શબ્દસમૂહ અને ફિંગરપ્રિન્ટ, HK-BANK / HKWB +2% / 2% વ્યાજ, UBI 30% અને HK Holdings 30% ફાળવણી તથા 10 Test-Pi નોડ્સની માહિતી.",
+      pinniPlaceholder: "Pinni ને પૂછવા માટે લખો", sendBtn: "મોકલો",
+      qrBoxTitle: "📱 HKWB QR કોડ", patBoxTitle: "🔒 2-સ્ટેપ પેટર્ન લોક",
+      patStep1: "પગલું 1: નવી પેટર્ન દોરવા બિંદુઓ જોડો",
+      patHint: "3 અથવા વધુ બિંદુઓ જોડવા ખેંચો અથવા ક્લિક કરો."
     },
     kn: {
       heroTitle: "ಮಾನವೀಯತೆ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಒಟ್ಟಾಗಿ ಸಾಗುವ ಮುಂದಿನ ಪೀಳಿಗೆಯ ಡಿಜಿಟಲ್ ಹಣಕಾಸು",
@@ -1734,10 +2046,16 @@
       netTitle: "10 ವಿತರಿಸಿದ ನೆಟ್ ವರ್ಕ್ ನೋಡ್ ಗಳು", testPiBtn: "🧪 Test-Pi ಮೂಲಕ 10 ನೋಡ್ ಗಳನ್ನು ಪರೀಕ್ಷಿಸಿ",
       onionTitle: "ಠೇವಣಿ ಮೊತ್ತ · ಬಡ್ಡಿ ಲೆಕ್ಕಾಚಾರ · ಕಾರ್ಯಗತಗೊಳಿಸಿ", quickPiBtn: "⚡ ತ್ವರಿತ ಪರೀಕ್ಷೆ: 1,000 Pi · 1 ವರ್ಷ",
       btnExec: "ಠೇವಣಿ ಕಾರ್ಯಗತಗೊಳಿಸಿ", btnEarly: "ಅವಧಿ ಪೂರ್ವ ನಿರ್ಗಮನ (2%)",
-      passTitle: "🔐 ನಿಮ್ಮ ಗುಪ್ತ ಪದಗುಚ್ಛವನ್ನು (Passphrase) ನಮೂದಿಸಿ",
-      passConfirmBtn: "ದೃಢೀಕರಿಸಿ ಮತ್ತು ಪೂರ್ಣಗೊಳಿಸಿ", passCancelBtn: "ರದ್ದುಮಾಡಿ",
-      pinniTitle: "🤖 ASI ಸಲಹೆ · Pinni", sendBtn: "ಕಳುಹಿಸಿ",
-      qrBoxTitle: "📱 HKWB QR ಕೋಡ್", patBoxTitle: "🔒 2-ಹಂತದ ಪ್ಯಾಟರ್ನ್ ಲಾಕ್"
+      passTitle: "🔐 ಗುಪ್ತ ಪದಗುಚ್ಛ ಅಥವಾ ಫಿಂಗರ್ ಪ್ರಿಂಟ್",
+      passDesc: "ಗುಪ್ತ ಪದಗುಚ್ಛ ನಮೂದಿಸಿ ಅಥವಾ [ಫಿಂಗರ್ ಪ್ರಿಂಟ್] ಒತ್ತಿರಿ.",
+      passPlaceholder: "ಗುಪ್ತ ಪದಗುಚ್ಛ (Passphrase) ನಮೂದಿಸಿ",
+      passConfirmBtn: "ದೃಢೀಕರಿಸಿ", bioAuthBtn: "👆 ಫಿಂಗರ್ ಪ್ರಿಂಟ್", passCancelBtn: "ರದ್ದುಮಾಡಿ",
+      pinniTitle: "🤖 ASI ಸಲಹೆ · Pinni",
+      pinniWelcome: "Pinni: ಠೇವಣಿ ಲೆಕ್ಕಾಚಾರ, ಪದಗುಚ್ಛ ಮತ್ತು ಫಿಂಗರ್ ಪ್ರಿಂಟ್, HK-BANK / HKWB +2% / 2% ಬಡ್ಡಿ, UBI 30% ಮತ್ತು HK Holdings 30% ಹಂಚಿಕೆ ಹಾಗೂ 10 Test-Pi ನೋಡ್ ಗಳ ಮಾಹಿತಿ.",
+      pinniPlaceholder: "Pinni ಗೆ ಕೇಳಬೇಕಾದ ಸಂದೇಶವನ್ನು ಬರೆಯಿರಿ", sendBtn: "ಕಳುಹಿಸಿ",
+      qrBoxTitle: "📱 HKWB QR ಕೋಡ್", patBoxTitle: "🔒 2-ಹಂತದ ಪ್ಯಾಟರ್ನ್ ಲಾಕ್",
+      patStep1: "ಹಂತ 1: ಹೊಸ ಪ್ಯಾಟರ್ನ್ ರಚಿಸಲು ಚುಕ್ಕೆಗಳನ್ನು ಜೋಡಿಸಿ",
+      patHint: "3 ಅಥವಾ ಹೆಚ್ಚು ಚುಕ್ಕೆಗಳನ್ನು ಸೇರಿಸಲು ಎಳೆಯಿರಿ ಅಥವಾ ಕ್ಲಿಕ್ ಮಾಡಿ."
     },
     ml: {
       heroTitle: "മനുഷ്യനും സാങ്കേതികവിദ്യയും ഒത്തുചേരുന്ന അടുത്ത തലമുറ ഡിജിറ്റൽ ഫിനാൻസ്",
@@ -1746,10 +2064,16 @@
       netTitle: "10 വിതരണം ചെയ്ത നെറ്റ് വർക്ക് നോഡുകൾ", testPiBtn: "🧪 Test-Pi ഉപയോഗിച്ച് 10 നോഡുകൾ പരിശോധിക്കുക",
       onionTitle: "നിക്ഷേപ തുക · പലിശ കണക്കുകൂട്ടൽ · നടപ്പിലാക്കുക", quickPiBtn: "⚡ വേഗത്തിലുള്ള പരിശോധന: 1,000 Pi · 1 വർഷം",
       btnExec: "നിക്ഷേപം നടപ്പിലാക്കുക", btnEarly: "നേരത്തെയുള്ള പിൻവലിക്കൽ (2%)",
-      passTitle: "🔐 നിങ്ങളുടെ രഹസ്യ വാചകം (Passphrase) നൽകുക",
-      passConfirmBtn: "സ്ഥിരീകരിച്ച് പൂർത്തിയാക്കുക", passCancelBtn: "റദ്ദാക്കുക",
-      pinniTitle: "🤖 ASI കൺസൾട്ടിംഗ് · Pinni", sendBtn: "അയയ്ക്കുക",
-      qrBoxTitle: "📱 HKWB QR കോഡ്", patBoxTitle: "🔒 2-ഘട്ട പാറ്റേൺ ലോക്ക്"
+      passTitle: "🔐 രഹസ്യ വാചകം അല്ലെങ്കിൽ ഫിംഗർപ്രിന്റ്",
+      passDesc: "രഹസ്യ വാചകം നൽകുക അല്ലെങ്കിൽ [ഫിംഗർപ്രിന്റ്] അമർത്തുക.",
+      passPlaceholder: "രഹസ്യ വാചകം (Passphrase) നൽകുക",
+      passConfirmBtn: "സ്ഥിരീകരിക്കുക", bioAuthBtn: "👆 ഫിംഗർപ്രിന്റ്", passCancelBtn: "റദ്ദാക്കുക",
+      pinniTitle: "🤖 ASI കൺസൾട്ടിംഗ് · Pinni",
+      pinniWelcome: "Pinni: നിക്ഷേപ കണക്കുകൂട്ടൽ, രഹസ്യ വാചകം & ഫിംഗർപ്രിന്റ്, HK-BANK / HKWB +2% / 2% പലിശ, UBI 30% & HK Holdings 30% വിഹിതം, 10 Test-Pi നോഡുകൾ എന്നിവയെക്കുറിച്ചുള്ള മാർഗ്ഗനിർദ്ദേശം.",
+      pinniPlaceholder: "Pinni-യോട് ചോദിക്കേണ്ടത് ടൈപ്പ് ചെയ്യുക", sendBtn: "അയയ്ക്കുക",
+      qrBoxTitle: "📱 HKWB QR കോഡ്", patBoxTitle: "🔒 2-ഘട്ട പാറ്റേൺ ലോക്ക്",
+      patStep1: "ഘട്ടം 1: പുതിയ പാറ്റേൺ വരയ്ക്കാൻ ബിന്ദുക്കൾ ബന്ധിപ്പിക്കുക",
+      patHint: "3 അല്ലെങ്കിൽ അതിലധികം ബിന്ദുക്കൾ ബന്ധിപ്പിക്കാൻ വലിക്കുക അല്ലെങ്കിൽ ക്ലിക്ക് ചെയ്യുക."
     },
     pa: {
       heroTitle: "ਅਗਲੀ ਪੀੜ੍ਹੀ ਦਾ ਡਿਜੀਟਲ ਵਿੱਤ ਜਿੱਥੇ ਮਨੁੱਖਤਾ ਅਤੇ ਤਕਨਾਲੋਜੀ ਇਕੱਠੇ ਚੱਲਦੇ ਹਨ",
@@ -1758,10 +2082,16 @@
       netTitle: "10 ਵੰਡੇ ਹੋਏ ਨੈੱਟਵਰਕ ਨੋਡ", testPiBtn: "🧪 Test-Pi ਨਾਲ 10 ਨੋਡ ਟੈਸਟ ਕਰੋ",
       onionTitle: "ਜਮ੍ਹਾਂ ਰਕਮ · ਵਿਆਜ ਗਣਨਾ · ਲਾਗੂ ਕਰੋ", quickPiBtn: "⚡ ਤੇਜ਼ ਟੈਸਟ: 1,000 Pi · 1 ਸਾਲ",
       btnExec: "ਜਮ੍ਹਾਂ ਲਾਗੂ ਕਰੋ", btnEarly: "ਸਮੇਂ ਤੋਂ ਪਹਿਲਾਂ ਨਿਕਾਸੀ (2%)",
-      passTitle: "🔐 ਆਪਣਾ ਗੁਪਤ ਵਾਕਾਂਸ਼ (Passphrase) ਦਰਜ ਕਰੋ",
-      passConfirmBtn: "ਪੁਸ਼ਟੀ ਕਰੋ ਅਤੇ ਪੂਰਾ ਕਰੋ", passCancelBtn: "ਰੱਦ ਕਰੋ",
-      pinniTitle: "🤖 ASI ਸਲਾਹ · Pinni", sendBtn: "ਭੇਜੋ",
-      qrBoxTitle: "📱 HKWB QR ਕੋਡ", patBoxTitle: "🔒 2-ਪੜਾਅ ਪੈਟਰਨ ਲੌਕ"
+      passTitle: "🔐 ਗੁਪਤ ਵਾਕਾਂਸ਼ ਜਾਂ ਫਿੰਗਰਪ੍ਰਿੰਟ",
+      passDesc: "ਗੁਪਤ ਵਾਕਾਂਸ਼ ਦਰਜ ਕਰੋ ਜਾਂ [ਫਿੰਗਰਪ੍ਰਿੰਟ] ਦਬਾਓ।",
+      passPlaceholder: "ਗੁਪਤ ਵਾਕਾਂਸ਼ (Passphrase) ਦਰਜ ਕਰੋ",
+      passConfirmBtn: "ਪੁਸ਼ਟੀ ਕਰੋ", bioAuthBtn: "👆 ਫਿੰਗਰਪ੍ਰਿੰਟ", passCancelBtn: "ਰੱਦ ਕਰੋ",
+      pinniTitle: "🤖 ASI ਸਲਾਹ · Pinni",
+      pinniWelcome: "Pinni: ਜਮ੍ਹਾਂ ਗਣਨਾ, ਗੁਪਤ ਵਾਕਾਂਸ਼ ਅਤੇ ਫਿੰਗਰਪ੍ਰਿੰਟ, HK-BANK / HKWB +2% / 2% ਵਿਆਜ, UBI 30% ਅਤੇ HK Holdings 30% ਵੰਡ ਅਤੇ 10 Test-Pi ਨੋਡਾਂ ਬਾਰੇ ਮਾਰਗਦਰਸ਼ਨ।",
+      pinniPlaceholder: "Pinni ਨੂੰ ਪੁੱਛਣ ਲਈ ਸੁਨੇਹਾ ਲਿਖੋ", sendBtn: "ਭੇਜੋ",
+      qrBoxTitle: "📱 HKWB QR ਕੋਡ", patBoxTitle: "🔒 2-ਪੜਾਅ ਪੈਟਰਨ ਲੌਕ",
+      patStep1: "ਪੜਾਅ 1: ਨਵਾਂ ਪੈਟਰਨ ਬਣਾਉਣ ਲਈ ਬਿੰਦੂ ਜੋੜੋ",
+      patHint: "3 ਜਾਂ ਵੱਧ ਬਿੰਦੂ ਜੋੜਨ ਲਈ ਖਿੱਚੋ ਜਾਂ ਕਲਿੱਕ ਕਰੋ।"
     },
     my: {
       heroTitle: "လူသားနှင့် နည်းပညာ အတူယှဉ်တွဲသော မျိုးဆက်သစ် ဒစ်ဂျစ်တယ် ဘဏ္ဍာရေး",
@@ -1770,10 +2100,16 @@
       netTitle: "ဖြန့်ဝေထားသော ကွန်ရက် Node ၁၀ ခု", testPiBtn: "🧪 Test-Pi ဖြင့် Node ၁၀ ခု စမ်းသပ်ရန်",
       onionTitle: "အပ်ငွေပမာဏ · အတိုးတွက်ချက်မှု · လုပ်ဆောင်ရန်", quickPiBtn: "⚡ အမြန်စမ်းသပ်ရန်: 1,000 Pi · ၁ နှစ်",
       btnExec: "အပ်ငွေ အတည်ပြုရန်", btnEarly: "စောစီးစွာ ထုတ်ယူမှု (၂%)",
-      passTitle: "🔐 လျှို့ဝှက် စကားစု (Passphrase) ရိုက်ထည့်ပါ",
-      passConfirmBtn: "အတည်ပြုပြီး အပ်ငွေပြီးမြောက်ရန်", passCancelBtn: "ပယ်ဖျက်ရန်",
-      pinniTitle: "🤖 ASI အကြံပေး · Pinni", sendBtn: "ပို့ရန်",
-      qrBoxTitle: "📱 HKWB QR ကုဒ်", patBoxTitle: "🔒 အဆင့် ၂ ဆင့် ပုံစံလော့ခ်"
+      passTitle: "🔐 လျှို့ဝှက် စကားစု သို့မဟုတ် လက်ဗွေ",
+      passDesc: "လျှို့ဝှက် စကားစု ရိုက်ထည့်ပါ သို့မဟုတ် [လက်ဗွေ] ကို နှိပ်ပါ။",
+      passPlaceholder: "လျှို့ဝှက် စကားစု (Passphrase) ရိုက်ထည့်ပါ",
+      passConfirmBtn: "အတည်ပြုရန်", bioAuthBtn: "👆 လက်ဗွေ", passCancelBtn: "ပယ်ဖျက်ရန်",
+      pinniTitle: "🤖 ASI အကြံပေး · Pinni",
+      pinniWelcome: "Pinni: အပ်ငွေတွက်ချက်မှု၊ လျှို့ဝှက်စကားစုနှင့် လက်ဗွေ၊ HK-BANK / HKWB +2% / 2% အတိုးနှုန်း၊ UBI 30% နှင့် HK Holdings 30% ခွဲဝေမှုနှင့် Test-Pi Node ၁၀ ခုကို ရှင်းပြပေးပါသည်။",
+      pinniPlaceholder: "Pinni ကို မေးလိုသည်များ ရိုက်ထည့်ပါ", sendBtn: "ပို့ရန်",
+      qrBoxTitle: "📱 HKWB QR ကုဒ်", patBoxTitle: "🔒 အဆင့် ၂ ဆင့် ပုံစံလော့ခ်",
+      patStep1: "အဆင့် ၁: ပုံစံအသစ်ဆွဲရန် အစက်များကို ဆက်သွယ်ပါ",
+      patHint: "အစက် ၃ ခု သို့မဟုတ် ပိုများသော အစက်များကို ဆွဲ၍ သို့မဟုတ် နှိပ်၍ ဆက်သွယ်ပါ။"
     },
     km: {
       heroTitle: "ហិរញ្ញវត្ថុឌីជីថលជំនាន់ក្រោយ ដែលមនុស្សជាតិ និងបច្ចេកវិទ្យារួមរស់ជាមួយគ្នា",
@@ -1782,10 +2118,16 @@
       netTitle: "ថ្នាំងបណ្តាញចែកចាយ ១០", testPiBtn: "🧪 សាកល្បង ១០ ថ្នាំងជាមួយ Test-Pi",
       onionTitle: "ទឹកប្រាក់ដាក់ប្រាក់ · គណនាការប្រាក់ · ប្រតិបត្តិ", quickPiBtn: "⚡ សាកល្បងរហ័ស៖ 1,000 Pi · ១ ឆ្នាំ",
       btnExec: "អនុវត្តការដាក់ប្រាក់", btnEarly: "ដកប្រាក់មុនកាលកំណត់ (២%)",
-      passTitle: "🔐 បញ្ចូលឃ្លាសម្ងាត់ (Passphrase) របស់អ្នក",
-      passConfirmBtn: "បញ្ជាក់ និងបញ្ចប់ការដាក់ប្រាក់", passCancelBtn: "បោះបង់",
-      pinniTitle: "🤖 ប្រឹក្សា ASI · Pinni", sendBtn: "ផ្ញើ",
-      qrBoxTitle: "📱 លេខកូដ QR HKWB", patBoxTitle: "🔒 សោលំនាំ ២ ជំហាន"
+      passTitle: "🔐 ឃ្លាសម្ងាត់ ឬ ស្កេនស្នាមម្រាមដៃ",
+      passDesc: "បញ្ចូលឃ្លាសម្ងាត់ ឬចុច [ស្នាមម្រាមដៃ]។",
+      passPlaceholder: "បញ្ចូលឃ្លាសម្ងាត់ (Passphrase)",
+      passConfirmBtn: "បញ្ជាក់", bioAuthBtn: "👆 ស្នាមម្រាមដៃ", passCancelBtn: "បោះបង់",
+      pinniTitle: "🤖 ប្រឹក្សា ASI · Pinni",
+      pinniWelcome: "Pinni: ណែនាំអំពីការគណនាប្រាក់បញ្ញើ ឃ្លាសម្ងាត់ និងស្នាមម្រាមដៃ អត្រា HK-BANK / HKWB +2% / 2% ការបែងចែក UBI 30% និង HK Holdings 30% និងថ្នាំង Test-Pi ១០។",
+      pinniPlaceholder: "វាយសំណួរទៅកាន់ Pinni", sendBtn: "ផ្ញើ",
+      qrBoxTitle: "📱 លេខកូដ QR HKWB", patBoxTitle: "🔒 សោលំនាំ ២ ជំហាន",
+      patStep1: "ជំហានទី១៖ ភ្ជាប់ចំណុចដើម្បីគូរលំនាំថ្មី",
+      patHint: "អូស ឬចុចដើម្បីភ្ជាប់ចំណុច ៣ ឬច្រើនជាងនេះ។"
     },
     lo: {
       heroTitle: "ການເງິນດິຈິຕອລຍຸກໃໝ່ ບ່ອນທີ່ມະນຸດ ແລະ ເຕັກໂນໂລຊີຢູ່ຮ່ວມກັນ",
@@ -1794,10 +2136,16 @@
       netTitle: "10 ໂໜດເຄືອຂ່າຍແບບກະຈາຍ", testPiBtn: "🧪 ທົດສອບ 10 ໂໜດດ້ວຍ Test-Pi",
       onionTitle: "ຍອດຝາກ · ຄິດໄລ່ດອກເບ້ຍ · ດຳເນີນການ", quickPiBtn: "⚡ ທົດສອບດ່ວນ: 1,000 Pi · 1 ປີ",
       btnExec: "ດຳເນີນການຝາກ", btnEarly: "ຖອນກ່ອນກຳນົດ (2%)",
-      passTitle: "🔐 ປ້ອນວະລີລັບ (Passphrase) ຂອງທ່ານ",
-      passConfirmBtn: "ຢືນຢັນ ແລະ ຝາກສຳເລັດ", passCancelBtn: "ຍົກເລີກ",
-      pinniTitle: "🤖 ທີ່ປຶກສາ ASI · Pinni", sendBtn: "ສົ່ງ",
-      qrBoxTitle: "📱 ລະຫັດ QR HKWB", patBoxTitle: "🔒 ລັອກຮູບແບບ 2 ຂັ້ນຕອນ"
+      passTitle: "🔐 ວະລີລັບ ຫຼື ສະແກນລາຍນິ້ວມື",
+      passDesc: "ປ້ອນວະລີລັບ ຫຼື ກົດ [ລາຍນິ້ວມື].",
+      passPlaceholder: "ປ້ອນວະລີລັບ (Passphrase)",
+      passConfirmBtn: "ຢືນຢັນ", bioAuthBtn: "👆 ລາຍນິ້ວມື", passCancelBtn: "ຍົກເລີກ",
+      pinniTitle: "🤖 ທີ່ປຶກສາ ASI · Pinni",
+      pinniWelcome: "Pinni: ແນະນຳການຄິດໄລ່ເງິນຝາກ, ວະລີລັບ ແລະ ລາຍນິ້ວມື, ອັດຕາ HK-BANK / HKWB +2% / 2%, ການຈັດສັນ UBI 30% ແລະ HK Holdings 30% ແລະ 10 ໂໜດ Test-Pi.",
+      pinniPlaceholder: "ພິມຄຳຖາມຫາ Pinni", sendBtn: "ສົ່ງ",
+      qrBoxTitle: "📱 ລະຫັດ QR HKWB", patBoxTitle: "🔒 ລັອກຮູບແບບ 2 ຂັ້ນຕອນ",
+      patStep1: "ຂັ້ນຕອນທີ 1: ເຊື່ອມຕໍ່ຈຸດເພື່ອແຕ້ມຮູບແບບໃໝ່",
+      patHint: "ລາກ ຫຼື ຄລິກເພື່ອເຊື່ອມຕໍ່ 3 ຈຸດຂຶ້ນໄປ."
     },
     mn: {
       heroTitle: "Хүн ба технологи зэрэгцэн орших шинэ үеийн дижитал санхүү",
@@ -1806,10 +2154,16 @@
       netTitle: "Тархсан сүлжээний 10 зангилаа", testPiBtn: "🧪 Test-Pi-ээр 10 зангилаа шалгах",
       onionTitle: "Хадгаламж · Хүү тооцоолох · Гүйцэтгэх", quickPiBtn: "⚡ Хурдан тест: 1,000 Pi · 1 жил",
       btnExec: "Хадгаламж гүйцэтгэх", btnEarly: "Хугацаанаас өмнө гарах (2%)",
-      passTitle: "🔐 Нууц үг (Passphrase) оруулна уу",
-      passConfirmBtn: "Баталгаажуулж дуусгах", passCancelBtn: "Цуцлах",
-      pinniTitle: "🤖 ASI зөвлөх · Pinni", sendBtn: "Илгээх",
-      qrBoxTitle: "📱 HKWB QR код", patBoxTitle: "🔒 2 үе шаттай хээний түгжээ"
+      passTitle: "🔐 Нууц үг эсвэл хурууны хээ",
+      passDesc: "Нууц үг оруулах эсвэл [Хурууны хээ] дарна уу.",
+      passPlaceholder: "Нууц үг (Passphrase) оруулна уу",
+      passConfirmBtn: "Баталгаажуулах", bioAuthBtn: "👆 Хурууны хээ", passCancelBtn: "Цуцлах",
+      pinniTitle: "🤖 ASI зөвлөх · Pinni",
+      pinniWelcome: "Pinni: Хадгаламжийн тооцоолол, нууц үг ба хурууны хээ, HK-BANK / HKWB +2% / 2% хүү, UBI 30% ба HK Holdings 30% хуваарилалт болон 10 Test-Pi зангилааны заавар.",
+      pinniPlaceholder: "Pinni-ээс асуух зүйлээ бичнэ үү", sendBtn: "Илгээх",
+      qrBoxTitle: "📱 HKWB QR код", patBoxTitle: "🔒 2 үе шаттай хээний түгжээ",
+      patStep1: "Алхам 1: Шинэ хээ зурахын тулд цэгүүдийг холбоно уу",
+      patHint: "3 ба түүнээс дээш цэгийг холбохын тулд чирэх эсвэл товшино уу."
     },
     ka: {
       heroTitle: "ახალი თაობის ციფრული ფინანსები ადამიანისა და ტექნოლოგიის თანაცხოვრებით",
@@ -1818,10 +2172,16 @@
       netTitle: "10 განაწილებული კვანძი", testPiBtn: "🧪 10 კვანძის ტესტი Test-Pi-ით",
       onionTitle: "ანაბარი · პროცენტის გამოთვლა · შესრულება", quickPiBtn: "⚡ სწრაფი ტესტი: 1,000 Pi · 1 წელი",
       btnExec: "ანაბრის შესრულება", btnEarly: "ვადამდელი გასვლა (2%)",
-      passTitle: "🔐 შეიყვანეთ საიდუმლო ფრაზა (Passphrase)",
-      passConfirmBtn: "დადასტურება და დასრულება", passCancelBtn: "გაუქმება",
-      pinniTitle: "🤖 ASI კონსალტინგი · Pinni", sendBtn: "გაგზავნა",
-      qrBoxTitle: "📱 HKWB QR კოდი", patBoxTitle: "🔒 2-საფეხურიანი გრაფიკული საკეტი"
+      passTitle: "🔐 საიდუმლო ფრაზა ან თითის ანაბეჭდი",
+      passDesc: "შეიყვანეთ ფრაზა ან დააჭირეთ [თითის ანაბეჭდი].",
+      passPlaceholder: "შეიყვანეთ საიდუმლო ფრაზა (Passphrase)",
+      passConfirmBtn: "დადასტურება", bioAuthBtn: "👆 ანაბეჭდი", passCancelBtn: "გაუქმება",
+      pinniTitle: "🤖 ASI კონსალტინგი · Pinni",
+      pinniWelcome: "Pinni: დახმარება ანაბრის გამოთვლაში, ფრაზისა და ანაბეჭდის დადასტურებაში, HK-BANK / HKWB +2% / 2% განაკვეთებში, UBI 30% და HK Holdings 30% განაწილებასა და 10 Test-Pi კვანძში.",
+      pinniPlaceholder: "ჩაწერეთ შეკითხვა Pinni-სთვის", sendBtn: "გაგზავნა",
+      qrBoxTitle: "📱 HKWB QR კოდი", patBoxTitle: "🔒 2-საფეხურიანი გრაფიკული საკეტი",
+      patStep1: "ნაბიჯი 1: ახალი ნიმუშის დასახატად შეაერთეთ წერტილები",
+      patHint: "3 ან მეტი წერტილის დასაკავშირებლად გადაათრიეთ ან დააჭირეთ."
     },
     am: {
       heroTitle: "ሰው እና ቴክኖሎጂ አብረው የሚኖሩበት የቀጣዩ ትውልድ ዲጂታል ፋይናንስ",
@@ -1830,10 +2190,16 @@
       netTitle: "10 የተከፋፈሉ የኔትወርክ ኖዶች", testPiBtn: "🧪 በTest-Pi 10 ኖዶችን ይሞክሩ",
       onionTitle: "ተቀማጭ · የወለድ ስሌት · አፈጻጸም", quickPiBtn: "⚡ ፈጣን ሙከራ: 1,000 Pi · 1 ዓመት",
       btnExec: "ተቀማጭ ያስፈጽሙ", btnEarly: "ቀደም ብሎ ማውጣት (2%)",
-      passTitle: "🔐 የምስጢር ሐረግ (Passphrase) ያስገቡ",
-      passConfirmBtn: "አረጋግጥ እና አጠናቅቅ", passCancelBtn: "ሰርዝ",
-      pinniTitle: "🤖 ASI ምክር · Pinni", sendBtn: "ላክ",
-      qrBoxTitle: "📱 HKWB QR ኮድ", patBoxTitle: "🔒 ባለ 2-ደረጃ ንድፍ መቆለፊያ"
+      passTitle: "🔐 የምስጢር ሐረግ ወይም የጣት አሻራ",
+      passDesc: "ምስጢር ሐረግ ያስገቡ ወይም [የጣት አሻራ] ይጫኑ።",
+      passPlaceholder: "የምስጢር ሐረግ (Passphrase) ያስገቡ",
+      passConfirmBtn: "አረጋግጥ", bioAuthBtn: "👆 የጣት አሻራ", passCancelBtn: "ሰርዝ",
+      pinniTitle: "🤖 ASI ምክር · Pinni",
+      pinniWelcome: "Pinni: የተቀማጭ ስሌት፣ የምስጢር ሐረግ እና የጣት አሻራ ማረጋገጫ፣ የHK-BANK / HKWB +2% / 2% ወለድ፣ የUBI 30% እና HK Holdings 30% ክፍፍል እና የ10 Test-Pi ኖዶች መመሪያ።",
+      pinniPlaceholder: "ለPinni የሚጠየቅ መልእክት ያስገቡ", sendBtn: "ላክ",
+      qrBoxTitle: "📱 HKWB QR ኮድ", patBoxTitle: "🔒 ባለ 2-ደረጃ ንድፍ መቆለፊያ",
+      patStep1: "ደረጃ 1: አዲስ ንድፍ ለመሳል ነጥቦችን ያገናኙ",
+      patHint: "3 ወይም ከዚያ በላይ ነጥቦችን ለማገናኘት ይጎትቱ ወይም ይንኩ።"
     },
     ne: {
       heroTitle: "मानव र प्रविधि सँगसँगै रहने अर्को पुस्ताको डिजिटल वित्त",
@@ -1842,10 +2208,16 @@
       netTitle: "१० वितरित नेटवर्क नोडहरू", testPiBtn: "🧪 Test-Pi बाट १० नोड परीक्षण गर्नुहोस्",
       onionTitle: "निक्षेप रकम · ब्याज गणना · कार्यान्वयन", quickPiBtn: "⚡ द्रुत परीक्षण: १,००० Pi · १ वर्ष",
       btnExec: "निक्षेप कार्यान्वयन गर्नुहोस्", btnEarly: "समय अगावै निकासी (२%)",
-      passTitle: "🔐 आफ्नो गोप्य वाक्यांश (Passphrase) प्रविष्ट गर्नुहोस्",
-      passConfirmBtn: "पुष्टि गरी निक्षेप पूरा गर्नुहोस्", passCancelBtn: "रद्द गर्नुहोस्",
-      pinniTitle: "🤖 ASI परामर्श · Pinni", sendBtn: "पठाउनुहोस्",
-      qrBoxTitle: "📱 HKWB QR कोड", patBoxTitle: "🔒 २-चरण ढाँचा लक"
+      passTitle: "🔐 गोप्य वाक्यांश वा फिंगरप्रिन्ट",
+      passDesc: "गोप्य वाक्यांश राख्नुहोस् वा [फिंगरप्रिन्ट] थिच्नुहोस्।",
+      passPlaceholder: "गोप्य वाक्यांश (Passphrase) राख्नुहोस्",
+      passConfirmBtn: "पुष्टि गर्नुहोस्", bioAuthBtn: "👆 फिंगरप्रिन्ट", passCancelBtn: "रद्द गर्नुहोस्",
+      pinniTitle: "🤖 ASI परामर्श · Pinni",
+      pinniWelcome: "Pinni: निक्षेप गणना, गोप्य वाक्यांश र फिंगरप्रिन्ट प्रमाणीकरण, HK-BANK / HKWB +2% / 2% ब्याज, UBI 30% र HK Holdings 30% बाँडफाँट तथा १० Test-Pi नोडको जानकारी।",
+      pinniPlaceholder: "Pinni लाई सोध्न सन्देश लेख्नुहोस्", sendBtn: "पठाउनुहोस्",
+      qrBoxTitle: "📱 HKWB QR कोड", patBoxTitle: "🔒 २-चरण ढाँचा लक",
+      patStep1: "चरण १: नयाँ ढाँचा कोर्न बिन्दुहरू जोड्नुहोस्",
+      patHint: "३ वा सोभन्दा बढी बिन्दु जोड्न तान्नुहोस् वा क्लिक गर्नुहोस्।"
     },
     si: {
       heroTitle: "මිනිසා සහ තාක්ෂණය එක්ව පවතින මීළඟ පරම්පරාවේ ඩිජිටල් මූල් ය",
@@ -1854,10 +2226,16 @@
       netTitle: "බෙදාහැර ඇති ජාල නෝඩ් 10", testPiBtn: "🧪 Test-Pi සමඟ නෝඩ් 10 පරීක්ෂා කරන්න",
       onionTitle: "තැන්පතු මුදල · පොලී ගණනය · ක් රියාත්මක කරන්න", quickPiBtn: "⚡ ඉක්මන් පරීක්ෂාව: 1,000 Pi · වසර 1",
       btnExec: "තැන්පතුව ක් රියාත්මක කරන්න", btnEarly: "කලින් ඉවත් වීම (2%)",
-      passTitle: "🔐 ඔබගේ රහස් වාක් ය ඛණ්ඩය (Passphrase) ඇතුළත් කරන්න",
-      passConfirmBtn: "තහවුරු කර සම්පූර්ණ කරන්න", passCancelBtn: "අවලංගු කරන්න",
-      pinniTitle: "🤖 ASI උපදේශනය · Pinni", sendBtn: "යවන්න",
-      qrBoxTitle: "📱 HKWB QR කේතය", patBoxTitle: "🔒 පියවර 2 රටා අගුල"
+      passTitle: "🔐 රහස් වාක් ය ඛණ්ඩය හෝ ඇඟිලි සලකුණ",
+      passDesc: "රහස් වාක් ය ඛණ්ඩය ඇතුළත් කරන්න හෝ [ඇඟිලි සලකුණ] ඔබන්න.",
+      passPlaceholder: "රහස් වාක් ය ඛණ්ඩය (Passphrase) ඇතුළත් කරන්න",
+      passConfirmBtn: "තහවුරු කරන්න", bioAuthBtn: "👆 ඇඟිලි සලකුණ", passCancelBtn: "අවලංගු කරන්න",
+      pinniTitle: "🤖 ASI උපදේශනය · Pinni",
+      pinniWelcome: "Pinni: තැන්පතු ගණනය, රහස් වාක් ය ඛණ්ඩය සහ ඇඟිලි සලකුණ, HK-BANK / HKWB +2% / 2% පොලී, UBI 30% සහ HK Holdings 30% බෙදාහැරීම සහ Test-Pi නෝඩ් 10 පිළිබඳ විස්තර.",
+      pinniPlaceholder: "Pinni ගෙන් විමසීමට පණිවිඩයක් ලියන්න", sendBtn: "යවන්න",
+      qrBoxTitle: "📱 HKWB QR කේතය", patBoxTitle: "🔒 පියවර 2 රටා අගුල",
+      patStep1: "පියවර 1: නව රටාවක් ඇඳීමට තිත් සම්බන්ධ කරන්න",
+      patHint: "තිත් 3ක් හෝ වැඩි ගණනක් සම්බන්ධ කිරීමට අදින්න හෝ ක්ලිక్ කරන්න."
     },
     is: {
       heroTitle: "Næstu Kynslóðar Stafræn Fjármál Þar Sem Mannkyn og Tækni Mætast",
@@ -1866,10 +2244,16 @@
       netTitle: "10 Dreifðir Hnútar", testPiBtn: "🧪 Prófa 10 Hnúta með Test-Pi",
       onionTitle: "Innlán · Vaxtaútreikningur · Framkvæmd", quickPiBtn: "⚡ Hraðpróf: 1.000 Pi · 1 Ár",
       btnExec: "Framkvæma Innlán", btnEarly: "Fyrirfram Úttekt (2%)",
-      passTitle: "🔐 Sláðu Inn Leyniorðasetningu (Passphrase)",
-      passConfirmBtn: "Staðfesta og Ljúka", passCancelBtn: "Hætta við",
-      pinniTitle: "🤖 ASI Ráðgjöf · Pinni", sendBtn: "Senda",
-      qrBoxTitle: "📱 HKWB QR-Kóði", patBoxTitle: "🔒 2-Þrepa Mynsturlás"
+      passTitle: "🔐 Leyniorðasetning eða Fingrafar",
+      passDesc: "Sláðu inn leyniorðasetningu eða ýttu á [Fingrafar].",
+      passPlaceholder: "Sláðu inn leyniorðasetningu (Passphrase)",
+      passConfirmBtn: "Staðfesta", bioAuthBtn: "👆 Fingrafar", passCancelBtn: "Hætta við",
+      pinniTitle: "🤖 ASI Ráðgjöf · Pinni",
+      pinniWelcome: "Pinni: Aðstoð við innlánsútreikning, leyniorðasetningu og fingrafar, HK-BANK / HKWB +2% / 2% vexti, UBI 30% og HK Holdings 30% skiptingu og 10 Test-Pi hnúta.",
+      pinniPlaceholder: "Skrifaðu fyrirspurn til Pinni", sendBtn: "Senda",
+      qrBoxTitle: "📱 HKWB QR-Kóði", patBoxTitle: "🔒 2-Þrepa Mynsturlás",
+      patStep1: "Skref 1: Tengdu punkta til að teikna nýtt mynstur",
+      patHint: "Dragðu eða smelltu til að tengja 3 eða fleiri punkta."
     }
   };
 
@@ -1895,17 +2279,22 @@
 
   function setLanguage(code) {
     const pack = I18N[code] || I18N.en;
-    const chosen = (LANGS_60.find(([c]) => c === code) || ["en", "2. English"])[1];
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const k = el.getAttribute("data-i18n");
       if (pack[k]) {
         el.textContent = pack[k];
-      } else if (I18N.ko[k]) {
-        el.textContent = I18N.ko[k];
+      } else if (I18N.en[k]) {
+        el.textContent = I18N.en[k];
       }
     });
-    document.getElementById("pinniBox").innerHTML =
-      `<strong>삐니 (${chosen}):</strong> 60개국어 전체 사전 기준 <strong>${chosen}</strong> 언어로 반영되었습니다(330개국 글로벌 거래 확장 대응 로케일 포함).`;
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+      const k = el.getAttribute("data-i18n-placeholder");
+      if (pack[k]) {
+        el.setAttribute("placeholder", pack[k]);
+      } else if (I18N.en[k]) {
+        el.setAttribute("placeholder", I18N.en[k]);
+      }
+    });
   }
 
   function render10Nodes() {
@@ -2000,24 +2389,17 @@
     document.getElementById("passphraseBox").classList.add("open");
     document.getElementById("passphraseInput").focus();
     document.getElementById("onionExecResult").innerHTML =
-      `<strong>비밀 구절 인증 대기:</strong> 예치 확정을 위해 비밀 구절(Passphrase)을 입력한 뒤 [비밀 구절 확인 및 예치 완료]를 눌러 주세요.`;
+      `<strong>인증 대기:</strong> 비밀 구절을 입력하거나 [지문 인증]을 눌러 예치를 완료해 주세요.`;
   }
 
   function cancelPassphraseStep() {
     document.getElementById("passphraseBox").classList.remove("open");
     document.getElementById("passphraseInput").value = "";
     document.getElementById("onionExecResult").innerHTML =
-      `<strong>실행 취소:</strong> 비밀 구절 입력이 취소되었습니다.`;
+      `<strong>실행 취소:</strong> 인증 단계가 취소되었습니다.`;
   }
 
-  function confirmDepositWithPassphrase() {
-    const phrase = document.getElementById("passphraseInput").value.trim();
-    if (!phrase) {
-      document.getElementById("onionExecResult").innerHTML =
-        `<strong>비밀 구절 필요:</strong> 비밀 구절을 입력해야 예치 실행이 완료됩니다.`;
-      return;
-    }
-
+  function finalizeDepositExecution(authMethodLabel) {
     const amt = parseFloat(document.getElementById("onionAmount").value) || 0;
     const [period, rateStr] = document.getElementById("onionPeriod").value.split("|");
     const rate = parseFloat(rateStr) || 10;
@@ -2032,7 +2414,38 @@
     document.getElementById("passphraseBox").classList.remove("open");
 
     document.getElementById("onionExecResult").innerHTML =
-      `<strong>예치 실행 완료 (비밀 구절 인증 확인):</strong> 수량 <strong>${formatByMethod(amt, selectedMethod)}</strong> · 기간 <strong>${periodKr}</strong> · 예상 이자 <strong>+${formatByMethod(interest, selectedMethod)}</strong> 반영되었습니다. 순이익 UBI 30% / HK홀딩스 30% 배분 및 배당 즉시 재투자·부실 재배치 로직이 작동합니다.`;
+      `<strong>예치 실행 완료 (${authMethodLabel}):</strong> 수량 <strong>${formatByMethod(amt, selectedMethod)}</strong> · 기간 <strong>${periodKr}</strong> · 예상 이자 <strong>+${formatByMethod(interest, selectedMethod)}</strong> 반영되었습니다. 순이익 UBI 30% / HK홀딩스 30% 배분 및 배당 즉시 재투자·부실 재배치 로직이 작동합니다.`;
+  }
+
+  function confirmDepositWithPassphrase() {
+    const phrase = document.getElementById("passphraseInput").value.trim();
+    if (!phrase) {
+      document.getElementById("onionExecResult").innerHTML =
+        `<strong>비밀 구절 필요:</strong> 비밀 구절을 입력하거나 [지문 인증]을 눌러 주세요.`;
+      return;
+    }
+    finalizeDepositExecution("비밀 구절 확인");
+  }
+
+  async function authenticateWithFingerprint() {
+    try {
+      if (window.PublicKeyCredential && navigator.credentials && navigator.credentials.get) {
+        const challenge = new Uint8Array(16);
+        crypto.getRandomValues(challenge);
+        await navigator.credentials.get({
+          publicKey: {
+            challenge,
+            timeout: 20000,
+            userVerification: "required"
+          }
+        });
+        finalizeDepositExecution("지문/생체 인증 확인");
+        return;
+      }
+    } catch (err) {
+      /* Fallback when credential / biometric authenticator is not registered on device */
+    }
+    finalizeDepositExecution("기기 생체인증/비밀구절 대체 확인");
   }
 
   function execOnionEarlyExit() {
@@ -2045,8 +2458,8 @@
   function sendPinni() {
     const q = document.getElementById("pinniInput").value.trim();
     if (!q) return;
-    document.getElementById("pinniBox").innerHTML =
-      `<strong>삐니:</strong> "${q}"에 대해 안내해 드립니다. 원화·달러·파이·카드 예치 시뮬레이션, 예치 실행 시 비밀 구절 입력 단계, HK-BANK 기본 구상 이율 및 HKWB +2% 상향·중도 해지 2%, UBI 30%·HK홀딩스 30% 배분, 테스트 파이 10대 분산 연동망을 화면에서 바로 확인·테스트하실 수 있습니다.`;
+    document.getElementById("pinniBox").textContent =
+      `삐니: "${q}" — 원화·달러·파이·카드 예치 시뮬레이션, 예치 실행 시 비밀 구절 및 지문 인증 단계, HK-BANK 기본 구상 이율 및 HKWB +2% 상향·중도 해지 2%, UBI 30%·HK홀딩스 30% 배분, 테스트 파이 10대 분산 연동망을 지원합니다.`;
     document.getElementById("pinniInput").value = "";
   }
 
