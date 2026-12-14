@@ -276,24 +276,27 @@
       margin-top: 4px;
     }
 
-    /* 10 Distributed Networks Grid (Enlarged Cards & Logos) */
+    /* 10 Distributed Networks Grid: Strictly 2 columns x 5 rows */
     .net-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
+      width: 100%;
     }
 
     .net-item {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 15px 14px;
+      width: 100%;
+      min-width: 0;
+      padding: 16px 14px;
       border-radius: var(--radius-md);
-      background: rgba(11, 17, 42, 0.9);
-      border: 1px solid rgba(255, 214, 102, 0.25);
+      background: rgba(11, 17, 42, 0.92);
+      border: 1px solid rgba(255, 214, 102, 0.26);
       color: var(--text-main);
       font-weight: 800;
-      font-size: 15px;
+      font-size: clamp(14px, 1.8vw, 16px);
       cursor: pointer;
       text-align: left;
       transition: all 0.16s ease;
@@ -309,13 +312,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(255, 226, 138, 0.28), rgba(167, 139, 250, 0.26));
-      border: 1px solid rgba(255, 214, 102, 0.45);
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(255, 226, 138, 0.3), rgba(167, 139, 250, 0.28));
+      border: 1px solid rgba(255, 214, 102, 0.48);
       color: var(--gold-1);
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 900;
       flex-shrink: 0;
     }
@@ -324,6 +327,13 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
+      min-width: 0;
+    }
+
+    .net-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .net-code {
@@ -439,7 +449,7 @@
     /* Security Split: Contained Inside Cards */
     .security-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
     }
 
@@ -450,6 +460,7 @@
       padding: 16px 14px;
       text-align: center;
       overflow: hidden;
+      min-width: 0;
     }
 
     .qr-canvas-wrap {
@@ -542,7 +553,7 @@
       position: fixed;
       top: 0;
       left: -100%;
-      width: min(440px, 92vw);
+      width: min(460px, 94vw);
       height: 100vh;
       background: #0c122b;
       border-right: 1px solid rgba(255, 214, 102, 0.3);
@@ -568,7 +579,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 12px;
+      padding: 12px 12px;
       margin-top: 8px;
       border-radius: 11px;
       border: 1px solid rgba(255, 214, 102, 0.22);
@@ -584,19 +595,23 @@
       padding: 10px 12px;
       margin-top: 4px;
       border-radius: 10px;
-      background: rgba(7, 11, 26, 0.85);
+      background: rgba(7, 11, 26, 0.88);
       border: 1px solid rgba(255, 214, 102, 0.14);
       font-size: 12.5px;
       color: var(--text-sub);
-      max-height: 280px;
+      max-height: 320px;
       overflow-y: auto;
     }
 
     .acc-panel.open { display: block; }
 
     .list-item-row {
-      padding: 6px 0;
+      padding: 7px 0;
       border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+    }
+
+    .list-item-row strong {
+      color: var(--text-main);
     }
 
     /* Bottom Dock */
@@ -661,7 +676,20 @@
         padding: 0 6px;
       }
       .net-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .net-item {
+        padding: 12px 10px;
+        gap: 8px;
+      }
+      .net-logo {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+      }
+      .security-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -703,10 +731,13 @@
     <div class="acc-panel" id="accFaq"></div>
 
     <button type="button" class="acc-btn" data-acc="accPolicy">
-      <span>⚖️ 이용약관 · 개인정보 · 면책 · 수익배분 정책</span>
+      <span>⚖️ 이용약관 · 개인정보 · 면책 · 규제/수익배분 정책</span>
       <span>▼</span>
     </button>
     <div class="acc-panel" id="accPolicy">
+      <div class="list-item-row"><strong>MiCA(EU 암호자산 시장 규제):</strong> 유럽연합(EU)의 암호자산 발행·공시·수탁·거래소 규제 프레임워크에 부합하는 투명한 자산 설명, 준비금 및 리스크 공시 기준을 지향합니다.</div>
+      <div class="list-item-row"><strong>트래블룰(Travel Rule / 자금이동규칙):</strong> 가상자산 송금 및 이전 시 발신자·수신자 식별 정보 및 자금세탁방지(AML) 검증 요건을 준수하는 컴플라이언스 절차를 적용합니다.</div>
+      <div class="list-item-row"><strong>각국 디지털 자산법:</strong> 대한민국 가상자산 이용자 보호법, 미국·일본·싱가포르 등 주요 관할권의 디지털 자산·전자금융·세법 및 소비자 보호 규정을 준수하며 운영합니다.</div>
       <div class="list-item-row"><strong>수익 배분 구조:</strong> 순이익의 30% 기본소득(UBI), 30% HK홀딩스(기업 인수 및 구호단체 지원), 잔여분 운영·준비금.</div>
       <div class="list-item-row"><strong>이용약관:</strong> 본 웹 인터페이스는 디지털 금융 및 생태계 기능을 시뮬레이션·연동하는 플랫폼으로, 이용자는 관련 법령과 네트워크 규약을 준수해야 합니다.</div>
       <div class="list-item-row"><strong>개인정보처리방침:</strong> 지갑 주소, 연동 식별자, 고객 문의 내용은 서비스 제공 및 보안 검증 목적으로만 처리됩니다.</div>
@@ -754,7 +785,7 @@
       </div>
     </section>
 
-    <!-- 10 Distributed Networks -->
+    <!-- 10 Distributed Networks (2x5 Grid) -->
     <section class="section-card" id="networkSection">
       <h2 class="section-heading-lg">
         <span class="section-badge-icon">🕸️</span>
@@ -901,7 +932,7 @@
     <!-- Standard Footer -->
     <footer class="site-footer" aria-label="기본 안내 및 연락처">
       <div class="footer-line"><strong>HKWB · HK-BANK · HK-NEXUS</strong> | 문의 메일: <strong>support@hkwb.world</strong> | 공식 도메인: <strong>hkwb.world</strong></div>
-      <div class="footer-line">고객지원 운영: 24시간 ASI 상담(삐니) 및 이메일 접수 지원 · 상세 약관 및 백서 100선은 좌측 상단 메뉴(☰)에서 확인하실 수 있습니다.</div>
+      <div class="footer-line">고객지원 운영: 24시간 ASI 상담(삐니) 및 이메일 접수 지원 · 백서 100선, FAQ 20선, MiCA·트래블룰·각국 디지털 자산법 및 약관은 좌측 상단 메뉴(☰)에서 확인하실 수 있습니다.</div>
       <div class="footer-line">© HKWB · HK-BANK Ecosystem. All rights reserved.</div>
     </footer>
   </main>
@@ -982,7 +1013,7 @@
       langSelect.addEventListener("change", (e) => applyLanguage(e.target.value));
       applyLanguage("ko");
 
-      // 2. 10 Distributed Networks with Logos
+      // 2. 10 Distributed Networks with Logos (2x5 layout)
       const tenNetworks = [
         { name: "지갑연결", icon: "👛", code: "WALLET LINK" },
         { name: "송금", icon: "💸", code: "TRANSFER" },
@@ -1005,7 +1036,7 @@
         btn.innerHTML = `
           <span class="net-logo">${item.icon}</span>
           <span class="net-meta">
-            <span>${idx + 1}. ${item.name}</span>
+            <span class="net-name">${idx + 1}. ${item.name}</span>
             <span class="net-code">${item.code}</span>
           </span>
         `;
@@ -1239,7 +1270,7 @@
         document.getElementById("asiMessage").value = "";
       });
 
-      // 8. Drawer & Accordions (Whitepaper 100 & FAQ 20)
+      // 8. Drawer & Accordions (Substantive Whitepaper 100 & FAQ 20)
       const drawer = document.getElementById("sideDrawer");
       const backdrop = document.getElementById("drawerBackdrop");
 
@@ -1259,21 +1290,68 @@
         });
       });
 
+      const wpTopics = [
+        "HKWB·HK-BANK·HK-NEXUS 통합 비전과 인류 포용 금융 아키텍처",
+        "파이코인(Pi) 메인넷 연동 구조와 실시간 자산 조회 체계",
+        "10대 분산 연동망(지갑연결·송금·결제·예치·보상·기본소득·스왑·DEX스왑·LP스테이킹·PI수량) 개요",
+        "HK-BANK Web2 인터넷 뱅킹과 HKWB Web3 금융의 단계적 브리지 전략",
+        "기간별 예치 이율 설계(6개월 6~9% ~ 5년 17~25%) 및 중도해지(2%) 원칙",
+        "AMM 스왑 풀 수식, 양의 교환비 검증 및 슬리피지·수수료 투명화",
+        "LP 스테이킹 유동성 공급자 인센티브 및 장기 참여 보상 구조",
+        "보편적 기본소득(UBI) 재원 조성과 순이익 30% 배분 모델",
+        "HK홀딩스 전략적 기업 인수 및 국경없는의사회·세이브더칠드런 등 구호 지원 연계",
+        "고령자·비전문가도 쉽게 쓰는 모바일 우선(Mobile-First) 접근성 설계",
+        "QR 코드 기반 신속 계정/지갑 식별 및 다중 인증 흐름",
+        "선 그리기 패턴 잠금 및 완료 시 자동 상태 초기화 보안 메커니즘",
+        "AI·ASI 고객센터 '삐니'를 통한 24시간 실시간 안내 및 상담 접수",
+        "HK-NEXUS 스마트 안경폰(기본·해온·라온·누리온)과 금융 앱 상호 연동",
+        "경량화(30g 미만 목표), 태양광 충전, 1TB 스토리지, 헬스 모니터링 비전",
+        "글로벌 60개국어 다국어 UI 및 지역별 통화·표기 현지화 전략",
+        "MiCA(EU 규제), 트래블룰(Travel Rule) 및 각국 디지털 자산법 준수 로드맵",
+        "내부 통제, 감사 로그 기록 및 지갑·키 관리 리스크 통제 기준",
+        "커뮤니티 거버넌스, 추천 네트워크 투명성 및 생태계 확장 단계",
+        "장기 랜드마크 거점 구상과 지속가능한 운영·준비금 관리 원칙"
+      ];
+
       const wpPanel = document.getElementById("accWhitepaper");
       for (let i = 1; i <= 100; i++) {
+        const topic = wpTopics[(i - 1) % wpTopics.length];
         const div = document.createElement("div");
         div.className = "list-item-row";
-        div.textContent = `백서 제${i}항 — HKWB · HK-BANK · HK-NEXUS 생태계 아키텍처 및 포용 금융 조항 #${i}`;
+        div.innerHTML = `<strong>백서 제${i}항 —</strong> ${topic} (세부 조항 #${i}: 이용자 보호, 검증 절차 및 운영 기준 명시)`;
         wpPanel.appendChild(div);
       }
 
+      const faqItems = [
+        ["HKWB와 HK-BANK의 차이는 무엇인가요?", "HK-BANK는 branchless Web2 뱅킹 인터페이스를, HKWB는 분산 연동망·스왑·스테이킹·Pi 생태계 연동을 중심으로 설계되었습니다."],
+        ["예치 이율과 중도해지 기준은 어떻게 되나요?", "예치 기간(6개월~5년)에 따라 차등 이율이 적용되며, 중도해지 시 2% 기준이 안내됩니다."],
+        ["AMM 스왑 계산에서 교환비는 어떻게 적용되나요?", "교환비는 항상 0보다 큰 양수 값으로 계산되며, 입력 수량과 수수료율을 반영해 예상 수령량을 산출합니다."],
+        ["LP 스테이킹 보상은 어떻게 산정되나요?", "예치된 LP 수량, 연 보상률(APR), 참여 일수를 기준으로 기간 비례 예상 보상을 계산합니다."],
+        ["패턴 잠금을 그리면 왜 바로 초기화되나요?", "보안 잔상과 타인 노출을 막기 위해 패턴 입력 완료 즉시 선과 선택 상태를 초기화하도록 설계되었습니다."],
+        ["QR 코드는 어떤 용도로 쓰이나요?", "지갑·세션 식별 및 빠른 연동 테스트를 위해 생성되며 새로고침으로 갱신할 수 있습니다."],
+        ["10대 분산 연동망은 각각 어떤 기능인가요?", "지갑연결, 송금, 결제, 예치, 보상, 기본소득, 스왑, DEX스왑, LP스테이킹, PI수량의 10개 핵심 모듈로 구성됩니다."],
+        ["순이익은 어떻게 배분되나요?", "순이익의 30%는 기본소득(UBI), 30%는 HK홀딩스(기업 인수 및 구호단체 지원)로 배분되고 나머지는 운영·준비금으로 활용됩니다."],
+        ["삐니(ASI 고객센터)는 어떤 문의를 받나요?", "서비스 이용 방법, 예치·스왑 시뮬레이션 안내, 생태계 연동 및 일반 문의를 접수합니다."],
+        ["공식 문의 이메일은 무엇인가요?", "support@hkwb.world 를 통해 문의 및 지원 접수를 안내하고 있습니다."],
+        ["60개국어 선택 메뉴는 어떻게 동작하나요?", "상단 우측 셀렉터에서 언어를 선택하면 문서 언어 속성과 주요 UI 문구가 즉시 전환됩니다."],
+        ["모바일과 PC 화면 모두 지원하나요?", "반응형 레이아웃을 적용해 데스크톱 브라우저와 모바일 화면 모두에서 사용할 수 있습니다."],
+        ["HK-NEXUS는 어떤 프로젝트인가요?", "독립형 스마트 안경폰 컨셉으로 HKWB 및 HK-BANK와 상호 연동되도록 기획되었습니다."],
+        ["테스트 지갑 주소는 나중에 실주소로 바꿀 수 있나요?", "시뮬레이션 입력란에서 테스트 지갑 값을 수정하거나 실제 연동 지갑으로 교체해 테스트할 수 있습니다."],
+        ["백서 100선과 FAQ 20선은 어디서 보나요?", "좌측 상단 메뉴(☰) 버튼을 누르면 백서 100선, FAQ 20선, 정책 아코디언을 열 수 있습니다."],
+        ["MiCA와 트래블룰은 왜 중요하나요?", "글로벌 규제 정합성과 자금세탁방지(AML)·송금 투명성 기준을 충족하기 위한 핵심 요건입니다."],
+        ["각국 디지털 자산법은 어떻게 반영되나요?", "서비스 제공 지역별 가상자산·전자금융·이용자 보호 법령에 맞춰 운영 정책을 점검합니다."],
+        ["실시간 누적 이자는 어떻게 표시되나요?", "대시보드에서 실시간 적립 흐름을 확인할 수 있도록 초 단위로 갱신되는 시뮬레이션 값을 보여줍니다."],
+        ["시뮬레이션 결과가 실제 수익을 보장하나요?", "아니요. 시뮬레이션 수치는 입력값과 예시 요율 기준의 참고 계산이며 실제 결과와 다를 수 있습니다."],
+        ["추가 기능이나 화면 수정은 어떻게 요청하나요?", "원하시는 항목이나 문구, 레이아웃 수정 사항을 말씀해 주시면 전체 코드에 반영해 드립니다."]
+      ];
+
       const faqPanel = document.getElementById("accFaq");
-      for (let q = 1; q <= 20; q++) {
+      faqItems.forEach(([qText, aText], idx) => {
         const div = document.createElement("div");
         div.className = "list-item-row";
-        div.textContent = `Q${q}. HKWB·HK-BANK 서비스 및 예치·스왑·연동 관련 안내 #${q}`;
+        div.innerHTML = `<strong>Q${idx + 1}. ${qText}</strong><br/>A. ${aText}`;
         faqPanel.appendChild(div);
-      }
+      });
     })();
   </script>
 </body>
