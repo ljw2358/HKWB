@@ -272,43 +272,6 @@
     color: var(--muted);
   }
 
-  .transfer-panel {
-    display: none;
-    margin-top: 12px;
-    padding: 14px;
-    border-radius: var(--r-md);
-    border: 1px solid var(--gold);
-    background: rgba(16, 22, 52, 0.96);
-  }
-
-  .transfer-panel.open {
-    display: block;
-  }
-
-  .transfer-grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  @media (max-width: 640px) {
-    .transfer-grid-2 {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .transfer-step-tag {
-    display: inline-block;
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 800;
-    background: rgba(255, 212, 94, 0.16);
-    color: var(--gold);
-    border: 1px solid rgba(255, 212, 94, 0.35);
-    margin-bottom: 8px;
-  }
-
   .onion-card {
     background: rgba(11, 17, 42, 0.9);
     border: 1px solid rgba(255, 212, 94, 0.28);
@@ -364,14 +327,6 @@
     font-size: 14px;
     font-weight: 700;
     margin-bottom: 8px;
-  }
-
-  .field-label {
-    display: block;
-    font-size: 11px;
-    font-weight: 800;
-    color: var(--cyan);
-    margin-bottom: 4px;
   }
 
   .passphrase-box {
@@ -851,78 +806,6 @@
     </div>
 
     <div class="net-grid" id="netGrid"></div>
-
-    <!-- 확실한 송금 프로세스 전용 패널 -->
-    <div class="transfer-panel" id="transferProcessPanel" aria-label="확실한 송금 프로세스">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-        <div>
-          <span class="transfer-step-tag" id="transferStepBadge">송금 1단계 · 입력 및 주소 검증</span>
-          <div style="font-size:15px; font-weight:900; color:var(--gold);" id="transferPanelTitle">➤ 확실한 송금 프로세스 (1단계 입력 → 2단계 서명/승인 → 3단계 원장 전송 완료)</div>
-        </div>
-        <button type="button" class="btn-chip" onclick="closeTransferPanel()">✕ 닫기</button>
-      </div>
-
-      <div class="transfer-grid-2">
-        <div>
-          <label class="field-label" for="txSenderName">송금자 / 발신 계정 (추천인 ljw2358)</label>
-          <input type="text" id="txSenderName" class="input-field" value="HKWB Wallet · ljw2358" />
-        </div>
-        <div>
-          <label class="field-label" for="txRecipientName">받는 사람 (수취인 표시명)</label>
-          <input type="text" id="txRecipientName" class="input-field" placeholder="예: 홍길동 / HK-BANK 계좌" />
-        </div>
-      </div>
-
-      <label class="field-label" for="txRecipientAddr">받는 사람 지갑 주소 / 계좌 식별자 (필수)</label>
-      <input type="text" id="txRecipientAddr" class="input-field" placeholder="예: GBUX5TOS5MOMZNXDKXW4ZFZKAX5LSWLTXZ2FXWBKP77WRK6RJAMYVG6X" oninput="updateTransferSummary()" />
-
-      <div class="transfer-grid-2">
-        <div>
-          <label class="field-label" for="txAssetType">송금 자산 수단</label>
-          <select id="txAssetType" class="select-field" onchange="updateTransferSummary()">
-            <option value="PI" selected>파이 (π · Test-Pi / Mainnet)</option>
-            <option value="KRW">원화 (₩ KRW)</option>
-            <option value="USD">달러 ($ USD)</option>
-            <option value="CARD">카드 한도 연동 (KRW)</option>
-          </select>
-        </div>
-        <div>
-          <label class="field-label" for="txAmount">송금 수량 / 금액 (0 초과)</label>
-          <input type="number" id="txAmount" class="input-field" value="100" min="0.0001" step="any" oninput="updateTransferSummary()" />
-        </div>
-      </div>
-
-      <div class="meta-box" id="transferSummaryBox" style="margin-bottom:10px;">
-        <strong>송금 내역 확인 (1단계 검증):</strong>
-        <span>수신 주소와 수량을 입력하면 실수령액 및 배분 기준이 즉시 계산됩니다.</span>
-      </div>
-
-      <div class="btn-row-3">
-        <button type="button" class="btn-gold" onclick="proceedTransferToAuth()">1단계 → 2단계 인증 진행</button>
-        <button type="button" class="btn-dark" onclick="fillSampleTransfer()">샘플 주소 채우기</button>
-        <button type="button" class="btn-dark" onclick="resetTransferForm()">입력 초기화</button>
-      </div>
-
-      <div class="passphrase-box" id="transferAuthBox">
-        <div style="font-size:13px; font-weight:900; color:var(--gold); margin-bottom:6px;">
-          🔐 송금 2단계 · 비밀 구절(Passphrase) 또는 지문 인증 후 최종 송금 실행
-        </div>
-        <div style="font-size:12px; color:var(--sub); margin-bottom:8px;">
-          입력한 수신 주소와 수량을 다시 확인한 뒤 비밀 구절을 입력하거나 [👆 지문 인증으로 최종 송금]을 누르세요.
-        </div>
-        <input type="password" id="transferPassphrase" class="input-field" placeholder="송금 승인 비밀 구절(Passphrase) 입력" />
-        <div class="btn-row-3">
-          <button type="button" class="btn-gold" onclick="executeTransferWithPassphrase()">비밀 구절로 최종 송금</button>
-          <button type="button" class="btn-bio" onclick="executeTransferWithBio()">👆 지문 인증으로 최종 송금</button>
-          <button type="button" class="btn-dark" onclick="cancelTransferAuth()">2단계 취소</button>
-        </div>
-      </div>
-
-      <div class="meta-box" id="transferReceiptBox" style="margin-top:10px;">
-        <strong>송금 실행 로그:</strong>
-        <span>대기 중 — 1단계에서 수취 주소와 수량을 확인한 뒤 2단계 인증을 거쳐 최종 송금을 실행합니다.</span>
-      </div>
-    </div>
 
     <div class="meta-box" id="testPiLog" style="margin-top:12px;">
       <strong data-i18n="testPiStatusLbl">테스트 파이(Test-Pi) 연동망 상태:</strong>
@@ -2181,7 +2064,7 @@
       totalAssetLbl: "Odhadované Celkové Aktíva", piAssetLbl: "Zostatok Prepojený s Pi", liveIntLbl: "Nahromadený Úrok v Reálnom Čase",
       netTitle: "Distribuovaná Sieť (8 Modulov)", testPiBtn: "🧪 Otestovať Sieť cez Test-Pi", goBottomSecBtn: "Na QR a Vzor",
       onionTitle: "Vklad · Výpočet Úrokov · Vykonanie", quickPiBtn: "⚡ Rýchly Test: 1 000 Pi · 1 Rok",
-      btnExec: "Vykonat Vklad", btnEarly: "Predčasný Výber (2%)",
+      btnExec: "Vykonať Vklad", btnEarly: "Predčasný Výber (2%)",
       passTitle: "🔐 Tajná Fráza alebo Odtlačok Prsta",
       passDesc: "Zadajte tajnú frázu alebo kliknite na [Odtlačok Prsta].",
       passPlaceholder: "Zadajte tajnú frázu (Passphrase)",
@@ -2259,7 +2142,7 @@
       pinniWelcome: "Pinni: Помоћ око обрачуна депозита, фразе и отиска прста, стопа HK-BANK / HKWB +2% / 2%, расподеле UBI 30% и HK Holdings 30% и Test-Pi.",
       pinniPlaceholder: "Унесите питање за Pinni", sendBtn: "Пошаљи",
       qrBoxTitle: "📱 HKWB QR код", patBoxTitle: "🔒 Закључавање узорком у 2 корака",
-      patStep1: "Корак 1: Повежите тачке да нацртате нови образац", patHint: "Превуците или кликните да повежете 3 или више тачака.",
+      patStep1: "Корак 1: Повежите тачке да нацртате нови узорак", patHint: "Превуците или кликните да повежете 3 или више тачака.",
       resetLineBtn: "Обриши линију", resetAllBtn: "Ресетуј све",
       nodes: {
         wallet: ["Новчаник", "Статус"], transfer: ["Пренос", "Адреса · Пошаљи"], pay: ["Плаћање", "Одобрење"],
@@ -2402,7 +2285,7 @@
       nodes: {
         wallet: ["Koppel Beursie", "Status"], transfer: ["Oordrag", "Adres · Stuur"], pay: ["Betaal", "Keur Goed"],
         deposit: ["Deposito", "Termyn · Koers"], reward: ["Beloning", "Eis"], ubi: ["Basiese Inkomste", "UBI · Eis"],
-        lp: ["LP Staking", "Likwiditeit"], pi: ["PI Hoeveelheid", "Grootboek · Verifieer"]
+        lp: ["LP Staking", "Likiditeit"], pi: ["PI Hoeveelheid", "Grootboek · Verifieer"]
       }
     },
     ta: {
@@ -2824,456 +2707,111 @@
         "52. HK-BANK 인터넷 뱅킹 플랫폼 개요", "53. HK-BANK 기본 구상 이율과 HKWB 전환 연계",
         "54. Web2 은행과 Web3 금융의 브리지 역할", "55. HK-NEXUS 스마트 글래스 폰 비전",
         "56. 경량화·장시간 배터리·멀티포컬 광학 구상", "57. 1인칭/3인칭 기록 및 독립 통신·헬스 기능 구상",
-        "58. 웨어러블 기기와 디지털 지갑·결제 연동", "59. 단일 화면에서 세 플랫폼 간 즉시 이동",
-        "60. 도메인 hkwb.world 및 GitHub Pages 배포 구조", "61. 고객 문의 채널 support@hkwb.world 운영",
-        "62. 공식 채널(@Hyekong2026)을 통한 투명한 소통", "63. 하드웨어·소프트웨어 통합 사용자 경험",
-        "64. 글로벌 사용자 대상 다국어 지원 일관성", "65. 단계적 상용화 및 기능 고도화 계획",
-        "66. 파트너십 및 생태계 참여 기회 확대", "67. 미래 기술 융합 금융 모델"
+        "58. 스마트 기기 내 파이 결제 및 금융 알림 연계", "59. HKWB ↔ HK-BANK ↔ HK-NEXUS 상호 이동 동선",
+        "60. 단일 계정·추천인 체계 연속성 유지", "61. 하드웨어와 소프트웨어의 통합 사용자 경험",
+        "62. 국내외 ODM/EMS 및 광학 파트너십 전략", "63. 중소벤처기업부 및 공공 기술 제안 연계 구상",
+        "64. 현장 실증 및 사용자 피드백 반영 주기", "65. 차세대 웨어러블 금융 단말 확장성",
+        "66. 오프라인·온라인 경계를 넘는 서비스 연결", "67. 미래 기술 로드맵과의 정렬"
       ]
     },
     {
-      sub: "소제목 5. 보안·비밀 구절·지문 인증·AML/KYC (68~84번)",
+      sub: "소제목 5. 글로벌 규제 준수(MiCA·CLARITY·각국 법제) 및 보안 (68~84번)",
       items: [
-        "68. 다중 인증 보안 철학", "69. 예치 실행 시 비밀 구절(Passphrase) 검증 단계",
-        "70. 생체 지문 인증 지원 및 빠른 서명 확인", "71. 2단계 선 긋기 패턴 등록 및 재검증 로직",
-        "72. 비정상 거래 탐지 및 AML 모니터링", "73. KYC 신원 확인 및 규제 준수 절차",
-        "74. 개인정보 최소 수집 및 암호화 보호", "75. 피싱 및 사칭 방지를 위한 공식 도메인 안내",
-        "76. 사용자 키·구절 보안 주의사항 고지", "77. 세션 및 화면 확대 접근성 지원",
-        "78. 접근 제어 및 권한 분리 원칙", "79. 감사 로그 및 투명한 처리 결과 안내",
-        "80. 보안 사고 예방 및 신속 대응 체계", "81. 전자금융 및 디지털 자산 보안 기준 반영",
-        "82. 이용자 프라이버시 권리 보호", "83. 정기적 보안 점검 및 업데이트 정책",
-        "84. 신뢰 기반 금융 생태계 확립"
+        "68. EU MiCA 규제 프레임워크 부합 원칙", "69. 미국 CLARITY 등 디지털 자산 법안 정합성 준수",
+        "70. 대한민국 및 각국 금융·가상자산 법령 준수", "71. 자금세탁방지(AML) 모니터링 체계",
+        "72. 고객확인(KYC) 및 이상 거래 제한 기준", "73. 이용약관 및 개인정보 처리방침의 투명한 고지",
+        "74. 햄버거 메뉴 내 컴플라이언스 문서 상시 열람", "75. 2단계 선 긋기 패턴 보안 잠금을 통한 인증 강화",
+        "76. QR 코드 위변조 방지 및 주소 확인 절차", "77. 개인키·비밀문구 비보관 및 사용자 책임 원칙",
+        "78. 통신 구간 암호화 및 세션 보호", "79. 과장·허위 수익 약속 배제 및 명확한 리스크 고지",
+        "80. 관할권별 제한 사항 준수 및 안내", "81. 내부 통제 및 정기 점검 프로세스",
+        "82. 분쟁 예방 및 고객 문의 대응 체계", "83. 데이터 최소화 및 안전한 파기 정책",
+        "84. 규제 변화에 따른 신속한 정책 업데이트"
       ]
     },
     {
-      sub: "소제목 6. 글로벌 규제 준수(MiCA·CLARITY·각국 자산법) 및 미래 (85~100번)",
+      sub: "소제목 6. ASI 컨설팅(삐니), 60개국어 및 글로벌 확산 (85~100번)",
       items: [
-        "85. 글로벌 디지털 자산 규제 환경 대응 원칙", "86. EU MiCA 프레임워크 정합성 고려",
-        "87. 미국 디지털 자산 입법(CLARITY 등) 방향성 참고", "88. 대한민국 및 각국 가상자산·금융 법령 준수",
-        "89. 규제 회피 금지 및 투명 공시 원칙", "90. UBI 30% 배분의 사회적 가치 실현",
-        "91. HK홀딩스 30% 배분의 지속가능 투자 구조", "92. 인도주의 구호 기관과의 글로벌 연대",
-        "93. 60개국어 지원을 통한 금융 포용성 확대", "94. ASI 컨설팅 '삐니'를 통한 지능형 안내",
-        "95. 오픈 웹 표준 기반 경량·고속 로딩 구현", "96. 모바일·태블릿·PC 전 기기 최적화",
-        "97. 커뮤니티 피드백 기반 지속 개선", "98. 장기 가치 저장 및 실물 경제 연결",
-        "99. 차세대 글로벌 금융 허브로의 도약", "100. 인류와 기술이 함께 성장하는 미래"
+        "85. ASI 컨설팅 '삐니'의 실시간 안내 역할", "86. 예치·이율·중도 해지·배분 질의응답 지원",
+        "87. 60개국어 전체 UI 번역 체계 구축", "88. 다국어 글로벌 확장(330개국 거래 대응) 로케일 설계",
+        "89. YouTube @Hyekong2026 영상 콘텐츠 연계", "90. TikTok @Hyekong2026 숏폼 커뮤니티 소통",
+        "91. 공식 이메일(support@hkwb.world) 지원 창구", "92. 커뮤니티 추천 네트워크 활성화 전략",
+        "93. 피드백 기반의 반복적 UI/UX 개선", "94. 모바일 WebView 확대 및 가독성 최적화",
+        "95. 양파 아코디언 구조로 정보 과부하 해소", "96. 글로벌 신흥국 및 다문화 사용자 접근성",
+        "97. 교육·온보딩 가이드 제공 계획", "98. 생태계 파트너십 확대 방향",
+        "99. 장기적 신뢰 자산 축적 전략", "100. 인류와 기술이 공존하는 금융 생태계의 완성"
       ]
     }
   ];
 
   const FAQ_20 = [
-    ["Q1. HKWB는 어떤 서비스인가요?", "인류와 기술이 공존하는 차세대 디지털 금융 허브로, HK-BANK 및 HK-NEXUS와 함께 연동됩니다."],
-    ["Q2. 기본 추천인 코드는 무엇인가요?", "기본 추천인 코드는 ljw2358이며, 공식 도메인은 hkwb.world입니다."],
-    ["Q3. 순이익은 어떻게 배분되나요?", "순이익은 UBI 30%, HK홀딩스 30% 배분 원칙과 배당 즉시 재투자·부실 재배치 구조를 따릅니다."],
-    ["Q4. HK-BANK와 HKWB의 예치 이율 차이는 무엇인가요?", "HK-BANK는 기본 구상 이율(6개월 4~7% ~ 5년 15~23%)을 적용하며, HKWB는 기간별 이율에 +2% 상향 기준을 적용합니다."],
-    ["Q5. 중도 해지 시 이율은 어떻게 적용되나요?", "중도 해지 시에는 2% 기준이 적용됩니다."],
-    ["Q6. 예치 수단으로 무엇을 선택할 수 있나요?", "원화(KRW), 달러(USD), 파이(π), 카드 결제를 선택해 수량을 입력하고 즉시 이자를 계산할 수 있습니다."],
-    ["Q7. 예치 실행 시 어떤 인증 단계가 있나요?", "예치 실행을 누르면 비밀 구절(Passphrase) 입력 또는 지문 인증 단계가 열려 서명 검증 후 완료됩니다."],
-    ["Q8. 테스트 파이(Test-Pi)로 연동망을 테스트할 수 있나요?", "네, [테스트 파이로 분산 연동망 테스트] 버튼이나 각 노드를 눌러 바로 테스트할 수 있습니다."],
-    ["Q9. 분산 연동망에는 어떤 모듈이 있나요?", "지갑연결, 송금, 결제, 예치, 보상, 기본소득, LP 스테이킹, PI 수량의 8대 모듈로 구성됩니다."],
-    ["Q10. 하단 패턴 잠금은 어떻게 작동하나요?", "1단계에서 새 패턴을 3점 이상 선으로 그린 뒤 2단계에서 같은 패턴으로 다시 이어 그리면 설정이 완료됩니다."],
-    ["Q11. 60개국어 번역은 어디서 바꾸나요?", "상단 우측 언어 선택 드롭다운에서 1번 한국어부터 60번 아이슬란드어까지 즉시 전환할 수 있습니다."],
-    ["Q12. 백서 100선과 FAQ 20선은 어디에 있나요?", "좌측 상단 ☰ 메뉴를 열면 6개 소제목으로 나뉜 백서 100선과 FAQ 20선 양파 아코디언을 볼 수 있습니다."],
-    ["Q13. 이용약관, 개인정보 처리방침, AML/KYC는 어디서 확인하나요?", "좌측 ☰ 메뉴의 '4. 이용약관 · 개인정보 처리방침 · AML/KYC · 법제 준수' 항목에서 확인할 수 있습니다."],
-    ["Q14. MiCA, CLARITY, 각국 자산법은 어떻게 다루나요?", "EU MiCA, 미국 CLARITY 등 디지털 자산 입법 및 대한민국·각국 법령을 준수하고 회피하지 않는 원칙을 명시합니다."],
-    ["Q15. 인도주의 연계 파트너는 어디인가요?", "국경없는의사회, 세이브더칠드런, 유엔난민기구가 안내되어 있습니다."],
-    ["Q16. ASI 컨설팅 '삐니'에게 무엇을 물을 수 있나요?", "예치 이율, 비밀 구절·지문 인증, UBI 30%·HK홀딩스 30% 배분, 테스트 파이 연동망 등을 질문할 수 있습니다."],
-    ["Q17. 공식 채널과 고객 문의 이메일은 무엇인가요?", "YouTube 및 TikTok @Hyekong2026과 이메일 support@hkwb.world를 안내하고 있습니다."],
-    ["Q18. 화면이 작거나 글씨가 작을 때 어떻게 하나요?", "대시보드 우측 상단의 [화면 확대] 버튼이나 브라우저 확대 기능을 사용할 수 있습니다."],
-    ["Q19. HK-BANK와 HK-NEXUS로 바로 이동할 수 있나요?", "상단 링크 버튼과 화면 최하단 고정 바(HKWB · HK-BANK · HK-NEXUS)에서 바로 이동할 수 있습니다."],
-    ["Q20. '선 초기화'와 '전체 재설정'의 차이는 무엇인가요?", "'선 초기화'는 현재 그리던 선만 지우고, '전체 재설정'은 1단계부터 패턴 등록 과정을 처음부터 다시 시작합니다."]
+    ["1. HK 사회재단은 왜 삭제되었나요?", "순이익 배분 기준을 UBI 30%와 HK홀딩스 30% 중심으로 명확히 정리하면서 HK 사회재단 항목을 제외했습니다."],
+    ["2. 이용약관, 개인정보 처리방침, AML/KYC는 어디에 있나요?", "본문에는 노출하지 않고 왼쪽 상단 ☰(햄버거) 메뉴의 '4. 이용약관 · 개인정보 처리방침 · AML/KYC · 법제 준수' 아코디언에 수록했습니다."],
+    ["3. MiCA, CLARITY 및 각국 자산법에는 어떻게 대응하나요?", "각국 자산 규제와 AML/KYC 기준을 준수하며, 투명한 공시와 건전성 기준을 따르도록 설계했습니다."],
+    ["4. HK-NEXUS와 HK-BANK 모두 접속할 수 있나요?", "네. 본문 링크 버튼과 화면 최하단 고정 바(HKWB / HK-BANK / HK-NEXUS)를 통해 모두 바로 접속할 수 있습니다."],
+    ["5. 분산 연동망은 PC에서 어떻게 배치되나요?", "PC 화면에서는 4×2 격자(가로 4개, 세로 2줄)로 배치되며, 모바일에서는 2열 그리드로 정렬됩니다."],
+    ["6. 테스트 파이(Test-Pi)로 연동망을 바로 테스트할 수 있나요?", "네. 분산 연동망 섹션 상단의 [테스트 파이로 분산 연동망 테스트] 버튼이나 개별 노드를 클릭해 즉시 테스트할 수 있습니다."],
+    ["7. 예치할 때 원화·달러·파이·카드 모두 선택할 수 있나요?", "네. 예치 시뮬레이터 1겹에서 원화(KRW), 달러(USD), 파이(π), 카드 결제를 선택해 수량과 기간을 계산할 수 있습니다."],
+    ["8. 예치 실행 시 비밀 구절과 지문 인증을 함께 쓸 수 있나요?", "네. [예치 실행]을 누르면 비밀 구절 입력과 [👆 지문 인증] 버튼이 열리며, 원하는 인증 방식으로 완료할 수 있습니다."],
+    ["9. 하단 QR 코드와 패턴 잠금은 어떻게 되어 있나요?", "페이지 하단에서 반반(50:50)으로 나란히 배치되어 있으며, 패턴은 선으로 이어 그린 뒤 1단계 생성 후 2단계 확인을 거쳐 등록됩니다."],
+    ["10. 60개국어 전환은 어떻게 되나요?", "상단 드롭다운에서 60개국어를 선택하면 UI 문구와 삐니 안내 문구·입력창 placeholder가 해당 언어로 변환됩니다."],
+    ["11. HK-BANK와 HKWB 이율 차이는 무엇인가요?", "HK-BANK는 기본 구상 이율(6개월 4~7% ~ 5년 15~23%), HKWB는 +2% 상향 기준이 적용됩니다."],
+    ["12. 중도 해지 시 이율은 어떻게 되나요?", "중도 해지 시에는 2% 기준이 적용됩니다."],
+    ["13. 순이익 배분 비율은 어떻게 되나요?", "순이익의 30%는 UBI, 30%는 HK홀딩스, 나머지는 운영 및 준비금으로 배분됩니다."],
+    ["14. 추천인 코드는 무엇인가요?", "기본 추천인 코드는 ljw2358 입니다."],
+    ["15. 공식 도메인과 문의 이메일은 무엇인가요?", "공식 도메인은 hkwb.world 이며, 문의 이메일은 support@hkwb.world 입니다."],
+    ["16. 유튜브와 틱톡 채널은 무엇인가요?", "YouTube와 TikTok 모두 @Hyekong2026 채널로 안내됩니다."],
+    ["17. 백서 100선은 어떻게 구성되어 있나요?", "햄버거 메뉴 '백서 100선'에서 6개 소제목 아래 1번부터 100번까지 양파 아코디언으로 열람할 수 있습니다."],
+    ["18. 삐니(ASI 컨설팅)는 어떤 역할을 하나요?", "예치 계산, 비밀 구절·지문 인증 안내, 이율 기준, 분산 연동망, 테스트 파이 및 생태계 안내를 돕습니다."],
+    ["19. 화면 확대 기능은 어디에 있나요?", "개인 자산 대시보드 우측 상단의 [화면 확대] 버튼으로 확대·축소할 수 있습니다."],
+    ["20. 파이 1,000개·1년 테스트도 바로 해볼 수 있나요?", "네. 예치 섹션 상단의 [파이 1,000개 · 1년 즉시 테스트] 버튼이나 수량 입력 후 예치 실행·인증 확인으로 바로 볼 수 있습니다."]
   ];
 
+  let currentLang = "ko";
   let currentMethod = "PI";
-  let liveIntVal = 482658.5782;
-  let patternStage = 1;
-  let firstPattern = null;
-  let currentStroke = [];
-  let isDrawingPattern = false;
-  let dotCenters = [];
-  let lastTransferReceipt = null;
+  let liveInterestVal = 482658.5782;
 
-  function populateLangSelect() {
+  function initLangSelect() {
     const sel = document.getElementById("langSelect");
     sel.innerHTML = LANGS_60.map(([code, label]) => `<option value="${code}">${label}</option>`).join("");
+    sel.value = currentLang;
+  }
+
+  function getLocalizedString(lang, key) {
+    const base = I18N.en;
+    const dict = I18N[lang] || base;
+    if (key in dict) return dict[key];
+    if (key in base) return base[key];
+    return I18N.ko[key] || "";
   }
 
   function setLanguage(lang) {
-    const dict = I18N[lang] || I18N.en;
-    const ko = I18N.ko;
+    currentLang = lang;
+    document.documentElement.lang = lang;
 
     document.querySelectorAll("[data-i18n]").forEach(el => {
-      const k = el.getAttribute("data-i18n");
-      if (dict[k] !== undefined) el.textContent = dict[k];
-      else if (ko[k] !== undefined) el.textContent = ko[k];
+      const key = el.getAttribute("data-i18n");
+      const val = getLocalizedString(lang, key);
+      if (val) el.textContent = val;
     });
 
     document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
-      const k = el.getAttribute("data-i18n-placeholder");
-      if (dict[k] !== undefined) el.placeholder = dict[k];
-      else if (ko[k] !== undefined) el.placeholder = ko[k];
+      const key = el.getAttribute("data-i18n-placeholder");
+      const val = getLocalizedString(lang, key);
+      if (val) el.placeholder = val;
     });
 
-    renderNodes(lang);
+    renderNodes();
     calcOnion();
-    updateTransferSummary();
-  }
-
-  function renderNodes(lang = "ko") {
-    const dict = I18N[lang] || I18N.en;
-    const koNodes = I18N.ko.nodes;
-    const langNodes = dict.nodes || {};
-    const grid = document.getElementById("netGrid");
-    grid.innerHTML = NODES_10.map(n => {
-      const pair = langNodes[n.id] || koNodes[n.id] || [n.name, n.desc];
-      const activeClass = n.id === "transfer" && document.getElementById("transferProcessPanel").classList.contains("open") ? " active" : "";
-      return `
-        <button type="button" class="net-tile${activeClass}" id="node-${n.id}" onclick="onNodeClick('${n.id}', this)">
-          <div class="net-icon">${n.icon}</div>
-          <div class="net-name">${pair[0]}</div>
-          <div class="net-desc">${pair[1]}</div>
-        </button>
-      `;
-    }).join("");
-  }
-
-  function openTransferPanel() {
-    const panel = document.getElementById("transferProcessPanel");
-    panel.classList.add("open");
-    const tNode = document.getElementById("node-transfer");
-    if (tNode) tNode.classList.add("active");
-    updateTransferSummary();
-    panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }
-
-  function closeTransferPanel() {
-    document.getElementById("transferProcessPanel").classList.remove("open");
-    const tNode = document.getElementById("node-transfer");
-    if (tNode) tNode.classList.remove("active");
-  }
-
-  function updateTransferSummary() {
-    const sender = (document.getElementById("txSenderName").value || "HKWB Wallet · ljw2358").trim();
-    const recName = (document.getElementById("txRecipientName").value || "미지정 수취인").trim();
-    const recAddr = (document.getElementById("txRecipientAddr").value || "").trim();
-    const asset = document.getElementById("txAssetType").value;
-    const amt = parseFloat(document.getElementById("txAmount").value) || 0;
-
-    const unitMap = { PI: "π (Test-Pi)", KRW: "₩", USD: "$", CARD: "₩ (카드)" };
-    const unit = unitMap[asset] || "π";
-    const netFee = +(amt * 0.001).toFixed(4);
-    const netReceive = Math.max(0, +(amt - netFee).toFixed(4));
-    const ubiShare = +(netFee * 0.3).toFixed(4);
-    const holdingsShare = +(netFee * 0.3).toFixed(4);
-
-    const addrStatus = recAddr.length >= 6
-      ? `<span style="color:var(--green); font-weight:800;">주소 형식 확인됨 (${recAddr.slice(0, 8)}...${recAddr.slice(-6)})</span>`
-      : `<span style="color:var(--gold); font-weight:800;">수신 지갑 주소 또는 계좌를 6자 이상 입력하세요</span>`;
-
-    document.getElementById("transferSummaryBox").innerHTML = `
-      <strong>송금 내역 확인 (1단계 검증):</strong>
-      <div>송금자: <strong>${sender}</strong> → 받는 사람: <strong>${recName}</strong> (${addrStatus})</div>
-      <div style="margin-top:4px;">송금 수량: <strong>${amt.toLocaleString()} ${unit}</strong> · 네트워크 처리 기준: <strong>${netFee} ${unit}</strong> · 실전송 예상: <strong style="color:var(--green);">${netReceive} ${unit}</strong></div>
-      <div style="margin-top:4px; color:var(--muted);">수익 배분 원칙 반영: UBI 30% (${ubiShare} ${unit}) · HK홀딩스 30% (${holdingsShare} ${unit})</div>
-    `;
-  }
-
-  function fillSampleTransfer() {
-    document.getElementById("txRecipientName").value = "HKWB UBI Pool · ljw2358";
-    document.getElementById("txRecipientAddr").value = "GBUX5TOS5MOMZNXDKXW4ZFZKAX5LSWLTXZ2FXWBKP77WRK6RJAMYVG6X";
-    document.getElementById("txAmount").value = "100";
-    updateTransferSummary();
-  }
-
-  function resetTransferForm() {
-    document.getElementById("txRecipientName").value = "";
-    document.getElementById("txRecipientAddr").value = "";
-    document.getElementById("txAmount").value = "100";
-    document.getElementById("transferPassphrase").value = "";
-    document.getElementById("transferAuthBox").classList.remove("open");
-    document.getElementById("transferStepBadge").textContent = "송금 1단계 · 입력 및 주소 검증";
-    updateTransferSummary();
-  }
-
-  function proceedTransferToAuth() {
-    const recAddr = (document.getElementById("txRecipientAddr").value || "").trim();
-    const amt = parseFloat(document.getElementById("txAmount").value) || 0;
-    if (recAddr.length < 6) {
-      document.getElementById("transferReceiptBox").innerHTML = `
-        <strong style="color:#f87171;">1단계 검증 오류:</strong>
-        <span>받는 사람 지갑 주소 또는 계좌 식별자를 6자 이상 입력해 주세요.</span>
-      `;
-      document.getElementById("txRecipientAddr").focus();
-      return;
-    }
-    if (amt <= 0) {
-      document.getElementById("transferReceiptBox").innerHTML = `
-        <strong style="color:#f87171;">1단계 검증 오류:</strong>
-        <span>송금 수량 또는 금액은 0보다 커야 합니다.</span>
-      `;
-      document.getElementById("txAmount").focus();
-      return;
-    }
-
-    updateTransferSummary();
-    document.getElementById("transferAuthBox").classList.add("open");
-    document.getElementById("transferStepBadge").textContent = "송금 2단계 · 비밀 구절 / 지문 서명 대기";
-    document.getElementById("transferReceiptBox").innerHTML = `
-      <strong style="color:var(--gold);">2단계 인증 대기 중:</strong>
-      <span>비밀 구절을 입력하거나 [👆 지문 인증으로 최종 송금]을 눌러 송금을 확정하세요.</span>
-    `;
-  }
-
-  function cancelTransferAuth() {
-    document.getElementById("transferAuthBox").classList.remove("open");
-    document.getElementById("transferStepBadge").textContent = "송금 1단계 · 입력 및 주소 검증";
-    document.getElementById("transferReceiptBox").innerHTML = `
-      <strong>송금 실행 로그:</strong>
-      <span>2단계 인증이 취소되었습니다. 입력 내용을 확인한 뒤 다시 진행할 수 있습니다.</span>
-    `;
-  }
-
-  function finalizeTransfer(authMethodLabel) {
-    const sender = (document.getElementById("txSenderName").value || "HKWB Wallet · ljw2358").trim();
-    const recName = (document.getElementById("txRecipientName").value || "수취인").trim();
-    const recAddr = (document.getElementById("txRecipientAddr").value || "").trim();
-    const asset = document.getElementById("txAssetType").value;
-    const amt = parseFloat(document.getElementById("txAmount").value) || 0;
-    const unitMap = { PI: "π (Test-Pi)", KRW: "₩", USD: "$", CARD: "₩ (카드)" };
-    const unit = unitMap[asset] || "π";
-    const netFee = +(amt * 0.001).toFixed(4);
-    const netReceive = Math.max(0, +(amt - netFee).toFixed(4));
-    const txHash = "0xHKWB" + Math.random().toString(16).slice(2, 10).toUpperCase();
-    const nowStr = new Date().toLocaleTimeString("ko-KR");
-
-    if (asset === "PI") {
-      const piEl = document.getElementById("piAssetView");
-      const curPi = parseFloat((piEl.textContent || "11778.8954").replace(/[^0-9.]/g, "")) || 11778.8954;
-      const nextPi = Math.max(0, +(curPi - amt).toFixed(4));
-      piEl.textContent = `${nextPi.toLocaleString("en-US", { minimumFractionDigits: 4, maximumFractionDigits: 4 })} π`;
-    }
-
-    lastTransferReceipt = { txHash, sender, recName, recAddr, amt, unit, netReceive, authMethodLabel, nowStr };
-    document.getElementById("transferAuthBox").classList.remove("open");
-    document.getElementById("transferPassphrase").value = "";
-    document.getElementById("transferStepBadge").textContent = "송금 3단계 · 전송 완료";
-
-    document.getElementById("transferReceiptBox").innerHTML = `
-      <strong style="color:var(--green);">✅ 최종 송금 완료 (${authMethodLabel} · ${nowStr}):</strong>
-      <div>해시: <strong>${txHash}</strong> · 발신: <strong>${sender}</strong></div>
-      <div>수신: <strong>${recName}</strong> (<code>${recAddr}</code>)</div>
-      <div>실전송 수량: <strong style="color:var(--green);">${netReceive} ${unit}</strong> (신청 ${amt} ${unit} · UBI 30% / HK홀딩스 30% 배분 기준 연동)</div>
-    `;
-
-    document.getElementById("testPiLog").innerHTML = `
-      <strong style="color:var(--green);">송금 모듈 실행 완료:</strong>
-      <span>${recName} (${recAddr.slice(0, 10)}...)로 ${netReceive} ${unit} 송금이 완료되었습니다. [해시: ${txHash}]</span>
-    `;
-  }
-
-  function executeTransferWithPassphrase() {
-    const pass = (document.getElementById("transferPassphrase").value || "").trim();
-    if (!pass) {
-      document.getElementById("transferReceiptBox").innerHTML = `
-        <strong style="color:#f87171;">비밀 구절 미입력:</strong>
-        <span>비밀 구절을 입력하거나 [👆 지문 인증으로 최종 송금]을 선택하세요.</span>
-      `;
-      return;
-    }
-    finalizeTransfer("비밀 구절 서명");
-  }
-
-  function executeTransferWithBio() {
-    finalizeTransfer("생체 지문 인증");
-  }
-
-  function onNodeClick(id, el) {
-    document.querySelectorAll(".net-tile").forEach(t => t.classList.remove("active"));
-    if (el) el.classList.add("active");
-
-    if (id === "transfer") {
-      openTransferPanel();
-      document.getElementById("testPiLog").innerHTML = `
-        <strong>송금 모듈 활성화:</strong>
-        <span>아래 [확실한 송금 프로세스] 패널에서 1단계 수신 주소·수량 확인 후 2단계 비밀 구절/지문 인증으로 최종 송금을 진행하세요.</span>
-      `;
-      return;
-    }
-
-    closeTransferPanel();
-    const labelMap = {
-      wallet: "지갑연결 · 파이/외부 지갑 상태 검증 완료 (Test-Pi 호환)",
-      pay: "결제 · 원화/달러/파이/카드 결제 승인 준비 완료",
-      deposit: "예치 · 아래 1·2·3겹 예치 계산기에서 기간별 이율 확인 가능",
-      reward: "보상 · 생태계 활동 리워드 원장 동기화 완료",
-      ubi: "기본소득 · 순이익 UBI 30% 배분 풀 상태 확인 완료",
-      lp: "LP 스테이킹 · 유동성 풀 예치 시뮬레이션 준비 완료",
-      pi: "PI 수량 · 메인넷/테스트 파이 잔고 원장 검증 완료"
-    };
-    document.getElementById("testPiLog").innerHTML = `
-      <strong style="color:var(--cyan);">[${id.toUpperCase()}] 모듈 테스트:</strong>
-      <span>${labelMap[id] || "정상 응답 확인"}</span>
-    `;
-  }
-
-  function runTestPiAllNodes() {
-    const log = document.getElementById("testPiLog");
-    log.innerHTML = `
-      <strong style="color:var(--green);">🧪 Test-Pi 8대 분산 연동망 전체 점검 완료:</strong>
-      <span>지갑연결 · 송금 · 결제 · 예치 · 보상 · 기본소득(UBI 30%) · LP 스테이킹 · PI 수량 모듈이 모두 정상 응답했습니다.</span>
-    `;
-  }
-
-  function chooseMethod(m, btn) {
-    currentMethod = m;
-    document.querySelectorAll("#methodRow .method-btn").forEach(b => b.classList.remove("active"));
-    if (btn) btn.classList.add("active");
-    calcOnion();
-  }
-
-  function calcOnion() {
-    const amt = parseFloat(document.getElementById("onionAmount").value) || 0;
-    const raw = document.getElementById("onionPeriod").value.split("|");
-    const periodCode = raw[0];
-    const midRate = parseFloat(raw[1]) || 10;
-    const earlyRate = parseFloat(raw[2]) || 2;
-    const rangeTxt = raw[3] || "8~12%";
-
-    const yearFactor = periodCode === "6m" ? 0.5 : periodCode === "1y" ? 1 : periodCode === "2y" ? 2 : periodCode === "3y" ? 3 : 5;
-    const expectedInt = +(amt * (midRate / 100) * yearFactor).toFixed(2);
-    const maturityTotal = +(amt + expectedInt).toFixed(2);
-    const earlyExitAmt = +(amt * (earlyRate / 100)).toFixed(2);
-
-    const unitMap = { KRW: "원", USD: " USD", PI: " π", CARD: "원(카드)" };
-    const unit = unitMap[currentMethod] || "";
-
-    document.getElementById("onionCalcBox").innerHTML = `
-      <div>선택 수단: <strong style="color:var(--gold);">${currentMethod}</strong> · 예치 원금: <strong>${amt.toLocaleString()}${unit}</strong> · HKWB 이율 구간: <strong style="color:var(--cyan);">${rangeTxt}</strong> (중간 기준 ${midRate}%)</div>
-      <div style="margin-top:6px;">예상 만기 이자: <strong style="color:var(--green);">+${expectedInt.toLocaleString()}${unit}</strong> · 예상 만기 수령액: <strong>${maturityTotal.toLocaleString()}${unit}</strong></div>
-      <div style="margin-top:4px; color:var(--muted);">중도 해지(2% 적용) 기준 금액: <strong>${earlyExitAmt.toLocaleString()}${unit}</strong> · 순이익 배분 기준: UBI 30% · HK홀딩스 30%</div>
-    `;
-  }
-
-  function quickPi1000OneYear() {
-    currentMethod = "PI";
-    document.querySelectorAll("#methodRow .method-btn").forEach(b => {
-      b.classList.toggle("active", b.getAttribute("data-method") === "PI");
-    });
-    document.getElementById("onionAmount").value = "1000";
-    document.getElementById("onionPeriod").value = "1y|10|2|8~12%";
-    calcOnion();
-    document.getElementById("onionExecResult").innerHTML = `
-      <strong style="color:var(--cyan);">⚡ 파이 1,000개 · 1년 시뮬레이션 반영 완료:</strong>
-      <span>2겹 계산 결과(HKWB 8~12%, 중간 10% 기준 예상 이자 +100.00 π, 중도 해지 2% 기준 20.00 π)를 확인한 뒤 [예치 실행]을 눌러 인증하세요.</span>
-    `;
-  }
-
-  function openPassphraseStep() {
-    document.getElementById("passphraseBox").classList.add("open");
-    document.getElementById("onionExecResult").innerHTML = `
-      <strong style="color:var(--gold);">🔐 인증 대기 중:</strong>
-      <span>비밀 구절을 입력하고 [비밀 구절 확인]을 누르거나, [👆 지문 인증]으로 바로 예치를 완료하세요.</span>
-    `;
-  }
-
-  function cancelPassphraseStep() {
-    document.getElementById("passphraseBox").classList.remove("open");
-    document.getElementById("passphraseInput").value = "";
-    document.getElementById("onionExecResult").innerHTML = `
-      <strong>실행 취소됨:</strong>
-      <span>예치 실행 인증 창을 닫았습니다.</span>
-    `;
-  }
-
-  function completeDepositExecution(authType) {
-    const amt = parseFloat(document.getElementById("onionAmount").value) || 0;
-    const raw = document.getElementById("onionPeriod").value.split("|");
-    const periodLabel = document.getElementById("onionPeriod").options[document.getElementById("onionPeriod").selectedIndex].text;
-    const earlyRate = parseFloat(raw[2]) || 2;
-    const unitMap = { KRW: "원", USD: " USD", PI: " π", CARD: "원(카드)" };
-    const unit = unitMap[currentMethod] || "";
-
-    liveIntVal = +(liveIntVal + Math.max(125.5, amt * 0.05)).toFixed(4);
-    document.getElementById("liveInterestView").textContent = `₩ ${liveIntVal.toLocaleString("en-US", { minimumFractionDigits: 4, maximumFractionDigits: 4 })}`;
-
-    document.getElementById("passphraseBox").classList.remove("open");
-    document.getElementById("passphraseInput").value = "";
-    document.getElementById("onionExecResult").innerHTML = `
-      <strong style="color:var(--green);">✅ 예치 실행 완료 (${authType}):</strong>
-      <span>수단 <strong>${currentMethod}</strong> · 원금 <strong>${amt.toLocaleString()}${unit}</strong> · 조건 <strong>${periodLabel}</strong> (중도 해지 ${earlyRate}% 적용 · UBI 30% / HK홀딩스 30% 배분 기준 반영).</span>
-    `;
-  }
-
-  function confirmDepositWithPassphrase() {
-    const val = (document.getElementById("passphraseInput").value || "").trim();
-    if (!val) {
-      document.getElementById("onionExecResult").innerHTML = `
-        <strong style="color:#f87171;">비밀 구절을 입력해 주세요:</strong>
-        <span>비밀 구절(Passphrase)을 입력하거나 [👆 지문 인증]을 사용해 주세요.</span>
-      `;
-      return;
-    }
-    completeDepositExecution("비밀 구절 서명 검증");
-  }
-
-  function authenticateWithFingerprint() {
-    completeDepositExecution("생체 지문 인증");
-  }
-
-  function execOnionEarlyExit() {
-    const amt = parseFloat(document.getElementById("onionAmount").value) || 0;
-    const earlyAmt = +(amt * 0.02).toFixed(2);
-    const unitMap = { KRW: "원", USD: " USD", PI: " π", CARD: "원(카드)" };
-    const unit = unitMap[currentMethod] || "";
-    document.getElementById("onionExecResult").innerHTML = `
-      <strong style="color:var(--gold);">중도 해지 (2% 적용) 시뮬레이션 완료:</strong>
-      <span>예치 기준 <strong>${amt.toLocaleString()}${unit}</strong>에 대해 중도 해지 이율 <strong>2%</strong> 기준 금액 <strong>${earlyAmt.toLocaleString()}${unit}</strong>이 산출되었습니다.</span>
-    `;
-  }
-
-  function buildAccordions() {
-    const wpContainer = document.getElementById("accWp");
-    wpContainer.innerHTML = WP_6_SECTIONS.map((sec, idx) => {
-      const subId = `wpSub${idx}`;
-      return `
-        <div class="acc-layer-2">
-          <button class="acc-btn-2" onclick="toggleAcc('${subId}')">
-            <span>${sec.sub}</span>
-            <span>▼</span>
-          </button>
-          <div class="acc-body-2" id="${subId}">
-            <ul style="padding-left:16px; display:grid; gap:4px;">
-              ${sec.items.map(item => `<li>${item}</li>`).join("")}
-            </ul>
-          </div>
-        </div>
-      `;
-    }).join("");
-
-    const faqContainer = document.getElementById("accFaq");
-    faqContainer.innerHTML = FAQ_20.map(([q, a], idx) => {
-      const faqId = `faqItem${idx}`;
-      return `
-        <div class="acc-layer-2">
-          <button class="acc-btn-2" onclick="toggleAcc('${faqId}')">
-            <span>${q}</span>
-            <span>▼</span>
-          </button>
-          <div class="acc-body-2" id="${faqId}">
-            <p>${a}</p>
-          </div>
-        </div>
-      `;
-    }).join("");
-  }
-
-  function toggleAcc(id) {
-    const el = document.getElementById(id);
-    if (el) el.classList.toggle("open");
   }
 
   function toggleDrawer(open) {
     document.getElementById("drawer").classList.toggle("open", open);
     document.getElementById("drawerBackdrop").classList.toggle("open", open);
+  }
+
+  function toggleAcc(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle("open");
   }
 
   function toggleZoom() {
@@ -3284,144 +2822,330 @@
     document.getElementById("bottomSecurityArea").scrollIntoView({ behavior: "smooth" });
   }
 
+  function renderNodes() {
+    const grid = document.getElementById("netGrid");
+    const langNodes = (I18N[currentLang] && I18N[currentLang].nodes) || (I18N.en && I18N.en.nodes) || {};
+
+    grid.innerHTML = NODES_10.map(n => {
+      const pair = langNodes[n.id] || [n.name, n.desc];
+      return `
+        <button type="button" class="net-tile" id="node_${n.id}" onclick="clickNode('${n.id}', '${pair[0]}')">
+          <div class="net-icon">${n.icon}</div>
+          <div class="net-name">${pair[0]}</div>
+          <div class="net-desc">${pair[1]}</div>
+        </button>
+      `;
+    }).join("");
+  }
+
+  function clickNode(id, label) {
+    document.querySelectorAll(".net-tile").forEach(t => t.classList.remove("active"));
+    const tile = document.getElementById("node_" + id);
+    if (tile) tile.classList.add("active");
+
+    document.getElementById("testPiLog").innerHTML = `
+      <strong>[${currentLang.toUpperCase()}] ${label}:</strong>
+      <span>Test-Pi / HKWB distributed sync verified for "${label}" (${id}). Referral: ljw2358.</span>
+    `;
+  }
+
+  function runTestPiAllNodes() {
+    NODES_10.forEach((n, idx) => {
+      setTimeout(() => {
+        document.querySelectorAll(".net-tile").forEach(t => t.classList.remove("active"));
+        const tile = document.getElementById("node_" + n.id);
+        if (tile) tile.classList.add("active");
+      }, idx * 70);
+    });
+
+    document.getElementById("testPiLog").innerHTML = `
+      <strong>Test-Pi (8 Modules):</strong>
+      <span>All 8 modules (Wallet Link, Transfer, Pay, Deposit, Reward, Basic Income, LP Staking, PI Balance) tested with Test-Pi.</span>
+    `;
+  }
+
+  function chooseMethod(method, btnEl) {
+    currentMethod = method;
+    document.querySelectorAll("#methodRow .method-btn").forEach(b => b.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    calcOnion();
+  }
+
+  function quickPi1000OneYear() {
+    currentMethod = "PI";
+    document.querySelectorAll("#methodRow .method-btn").forEach(b => {
+      b.classList.toggle("active", b.getAttribute("data-method") === "PI");
+    });
+    document.getElementById("onionAmount").value = 1000;
+    document.getElementById("onionPeriod").value = "1y|10|2|8~12%";
+    calcOnion();
+    openPassphraseStep();
+  }
+
+  function calcOnion() {
+    const amt = Math.max(0, parseFloat(document.getElementById("onionAmount").value) || 0);
+    const raw = document.getElementById("onionPeriod").value.split("|");
+    const hkwbMidRate = parseFloat(raw[1]) || 10;
+    const earlyRate = parseFloat(raw[2]) || 2;
+    const hkwbRange = raw[3] || "8~12%";
+
+    const unit = currentMethod === "PI" ? "π" : (currentMethod === "USD" ? "USD" : (currentMethod === "CARD" ? "KRW (Card)" : "KRW"));
+    const estMaturityInterest = amt * (hkwbMidRate / 100);
+    const estEarlyAmount = amt * (earlyRate / 100);
+
+    document.getElementById("onionCalcBox").innerHTML = `
+      <div>• <strong>${amt.toLocaleString()} ${unit}</strong> · HKWB (${hkwbRange})</div>
+      <div>• Maturity Est. (~${hkwbMidRate}%): <strong>+${estMaturityInterest.toLocaleString(undefined, { maximumFractionDigits: 4 })} ${unit}</strong></div>
+      <div>• Early Exit (${earlyRate}%): <strong>${estEarlyAmount.toLocaleString(undefined, { maximumFractionDigits: 4 })} ${unit}</strong></div>
+    `;
+  }
+
+  function openPassphraseStep() {
+    document.getElementById("passphraseBox").classList.add("open");
+    document.getElementById("passphraseInput").focus();
+  }
+
+  function cancelPassphraseStep() {
+    document.getElementById("passphraseBox").classList.remove("open");
+    document.getElementById("passphraseInput").value = "";
+  }
+
+  function finalizeDeposit(authMethodLabel) {
+    const amt = Math.max(0, parseFloat(document.getElementById("onionAmount").value) || 0);
+    const raw = document.getElementById("onionPeriod").value.split("|");
+    const hkwbMidRate = parseFloat(raw[1]) || 10;
+    const unit = currentMethod === "PI" ? "π" : (currentMethod === "USD" ? "USD" : (currentMethod === "CARD" ? "KRW (Card)" : "KRW"));
+    const interestGain = amt * (hkwbMidRate / 100);
+
+    liveInterestVal += interestGain;
+    document.getElementById("liveInterestView").textContent = "₩ " + liveInterestVal.toLocaleString(undefined, { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+
+    document.getElementById("passphraseBox").classList.remove("open");
+    document.getElementById("passphraseInput").value = "";
+
+    document.getElementById("onionExecResult").innerHTML = `
+      <strong>${authMethodLabel}:</strong>
+      <span>${amt.toLocaleString()} ${unit} · +${interestGain.toLocaleString(undefined, { maximumFractionDigits: 4 })} ${unit} · UBI 30% / HK Holdings 30%.</span>
+    `;
+  }
+
+  function confirmDepositWithPassphrase() {
+    const phrase = document.getElementById("passphraseInput").value.trim();
+    if (!phrase) {
+      document.getElementById("onionExecResult").innerHTML = `
+        <strong>Passphrase Required:</strong>
+        <span>Please enter a secret passphrase or use Fingerprint Auth.</span>
+      `;
+      return;
+    }
+    finalizeDeposit("Passphrase Verified");
+  }
+
+  function authenticateWithFingerprint() {
+    finalizeDeposit("Fingerprint Verified");
+  }
+
+  function execOnionEarlyExit() {
+    const amt = Math.max(0, parseFloat(document.getElementById("onionAmount").value) || 0);
+    const unit = currentMethod === "PI" ? "π" : (currentMethod === "USD" ? "USD" : (currentMethod === "CARD" ? "KRW (Card)" : "KRW"));
+    const earlyVal = amt * 0.02;
+
+    document.getElementById("onionExecResult").innerHTML = `
+      <strong>Early Exit (2%):</strong>
+      <span>${amt.toLocaleString()} ${unit} → ${earlyVal.toLocaleString(undefined, { maximumFractionDigits: 4 })} ${unit} (2%).</span>
+    `;
+  }
+
   function sendPinni() {
     const inp = document.getElementById("pinniInput");
-    const q = (inp.value || "").trim();
+    const q = inp.value.trim();
     if (!q) return;
-    let ans = "삐니 안내: 원화·달러·파이·카드 예치 계산, 예치 실행 시 비밀 구절 및 지문 인증 단계, HK-BANK 기본 구상 이율 및 HKWB +2% 상향·중도 해지 2%, UBI 30%·HK홀딩스 30% 배분, 테스트 파이 분산 연동망을 지원합니다.";
-    if (q.includes("송금") || q.includes("전송") || q.includes("주소")) {
-      ans = "삐니 안내: 분산 연동망의 [송금] 버튼을 누르면 1단계(발신·수취인·지갑주소·수량 입력 및 검증) → 2단계(비밀 구절 또는 지문 인증) → 3단계(해시 생성 및 잔고/로그 반영) 순으로 송금이 진행됩니다.";
-    } else if (q.includes("이율") || q.includes("금리") || q.includes("해지") || q.includes("2%")) {
-      ans = "삐니 안내: HK-BANK는 기본 구상 이율(6개월 4~7% ~ 5년 15~23%)을 적용하며, HKWB는 +2% 상향(6개월 6~9% ~ 5년 17~25%)을 적용합니다. 중도 해지 시에는 2% 기준이 적용됩니다.";
-    } else if (q.includes("지문") || q.includes("비밀") || q.includes("구절") || q.includes("인증")) {
-      ans = "삐니 안내: 예치 실행 및 송금 2단계에서 비밀 구절(Passphrase)을 입력하거나 [지문 인증]을 선택해 서명 확인을 완료할 수 있습니다.";
-    } else if (q.includes("30%") || q.includes("ubi") || q.includes("홀딩스")) {
-      ans = "삐니 안내: 순이익 배분 원칙은 UBI 30%와 HK홀딩스 30%를 포함하며, 배당 즉시 재투자 및 부실 재배치 기준이 함께 안내됩니다.";
-    }
-    document.getElementById("pinniBox").innerHTML = `<strong>질문:</strong> ${q}<br><strong style="color:var(--gold); margin-top:4px; display:inline-block;">${ans}</strong>`;
+
+    document.getElementById("pinniBox").innerHTML = `
+      <strong>[${currentLang.toUpperCase()}] Pinni:</strong>
+      <span>"${q}" — Deposit calculation, passphrase & fingerprint verification, HK-BANK vs HKWB +2% / 2% early exit, UBI 30% & HK Holdings 30%, and Test-Pi are active.</span>
+    `;
     inp.value = "";
   }
+
+  function renderWpAndFaq() {
+    const wpRoot = document.getElementById("accWp");
+    wpRoot.innerHTML = WP_6_SECTIONS.map((sec, sIdx) => `
+      <div class="acc-layer-2">
+        <button class="acc-btn-2" onclick="toggleAcc('wpSub_${sIdx}')">
+          <span>${sec.sub}</span>
+          <span>▼</span>
+        </button>
+        <div class="acc-body-2" id="wpSub_${sIdx}">
+          <ul style="padding-left:16px;">
+            ${sec.items.map(it => `<li style="margin-bottom:4px;">${it}</li>`).join("")}
+          </ul>
+        </div>
+      </div>
+    `).join("");
+
+    const faqRoot = document.getElementById("accFaq");
+    faqRoot.innerHTML = FAQ_20.map(([q, a], idx) => `
+      <div class="acc-layer-2">
+        <button class="acc-btn-2" onclick="toggleAcc('faqSub_${idx}')">
+          <span>${q}</span>
+          <span>▼</span>
+        </button>
+        <div class="acc-body-2" id="faqSub_${idx}">
+          <p>${a}</p>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  /* Two-step line-drawing pattern lock */
+  let patStep = 1;
+  let firstPattern = null;
+  let currentStroke = [];
+  let isDrawing = false;
+
+  const DOT_COORDS = [
+    [32, 32], [96, 32], [160, 32],
+    [32, 96], [96, 96], [160, 96],
+    [32, 160], [96, 160], [160, 160]
+  ];
 
   function initPatternLock() {
     const layer = document.getElementById("patternDotsLayer");
     const wrap = document.getElementById("patternWrap");
     layer.innerHTML = "";
+
     for (let i = 0; i < 9; i++) {
       const dot = document.createElement("div");
       dot.className = "dot-node";
-      dot.dataset.idx = String(i);
+      dot.dataset.idx = i;
       dot.addEventListener("pointerdown", e => {
         e.preventDefault();
-        isDrawingPattern = true;
-        addDotToStroke(i);
+        isDrawing = true;
+        currentStroke = [i];
+        updatePatternVisuals();
+      });
+      dot.addEventListener("pointerenter", () => {
+        if (isDrawing && !currentStroke.includes(i)) {
+          currentStroke.push(i);
+          updatePatternVisuals();
+        }
       });
       dot.addEventListener("click", () => {
-        if (!isDrawingPattern) addDotToStroke(i);
+        if (!isDrawing) {
+          if (!currentStroke.includes(i)) {
+            currentStroke.push(i);
+            updatePatternVisuals();
+          }
+          if (currentStroke.length >= 3) {
+            evaluateStrokeComplete();
+          }
+        }
       });
       layer.appendChild(dot);
     }
 
-    const computeCenters = () => {
-      const wRect = wrap.getBoundingClientRect();
-      dotCenters = Array.from(layer.querySelectorAll(".dot-node")).map(d => {
-        const r = d.getBoundingClientRect();
-        return {
-          x: ((r.left + r.right) / 2 - wRect.left) * (192 / (wRect.width || 192)),
-          y: ((r.top + r.bottom) / 2 - wRect.top) * (192 / (wRect.height || 192))
-        };
-      });
-    };
-    setTimeout(computeCenters, 60);
-    window.addEventListener("resize", computeCenters);
-
     wrap.addEventListener("pointermove", e => {
-      if (!isDrawingPattern) return;
-      const wRect = wrap.getBoundingClientRect();
-      const px = (e.clientX - wRect.left) * (192 / (wRect.width || 192));
-      const py = (e.clientY - wRect.top) * (192 / (wRect.height || 192));
-      dotCenters.forEach((c, idx) => {
-        if (Math.hypot(px - c.x, py - c.y) <= 22) addDotToStroke(idx);
-      });
+      if (!isDrawing) return;
+      const rect = wrap.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      for (let i = 0; i < DOT_COORDS.length; i++) {
+        const [dx, dy] = DOT_COORDS[i];
+        const dist = Math.hypot(x - dx, y - dy);
+        if (dist <= 22 && !currentStroke.includes(i)) {
+          currentStroke.push(i);
+          updatePatternVisuals();
+        }
+      }
     });
 
     window.addEventListener("pointerup", () => {
-      if (!isDrawingPattern) return;
-      isDrawingPattern = false;
-      evaluatePatternStroke();
+      if (isDrawing) {
+        isDrawing = false;
+        if (currentStroke.length > 0) {
+          evaluateStrokeComplete();
+        }
+      }
     });
   }
 
-  function addDotToStroke(idx) {
-    if (currentStroke.includes(idx)) return;
-    currentStroke.push(idx);
+  function updatePatternVisuals() {
     const dots = document.querySelectorAll("#patternDotsLayer .dot-node");
-    if (dots[idx]) dots[idx].classList.add("active");
-    redrawPolyline();
-  }
+    dots.forEach((d, idx) => d.classList.toggle("active", currentStroke.includes(idx)));
 
-  function redrawPolyline() {
-    const pts = currentStroke.map(i => {
-      const col = i % 3;
-      const row = Math.floor(i / 3);
-      return `${32 + col * 64},${32 + row * 64}`;
-    }).join(" ");
+    const pts = currentStroke.map(idx => DOT_COORDS[idx].join(",")).join(" ");
     document.getElementById("patternPolyline").setAttribute("points", pts);
   }
 
-  function resetCurrentStroke() {
-    currentStroke = [];
-    document.querySelectorAll("#patternDotsLayer .dot-node").forEach(d => d.classList.remove("active"));
-    document.getElementById("patternPolyline").setAttribute("points", "");
-  }
+  function evaluateStrokeComplete() {
+    const fb = document.getElementById("patternFeedback");
+    const badge = document.getElementById("patternStepBadge");
 
-  function fullResetPattern() {
-    patternStage = 1;
-    firstPattern = null;
-    resetCurrentStroke();
-    document.getElementById("patternStepBadge").textContent = "1단계: 새 패턴을 선으로 이어 그리세요";
-    document.getElementById("patternFeedback").textContent = "전체 재설정 완료 — 3개 이상 점을 이어 1단계를 시작하세요.";
-  }
-
-  function evaluatePatternStroke() {
-    if (currentStroke.length === 0) return;
     if (currentStroke.length < 3) {
-      document.getElementById("patternFeedback").textContent = "점이 3개 이상 이어져야 합니다. 다시 그려 주세요.";
-      resetCurrentStroke();
+      fb.textContent = "3+ dots required.";
+      setTimeout(() => {
+        currentStroke = [];
+        updatePatternVisuals();
+      }, 450);
       return;
     }
 
     const seq = currentStroke.join("-");
-    if (patternStage === 1) {
+    if (patStep === 1) {
       firstPattern = seq;
-      patternStage = 2;
-      document.getElementById("patternStepBadge").textContent = "2단계: 확인을 위해 같은 패턴을 한 번 더 그리세요";
-      document.getElementById("patternFeedback").textContent = `1단계 패턴(${seq}) 기록됨 — 2단계에서 동일하게 이어 그리세요.`;
-      resetCurrentStroke();
+      patStep = 2;
+      badge.textContent = "Step 2: Redraw same pattern";
+      fb.textContent = "Pattern 1 recorded. Draw again to confirm.";
+      setTimeout(() => {
+        currentStroke = [];
+        updatePatternVisuals();
+      }, 450);
     } else {
       if (seq === firstPattern) {
-        document.getElementById("patternStepBadge").textContent = "완료: 2단계 패턴 잠금 설정 완료";
-        document.getElementById("patternFeedback").innerHTML = `<span style="color:var(--green); font-weight:800;">✅ 2단계 패턴 일치 확인 완료 (${seq})</span>`;
-        patternStage = 1;
+        fb.textContent = "Pattern registered (" + seq + ").";
+        patStep = 1;
         firstPattern = null;
-        resetCurrentStroke();
+        badge.textContent = getLocalizedString(currentLang, "patStep1");
       } else {
-        document.getElementById("patternFeedback").innerHTML = `<span style="color:#f87171; font-weight:800;">1단계 패턴과 다릅니다. 2단계를 다시 그려 주세요.</span>`;
-        resetCurrentStroke();
+        fb.textContent = "Mismatch. Redraw Step 2 pattern.";
       }
+      setTimeout(() => {
+        currentStroke = [];
+        updatePatternVisuals();
+      }, 550);
     }
   }
 
+  function resetCurrentStroke() {
+    currentStroke = [];
+    isDrawing = false;
+    updatePatternVisuals();
+  }
+
+  function fullResetPattern() {
+    patStep = 1;
+    firstPattern = null;
+    currentStroke = [];
+    isDrawing = false;
+    updatePatternVisuals();
+    document.getElementById("patternStepBadge").textContent = getLocalizedString(currentLang, "patStep1");
+    document.getElementById("patternFeedback").textContent = getLocalizedString(currentLang, "patHint");
+  }
+
   setInterval(() => {
-    liveIntVal = +(liveIntVal + 0.0124).toFixed(4);
+    liveInterestVal += 0.0042;
     const el = document.getElementById("liveInterestView");
     if (el) {
-      el.textContent = `₩ ${liveIntVal.toLocaleString("en-US", { minimumFractionDigits: 4, maximumFractionDigits: 4 })}`;
+      el.textContent = "₩ " + liveInterestVal.toLocaleString(undefined, { minimumFractionDigits: 4, maximumFractionDigits: 4 });
     }
   }, 1000);
 
-  populateLangSelect();
-  buildAccordions();
+  initLangSelect();
+  renderNodes();
+  renderWpAndFaq();
   initPatternLock();
+  calcOnion();
   setLanguage("ko");
 </script>
 </body>
