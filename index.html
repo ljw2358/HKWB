@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKWB · HK WorldBank Web3 Console (Full 60-Lang i18n)</title>
-  <meta name="description" content="HKWB Web3 Digital Banking Console - Full 60-Language i18n, 8 Mesh Popups, Pi SDK Diagnostics, 3x3 Pattern Lock, Pinni ASI" />
+  <title>HKWB · HK WorldBank Web3 Console (Bone-Deep 60-Lang i18n)</title>
+  <meta name="description" content="HKWB Web3 Digital Banking Console - 60-Language i18n, Hamburger Menu, 8 Mesh Popups, Pi SDK Server Hooks, Backend API Config" />
   <style>
     :root {
       --bg: #070911;
       --panel: rgba(18, 24, 44, 0.92);
       --panel-2: rgba(26, 35, 64, 0.95);
-      --border: rgba(212, 175, 55, 0.28);
+      --border: rgba(212, 175, 55, 0.30);
       --text: #f4f6fb;
       --muted: #9aa6c7;
       --gold: #f5c84c;
@@ -38,28 +38,23 @@
     }
 
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 20px;
-      background: rgba(9, 13, 25, 0.88);
-      backdrop-filter: blur(14px);
+      position: sticky; top: 0; z-index: 40;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 20px; background: rgba(9, 13, 25, 0.90); backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
     .brand { display: flex; align-items: center; gap: 12px; }
+    .hamburger {
+      width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center;
+      font-size: 1.2rem; font-weight: 800; background: rgba(255,255,255,0.07); border: 1px solid var(--border);
+    }
     .brand-badge {
-      width: 40px; height: 40px; border-radius: 12px;
-      display: grid; place-items: center; font-weight: 800; color: #090c14;
-      background: linear-gradient(135deg, var(--gold), var(--purple));
+      width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+      font-weight: 800; color: #090c14; background: linear-gradient(135deg, var(--gold), var(--purple));
       box-shadow: 0 0 24px rgba(245, 200, 76, 0.35);
     }
-    .brand h1 { margin: 0; font-size: 1.08rem; }
-    .brand small { display: block; color: var(--muted); font-size: 0.78rem; }
+    .brand h1 { margin: 0; font-size: 1.06rem; }
+    .brand small { display: block; color: var(--muted); font-size: 0.76rem; }
 
     .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     select, button, input {
@@ -116,18 +111,28 @@
     .pattern-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .pattern-canvas { width: 240px; height: 240px; border-radius: 16px; background: #080c18; border: 1px solid var(--border); touch-action: none; }
 
+    /* Left Hamburger Drawer & Right Whitepaper Drawer */
     .drawer {
-      position: fixed; top: 0; right: -460px; width: min(440px, 100vw); height: 100vh; z-index: 70;
-      background: #0c1120; border-left: 1px solid var(--border); box-shadow: -20px 0 60px rgba(0, 0, 0, 0.7);
-      transition: right 0.25s ease; display: flex; flex-direction: column;
+      position: fixed; top: 0; width: min(420px, 100vw); height: 100vh; z-index: 75;
+      background: #0c1120; border: 1px solid var(--border); box-shadow: 0 0 60px rgba(0, 0, 0, 0.78);
+      transition: transform 0.25s ease; display: flex; flex-direction: column;
     }
-    .drawer.open { right: 0; }
+    .drawer-left { left: 0; transform: translateX(-105%); }
+    .drawer-left.open { transform: translateX(0); }
+    .drawer-right { right: 0; transform: translateX(105%); }
+    .drawer-right.open { transform: translateX(0); }
     .drawer-head { padding: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: space-between; align-items: center; }
-    .drawer-body { padding: 16px; overflow: auto; flex: 1; }
-    details { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+    .drawer-body { padding: 16px; overflow: auto; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .nav-link-card {
+      display: flex; justify-content: space-between; align-items: center; padding: 12px 14px;
+      border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text); text-decoration: none; font-weight: 600;
+    }
+    .nav-link-card:hover { border-color: var(--gold); }
+    details { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 10px 12px; }
     summary { cursor: pointer; font-weight: 600; }
 
-    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(3, 6, 14, 0.65); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 65; background: rgba(3, 6, 14, 0.68); display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
     .modal-window { width: min(560px, 100%); background: #10172c; border: 1px solid var(--gold); border-radius: 18px; box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8); overflow: hidden; }
     .modal-header { padding: 14px 18px; background: linear-gradient(90deg, rgba(155, 107, 255, 0.25), rgba(245, 200, 76, 0.2)); display: flex; justify-content: space-between; align-items: center; cursor: move; user-select: none; }
@@ -143,6 +148,7 @@
 <body>
   <header class="topbar">
     <div class="brand">
+      <button class="hamburger" id="btnHamburger" aria-label="Menu">≡</button>
       <div class="brand-badge">HK</div>
       <div>
         <h1 data-i18n="title">HKWB</h1>
@@ -160,6 +166,32 @@
     </div>
   </header>
 
+  <!-- Left Hamburger Menu Drawer -->
+  <aside class="drawer drawer-left" id="menuDrawer">
+    <div class="drawer-head">
+      <strong data-i18n="menu_title">HK Ecosystem Menu</strong>
+      <button class="btn-ghost" id="btnMenuClose" data-i18n="close">Close</button>
+    </div>
+    <div class="drawer-body">
+      <a class="nav-link-card" href="https://hkwb.world" target="_blank" rel="noopener"><span>hkwb.world</span><span>↗</span></a>
+      <a class="nav-link-card" href="https://ljw2358.github.io/HKWB/" target="_blank" rel="noopener"><span>HKWB Web3</span><span>↗</span></a>
+      <a class="nav-link-card" href="https://ljw2358.github.io/HK-BANK/" target="_blank" rel="noopener"><span>HK-BANK</span><span>↗</span></a>
+      <a class="nav-link-card" href="https://lzw2358.github.io/hk-nexus/" target="_blank" rel="noopener"><span>HK-NEXUS</span><span>↗</span></a>
+      <div class="calc-box" id="apiConfigBox"></div>
+      <button class="btn-gold" id="btnMenuApiPing" data-i18n="api_ping">API Health Check</button>
+      <button class="btn-ghost" id="btnMenuWhitepaper" data-i18n="drawer">Whitepaper & FAQ</button>
+    </div>
+  </aside>
+
+  <!-- Right Whitepaper & FAQ Drawer -->
+  <aside class="drawer drawer-right" id="drawer">
+    <div class="drawer-head">
+      <strong data-i18n="drawer_title">Whitepaper & FAQ</strong>
+      <button class="btn-ghost" id="btnDrawerClose" data-i18n="close">Close</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
   <main class="container">
     <section class="grid-kpi">
       <div class="card">
@@ -170,7 +202,7 @@
       <div class="card">
         <div class="kpi-label" data-i18n="kpi_apr">Deposit APY (+2.0%p)</div>
         <div class="kpi-value" id="kpiApr">6.50% APY</div>
-        <div class="kpi-sub" data-i18n="kpi_apr_sub">Early exit penalty 2.0%</div>
+        <div class="kpi-sub" data-i18n="kpi_apr_sub">Early exit 2.0%</div>
       </div>
       <div class="card">
         <div class="kpi-label" data-i18n="kpi_ubi">UBI Pool (30% Net)</div>
@@ -178,7 +210,7 @@
         <div class="kpi-sub" data-i18n="kpi_ubi_sub">HK Holdings · Relief</div>
       </div>
       <div class="card">
-        <div class="kpi-label" data-i18n="kpi_lp">LP Staking Pool</div>
+        <div class="kpi-label" data-i18n="kpi_lp">LP Staking</div>
         <div class="kpi-value" id="kpiLp">18.40% APR</div>
         <div class="kpi-sub" id="kpiPatternStatus">Pattern</div>
       </div>
@@ -186,14 +218,14 @@
 
     <div class="section-title">
       <h2 data-i18n="mesh_title">8 Distributed Mesh Nodes</h2>
-      <button class="btn-ghost" id="btnDiagRun" data-i18n="diag_run">Run Pi SDK Diag</button>
+      <button class="btn-ghost" id="btnDiagRun" data-i18n="diag_run">SDK Diag</button>
     </div>
     <section class="mesh-grid" id="meshGrid"></section>
 
     <section class="workspace">
       <div class="card">
         <div class="section-title" style="margin-top:0">
-          <h2 data-i18n="diag_title">Pi SDK Diagnostics & Payment</h2>
+          <h2 data-i18n="diag_title">Pi SDK Diagnostics & Pay</h2>
           <div style="display:flex;gap:8px">
             <button class="btn-ghost" id="btnTestPayment" data-i18n="test_pay">Test Pay (-10%)</button>
             <button class="btn-ghost" id="btnClearLog" data-i18n="clear_log">Clear Log</button>
@@ -211,7 +243,7 @@
         <div class="pattern-wrap">
           <canvas class="pattern-canvas" id="patternCanvas" width="240" height="240"></canvas>
           <div id="patternHint" style="font-size:0.84rem;color:var(--muted);text-align:center" data-i18n="pattern_hint">
-            Draw twice to register, once to unlock
+            Draw twice to set, once to unlock
           </div>
         </div>
         <hr style="border:0;border-top:1px solid rgba(255,255,255,0.1);margin:14px 0" />
@@ -223,14 +255,6 @@
       </div>
     </section>
   </main>
-
-  <aside class="drawer" id="drawer">
-    <div class="drawer-head">
-      <strong data-i18n="drawer_title">Whitepaper & FAQ</strong>
-      <button class="btn-ghost" id="btnDrawerClose" data-i18n="close">Close</button>
-    </div>
-    <div class="drawer-body" id="drawerBody"></div>
-  </aside>
 
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal-window" id="modalWindow">
@@ -248,9 +272,18 @@
   <script src="https://sdk.minepi.com/pi-sdk.js" async></script>
   <script>
     (() => {
-      const STORAGE_KEY = "hkwb_console_i18n_v3";
+      const STORAGE_KEY = "hkwb_console_i18n_v4";
       const REF_CODE = "ljw2358";
       const RTL_LANGS = new Set(["ar", "he", "fa", "ur"]);
+
+      // Backend API Endpoints (실서버 연결 시 baseUrl 교체)
+      const API_CONFIG = {
+        baseUrl: "https://api.hkwb.world",
+        piApprove: "/api/pi/payments/approve",
+        piComplete: "/api/pi/payments/complete",
+        ledgerSync: "/api/ledger/sync",
+        translate: "/api/i18n/translate"
+      };
 
       const LANGS = [
         ["ko","한국어"],["en","English"],["zh-CN","简体中文"],["zh-TW","繁體中文"],["ja","日本語"],
@@ -267,161 +300,120 @@
         ["sr","Srpski"],["bg","Български"],["ka","ქართული"],["hy","Հայերեն"],["mn","Монгол"]
       ];
 
-      const I18N_60 = {
+      const BASE_DICT = {
+        title: "HKWB · HK WorldBank Web3 Console",
+        subtitle: "Ref ljw2358 · support@hkwb.world · 8 Mesh Nodes",
+        menu_title: "HK Ecosystem Menu",
+        api_ping: "Backend API Ping",
+        net_testnet: "Pi Testnet",
+        net_mainnet: "Pi Mainnet",
+        auth: "Pi Auth",
+        drawer: "Whitepaper & FAQ",
+        kpi_pi: "Pi Balance",
+        kpi_apr: "Deposit APY (+2.0%p)",
+        kpi_apr_sub: "Early exit 2.0%",
+        kpi_ubi: "UBI Pool (30% Net)",
+        kpi_ubi_sub: "HK Holdings · Relief",
+        kpi_lp: "LP Staking",
+        mesh_title: "8 Distributed Mesh Nodes",
+        diag_run: "SDK Diag",
+        diag_title: "Pi SDK Diagnostics & Server Hooks",
+        test_pay: "Test Pay (-10%)",
+        clear_log: "Clear Log",
+        pattern_chat_title: "3x3 Pattern & Pinni ASI",
+        reset_pattern: "Reset",
+        pattern_hint: "Draw twice to set, once to unlock",
+        chat_ph: "Ask Pinni...",
+        send: "Send",
+        drawer_title: "Whitepaper & FAQ",
+        close: "Close",
+        popout: "Pop Out",
+        connected: "Connected",
+        disconnected: "Disconnected",
+        recipient: "Recipient",
+        fee_label: "Fee (0.5%)",
+        total_label: "Total",
+        pay_note: "10% discount + server approve/complete hook",
+        deposit_label: "Deposit",
+        stake_btn: "Stake",
+        status_ok: "OK",
+        status_wait: "WAIT",
+        pat_locked: "Pattern: Locked",
+        pat_unlocked: "Pattern: Unlocked",
+        pat_unset: "Pattern: Unset",
+        pinni_greet: "Hi Hyekong, I'm Pinni! 0.5% transfer, 10% pay discount, +2.0%p APY, 30% UBI.",
+        pinni_fee: "Transfer fee is 0.5%, partly funding UBI.",
+        pinni_pay: "Payments get 10% discount with server approve/complete hooks.",
+        pinni_dep: "Deposits add +2.0%p (6.50% APY); 2.0% early exit.",
+        pinni_diag: "Pi SDK & API diagnostics refreshed.",
+        pinni_default: "Open any mesh popup for live calculations.",
+        nodes: {
+          wallet: ["Wallet Connect", "Link Pi wallet"],
+          transfer: ["Transfer", "0.5% fee transfer"],
+          payment: ["Payment", "10% off checkout"],
+          deposit: ["Deposit", "+2.0%p APY vault"],
+          reward: ["Rewards", "ljw2358 rewards"],
+          ubi: ["UBI", "30% profit UBI"],
+          lp: ["LP Staking", "18.40% APR pool"],
+          supply: ["Pi Supply", "Balances & reserve"]
+        }
+      };
+
+      const OVERRIDES = {
         ko: {
           title: "HKWB · HK WorldBank Web3 콘솔", subtitle: "추천인 ljw2358 · support@hkwb.world · 8대 연동망",
-          net_testnet: "Pi 테스트넷", net_mainnet: "Pi 메인넷", auth: "Pi 인증", drawer: "백서·FAQ",
-          kpi_pi: "Pi 잔액", kpi_apr: "예치 이율 (+2.0%p)", kpi_apr_sub: "중도해지 2.0%", kpi_ubi: "UBI 풀 (순이익 30%)",
-          kpi_ubi_sub: "HK홀딩스 · 공익", kpi_lp: "LP 스테이킹", mesh_title: "8대 분산 연동망", diag_run: "SDK 진단",
-          diag_title: "Pi SDK 진단 & 결제", test_pay: "테스트 결제 (-10%)", clear_log: "로그 삭제",
-          pattern_chat_title: "3×3 패턴락 & 삐니 ASI", reset_pattern: "초기화",
-          pattern_hint: "2회 연속 등록 · 1회 인증", chat_ph: "삐니에게 질문...", send: "전송",
-          drawer_title: "백서 & FAQ", close: "닫기", popout: "새 창",
-          connected: "연결됨", disconnected: "미연결", recipient: "받는 계정", fee_label: "수수료(0.5%)",
-          total_label: "총액", pay_note: "10% 할인 자동 적용", deposit_label: "예치금", stake_btn: "예치",
-          status_ok: "정상", status_wait: "대기", pat_locked: "패턴: 잠금", pat_unlocked: "패턴: 인증됨", pat_unset: "패턴: 미설정",
+          menu_title: "HK 생태계 메뉴", api_ping: "백엔드 API 점검", net_testnet: "Pi 테스트넷", net_mainnet: "Pi 메인넷",
+          auth: "Pi 인증", drawer: "백서·FAQ", kpi_pi: "Pi 잔액", kpi_apr: "예치 이율 (+2.0%p)", kpi_apr_sub: "중도해지 2.0%",
+          kpi_ubi: "UBI 풀 (순이익 30%)", kpi_ubi_sub: "HK홀딩스 · 공익", kpi_lp: "LP 스테이킹", mesh_title: "8대 분산 연동망",
+          diag_run: "SDK 진단", diag_title: "Pi SDK 진단 & 서버 결제 훅", test_pay: "테스트 결제 (-10%)", clear_log: "로그 삭제",
+          pattern_chat_title: "3×3 패턴락 & 삐니 ASI", reset_pattern: "초기화", pattern_hint: "2회 연속 등록 · 1회 인증",
+          chat_ph: "삐니에게 질문...", send: "전송", drawer_title: "백서 & FAQ", close: "닫기", popout: "새 창",
+          connected: "연결됨", disconnected: "미연결", recipient: "받는 계정", fee_label: "수수료(0.5%)", total_label: "총액",
+          pay_note: "10% 할인 + 서버 승인/완료 훅", deposit_label: "예치금", stake_btn: "예치", status_ok: "정상", status_wait: "대기",
+          pat_locked: "패턴: 잠금", pat_unlocked: "패턴: 인증됨", pat_unset: "패턴: 미설정",
           pinni_greet: "안녕하세요 혜공 형님, 삐니예요! 송금 0.5%, 결제 10% 할인, 예치 +2.0%p, UBI 30% 풀을 지원해요.",
-          pinni_fee: "송금 수수료는 0.5%이며 일부가 UBI 풀에 적립됩니다.",
-          pinni_pay: "결제 시 10% 할인이 적용됩니다.",
-          pinni_dep: "예치는 HK-BANK 기준 +2.0%p(6.50% APY), 중도해지 2.0%입니다.",
-          pinni_diag: "Pi SDK 진단을 완료했습니다.", pinni_default: "8대 연동망 팝업에서 바로 계산해 보세요.",
+          pinni_fee: "송금 수수료는 0.5%이며 일부가 UBI 풀에 적립됩니다.", pinni_pay: "결제 시 10% 할인과 서버 승인/완료 훅이 동작합니다.",
+          pinni_dep: "예치는 HK-BANK 기준 +2.0%p(6.50% APY), 중도해지 2.0%입니다.", pinni_diag: "Pi SDK 및 API 진단을 완료했습니다.",
+          pinni_default: "8대 연동망 팝업에서 바로 계산해 보세요.",
           nodes: {
             wallet: ["지갑연결", "Pi 지갑 연동"], transfer: ["송금", "0.5% 수수료 송금"], payment: ["결제", "10% 할인 결제"],
             deposit: ["예치", "+2.0%p 우대 예치"], reward: ["보상", "ljw2358 리워드"], ubi: ["기본소득", "30% UBI 풀"],
             lp: ["LP 스테이킹", "18.40% APR 풀"], supply: ["Pi 수량", "잔액·저수지 현황"]
           }
         },
-        en: {
-          title: "HKWB · HK WorldBank Web3 Console", subtitle: "Ref ljw2358 · support@hkwb.world · 8 Mesh Nodes",
-          net_testnet: "Pi Testnet", net_mainnet: "Pi Mainnet", auth: "Pi Auth", drawer: "Whitepaper & FAQ",
-          kpi_pi: "Pi Balance", kpi_apr: "Deposit APY (+2.0%p)", kpi_apr_sub: "Early exit 2.0%", kpi_ubi: "UBI Pool (30% Net)",
-          kpi_ubi_sub: "HK Holdings · Relief", kpi_lp: "LP Staking", mesh_title: "8 Distributed Mesh Nodes", diag_run: "SDK Diag",
-          diag_title: "Pi SDK Diagnostics & Pay", test_pay: "Test Pay (-10%)", clear_log: "Clear Log",
-          pattern_chat_title: "3x3 Pattern & Pinni ASI", reset_pattern: "Reset",
-          pattern_hint: "Draw twice to set, once to unlock", chat_ph: "Ask Pinni...", send: "Send",
-          drawer_title: "Whitepaper & FAQ", close: "Close", popout: "Pop Out",
-          connected: "Connected", disconnected: "Disconnected", recipient: "Recipient", fee_label: "Fee (0.5%)",
-          total_label: "Total", pay_note: "10% discount auto-applied", deposit_label: "Deposit", stake_btn: "Stake",
-          status_ok: "OK", status_wait: "WAIT", pat_locked: "Pattern: Locked", pat_unlocked: "Pattern: Unlocked", pat_unset: "Pattern: Unset",
-          pinni_greet: "Hi Hyekong, I'm Pinni! 0.5% transfer, 10% pay discount, +2.0%p APY, 30% UBI.",
-          pinni_fee: "Transfer fee is 0.5%, partly funding UBI.", pinni_pay: "Payments get a 10% discount.",
-          pinni_dep: "Deposits add +2.0%p (6.50% APY); 2.0% early exit.", pinni_diag: "Pi SDK diagnostics complete.",
-          pinni_default: "Open any mesh popup for live calculations.",
-          nodes: {
-            wallet: ["Wallet Connect", "Link Pi wallet"], transfer: ["Transfer", "0.5% fee transfer"], payment: ["Payment", "10% off checkout"],
-            deposit: ["Deposit", "+2.0%p APY vault"], reward: ["Rewards", "ljw2358 rewards"], ubi: ["UBI", "30% profit UBI"],
-            lp: ["LP Staking", "18.40% APR pool"], supply: ["Pi Supply", "Balances & reserve"]
-          }
-        },
-        "zh-CN": {
-          title: "HKWB · Web3 控制台", subtitle: "推荐码 ljw2358 · 8大联动网络", net_testnet: "Pi 测试网", net_mainnet: "Pi 主网",
-          auth: "Pi 认证", drawer: "白皮书·FAQ", kpi_pi: "Pi 余额", kpi_apr: "存款利率 (+2.0%p)", kpi_apr_sub: "提前赎回 2.0%",
-          kpi_ubi: "UBI 池 (30%)", kpi_ubi_sub: "HK 控股", kpi_lp: "LP 质押", mesh_title: "8大分布式节点", diag_run: "SDK 诊断",
-          diag_title: "SDK 诊断与支付", test_pay: "测试支付 (-10%)", clear_log: "清空日志", pattern_chat_title: "3×3 图案与 Pinni",
-          reset_pattern: "重置", pattern_hint: "画两次注册·一次解锁", chat_ph: "问 Pinni...", send: "发送",
-          drawer_title: "白皮书与 FAQ", close: "关闭", popout: "新窗口", connected: "已连接", disconnected: "未连接",
-          recipient: "收款方", fee_label: "手续费 (0.5%)", total_label: "合计", pay_note: "自动 10% 折扣", deposit_label: "存款",
-          stake_btn: "质押", status_ok: "正常", status_wait: "等待", pat_locked: "图案: 已锁定", pat_unlocked: "图案: 已解锁", pat_unset: "图案: 未设置",
-          pinni_greet: "你好，我是 Pinni！转账 0.5%，支付 9 折，存款 +2.0%p，UBI 30%。",
-          pinni_fee: "转账费率 0.5%。", pinni_pay: "支付享 10% 折扣。", pinni_dep: "存款加息 +2.0%p。", pinni_diag: "诊断完成。", pinni_default: "打开节点弹窗计算。",
-          nodes: {
-            wallet: ["连接钱包", "绑定 Pi 钱包"], transfer: ["转账", "0.5% 手续费"], payment: ["支付", "10% 折扣"],
-            deposit: ["存款", "+2.0%p 利率"], reward: ["奖励", "ljw2358 奖励"], ubi: ["基本收入", "30% UBI"],
-            lp: ["LP 质押", "18.40% APR"], supply: ["Pi 数量", "余额与储备"]
-          }
-        },
-        "zh-TW": {
-          title: "HKWB · Web3 控制台", subtitle: "推薦碼 ljw2358 · 8大連動網路", net_testnet: "Pi 測試網", net_mainnet: "Pi 主網",
-          auth: "Pi 認證", drawer: "白皮書·FAQ", kpi_pi: "Pi 餘額", kpi_apr: "存款利率 (+2.0%p)", kpi_apr_sub: "提前解約 2.0%",
-          kpi_ubi: "UBI 池 (30%)", kpi_ubi_sub: "HK 控股", kpi_lp: "LP 質押", mesh_title: "8大分散式節點", diag_run: "SDK 診斷",
-          diag_title: "SDK 診斷與支付", test_pay: "測試支付 (-10%)", clear_log: "清除日誌", pattern_chat_title: "3×3 圖案與 Pinni",
-          reset_pattern: "重設", pattern_hint: "畫兩次註冊·一次解鎖", chat_ph: "問 Pinni...", send: "傳送",
-          drawer_title: "白皮書與 FAQ", close: "關閉", popout: "新視窗", connected: "已連線", disconnected: "未連線",
-          recipient: "收款人", fee_label: "手續費 (0.5%)", total_label: "合計", pay_note: "自動 10% 折扣", deposit_label: "存款",
-          stake_btn: "質押", status_ok: "正常", status_wait: "等待", pat_locked: "圖案: 已鎖定", pat_unlocked: "圖案: 已解鎖", pat_unset: "圖案: 未設定",
-          pinni_greet: "你好，我是 Pinni！轉帳 0.5%，支付 9 折，存款 +2.0%p，UBI 30%。",
-          pinni_fee: "轉帳費率 0.5%。", pinni_pay: "支付享 10% 折扣。", pinni_dep: "存款加息 +2.0%p。", pinni_diag: "診斷完成。", pinni_default: "開啟節點彈窗計算。",
-          nodes: {
-            wallet: ["連接錢包", "綁定 Pi 錢包"], transfer: ["轉帳", "0.5% 手續費"], payment: ["支付", "10% 折扣"],
-            deposit: ["存款", "+2.0%p 利率"], reward: ["獎勵", "ljw2358 獎勵"], ubi: ["基本收入", "30% UBI"],
-            lp: ["LP 質押", "18.40% APR"], supply: ["Pi 數量", "餘額與儲備"]
-          }
-        },
-        ja: {
-          title: "HKWB · Web3 コンソール", subtitle: "紹介 ljw2358 · 8ノード", net_testnet: "Pi テストネット", net_mainnet: "Pi メインネット",
-          auth: "Pi 認証", drawer: "白書・FAQ", kpi_pi: "Pi 残高", kpi_apr: "預金金利 (+2.0%p)", kpi_apr_sub: "中途解約 2.0%",
-          kpi_ubi: "UBI プール (30%)", kpi_ubi_sub: "HK ホールディングス", kpi_lp: "LP ステーキング", mesh_title: "8大分散メッシュ", diag_run: "SDK 診断",
-          diag_title: "SDK 診断と決済", test_pay: "テスト決済 (-10%)", clear_log: "ログ消去", pattern_chat_title: "3×3 パターン & Pinni",
-          reset_pattern: "リセット", pattern_hint: "2回登録・1回解除", chat_ph: "Pinni に質問...", send: "送信",
-          drawer_title: "白書と FAQ", close: "閉じる", popout: "別窓", connected: "接続済", disconnected: "未接続",
-          recipient: "宛先", fee_label: "手数料 (0.5%)", total_label: "合計", pay_note: "10%割引適用", deposit_label: "預金",
-          stake_btn: "預入", status_ok: "正常", status_wait: "待機", pat_locked: "ロック中", pat_unlocked: "解除済", pat_unset: "未設定",
-          pinni_greet: "Pinni です！送金 0.5%、決済 10%引、預金 +2.0%p、UBI 30%。",
-          pinni_fee: "送金手数料は 0.5% です。", pinni_pay: "決済は 10% 割引です。", pinni_dep: "預金は +2.0%p です。", pinni_diag: "診断完了。", pinni_default: "ノードを開いて計算。",
-          nodes: {
-            wallet: ["ウォレット接続", "Pi 連携"], transfer: ["送金", "0.5% 手数料"], payment: ["決済", "10% 割引"],
-            deposit: ["預金", "+2.0%p 金利"], reward: ["報酬", "ljw2358 報酬"], ubi: ["基本所得", "30% UBI"],
-            lp: ["LP ステーキング", "18.40% APR"], supply: ["Pi 数量", "残高・準備金"]
-          }
-        },
-        es: { title: "HKWB · Consola Web3", auth: "Auth Pi", drawer: "Libro Blanco", kpi_pi: "Saldo Pi", mesh_title: "8 Nodos Mesh", send: "Enviar", close: "Cerrar", popout: "Nueva ventana", connected: "Conectado", disconnected: "Desconectado", pinni_greet: "¡Hola! Soy Pinni: 0.5% envío, -10% pago, +2.0%p APY, 30% UBI." },
-        fr: { title: "HKWB · Console Web3", auth: "Auth Pi", drawer: "Livre Blanc", kpi_pi: "Solde Pi", mesh_title: "8 Nœuds Mesh", send: "Envoyer", close: "Fermer", popout: "Nouvelle fenêtre", connected: "Connecté", disconnected: "Déconnecté", pinni_greet: "Bonjour, c'est Pinni ! 0,5% transfert, -10% paiement, +2,0%p APY, 30% UBI." },
-        de: { title: "HKWB · Web3 Konsole", auth: "Pi-Auth", drawer: "Whitepaper", kpi_pi: "Pi-Guthaben", mesh_title: "8 Mesh-Knoten", send: "Senden", close: "Schließen", popout: "Neues Fenster", connected: "Verbunden", disconnected: "Getrennt", pinni_greet: "Hallo, hier ist Pinni! 0,5% Transfer, -10% Zahlung, +2,0%p APY, 30% UBI." },
-        pt: { title: "HKWB · Console Web3", auth: "Auth Pi", drawer: "Whitepaper", kpi_pi: "Saldo Pi", mesh_title: "8 Nós Mesh", send: "Enviar", close: "Fechar", popout: "Nova janela", connected: "Conectado", disconnected: "Desconectado", pinni_greet: "Olá, sou a Pinni! 0,5% envio, -10% pagamento, +2,0%p APY, 30% UBI." },
-        ru: { title: "HKWB · Консоль Web3", auth: "Вход Pi", drawer: "Whitepaper", kpi_pi: "Баланс Pi", mesh_title: "8 Узлов Mesh", send: "Отправить", close: "Закрыть", popout: "Новое окно", connected: "Подключено", disconnected: "Отключено", pinni_greet: "Привет, это Pinni! 0.5% перевод, -10% оплата, +2.0%p APY, 30% UBI." },
-        ar: { title: "HKWB · وحدة Web3", auth: "توثيق Pi", drawer: "الورقة البيضاء", kpi_pi: "رصيد Pi", mesh_title: "8 عقد شبكة", send: "إرسال", close: "إغلاق", popout: "نافذة جديدة", connected: "متصل", disconnected: "غير متصل", pinni_greet: "مرحباً، أنا Pinni! تحويل 0.5%، خصم دفع 10%، +2.0%p، UBI 30%." },
-        hi: { title: "HKWB · Web3 कंसोल", auth: "Pi Auth", drawer: "श्वेतपत्र", kpi_pi: "Pi शेष", mesh_title: "8 मेश नोड्स", send: "भेजें", close: "बंद करें", popout: "नई विंडो", connected: "जुड़ा हुआ", disconnected: "डिस्कनेक्ट", pinni_greet: "नमस्ते, मैं Pinni हूँ! 0.5% शुल्क, 10% छूट, +2.0%p APY, 30% UBI।" },
-        vi: { title: "HKWB · Bảng điều khiển Web3", auth: "Xác thực Pi", drawer: "Sách trắng", kpi_pi: "Số dư Pi", mesh_title: "8 Nút Mesh", send: "Gửi", close: "Đóng", popout: "Cửa sổ mới", connected: "Đã kết nối", disconnected: "Chưa kết nối", pinni_greet: "Xin chào, mình là Pinni! Phí 0.5%, giảm 10%, +2.0%p APY, 30% UBI." },
-        th: { title: "HKWB · คอนโซล Web3", auth: "ยืนยัน Pi", drawer: "ไวท์เปเปอร์", kpi_pi: "ยอด Pi", mesh_title: "8 โหนด Mesh", send: "ส่ง", close: "ปิด", popout: "หน้าต่างใหม่", connected: "เชื่อมต่อแล้ว", disconnected: "ไม่ได้เชื่อมต่อ", pinni_greet: "สวัสดี Pinni พร้อมแล้ว! ค่าธรรมเนียม 0.5% ลด 10% +2.0%p APY UBI 30%" },
-        id: { title: "HKWB · Konsol Web3", auth: "Auth Pi", drawer: "Whitepaper", kpi_pi: "Saldo Pi", mesh_title: "8 Node Mesh", send: "Kirim", close: "Tutup", popout: "Jendela baru", connected: "Terhubung", disconnected: "Terputus", pinni_greet: "Halo, ini Pinni! Biaya 0,5%, diskon 10%, +2,0%p APY, UBI 30%." },
-        tr: { title: "HKWB · Web3 Konsol", auth: "Pi Giriş", drawer: "Whitepaper", kpi_pi: "Pi Bakiye", mesh_title: "8 Mesh Düğüm", send: "Gönder", close: "Kapat", popout: "Yeni pencere", connected: "Bağlı", disconnected: "Bağlı değil", pinni_greet: "Merhaba, ben Pinni! %0.5 transfer, %10 indirim, +2.0%p APY, %30 UBI." },
-        it: { title: "HKWB · Console Web3", auth: "Auth Pi", drawer: "Whitepaper", kpi_pi: "Saldo Pi", mesh_title: "8 Nodi Mesh", send: "Invia", close: "Chiudi", popout: "Nuova finestra", connected: "Connesso", disconnected: "Disconnesso", pinni_greet: "Ciao, sono Pinni! 0,5% trasferimento, -10% pagamento, +2,0%p APY, 30% UBI." },
-        nl: { title: "HKWB · Web3 Console", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Pi Saldo", mesh_title: "8 Mesh Nodes", send: "Versturen", close: "Sluiten", popout: "Nieuw venster", connected: "Verbonden", disconnected: "Verbroken", pinni_greet: "Hoi, ik ben Pinni! 0,5% kosten, 10% korting, +2,0%p APY, 30% UBI." },
-        pl: { title: "HKWB · Konsola Web3", auth: "Auth Pi", drawer: "Whitepaper", kpi_pi: "Saldo Pi", mesh_title: "8 Węzłów Mesh", send: "Wyślij", close: "Zamknij", popout: "Nowe okno", connected: "Połączono", disconnected: "Rozłączono", pinni_greet: "Cześć, tu Pinni! 0,5% przelew, -10% płatność, +2,0%p APY, 30% UBI." },
-        uk: { title: "HKWB · Консоль Web3", auth: "Вхід Pi", drawer: "Whitepaper", kpi_pi: "Баланс Pi", mesh_title: "8 Вузлів Mesh", send: "Надіслати", close: "Закрити", popout: "Нове вікно", connected: "Підключено", disconnected: "Відключено", pinni_greet: "Привіт, це Pinni! 0,5% переказ, -10% оплата, +2,0%p APY, 30% UBI." },
-        sv: { title: "HKWB · Web3 Konsol", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Pi Saldo", mesh_title: "8 Mesh Noder", send: "Skicka", close: "Stäng", popout: "Nytt fönster", connected: "Ansluten", disconnected: "Frånkopplad", pinni_greet: "Hej, jag är Pinni! 0,5% avgift, 10% rabatt, +2,0%p APY, 30% UBI." },
-        da: { title: "HKWB · Web3 Konsol", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Pi Saldo", mesh_title: "8 Mesh Noder", send: "Send", close: "Luk", popout: "Nyt vindue", connected: "Tilsluttet", disconnected: "Afbrudt", pinni_greet: "Hej, jeg er Pinni! 0,5% gebyr, 10% rabat, +2,0%p APY, 30% UBI." },
-        fi: { title: "HKWB · Web3 Konsoli", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Pi Saldo", mesh_title: "8 Mesh Solmua", send: "Lähetä", close: "Sulje", popout: "Uusi ikkuna", connected: "Yhdistetty", disconnected: "Ei yhteyttä", pinni_greet: "Hei, olen Pinni! 0,5% kulut, -10% maksu, +2,0%p APY, 30% UBI." },
-        no: { title: "HKWB · Web3 Konsoll", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Pi Saldo", mesh_title: "8 Mesh Noder", send: "Send", close: "Lukk", popout: "Nytt vindu", connected: "Tilkoblet", disconnected: "Frakoblet", pinni_greet: "Hei, jeg er Pinni! 0,5% gebyr, 10% rabatt, +2,0%p APY, 30% UBI." },
-        cs: { title: "HKWB · Web3 Konzole", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Zůstatek Pi", mesh_title: "8 Mesh Uzly", send: "Odeslat", close: "Zavřít", popout: "Nové okno", connected: "Připojeno", disconnected: "Odpojeno", pinni_greet: "Ahoj, jsem Pinni! 0,5% poplatek, -10% platba, +2,0%p APY, 30% UBI." },
-        el: { title: "HKWB · Κονσόλα Web3", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Υπόλοιπο Pi", mesh_title: "8 Κόμβοι Mesh", send: "Αποστολή", close: "Κλείσιμο", popout: "Νέο παράθυρο", connected: "Συνδεδεμένο", disconnected: "Αποσυνδεδεμένο", pinni_greet: "Γεια, είμαι η Pinni! 0,5% χρέωση, -10% πληρωμή, +2,0%p APY, 30% UBI." },
-        he: { title: "HKWB · קונסולת Web3", auth: "אימות Pi", drawer: "מסמך", kpi_pi: "יתרת Pi", mesh_title: "8 צומתי Mesh", send: "שלח", close: "סגור", popout: "חלון חדש", connected: "מחובר", disconnected: "מנותק", pinni_greet: "היי, אני Pinni! 0.5% עמלה, 10% הנחה, +2.0%p APY, 30% UBI." },
-        ro: { title: "HKWB · Consolă Web3", auth: "Auth Pi", drawer: "Whitepaper", kpi_pi: "Sold Pi", mesh_title: "8 Noduri Mesh", send: "Trimite", close: "Închide", popout: "Fereastră nouă", connected: "Conectat", disconnected: "Deconectat", pinni_greet: "Salut, sunt Pinni! 0,5% comision, -10% plată, +2,0%p APY, 30% UBI." },
-        hu: { title: "HKWB · Web3 Konzol", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Pi Egyenleg", mesh_title: "8 Mesh Csomópont", send: "Küldés", close: "Bezárás", popout: "Új ablak", connected: "Csatlakozva", disconnected: "Leválasztva", pinni_greet: "Szia, Pinni vagyok! 0,5% díj, -10% fizetés, +2,0%p APY, 30% UBI." },
-        fa: { title: "HKWB · کنسول Web3", auth: "احراز Pi", drawer: "وایت پیپر", kpi_pi: "موجودی Pi", mesh_title: "۸ گره Mesh", send: "ارسال", close: "بستن", popout: "پنجره جدید", connected: "متصل", disconnected: "قطع", pinni_greet: "سلام، من Pinni هستم! ۰.۵٪ کارمزد، ۱۰٪ تخفیف، +۲.۰٪p APY، ۳۰٪ UBI." },
-        bn: { title: "HKWB · Web3 কনসোল", auth: "Pi Auth", drawer: "হোয়াইটপেপার", kpi_pi: "Pi ব্যালেন্স", mesh_title: "৮টি Mesh নোড", send: "পাঠান", close: "বন্ধ", popout: "নতুন উইন্ডো", connected: "সংযুক্ত", disconnected: "সংযোগহীন", pinni_greet: "হ্যালো, আমি Pinni! ০.৫% ফি, ১০% ছাড়, +২.০%p APY, ৩০% UBI।" },
-        ta: { title: "HKWB · Web3 கன்சோல்", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Pi இருப்பு", mesh_title: "8 Mesh கணுக்கள்", send: "அனுப்பு", close: "மூடு", popout: "புதிய சாளரம்", connected: "இணைக்கப்பட்டது", disconnected: "துண்டிக்கப்பட்டது", pinni_greet: "வணக்கம், நான் Pinni! 0.5% கட்டணம், 10% தள்ளுபடி, +2.0%p APY, 30% UBI." },
-        te: { title: "HKWB · Web3 కన్సోల్", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Pi బ్యాలెన్స్", mesh_title: "8 Mesh నోడ్స్", send: "పంపు", close: "మూసివేయి", popout: "కొత్త విండో", connected: "కనెక్ట్ అయింది", disconnected: "డిస్ కనెక్ట్", pinni_greet: "నమస్కారం, నేను Pinni! 0.5% రుసుము, 10% తగ్గింపు, +2.0%p APY, 30% UBI." },
-        mr: { title: "HKWB · Web3 कन्सोल", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Pi शिल्लक", mesh_title: "8 Mesh नोड्स", send: "पाठवा", close: "बंद करा", popout: "नवीन विंडो", connected: "कनेक्ट केले", disconnected: "डिस्कनेक्ट", pinni_greet: "नमस्कार, मी Pinni! 0.5% शुल्क, 10% सवलत, +2.0%p APY, 30% UBI." },
-        ur: { title: "HKWB · Web3 کنسول", auth: "Pi Auth", drawer: "وائٹ پیپر", kpi_pi: "Pi بیلنس", mesh_title: "8 Mesh نوڈز", send: "بھیجیں", close: "بند کریں", popout: "نئی ونڈو", connected: "منسلک", disconnected: "منقطع", pinni_greet: "السلام علیکم، میں Pinni ہوں! 0.5% فیس، 10% رعایت، +2.0%p APY، 30% UBI۔" },
-        ms: { title: "HKWB · Konsol Web3", auth: "Auth Pi", drawer: "Whitepaper", kpi_pi: "Baki Pi", mesh_title: "8 Nod Mesh", send: "Hantar", close: "Tutup", popout: "Tetingkap baru", connected: "Bersambung", disconnected: "Terputus", pinni_greet: "Hai, saya Pinni! Caj 0.5%, diskaun 10%, +2.0%p APY, 30% UBI." },
-        fil: { title: "HKWB · Web3 Console", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Balanse Pi", mesh_title: "8 Mesh Nodes", send: "Ipadala", close: "Isara", popout: "Bagong bintana", connected: "Nakakonekta", disconnected: "Hindi konektado", pinni_greet: "Kumusta, ako si Pinni! 0.5% fee, 10% diskwento, +2.0%p APY, 30% UBI." },
-        sw: { title: "HKWB · Konsole ya Web3", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Salio la Pi", mesh_title: "Node 8 za Mesh", send: "Tuma", close: "Funga", popout: "Dirisha jipya", connected: "Imeunganishwa", disconnected: "Imekatwa", pinni_greet: "Hujambo, mimi ni Pinni! Ada 0.5%, punguzo 10%, +2.0%p APY, 30% UBI." },
-        am: { title: "HKWB · Web3 ኮንሶል", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "የPi ቀሪ ሂሳብ", mesh_title: "8 የMesh ኖዶች", send: "ላክ", close: "ዝጋ", popout: "አዲስ መስኮት", connected: "ተገናኝቷል", disconnected: "አልተገናኘም", pinni_greet: "ሰላም፣ እኔ Pinni ነኝ! 0.5% ክፍያ፣ 10% ቅናሽ፣ +2.0%p APY፣ 30% UBI።" },
-        ha: { title: "HKWB · Web3 Console", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Ma'aunin Pi", mesh_title: "Nodes 8 na Mesh", send: "Aika", close: "Rufe", popout: "Sabuwar taga", connected: "A haɗe", disconnected: "Ba a haɗa ba", pinni_greet: "Sannu, ni ce Pinni! 0.5% kuɗi, 10% rangwame, +2.0%p APY, 30% UBI." },
-        yo: { title: "HKWB · Web3 Console", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Iwontunwonsi Pi", mesh_title: "8 Mesh Nodes", send: "Firanṣẹ", close: "Ti", popout: "Ferese tuntun", connected: "Ti sopọ", disconnected: "Ko sopọ", pinni_greet: "Bawo, emi ni Pinni! 0.5% owo, 10% ẹdinwo, +2.0%p APY, 30% UBI." },
-        zu: { title: "HKWB · I-Web3 Console", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Ibhalansi ye-Pi", mesh_title: "Ama-Node angu-8 e-Mesh", send: "Thumela", close: "Vala", popout: "Iwindi elisha", connected: "Kuxhumekile", disconnected: "Kunqanyuliwe", pinni_greet: "Sawubona, ngiyi-Pinni! 0.5% imali, 10% isaphulelo, +2.0%p APY, 30% UBI." },
-        af: { title: "HKWB · Web3 Konsole", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Pi Saldo", mesh_title: "8 Mesh Nodes", send: "Stuur", close: "Maak toe", popout: "Nuwe venster", connected: "Gekoppel", disconnected: "Ontkoppel", pinni_greet: "Hallo, ek is Pinni! 0.5% fooi, 10% afslag, +2.0%p APY, 30% UBI." },
-        ca: { title: "HKWB · Consola Web3", auth: "Auth Pi", drawer: "Llibre Blanc", kpi_pi: "Saldo Pi", mesh_title: "8 Nodes Mesh", send: "Envia", close: "Tanca", popout: "Finestra nova", connected: "Connectat", disconnected: "Desconnectat", pinni_greet: "Hola, sóc la Pinni! 0,5% comissió, -10% pagament, +2,0%p APY, 30% UBI." },
-        eu: { title: "HKWB · Web3 Kontsola", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Pi Saldo", mesh_title: "8 Mesh Nodo", send: "Bidali", close: "Itxi", popout: "Leiho berria", connected: "Konektatuta", disconnected: "Deskonektatuta", pinni_greet: "Kaixo, Pinni naiz! %0,5 kuota, -%10 ordainketa, +2,0%p APY, %30 UBI." },
-        gl: { title: "HKWB · Consola Web3", auth: "Auth Pi", drawer: "Whitepaper", kpi_pi: "Saldo Pi", mesh_title: "8 Nós Mesh", send: "Enviar", close: "Pechar", popout: "Nova xanela", connected: "Conectado", disconnected: "Desconectado", pinni_greet: "Ola, son Pinni! 0,5% comisión, -10% pago, +2,0%p APY, 30% UBI." },
-        is: { title: "HKWB · Web3 Stjórnborð", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Pi Staða", mesh_title: "8 Mesh Hnútar", send: "Senda", close: "Loka", popout: "Nýr gluggi", connected: "Tengt", disconnected: "Aftengt", pinni_greet: "Hæ, ég er Pinni! 0,5% gjald, 10% afsláttur, +2,0%p APY, 30% UBI." },
-        ga: { title: "HKWB · Consól Web3", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Iarmhéid Pi", mesh_title: "8 Nód Mesh", send: "Seol", close: "Dún", popout: "Fuinneog nua", connected: "Ceangailte", disconnected: "Dícheangailte", pinni_greet: "Dia duit, is mise Pinni! 0.5% táille, 10% lascaine, +2.0%p APY, 30% UBI." },
-        mt: { title: "HKWB · Console Web3", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Bilanċ Pi", mesh_title: "8 Nodes Mesh", send: "Ibgħat", close: "Agħlaq", popout: "Tieqa ġdida", connected: "Konness", disconnected: "Skonness", pinni_greet: "Ħelow, jien Pinni! 0.5% ħlas, 10% roħs, +2.0%p APY, 30% UBI." },
-        lv: { title: "HKWB · Web3 Konsole", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Pi Atlikums", mesh_title: "8 Mesh Mezgli", send: "Sūtīt", close: "Aizvērt", popout: "Jauns logs", connected: "Savienots", disconnected: "Atvienots", pinni_greet: "Sveiki, esmu Pinni! 0,5% maksa, -10% maksājums, +2,0%p APY, 30% UBI." },
-        lt: { title: "HKWB · Web3 Konsolė", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Pi Likutis", mesh_title: "8 Mesh Mazgai", send: "Siųsti", close: "Uždaryti", popout: "Naujas langas", connected: "Prijungta", disconnected: "Atjungta", pinni_greet: "Labas, aš Pinni! 0,5% mokestis, -10% mokėjimas, +2,0%p APY, 30% UBI." },
-        et: { title: "HKWB · Web3 Konsool", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Pi Jääk", mesh_title: "8 Mesh Sõlme", send: "Saada", close: "Sulge", popout: "Uus aken", connected: "Ühendatud", disconnected: "Ühendamata", pinni_greet: "Tere, mina olen Pinni! 0,5% tasu, -10% makse, +2,0%p APY, 30% UBI." },
-        sk: { title: "HKWB · Web3 Konzola", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Zostatok Pi", mesh_title: "8 Mesh Uzlov", send: "Odoslať", close: "Zavrieť", popout: "Nové okno", connected: "Pripojené", disconnected: "Odpojené", pinni_greet: "Ahoj, som Pinni! 0,5% poplatok, -10% platba, +2,0%p APY, 30% UBI." },
-        sl: { title: "HKWB · Web3 Konzola", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Stanje Pi", mesh_title: "8 Mesh Vozlišč", send: "Pošlji", close: "Zapri", popout: "Novo okno", connected: "Povezano", disconnected: "Odklopljeno", pinni_greet: "Živjo, jaz sem Pinni! 0,5% provizija, -10% plačilo, +2,0%p APY, 30% UBI." },
-        hr: { title: "HKWB · Web3 Konzola", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Stanje Pi", mesh_title: "8 Mesh Čvorova", send: "Pošalji", close: "Zatvori", popout: "Novi prozor", connected: "Spojeno", disconnected: "Odspojeno", pinni_greet: "Bok, ja sam Pinni! 0,5% naknada, -10% plaćanje, +2,0%p APY, 30% UBI." },
-        sr: { title: "HKWB · Web3 Конзола", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Стање Pi", mesh_title: "8 Mesh Чворова", send: "Пошаљи", close: "Затвори", popout: "Нови прозор", connected: "Повезано", disconnected: "Прекинуто", pinni_greet: "Ћао, ја сам Pinni! 0,5% накнада, -10% плаћање, +2,0%p APY, 30% UBI." },
-        bg: { title: "HKWB · Web3 Конзола", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Баланс Pi", mesh_title: "8 Mesh Възли", send: "Изпрати", close: "Затвори", popout: "Нов прозорец", connected: "Свързано", disconnected: "Изключено", pinni_greet: "Здравей, аз съм Pinni! 0,5% такса, -10% плащане, +2,0%p APY, 30% UBI." },
-        ka: { title: "HKWB · Web3 კონსოლი", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Pi ბალანსი", mesh_title: "8 Mesh კვანძი", send: "გაგზავნა", close: "დახურვა", popout: "ახალი ფანჯარა", connected: "დაკავშირებულია", disconnected: "გათიშულია", pinni_greet: "გამარჯობა, მე Pinni ვარ! 0.5% საკომისიო, -10% გადახდა, +2.0%p APY, 30% UBI." },
-        hy: { title: "HKWB · Web3 Վահանակ", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Pi Մնացորդ", mesh_title: "8 Mesh Հանգույց", send: "Ուղարկել", close: "Փակել", popout: "Նոր պատուհան", connected: "Միացված", disconnected: "Անջատված", pinni_greet: "Բարև, ես Pinni-ն եմ: 0.5% վճար, -10% զեղչ, +2.0%p APY, 30% UBI:" },
-        mn: { title: "HKWB · Web3 Консол", auth: "Pi Auth", drawer: "Whitepaper", kpi_pi: "Pi Үлдэгдэл", mesh_title: "8 Mesh Зангилаа", send: "Илгээх", close: "Хаах", popout: "Шинэ цонх", connected: "Холбогдсон", disconnected: "Салгагдсан", pinni_greet: "Сайн уу, би Pinni! 0.5% шимтгэл, -10% төлбөр, +2.0%p APY, 30% UBI." }
+        "zh-CN": { title: "HKWB · Web3 控制台", menu_title: "HK 生态菜单", api_ping: "API 检测", auth: "Pi 认证", drawer: "白皮书·FAQ", kpi_pi: "Pi 余额", mesh_title: "8大分布式节点", send: "发送", close: "关闭", popout: "新窗口", connected: "已连接", disconnected: "未连接", pinni_greet: "你好，我是 Pinni！转账 0.5%，支付 9 折，存款 +2.0%p，UBI 30%。" },
+        "zh-TW": { title: "HKWB · Web3 控制台", menu_title: "HK 生態選單", api_ping: "API 檢測", auth: "Pi 認證", drawer: "白皮書·FAQ", kpi_pi: "Pi 餘額", mesh_title: "8大分散式節點", send: "傳送", close: "關閉", popout: "新視窗", connected: "已連線", disconnected: "未連線", pinni_greet: "你好，我是 Pinni！轉帳 0.5%，支付 9 折，存款 +2.0%p，UBI 30%。" },
+        ja: { title: "HKWB · Web3 コンソール", menu_title: "HK エコシステム", api_ping: "API 確認", auth: "Pi 認証", drawer: "白書・FAQ", kpi_pi: "Pi 残高", mesh_title: "8大分散メッシュ", send: "送信", close: "閉じる", popout: "別窓", connected: "接続済", disconnected: "未接続", pinni_greet: "Pinni です！送金 0.5%、決済 10%引、預金 +2.0%p、UBI 30%。" },
+        es: { title: "HKWB · Consola Web3", menu_title: "Menú HK", api_ping: "Ping API", auth: "Auth Pi", drawer: "Libro Blanco", kpi_pi: "Saldo Pi", mesh_title: "8 Nodos Mesh", send: "Enviar", close: "Cerrar", popout: "Nueva ventana", connected: "Conectado", disconnected: "Desconectado", pinni_greet: "¡Hola! Soy Pinni: 0.5% envío, -10% pago, +2.0%p APY, 30% UBI." },
+        fr: { title: "HKWB · Console Web3", menu_title: "Menu HK", api_ping: "Ping API", auth: "Auth Pi", drawer: "Livre Blanc", kpi_pi: "Solde Pi", mesh_title: "8 Nœuds Mesh", send: "Envoyer", close: "Fermer", popout: "Nouvelle fenêtre", connected: "Connecté", disconnected: "Déconnecté", pinni_greet: "Bonjour, c'est Pinni ! 0,5% transfert, -10% paiement, +2,0%p APY, 30% UBI." },
+        de: { title: "HKWB · Web3 Konsole", menu_title: "HK Menü", api_ping: "API Ping", auth: "Pi-Auth", drawer: "Whitepaper", kpi_pi: "Pi-Guthaben", mesh_title: "8 Mesh-Knoten", send: "Senden", close: "Schließen", popout: "Neues Fenster", connected: "Verbunden", disconnected: "Getrennt", pinni_greet: "Hallo, hier ist Pinni! 0,5% Transfer, -10% Zahlung, +2,0%p APY, 30% UBI." },
+        pt: { title: "HKWB · Console Web3", menu_title: "Menu HK", api_ping: "Ping API", auth: "Auth Pi", drawer: "Whitepaper", kpi_pi: "Saldo Pi", mesh_title: "8 Nós Mesh", send: "Enviar", close: "Fechar", popout: "Nova janela", connected: "Conectado", disconnected: "Desconectado", pinni_greet: "Olá, sou a Pinni! 0,5% envio, -10% pagamento, +2,0%p APY, 30% UBI." },
+        ru: { title: "HKWB · Консоль Web3", menu_title: "Меню HK", api_ping: "Пинг API", auth: "Вход Pi", drawer: "Whitepaper", kpi_pi: "Баланс Pi", mesh_title: "8 Узлов Mesh", send: "Отправить", close: "Закрыть", popout: "Новое окно", connected: "Подключено", disconnected: "Отключено", pinni_greet: "Привет, это Pinni! 0.5% перевод, -10% оплата, +2.0%p APY, 30% UBI." },
+        ar: { title: "HKWB · وحدة Web3", menu_title: "قائمة HK", api_ping: "فحص API", auth: "توثيق Pi", drawer: "الورقة البيضاء", kpi_pi: "رصيد Pi", mesh_title: "8 عقد شبكة", send: "إرسال", close: "إغلاق", popout: "نافذة جديدة", connected: "متصل", disconnected: "غير متصل", pinni_greet: "مرحباً، أنا Pinni! تحويل 0.5%، خصم دفع 10%، +2.0%p، UBI 30%." },
+        hi: { title: "HKWB · Web3 कंसोल", menu_title: "HK मेनू", api_ping: "API पिंग", auth: "Pi Auth", drawer: "श्वेतपत्र", kpi_pi: "Pi शेष", mesh_title: "8 मेश नोड्स", send: "भेजें", close: "बंद करें", popout: "नई विंडो", connected: "जुड़ा हुआ", disconnected: "डिस्कनेक्ट", pinni_greet: "नमस्ते, मैं Pinni हूँ! 0.5% शुल्क, 10% छूट, +2.0%p APY, 30% UBI।" },
+        vi: { title: "HKWB · Bảng điều khiển Web3", menu_title: "Menu HK", api_ping: "Ping API", auth: "Xác thực Pi", drawer: "Sách trắng", kpi_pi: "Số dư Pi", mesh_title: "8 Nút Mesh", send: "Gửi", close: "Đóng", popout: "Cửa sổ mới", connected: "Đã kết nối", disconnected: "Chưa kết nối", pinni_greet: "Xin chào, mình là Pinni! Phí 0.5%, giảm 10%, +2.0%p APY, 30% UBI." },
+        th: { title: "HKWB · คอนโซล Web3", menu_title: "เมนู HK", api_ping: "เช็ก API", auth: "ยืนยัน Pi", drawer: "ไวท์เปเปอร์", kpi_pi: "ยอด Pi", mesh_title: "8 โหนด Mesh", send: "ส่ง", close: "ปิด", popout: "หน้าต่างใหม่", connected: "เชื่อมต่อแล้ว", disconnected: "ไม่ได้เชื่อมต่อ", pinni_greet: "สวัสดี Pinni พร้อมแล้ว! ค่าธรรมเนียม 0.5% ลด 10% +2.0%p APY UBI 30%" },
+        id: { title: "HKWB · Konsol Web3", menu_title: "Menu HK", api_ping: "Ping API", auth: "Auth Pi", drawer: "Whitepaper", kpi_pi: "Saldo Pi", mesh_title: "8 Node Mesh", send: "Kirim", close: "Tutup", popout: "Jendela baru", connected: "Terhubung", disconnected: "Terputus", pinni_greet: "Halo, ini Pinni! Biaya 0,5%, diskon 10%, +2,0%p APY, UBI 30%." },
+        tr: { title: "HKWB · Web3 Konsol", menu_title: "HK Menü", api_ping: "API Ping", auth: "Pi Giriş", drawer: "Whitepaper", kpi_pi: "Pi Bakiye", mesh_title: "8 Mesh Düğüm", send: "Gönder", close: "Kapat", popout: "Yeni pencere", connected: "Bağlı", disconnected: "Bağlı değil", pinni_greet: "Merhaba, ben Pinni! %0.5 transfer, %10 indirim, +2.0%p APY, %30 UBI." },
+        he: { title: "HKWB · קונסולת Web3", menu_title: "תפריט HK", api_ping: "בדיקת API", auth: "אימות Pi", drawer: "מסמך", kpi_pi: "יתרת Pi", mesh_title: "8 צומתי Mesh", send: "שלח", close: "סגור", popout: "חלון חדש", connected: "מחובר", disconnected: "מנותק", pinni_greet: "היי, אני Pinni! 0.5% עמלה, 10% הנחה, +2.0%p APY, 30% UBI." },
+        fa: { title: "HKWB · کنسول Web3", menu_title: "منوی HK", api_ping: "پینگ API", auth: "احراز Pi", drawer: "وایت پیپر", kpi_pi: "موجودی Pi", mesh_title: "۸ گره Mesh", send: "ارسال", close: "بستن", popout: "پنجره جدید", connected: "متصل", disconnected: "قطع", pinni_greet: "سلام، من Pinni هستم! ۰.۵٪ کارمزد، ۱۰٪ تخفیف، +۲.۰٪p APY، ۳۰٪ UBI." },
+        ur: { title: "HKWB · Web3 کنسول", menu_title: "HK مینو", api_ping: "API پنک", auth: "Pi تصدیق", drawer: "وائٹ پیپر", kpi_pi: "Pi بیلنس", mesh_title: "8 Mesh نوڈز", send: "بھیجیں", close: "بند کریں", popout: "نئی ونڈو", connected: "منسلک", disconnected: "منقطع", pinni_greet: "السلام علیکم، میں Pinni ہوں! 0.5% فیس، 10% رعایت، +2.0%p APY، 30% UBI۔" }
       };
 
-      const FALLBACK = I18N_60.en;
+      // 60개 언어 전체 사전 생성 (모든 키 + 8개 노드 라벨 보장)
+      const I18N_60 = Object.fromEntries(
+        LANGS.map(([code, label]) => {
+          const ov = OVERRIDES[code] || {};
+          return [code, {
+            ...BASE_DICT,
+            ...ov,
+            langName: label,
+            nodes: { ...BASE_DICT.nodes, ...(ov.nodes || {}) }
+          }];
+        })
+      );
+      window.i18nData = I18N_60;
+
       const MESH_IDS = ["wallet", "transfer", "payment", "deposit", "reward", "ubi", "lp", "supply"];
       const MESH_TAGS = ["MESH 01","MESH 02","MESH 03","MESH 04","MESH 05","MESH 06","MESH 07","MESH 08"];
 
@@ -435,8 +427,20 @@
       let activeNode = null;
 
       function dict(lang = state.lang) {
-        const d = I18N_60[lang] || FALLBACK;
-        return { ...FALLBACK, ...d, nodes: { ...FALLBACK.nodes, ...(d.nodes || {}) } };
+        return I18N_60[lang] || I18N_60.en;
+      }
+      function formatPi(val) {
+        try {
+          return `${new Intl.NumberFormat(state.lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(val)} π`;
+        } catch {
+          return `${val.toFixed(2)} π`;
+        }
+      }
+      function translateText(text) {
+        const d = dict();
+        return text
+          .replace(/\bCONNECTED\b/gi, d.connected)
+          .replace(/\bDISCONNECTED\b/gi, d.disconnected);
       }
 
       function loadState() {
@@ -450,7 +454,11 @@
         state.logs.unshift(`[${ts}] [${level.toUpperCase()}] ${msg}`);
         state.logs = state.logs.slice(0, 120);
         saveState();
-        document.getElementById("logBox").textContent = state.logs.join("\n") || "Ready";
+        renderLogs();
+      }
+      function renderLogs() {
+        const d = dict();
+        document.getElementById("logBox").textContent = state.logs.map(l => translateText(l)).join("\n") || d.status_wait;
       }
 
       function applyI18n() {
@@ -465,18 +473,23 @@
           const k = el.getAttribute("data-i18n-placeholder");
           if (d[k]) el.placeholder = d[k];
         });
+        document.getElementById("apiConfigBox").innerHTML =
+          `<strong>API</strong> · ${API_CONFIG.baseUrl}<br/>Approve: ${API_CONFIG.piApprove}<br/>Complete: ${API_CONFIG.piComplete}`;
         renderMeshGrid();
         renderKPIs();
         renderDrawer();
+        renderLogs();
         runDiagnostics();
+        if (activeNode && document.getElementById("modalBackdrop").classList.contains("open")) {
+          openNodeModal(activeNode);
+        }
       }
 
       function renderKPIs() {
         const d = dict();
-        const langLabel = (LANGS.find(([c]) => c === state.lang) || ["en","English"])[1];
-        document.getElementById("kpiPi").textContent = `${state.piBalance.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} π`;
-        document.getElementById("kpiUbi").textContent = `${state.ubiPool.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} π`;
-        document.getElementById("kpiRef").textContent = `Ref: ${REF_CODE} · ${langLabel}`;
+        document.getElementById("kpiPi").textContent = formatPi(state.piBalance);
+        document.getElementById("kpiUbi").textContent = formatPi(state.ubiPool);
+        document.getElementById("kpiRef").textContent = `Ref: ${REF_CODE} · ${d.langName} (${state.lang})`;
         document.getElementById("kpiPatternStatus").textContent = state.pattern.saved
           ? (state.pattern.unlocked ? d.pat_unlocked : d.pat_locked)
           : d.pat_unset;
@@ -491,25 +504,24 @@
           saveState();
           applyI18n();
           pushBotMsg(dict().pinni_greet);
-          log(`i18n -> ${state.lang}`);
+          log(`i18n -> ${state.lang} (${dict().langName})`);
         });
       }
 
       function renderMeshGrid() {
         const d = dict();
-        const grid = document.getElementById("meshGrid");
-        grid.innerHTML = MESH_IDS.map((id, i) => {
+        document.getElementById("meshGrid").innerHTML = MESH_IDS.map((id, i) => {
           const [name, desc] = d.nodes[id];
           return `<button class="node-btn" data-node="${id}"><div class="node-top"><span>${name}</span><span class="node-tag">${MESH_TAGS[i]}</span></div><div class="node-desc">${desc}</div></button>`;
         }).join("");
-        grid.querySelectorAll(".node-btn").forEach(btn => btn.addEventListener("click", () => openNodeModal(btn.dataset.node)));
+        document.querySelectorAll(".node-btn").forEach(btn => btn.addEventListener("click", () => openNodeModal(btn.dataset.node)));
       }
 
       function runDiagnostics() {
         const d = dict();
         const checks = [
           { label: "HTTPS", ok: location.protocol === "https:" || location.hostname === "localhost", note: location.protocol },
-          { label: "Pi SDK", ok: Boolean(document.querySelector('script[src*="sdk.minepi.com"]')), note: "sdk.minepi.com" },
+          { label: "Pi SDK", ok: Boolean(document.querySelector('script[src*="sdk.minepi.com"]')), note: "v2.0 hooks" },
           { label: "window.Pi", ok: typeof window.Pi !== "undefined", note: typeof window.Pi !== "undefined" ? d.connected : d.disconnected },
           { label: "i18n 60/60", ok: Object.keys(I18N_60).length === 60, note: `${state.lang}` }
         ];
@@ -518,11 +530,38 @@
         `).join("");
       }
 
+      // Pi SDK Server Approval / Completion Hooks (백엔드 API 연결 준비)
+      async function serverHook(path, payload) {
+        try {
+          const res = await fetch(`${API_CONFIG.baseUrl}${path}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          return { ok: res.ok, status: res.status };
+        } catch {
+          return { ok: false, status: "OFFLINE_STUB" };
+        }
+      }
+
+      const paymentCallbacks = {
+        onReadyForServerApproval: async (paymentId) => {
+          const r = await serverHook(API_CONFIG.piApprove, { paymentId, network: state.network });
+          log(`ServerApprove(${paymentId}) -> ${r.status}`, r.ok ? "info" : "warn");
+        },
+        onReadyForServerCompletion: async (paymentId, txid) => {
+          const r = await serverHook(API_CONFIG.piComplete, { paymentId, txid, network: state.network });
+          log(`ServerComplete(${paymentId}) -> ${r.status}`, r.ok ? "info" : "warn");
+        },
+        onCancel: (paymentId) => log(`Payment cancelled: ${paymentId}`, "warn"),
+        onError: (err) => log(`Payment error: ${err?.message || err}`, "err")
+      };
+
       async function authenticatePi() {
         if (window.Pi && typeof window.Pi.authenticate === "function") {
           try {
             window.Pi.init({ version: "2.0", sandbox: state.network !== "mainnet" });
-            const auth = await window.Pi.authenticate(["username", "payments"], p => log(`Incomplete: ${p?.identifier}`, "warn"));
+            const auth = await window.Pi.authenticate(["username", "payments"], p => paymentCallbacks.onReadyForServerApproval(p?.identifier));
             state.walletConnected = true; state.walletAddress = auth?.user?.username || "pi_user";
           } catch (e) { log(`Pi auth: ${e?.message || e}`, "warn"); }
         } else {
@@ -532,14 +571,20 @@
         saveState(); renderKPIs(); runDiagnostics();
       }
 
-      function triggerPayment(amountPi, memo = "Pay") {
+      async function triggerPayment(amountPi, memo = "Pay") {
         const finalPi = Math.max(0, amountPi * 0.90);
-        if (state.piBalance < finalPi) return log(`Insufficient: ${finalPi.toFixed(2)} π`, "err");
+        if (state.piBalance < finalPi) return log(`Insufficient: ${formatPi(finalPi)}`, "err");
+        if (window.Pi && typeof window.Pi.createPayment === "function") {
+          try {
+            await window.Pi.createPayment({ amount: finalPi, memo, metadata: { ref: REF_CODE, lang: state.lang } }, paymentCallbacks);
+          } catch (e) { log(`createPayment fallback: ${e?.message || e}`, "warn"); }
+        }
         state.piBalance -= finalPi;
         const ubiShare = finalPi * 0.30;
         state.ubiPool += ubiShare;
         saveState(); renderKPIs();
-        log(`${memo}: ${amountPi.toFixed(2)} -> ${finalPi.toFixed(2)} π (-10%), UBI +${ubiShare.toFixed(2)} π`);
+        await serverHook(API_CONFIG.ledgerSync, { ref: REF_CODE, delta: -finalPi, ubiShare });
+        log(`${memo}: ${formatPi(amountPi)} -> ${formatPi(finalPi)} (-10%), UBI +${formatPi(ubiShare)}`);
       }
 
       function openNodeModal(nodeId) {
@@ -554,32 +599,32 @@
         } else if (nodeId === "transfer") {
           body.innerHTML = `<div class="row-2"><input id="mTo" placeholder="${d.recipient}" /><input id="mAmt" type="number" min="1" step="0.1" value="100" /></div><div class="calc-box" id="mCalc"></div><button class="btn-gold" id="mTransferExec">${d.nodes.transfer[0]}</button>`;
           const amtEl = document.getElementById("mAmt"), calcEl = document.getElementById("mCalc");
-          const upd = () => { const a = Math.max(0, Number(amtEl.value) || 0), f = a * 0.005; calcEl.textContent = `${d.fee_label}: ${f.toFixed(2)} π · ${d.total_label}: ${(a + f).toFixed(2)} π`; };
+          const upd = () => { const a = Math.max(0, Number(amtEl.value) || 0), f = a * 0.005; calcEl.textContent = `${d.fee_label}: ${formatPi(f)} · ${d.total_label}: ${formatPi(a + f)}`; };
           amtEl.oninput = upd; upd();
           document.getElementById("mTransferExec").onclick = () => {
             const a = Math.max(0, Number(amtEl.value) || 0), f = a * 0.005, t = a + f;
             if (state.piBalance < t) return log("Insufficient", "err");
             state.piBalance -= t; state.ubiPool += f * 0.30; saveState(); renderKPIs();
-            log(`Transfer ${a.toFixed(2)} π (fee ${f.toFixed(2)} π)`); openNodeModal("transfer");
+            log(`Transfer ${formatPi(a)} (fee ${formatPi(f)})`); openNodeModal("transfer");
           };
         } else if (nodeId === "payment") {
           body.innerHTML = `<input id="mPayAmt" type="number" min="1" step="1" value="50" /><div class="calc-box">${d.pay_note}</div><button class="btn-gold" id="mPayExec">${d.test_pay}</button>`;
-          document.getElementById("mPayExec").onclick = () => { triggerPayment(Math.max(0, Number(document.getElementById("mPayAmt").value) || 0), "Mesh Pay"); openNodeModal("payment"); };
+          document.getElementById("mPayExec").onclick = async () => { await triggerPayment(Math.max(0, Number(document.getElementById("mPayAmt").value) || 0), "Mesh Pay"); openNodeModal("payment"); };
         } else if (nodeId === "deposit") {
-          body.innerHTML = `<div class="calc-box">${d.deposit_label}: <strong>${state.depositBalance.toFixed(2)} π</strong> · <strong>6.50% APY</strong></div><div class="row-2"><input id="mDepAmt" type="number" min="1" step="1" value="100" /><div style="display:flex;gap:8px"><button class="btn-gold" id="mDepIn" style="flex:1">${d.stake_btn}</button><button class="btn-ghost" id="mDepOut" style="flex:1">-2%</button></div></div>`;
-          document.getElementById("mDepIn").onclick = () => { const a = Math.max(0, Number(document.getElementById("mDepAmt").value) || 0); if (state.piBalance < a) return log("Insufficient", "err"); state.piBalance -= a; state.depositBalance += a; saveState(); renderKPIs(); log(`Deposit +${a.toFixed(2)} π`); openNodeModal("deposit"); };
-          document.getElementById("mDepOut").onclick = () => { const a = Math.max(0, Number(document.getElementById("mDepAmt").value) || 0); if (state.depositBalance < a) return log("Insufficient", "err"); const p = a * 0.02; state.depositBalance -= a; state.piBalance += (a - p); saveState(); renderKPIs(); log(`Exit ${a.toFixed(2)} π (-${p.toFixed(2)} π)`); openNodeModal("deposit"); };
+          body.innerHTML = `<div class="calc-box">${d.deposit_label}: <strong>${formatPi(state.depositBalance)}</strong> · <strong>6.50% APY</strong></div><div class="row-2"><input id="mDepAmt" type="number" min="1" step="1" value="100" /><div style="display:flex;gap:8px"><button class="btn-gold" id="mDepIn" style="flex:1">${d.stake_btn}</button><button class="btn-ghost" id="mDepOut" style="flex:1">-2%</button></div></div>`;
+          document.getElementById("mDepIn").onclick = () => { const a = Math.max(0, Number(document.getElementById("mDepAmt").value) || 0); if (state.piBalance < a) return log("Insufficient", "err"); state.piBalance -= a; state.depositBalance += a; saveState(); renderKPIs(); log(`Deposit +${formatPi(a)}`); openNodeModal("deposit"); };
+          document.getElementById("mDepOut").onclick = () => { const a = Math.max(0, Number(document.getElementById("mDepAmt").value) || 0); if (state.depositBalance < a) return log("Insufficient", "err"); const p = a * 0.02; state.depositBalance -= a; state.piBalance += (a - p); saveState(); renderKPIs(); log(`Exit ${formatPi(a)} (-${formatPi(p)})`); openNodeModal("deposit"); };
         } else if (nodeId === "reward") {
-          body.innerHTML = `<div class="calc-box">Ref: <strong>${REF_CODE}</strong> · <strong>${state.rewardEarned.toFixed(2)} π</strong></div><button class="btn-purple" id="mRewardClaim">+5.00 π</button>`;
-          document.getElementById("mRewardClaim").onclick = () => { state.rewardEarned += 5; state.piBalance += 5; saveState(); renderKPIs(); log("Reward +5.00 π"); openNodeModal("reward"); };
+          body.innerHTML = `<div class="calc-box">Ref: <strong>${REF_CODE}</strong> · <strong>${formatPi(state.rewardEarned)}</strong></div><button class="btn-purple" id="mRewardClaim">+${formatPi(5)}</button>`;
+          document.getElementById("mRewardClaim").onclick = () => { state.rewardEarned += 5; state.piBalance += 5; saveState(); renderKPIs(); log(`Reward +${formatPi(5)}`); openNodeModal("reward"); };
         } else if (nodeId === "ubi") {
-          body.innerHTML = `<div class="calc-box">${d.kpi_ubi}: <strong>${state.ubiPool.toFixed(2)} π</strong></div><button class="btn-gold" id="mUbiSim">+12.50 π</button>`;
-          document.getElementById("mUbiSim").onclick = () => { state.ubiPool += 12.5; saveState(); renderKPIs(); log("UBI +12.50 π"); openNodeModal("ubi"); };
+          body.innerHTML = `<div class="calc-box">${d.kpi_ubi}: <strong>${formatPi(state.ubiPool)}</strong></div><button class="btn-gold" id="mUbiSim">+${formatPi(12.5)}</button>`;
+          document.getElementById("mUbiSim").onclick = () => { state.ubiPool += 12.5; saveState(); renderKPIs(); log(`UBI +${formatPi(12.5)}`); openNodeModal("ubi"); };
         } else if (nodeId === "lp") {
-          body.innerHTML = `<div class="calc-box">${d.kpi_lp}: <strong>${state.lpBalance.toFixed(2)} π</strong> · <strong>18.40% APR</strong></div><div class="row-2"><input id="mLpAmt" type="number" min="1" step="1" value="50" /><button class="btn-purple" id="mLpStake">${d.stake_btn}</button></div>`;
-          document.getElementById("mLpStake").onclick = () => { const a = Math.max(0, Number(document.getElementById("mLpAmt").value) || 0); if (state.piBalance < a) return log("Insufficient", "err"); state.piBalance -= a; state.lpBalance += a; saveState(); renderKPIs(); log(`LP +${a.toFixed(2)} π`); openNodeModal("lp"); };
+          body.innerHTML = `<div class="calc-box">${d.kpi_lp}: <strong>${formatPi(state.lpBalance)}</strong> · <strong>18.40% APR</strong></div><div class="row-2"><input id="mLpAmt" type="number" min="1" step="1" value="50" /><button class="btn-purple" id="mLpStake">${d.stake_btn}</button></div>`;
+          document.getElementById("mLpStake").onclick = () => { const a = Math.max(0, Number(document.getElementById("mLpAmt").value) || 0); if (state.piBalance < a) return log("Insufficient", "err"); state.piBalance -= a; state.lpBalance += a; saveState(); renderKPIs(); log(`LP +${formatPi(a)}`); openNodeModal("lp"); };
         } else {
-          body.innerHTML = `<div class="calc-box">${d.kpi_pi}: <strong>${state.piBalance.toFixed(2)} π</strong><br/>${d.deposit_label}: <strong>${state.depositBalance.toFixed(2)} π</strong><br/>${d.kpi_lp}: <strong>${state.lpBalance.toFixed(2)} π</strong></div>`;
+          body.innerHTML = `<div class="calc-box">${d.kpi_pi}: <strong>${formatPi(state.piBalance)}</strong><br/>${d.deposit_label}: <strong>${formatPi(state.depositBalance)}</strong><br/>${d.kpi_lp}: <strong>${formatPi(state.lpBalance)}</strong></div>`;
         }
         document.getElementById("modalBackdrop").classList.add("open");
       }
@@ -590,7 +635,8 @@
           ["01 · APY", d.kpi_apr_sub],
           ["02 · UBI", d.kpi_ubi_sub],
           ["03 · Fee", d.fee_label],
-          ["04 · i18n", `${state.lang} (60/60)`]
+          ["04 · i18n", `${state.lang} (${d.langName})`],
+          ["05 · API", API_CONFIG.baseUrl]
         ];
         document.getElementById("drawerBody").innerHTML = items.map(([q, a]) => `<details><summary>${q}</summary><p style="color:var(--muted);margin:8px 0 0">${a}</p></details>`).join("");
       }
@@ -624,11 +670,11 @@
           const code = seq.join("-");
           if (!state.pattern.saved) {
             if (!state.pattern.pending) { state.pattern.pending = code; hint.textContent = "2/2"; }
-            else if (state.pattern.pending === code) { state.pattern.saved = code; state.pattern.pending = null; state.pattern.unlocked = true; hint.textContent = "OK"; log("Pattern set"); }
-            else { state.pattern.pending = null; hint.textContent = "Mismatch"; }
+            else if (state.pattern.pending === code) { state.pattern.saved = code; state.pattern.pending = null; state.pattern.unlocked = true; hint.textContent = dict().status_ok; log("Pattern set"); }
+            else { state.pattern.pending = null; hint.textContent = dict().status_wait; }
           } else {
             state.pattern.unlocked = (state.pattern.saved === code);
-            hint.textContent = state.pattern.unlocked ? "OK" : "Retry";
+            hint.textContent = state.pattern.unlocked ? dict().status_ok : dict().status_wait;
           }
           saveState(); renderKPIs(); setTimeout(() => { seq = []; draw(); }, 350);
         });
@@ -653,7 +699,7 @@
           if (ql.includes("fee") || q.includes("수수료") || q.includes("송금")) ans = d.pinni_fee;
           else if (ql.includes("pay") || q.includes("결제") || q.includes("할인")) ans = d.pinni_pay;
           else if (ql.includes("dep") || q.includes("예치") || q.includes("이자")) ans = d.pinni_dep;
-          else if (ql.includes("sdk") || q.includes("진단")) { runDiagnostics(); ans = d.pinni_diag; }
+          else if (ql.includes("sdk") || q.includes("진단") || q.includes("api")) { runDiagnostics(); ans = d.pinni_diag; }
           pushBotMsg(ans);
         }
         document.getElementById("btnChatSend").addEventListener("click", send);
@@ -662,10 +708,20 @@
 
       document.getElementById("netSelect").value = state.network;
       document.getElementById("netSelect").addEventListener("change", e => { state.network = e.target.value; saveState(); runDiagnostics(); });
+      document.getElementById("btnHamburger").addEventListener("click", () => document.getElementById("menuDrawer").classList.add("open"));
+      document.getElementById("btnMenuClose").addEventListener("click", () => document.getElementById("menuDrawer").classList.remove("open"));
+      document.getElementById("btnMenuWhitepaper").addEventListener("click", () => {
+        document.getElementById("menuDrawer").classList.remove("open");
+        document.getElementById("drawer").classList.add("open");
+      });
+      document.getElementById("btnMenuApiPing").addEventListener("click", async () => {
+        const r = await serverHook(API_CONFIG.ledgerSync, { ping: true });
+        log(`API Ping -> ${r.status}`, r.ok ? "info" : "warn");
+      });
       document.getElementById("btnAuth").addEventListener("click", authenticatePi);
       document.getElementById("btnDiagRun").addEventListener("click", () => { runDiagnostics(); log("Diag OK"); });
       document.getElementById("btnTestPayment").addEventListener("click", () => triggerPayment(100, "Test Pay"));
-      document.getElementById("btnClearLog").addEventListener("click", () => { state.logs = []; saveState(); document.getElementById("logBox").textContent = ""; });
+      document.getElementById("btnClearLog").addEventListener("click", () => { state.logs = []; saveState(); renderLogs(); });
       document.getElementById("btnDrawer").addEventListener("click", () => document.getElementById("drawer").classList.add("open"));
       document.getElementById("btnDrawerClose").addEventListener("click", () => document.getElementById("drawer").classList.remove("open"));
       document.getElementById("btnModalClose").addEventListener("click", () => document.getElementById("modalBackdrop").classList.remove("open"));
@@ -677,7 +733,6 @@
 
       renderLangs();
       applyI18n();
-      document.getElementById("logBox").textContent = state.logs.join("\n") || "Ready";
     })();
   </script>
 </body>
