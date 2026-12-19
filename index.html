@@ -3149,13 +3149,17 @@
   initPatternLock();
   calcOnion();
   setLanguage("ko");
-function openPiWalletPopup() {
-  if (!window.Pi) { alert("Pi Browser에서 열어주세요."); return; }
-  window.Pi.authenticate(["username"], function () {}, function (err) {
-    alert(err && err.message ? err.message : err);
-  });
-}
-
+document.addEventListener("click", function (e) {
+  var el = e.target.closest("*");
+  if (!el || !/지갑연결/.test(el.textContent || "")) return;
+  if (!window.Pi || typeof window.Pi.authenticate !== "function") {
+    alert("Pi Browser에서 열어 주세요.");
+    return;
+  }
+  window.Pi.authenticate(["username"], function () {})
+    .then(function (auth) { alert("연결됨: @" + auth.user.username); })
+    .catch(function (err) { alert("인증 실패: " + (err && err.message ? err.message : err)); });
 </script>
 </body>
+
 </html>
