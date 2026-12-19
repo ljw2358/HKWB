@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HKWB — 글로벌 Web3 디지털 은행 & 8대 분산 연동망</title>
+  <title>HKWB — 글로벌 Web3 디지털 은행 &amp; 8대 분산 연동망</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
@@ -442,11 +442,11 @@
   const HKWB_AUTH_STATE = {
     verified: false,
     verifiedAt: 0,
-    ttlMs: 3 * 60 * 1000, // 3분
+    ttlMs: 3 * 60 * 1000,
     failCount: 0,
     lockedUntil: 0,
     pendingCallback: null,
-    mode: "VERIFY", // "REGISTER_1", "REGISTER_2", "VERIFY"
+    mode: "VERIFY",
     tempPatternHash: null
   };
 
@@ -585,7 +585,6 @@
     document.getElementById("moduleModal").classList.add("active");
   }
 
-  // 송금 / QR 결제 공통 실행 (패턴 가드 필수)
   function executeHkwbUnifiedTx(type) {
     const recipient = document.getElementById("txRecipient").value;
     const amount = parseFloat(document.getElementById("txAmount").value);
@@ -604,17 +603,15 @@
     }
 
     requireHkwbPatternAuth(() => {
-      // 인증 통과 후에만 실행
       userBalance -= amount;
       updateBalances();
-      consumeHkwbPatternAuth(); // 1회용 토큰 즉시 소모
+      consumeHkwbPatternAuth();
       closeModal("moduleModal");
       addLog(`[${type === "pay" ? "QR 결제" : "송금"} 완료] ${recipient} 에게 ${amount.toFixed(2)} Pi 처리 (패턴 인증 통과)`);
       alert(`${type === "pay" ? "QR 결제" : "송금"}가 안전하게 완료되었습니다.`);
     });
   }
 
-  // 기타 6개 모듈 공통 실행 (패턴 가드 필수)
   function executeHkwbAction(actionId) {
     const amountEl = document.getElementById("txAmount");
     const amount = amountEl ? parseFloat(amountEl.value) : 0;
@@ -637,7 +634,7 @@
       } else {
         addLog(`[${actionId.toUpperCase()}] 정상 처리 완료 (패턴 인증 통과)`);
       }
-      consumeHkwbPatternAuth(); // 1회용 토큰 즉시 소모
+      consumeHkwbPatternAuth();
       closeModal("moduleModal");
       alert("패턴 인증을 거쳐 정상 처리되었습니다.");
     });
@@ -795,7 +792,6 @@
       return;
     }
 
-    // VERIFY 모드
     const storedHash = localStorage.getItem(PATTERN_STORAGE_KEY);
     if (hashed === storedHash) {
       HKWB_AUTH_STATE.verified = true;
