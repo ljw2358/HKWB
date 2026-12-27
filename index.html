@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKWB · 60개국 언어 통합 허브</title>
+  <title>HKWB · 25개국 언어 통합 허브</title>
   <style>
     :root {
-      --bg: #080914;
-      --card: #12152b;
-      --card-2: #181d3a;
-      --line: rgba(255, 212, 110, 0.22);
+      --bg: #070812;
+      --panel: #11152b;
+      --panel-2: #181e3d;
+      --line: rgba(255, 212, 110, 0.25);
       --gold: #ffd46e;
       --violet: #7c5cff;
       --cyan: #2de2e6;
@@ -20,474 +20,278 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Pretendard", "Noto Sans KR", system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at 15% 10%, rgba(124, 92, 255, 0.26), transparent 40%),
-                  radial-gradient(circle at 85% 0%, rgba(45, 226, 230, 0.16), transparent 35%),
+      font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif;
+      background: radial-gradient(circle at 12% 8%, rgba(124,92,255,.28), transparent 40%),
+                  radial-gradient(circle at 88% 4%, rgba(45,226,230,.16), transparent 36%),
                   var(--bg);
       color: var(--text);
       line-height: 1.5;
     }
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      position: sticky; top: 0; z-index: 20;
       backdrop-filter: blur(12px);
-      background: rgba(8, 9, 20, 0.88);
+      background: rgba(7, 8, 18, 0.9);
       border-bottom: 1px solid var(--line);
       padding: 12px 16px;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; }
-    .top-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .between { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .brand { font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 8px; }
     .badge {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      color: #080914;
-      background: linear-gradient(90deg, var(--gold), #ffae34);
-      font-weight: 700;
-    }
-    .lang-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
+      background: linear-gradient(90deg, var(--gold), #f59e0b);
+      color: #070812; font-size: 12px; font-weight: 800;
+      padding: 2px 9px; border-radius: 999px;
     }
     select, input, button {
-      font: inherit;
-      color: var(--text);
-      background: var(--card-2);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 8px 12px;
+      font: inherit; color: var(--text);
+      background: var(--panel-2); border: 1px solid var(--line);
+      border-radius: 10px; padding: 8px 12px;
     }
-    button {
-      cursor: pointer;
-      font-weight: 700;
-      transition: transform 0.12s ease, border-color 0.12s ease;
-    }
-    button:hover { border-color: var(--gold); transform: translateY(-1px); }
-    button.primary {
-      background: linear-gradient(135deg, var(--violet), #5238d6);
-      border-color: rgba(255, 212, 110, 0.55);
-    }
-    button.gold {
-      background: linear-gradient(135deg, var(--gold), #e89b1e);
-      color: #080914;
-      border: none;
-    }
-    main { padding: 20px 16px 64px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    button { cursor: pointer; font-weight: 700; }
+    button:hover { border-color: var(--gold); }
+    button.gold { background: linear-gradient(135deg, var(--gold), #e89b1e); color: #070812; border: none; }
+    button.primary { background: linear-gradient(135deg, var(--violet), #5238d6); border-color: rgba(255,212,110,.5); }
+    main { padding: 18px 16px 56px; }
     .card {
-      background: linear-gradient(180deg, rgba(24, 29, 58, 0.9), rgba(14, 17, 36, 0.95));
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
+      background: linear-gradient(180deg, rgba(24,30,61,.92), rgba(13,16,34,.96));
+      border: 1px solid var(--line); border-radius: 16px;
+      padding: 16px; margin-bottom: 14px;
     }
-    .muted { color: var(--muted); font-size: 13px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
     .kpi { font-size: 22px; font-weight: 800; color: var(--gold); margin-top: 4px; }
-    .lang-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
-      gap: 6px;
-      max-height: 196px;
-      overflow: auto;
-      padding-top: 10px;
-    }
-    .lang-btn {
-      text-align: left;
-      padding: 6px 9px;
-      font-size: 12px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.03);
-    }
-    .lang-btn.active {
-      background: rgba(255, 212, 110, 0.18);
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-    .node-btn {
-      padding: 12px;
-      border-radius: 12px;
-      text-align: left;
-      background: rgba(124, 92, 255, 0.12);
-    }
-    .node-btn.active {
-      background: rgba(45, 226, 230, 0.16);
-      border-color: var(--cyan);
-    }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .status-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--ok);
-      margin-right: 6px;
-    }
-    details {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 14px;
-      background: rgba(255, 255, 255, 0.02);
-      margin-top: 8px;
-    }
-    summary { cursor: pointer; font-weight: 700; color: var(--gold); }
+    .muted { color: var(--muted); font-size: 13px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: inline-block; margin-right: 6px; }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .lang-chip { padding: 5px 10px; font-size: 12px; border-radius: 999px; background: rgba(255,255,255,.04); }
+    .lang-chip.active { background: rgba(255,212,110,.2); border-color: var(--gold); color: var(--gold); }
+    .node-btn { text-align: left; padding: 12px; border-radius: 12px; background: rgba(124,92,255,.12); }
+    .node-btn.active { background: rgba(45,226,230,.16); border-color: var(--cyan); }
+    .pat-grid { display: grid; grid-template-columns: repeat(3, 54px); gap: 8px; margin: 10px 0; }
+    .pat-btn { width: 54px; height: 54px; border-radius: 50%; font-weight: 800; }
+    .pat-btn.on { background: var(--gold); color: #070812; }
     pre.log {
-      margin: 0;
-      padding: 12px;
-      border-radius: 12px;
-      background: #05060d;
-      border: 1px solid rgba(255,255,255,0.08);
-      color: #9ff7ff;
-      font-size: 12px;
-      max-height: 180px;
-      overflow: auto;
+      margin: 8px 0 0; padding: 12px; border-radius: 12px;
+      background: #05060d; border: 1px solid rgba(255,255,255,.08);
+      color: #9ff7ff; font-size: 12px; max-height: 160px; overflow: auto;
     }
-    .pattern-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 56px);
-      gap: 8px;
-      margin: 10px 0;
-    }
-    .pat-cell {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-    }
-    .pat-cell.picked { background: var(--gold); color: #080914; }
   </style>
 </head>
 <body>
   <header>
-    <div class="wrap top-row">
+    <div class="wrap between">
       <div class="brand">
-        <span data-i18n="brandTitle">HKWB 글로벌 허브</span>
-        <span class="badge" data-i18n="langCountBadge">60개 언어 지원</span>
-        <span class="muted" id="activeLangLabel">한국어 (ko)</span>
+        <span data-i18n="title">HKWB 글로벌 허브</span>
+        <span class="badge" data-i18n="badge">25개 언어</span>
+        <span id="currentLangText" class="muted">한국어 (ko)</span>
       </div>
-      <div class="lang-controls">
-        <input id="langSearch" type="search" placeholder="언어 검색 (예: 일본어, ar, es)" />
-        <select id="langSelect" aria-label="언어 선택"></select>
-        <button id="connectWalletBtn" class="gold" type="button" data-i18n="connectWallet">지갑 연결</button>
+      <div class="row">
+        <select id="langSelect" aria-label="25개 언어 선택"></select>
+        <button id="walletBtn" type="button" class="gold" data-i18n="connect">지갑 연결</button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
     <section class="card">
-      <div class="row" style="justify-content:space-between;">
+      <div class="between">
         <div>
-          <div class="muted"><span class="status-dot"></span><span data-i18n="walletStatusLabel">지갑 상태</span>: <strong id="walletStatus">미연결</strong></div>
-          <div class="muted" data-i18n="walletDesc">지갑을 1회 연결하면 송금·결제·예치·보상·LP 스테이킹이 상호 인증으로 연동됩니다.</div>
+          <div><span class="dot"></span><span data-i18n="statusLabel">지갑 상태</span>: <strong id="walletStatus">미연결</strong></div>
+          <div class="muted" data-i18n="statusDesc">지갑 1회 연결로 송금·결제·예치·보상·LP 스테이킹이 상호 인증됩니다.</div>
         </div>
-        <div class="row">
-          <button type="button" class="primary" onclick="mineDemo()" data-i18n="mineAction">+10π 시뮬레이션</button>
-          <button type="button" onclick="toggleLangGrid()" data-i18n="toggleLangGrid">60개 언어 표 펼치기</button>
-        </div>
+        <button type="button" class="primary" onclick="addDemoPi()" data-i18n="mine">+10π 반영</button>
       </div>
-      <div id="langGrid" class="lang-grid" hidden></div>
+      <div id="langChips" class="lang-bar"></div>
     </section>
 
     <section class="grid-4">
-      <div class="card"><div class="muted" data-i18n="kpiBalance">연동 잔액 (π)</div><div class="kpi" id="kpiBalance">1,450.20 π</div></div>
-      <div class="card"><div class="muted" data-i18n="kpiPool60">로봇·운영 풀 (60%)</div><div class="kpi" id="kpiPool60">870.12 π</div></div>
-      <div class="card"><div class="muted" data-i18n="kpiPool40">주민·상생 풀 (40%)</div><div class="kpi" id="kpiPool40">580.08 π</div></div>
-      <div class="card"><div class="muted" data-i18n="kpiLp">LP 스테이킹 APR</div><div class="kpi">14.5%</div></div>
+      <div class="card"><div class="muted" data-i18n="bal">연동 잔액 (π)</div><div class="kpi" id="balVal">1,450.20 π</div></div>
+      <div class="card"><div class="muted" data-i18n="pool60">운영 풀 (60%)</div><div class="kpi" id="pool60Val">870.12 π</div></div>
+      <div class="card"><div class="muted" data-i18n="pool40">상생 풀 (40%)</div><div class="kpi" id="pool40Val">580.08 π</div></div>
+      <div class="card"><div class="muted" data-i18n="apr">LP 스테이킹 APR</div><div class="kpi">14.5%</div></div>
     </section>
 
     <section class="card">
-      <h2 style="margin:0 0 6px;font-size:18px;" data-i18n="nodesTitle">8대 분산 연동망</h2>
-      <p class="muted" style="margin:0 0 12px;" data-i18n="nodesDesc">노드를 누르면 해당 서비스 모듈과 수수료/혜택 안내가 즉시 전환됩니다.</p>
-      <div id="nodesGrid" class="grid-4"></div>
+      <h2 style="margin:0 0 10px;font-size:18px;" data-i18n="nodesTitle">8대 분산 연동망</h2>
+      <div id="nodesBox" class="grid-4"></div>
     </section>
 
     <section class="grid-2">
       <div class="card">
-        <h3 style="margin:0 0 10px;" data-i18n="txTitle">통합 송금 · 결제 · 예치 · 스테이킹</h3>
+        <h3 style="margin:0 0 10px;" data-i18n="txTitle">송금 · 결제 · 예치 · LP 스테이킹 · 보상</h3>
         <div class="row" style="margin-bottom:8px;">
-          <input id="recipientWallet" type="text" placeholder="받는 지갑 주소 (예: GDDX...)" style="flex:1;min-width:180px;" />
-          <input id="txAmount" type="number" min="1" step="0.1" value="10" style="width:110px;" />
+          <input id="toAddr" type="text" placeholder="상대 지갑 주소 (GDDX...)" style="flex:1;min-width:170px;" />
+          <input id="amount" type="number" min="0.1" step="0.1" value="10" style="width:105px;" />
         </div>
         <div class="row">
-          <button type="button" class="gold" onclick="runService('transfer')" data-i18n="actTransfer">송금</button>
-          <button type="button" class="primary" onclick="runService('payment')" data-i18n="actPayment">결제</button>
-          <button type="button" onclick="runService('deposit')" data-i18n="actDeposit">예치</button>
-          <button type="button" onclick="runService('staking')" data-i18n="actStaking">LP 스테이킹</button>
-          <button type="button" onclick="runService('reward')" data-i18n="actReward">보상 수령</button>
+          <button type="button" class="gold" onclick="execTx('transfer')" data-i18n="transfer">송금</button>
+          <button type="button" class="primary" onclick="execTx('payment')" data-i18n="payment">결제</button>
+          <button type="button" onclick="execTx('deposit')" data-i18n="deposit">예치</button>
+          <button type="button" onclick="execTx('staking')" data-i18n="staking">LP 스테이킹</button>
+          <button type="button" onclick="execTx('reward')" data-i18n="reward">보상</button>
         </div>
       </div>
 
       <div class="card">
-        <h3 style="margin:0 0 6px;" data-i18n="patternTitle">선 그리기 패턴 잠금 (2단계 등록 · 1단계 인증)</h3>
-        <div class="muted" id="patternGuide">숫자 1 → 2 → 5 → 8 → 9 순서로 눌러 인증하세요.</div>
-        <div id="patternGrid" class="pattern-grid"></div>
+        <h3 style="margin:0 0 6px;" data-i18n="patTitle">패턴 잠금 (1 → 2 → 5 → 8 → 9)</h3>
+        <div class="muted" id="patMsg">순서대로 누른 뒤 확인을 누르세요.</div>
+        <div id="patBox" class="pat-grid"></div>
         <div class="row">
-          <button type="button" onclick="verifyPattern()" data-i18n="verifyPattern">패턴 확인</button>
-          <button type="button" onclick="resetPattern()" data-i18n="resetPattern">초기화</button>
+          <button type="button" onclick="checkPat()" data-i18n="check">확인</button>
+          <button type="button" onclick="clearPat()" data-i18n="reset">초기화</button>
         </div>
       </div>
     </section>
 
     <section class="card">
-      <details open>
-        <summary data-i18n="asiTitle">ASI 삐니 안내 · 고객 검증 로그</summary>
-        <p class="muted" id="asiMessage">삐니: 지갑 연결 후 언어 선택과 상관없이 원장 규칙(60% 운영 / 40% 상생)이 동일하게 적용됩니다.</p>
-        <pre id="diagLog" class="log">[INIT] HKWB 60개 언어 사전 로드 완료</pre>
-      </details>
+      <strong data-i18n="logTitle">ASI 삐니 연동 로그</strong>
+      <pre id="logBox" class="log">[READY] HKWB 25개 언어 허브 초기화 완료</pre>
     </section>
   </main>
 
   <script>
-    // 1. 60개 언어 정의 (한국어 기본, RTL 포함)
-    const HKWB_LANGS_60 = [
-      ["ko","한국어"],["en","English"],["zh-CN","简体中文"],["zh-TW","繁體中文"],["ja","日本語"],["fil","Filipino"],
-      ["vi","Tiếng Việt"],["th","ไทย"],["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],["hi","हिन्दी"],["bn","বাংলা"],
-      ["es","Español"],["fr","Français"],["de","Deutsch"],["pt","Português"],["ru","Русский"],["ar","العربية"],
-      ["it","Italiano"],["tr","Türkçe"],["nl","Nederlands"],["pl","Polski"],["sv","Svenska"],["no","Norsk"],
-      ["da","Dansk"],["fi","Suomi"],["el","Ελληνικά"],["cs","Čeština"],["hu","Magyar"],["ro","Română"],
-      ["uk","Українська"],["he","עברית"],["fa","فارسی"],["ur","اردو"],["ta","தமிழ்"],["te","తెలుగు"],
-      ["mr","मराठी"],["gu","ગુજરાતી"],["kn","ಕನ್ನಡ"],["ml","മലയാളം"],["pa","ਪੰਜਾਬੀ"],["sw","Kiswahili"],
-      ["af","Afrikaans"],["am","አማርኛ"],["ha","Hausa"],["yo","Yoruba"],["zu","isiZulu"],["sr","Српски"],
-      ["hr","Hrvatski"],["sk","Slovenčina"],["sl","Slovenščina"],["bg","Български"],["et","Eesti"],["lv","Latviešu"],
-      ["lt","Lietuvių"],["ka","ქართული"],["hy","Հայերեն"],["mn","Монгол"]
+    const LANGS_25 = [
+      ["ko", "한국어"], ["en", "English"], ["ja", "日本語"], ["zh-CN", "简体中文"], ["zh-TW", "繁體中文"],
+      ["fil", "Filipino"], ["vi", "Tiếng Việt"], ["th", "ไทย"], ["id", "Bahasa Indonesia"], ["ms", "Bahasa Melayu"],
+      ["hi", "हिन्दी"], ["bn", "বাংলা"], ["es", "Español"], ["fr", "Français"], ["de", "Deutsch"],
+      ["pt", "Português"], ["ru", "Русский"], ["ar", "العربية"], ["it", "Italiano"], ["tr", "Türkçe"],
+      ["nl", "Nederlands"], ["pl", "Polski"], ["sv", "Svenska"], ["uk", "Українська"], ["fa", "فارسی"]
     ];
-    const RTL_CODES = new Set(["ar", "fa", "ur", "he"]);
+    const RTL = new Set(["ar", "fa"]);
 
-    // 2. 핵심 UI 사전 (ko / en / fil / ja 상세, 나머지는 지역 코드 기반 자동 치환)
-    const I18N_PACKS = {
+    const PACKS = {
       ko: {
-        brandTitle: "HKWB 글로벌 허브", langCountBadge: "60개 언어 지원", connectWallet: "지갑 연결",
-        walletStatusLabel: "지갑 상태",
-        walletDesc: "지갑을 1회 연결하면 송금·결제·예치·보상·LP 스테이킹이 상호 인증으로 연동됩니다.",
-        mineAction: "+10π 시뮬레이션", toggleLangGrid: "60개 언어 표 펼치기",
-        kpiBalance: "연동 잔액 (π)", kpiPool60: "로봇·운영 풀 (60%)", kpiPool40: "주민·상생 풀 (40%)",
-        nodesTitle: "8대 분산 연동망", nodesDesc: "노드를 누르면 해당 서비스 모듈과 수수료/혜택 안내가 즉시 전환됩니다.",
-        txTitle: "통합 송금 · 결제 · 예치 · 스테이킹",
-        actTransfer: "송금", actPayment: "결제", actDeposit: "예치", actStaking: "LP 스테이킹", actReward: "보상 수령",
-        patternTitle: "선 그리기 패턴 잠금 (2단계 등록 · 1단계 인증)", verifyPattern: "패턴 확인", resetPattern: "초기화",
-        asiTitle: "ASI 삐니 안내 · 고객 검증 로그"
+        title: "HKWB 글로벌 허브", badge: "25개 언어", connect: "지갑 연결",
+        statusLabel: "지갑 상태", statusDesc: "지갑 1회 연결로 송금·결제·예치·보상·LP 스테이킹이 상호 인증됩니다.",
+        mine: "+10π 반영", bal: "연동 잔액 (π)", pool60: "운영 풀 (60%)", pool40: "상생 풀 (40%)", apr: "LP 스테이킹 APR",
+        nodesTitle: "8대 분산 연동망", txTitle: "송금 · 결제 · 예치 · LP 스테이킹 · 보상",
+        transfer: "송금", payment: "결제", deposit: "예치", staking: "LP 스테이킹", reward: "보상",
+        patTitle: "패턴 잠금 (1 → 2 → 5 → 8 → 9)", check: "확인", reset: "초기화", logTitle: "ASI 삐니 연동 로그"
       },
       en: {
-        brandTitle: "HKWB Global Hub", langCountBadge: "60 Languages", connectWallet: "Connect Wallet",
-        walletStatusLabel: "Wallet Status",
-        walletDesc: "Connect once to unlock transfers, payments, deposits, rewards, and LP staking with mutual verification.",
-        mineAction: "+10π Simulation", toggleLangGrid: "Toggle 60-Language Grid",
-        kpiBalance: "Linked Balance (π)", kpiPool60: "Operations Pool (60%)", kpiPool40: "Community Pool (40%)",
-        nodesTitle: "8-Node Distributed Network", nodesDesc: "Select a node to switch service modules and fee/benefit notes.",
-        txTitle: "Unified Transfer · Payment · Deposit · Staking",
-        actTransfer: "Transfer", actPayment: "Pay", actDeposit: "Deposit", actStaking: "LP Stake", actReward: "Claim Reward",
-        patternTitle: "Pattern Lock (2-Step Setup · 1-Step Verify)", verifyPattern: "Verify Pattern", resetPattern: "Reset",
-        asiTitle: "ASI Bbi-ni Guide · Verification Log"
-      },
-      fil: {
-        brandTitle: "HKWB Global Hub", langCountBadge: "60 Wika", connectWallet: "Ikonekta ang Wallet",
-        walletStatusLabel: "Estado ng Wallet",
-        walletDesc: "Isang koneksyon lang para sa padala, bayad, deposito, reward, at LP staking.",
-        mineAction: "+10π Simulasyon", toggleLangGrid: "Buksan ang 60 Wika",
-        kpiBalance: "Balanse (π)", kpiPool60: "Operasyon (60%)", kpiPool40: "Komunidad (40%)",
-        nodesTitle: "8-Node Distributed Network", nodesDesc: "Pindutin ang node para makita ang serbisyo at bayarin.",
-        txTitle: "Padala · Bayad · Deposito · Staking",
-        actTransfer: "Ipadala", actPayment: "Bayad", actDeposit: "Deposito", actStaking: "LP Stake", actReward: "Kunin Reward",
-        patternTitle: "Pattern Lock", verifyPattern: "I-verify", resetPattern: "I-reset",
-        asiTitle: "ASI Bbi-ni · Log"
+        title: "HKWB Global Hub", badge: "25 Languages", connect: "Connect Wallet",
+        statusLabel: "Wallet Status", statusDesc: "One wallet link enables transfers, payments, deposits, rewards, and LP staking.",
+        mine: "+10π Demo", bal: "Linked Balance (π)", pool60: "Operations (60%)", pool40: "Community (40%)", apr: "LP Staking APR",
+        nodesTitle: "8-Node Distributed Network", txTitle: "Transfer · Pay · Deposit · LP Stake · Reward",
+        transfer: "Transfer", payment: "Pay", deposit: "Deposit", staking: "LP Stake", reward: "Claim",
+        patTitle: "Pattern Lock (1 → 2 → 5 → 8 → 9)", check: "Verify", reset: "Reset", logTitle: "ASI Bbi-ni Log"
       },
       ja: {
-        brandTitle: "HKWB グローバルハブ", langCountBadge: "60言語対応", connectWallet: "ウォレット接続",
-        walletStatusLabel: "ウォレット状態",
-        walletDesc: "一度接続すると送金・決済・預金・報酬・LPステーキングが相互認証で連携します。",
-        mineAction: "+10π シミュレーション", toggleLangGrid: "60言語一覧を開閉",
-        kpiBalance: "連動残高 (π)", kpiPool60: "運用プール (60%)", kpiPool40: "地域プール (40%)",
-        nodesTitle: "8大分散連携網", nodesDesc: "ノードを選択するとサービスと手数料案内が切り替わります。",
-        txTitle: "統合送金・決済・預金・ステーキング",
-        actTransfer: "送金", actPayment: "決済", actDeposit: "預金", actStaking: "LPステーク", actReward: "報酬受取",
-        patternTitle: "パターンロック", verifyPattern: "パターン確認", resetPattern: "リセット",
-        asiTitle: "ASI ピーニ案内・検証ログ"
+        title: "HKWB グローバルハブ", badge: "25言語", connect: "ウォレット接続",
+        statusLabel: "ウォレット状態", statusDesc: "1回の接続で送金・決済・預金・報酬・LPステーキングが連携します。",
+        mine: "+10π 反映", bal: "連動残高 (π)", pool60: "運用プール (60%)", pool40: "共栄プール (40%)", apr: "LP APR",
+        nodesTitle: "8大分散連携網", txTitle: "送金・決済・預金・LPステーキング・報酬",
+        transfer: "送金", payment: "決済", deposit: "預金", staking: "LPステーク", reward: "報酬",
+        patTitle: "パターンロック (1 → 2 → 5 → 8 → 9)", check: "確認", reset: "リセット", logTitle: "ASI ピーニ ログ"
       }
     };
 
-    const NODES_8 = [
-      ["N01", "지갑 상호인증", "수수료 0%"],
-      ["N02", "실시간 송금", "수수료 0.5%"],
-      ["N03", "QR/상점 결제", "10% 혜택"],
-      ["N04", "가변 예치", "+2.0%p 우대"],
-      ["N05", "LP 스테이킹", "APR 14.5%"],
-      ["N06", "리워드 분배", "추천 1.5%"],
-      ["N07", "상생·UBI 풀", "40% 배분"],
-      ["N08", "HK-NEXUS 브리지", "기기 연동"]
+    const NODES = [
+      ["N1", "지갑 인증", "0%"], ["N2", "송금망", "0.5%"], ["N3", "결제망", "10% 혜택"], ["N4", "예치망", "+2%p"],
+      ["N5", "LP 풀", "14.5%"], ["N6", "보상망", "1.5%"], ["N7", "상생풀", "40%"], ["N8", "넥서스", "연동"]
     ];
 
     const state = {
-      lang: localStorage.getItem("hkwb_lang") || "ko",
+      lang: localStorage.getItem("hkwb_lang_25") || "ko",
       connected: false,
-      wallet: "GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC",
+      addr: "GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC",
       balance: 1450.2,
-      activeNode: "N01",
-      picked: []
+      node: "N1",
+      pat: []
     };
 
-    function logMsg(msg) {
-      const el = document.getElementById("diagLog");
-      const time = new Date().toLocaleTimeString("ko-KR", { hour12: false });
-      el.textContent += `\n[${time}] ${msg}`;
-      el.scrollTop = el.scrollHeight;
-    }
-
-    function getPack(code) {
-      if (I18N_PACKS[code]) return I18N_PACKS[code];
-      const label = (HKWB_LANGS_60.find(([c]) => c === code) || [code, code])[1];
-      return {
-        ...I18N_PACKS.ko,
-        langCountBadge: `${label} · 60개 언어`
-      };
+    function log(msg) {
+      const box = document.getElementById("logBox");
+      const t = new Date().toLocaleTimeString("ko-KR", { hour12: false });
+      box.textContent += `\n[${t}] ${msg}`;
+      box.scrollTop = box.scrollHeight;
     }
 
     function applyLang(code) {
+      if (!LANGS_25.some(([c]) => c === code)) code = "ko";
       state.lang = code;
-      localStorage.setItem("hkwb_lang", code);
+      localStorage.setItem("hkwb_lang_25", code);
       document.documentElement.lang = code;
-      document.documentElement.dir = RTL_CODES.has(code) ? "rtl" : "ltr";
+      document.documentElement.dir = RTL.has(code) ? "rtl" : "ltr";
 
-      const pack = getPack(code);
+      const name = LANGS_25.find(([c]) => c === code)[1];
+      const pack = { ...PACKS.ko, ...(PACKS[code] || { badge: `${name} · 25개 언어` }) };
       document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (pack[key]) el.textContent = pack[key];
+        const k = el.dataset.i18n;
+        if (pack[k]) el.textContent = pack[k];
       });
-
-      const found = HKWB_LANGS_60.find(([c]) => c === code) || ["ko", "한국어"];
-      document.getElementById("activeLangLabel").textContent = `${found[1]} (${found[0]})`;
+      document.getElementById("currentLangText").textContent = `${name} (${code})`;
       document.getElementById("langSelect").value = code;
-      document.querySelectorAll(".lang-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.lang === code);
-      });
-      logMsg(`언어 전환: ${found[1]} (${found[0]})`);
+      document.querySelectorAll(".lang-chip").forEach(b => b.classList.toggle("active", b.dataset.lang === code));
+      log(`언어 변경: ${name} (${code})`);
     }
 
-    function renderLangUI(filter = "") {
-      const q = filter.trim().toLowerCase();
-      const filtered = HKWB_LANGS_60.filter(([c, name]) =>
-        !q || c.toLowerCase().includes(q) || name.toLowerCase().includes(q)
-      );
+    function renderLangs() {
       const sel = document.getElementById("langSelect");
-      sel.innerHTML = filtered.map(([c, name]) => `<option value="${c}">${name} (${c})</option>`).join("");
-      sel.value = HKWB_LANGS_60.some(([c]) => c === state.lang) ? state.lang : "ko";
-
-      const grid = document.getElementById("langGrid");
-      grid.innerHTML = filtered.map(([c, name]) =>
-        `<button type="button" class="lang-btn ${c === state.lang ? "active" : ""}" data-lang="${c}">${name} <span class="muted">(${c})</span></button>`
+      const box = document.getElementById("langChips");
+      sel.innerHTML = LANGS_25.map(([c, n]) => `<option value="${c}">${n} (${c})</option>`).join("");
+      box.innerHTML = LANGS_25.map(([c, n]) =>
+        `<button type="button" class="lang-chip" data-lang="${c}">${n}</button>`
       ).join("");
-      grid.querySelectorAll(".lang-btn").forEach(btn => {
-        btn.addEventListener("click", () => applyLang(btn.dataset.lang));
-      });
-    }
-
-    function toggleLangGrid() {
-      const grid = document.getElementById("langGrid");
-      grid.hidden = !grid.hidden;
+      box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+      sel.addEventListener("change", e => applyLang(e.target.value));
     }
 
     function renderNodes() {
-      const grid = document.getElementById("nodesGrid");
-      grid.innerHTML = NODES_8.map(([id, name, note]) => `
-        <button type="button" class="node-btn ${state.activeNode === id ? "active" : ""}" onclick="selectNode('${id}')">
+      const box = document.getElementById("nodesBox");
+      box.innerHTML = NODES.map(([id, name, note]) => `
+        <button type="button" class="node-btn ${state.node === id ? "active" : ""}" onclick="pickNode('${id}')">
           <div style="font-weight:800;color:var(--gold);">${id} · ${name}</div>
           <div class="muted">${note}</div>
         </button>
       `).join("");
     }
+    function pickNode(id) { state.node = id; renderNodes(); log(`연동망 선택: ${id}`); }
 
-    function selectNode(id) {
-      state.activeNode = id;
-      renderNodes();
-      logMsg(`분산 연동망 선택: ${id}`);
+    function refreshBal() {
+      document.getElementById("balVal").textContent = `${state.balance.toFixed(2)} π`;
+      document.getElementById("pool60Val").textContent = `${(state.balance * 0.6).toFixed(2)} π`;
+      document.getElementById("pool40Val").textContent = `${(state.balance * 0.4).toFixed(2)} π`;
+    }
+    function addDemoPi() { state.balance += 10; refreshBal(); log("+10π 반영 완료"); }
+
+    function execTx(type) {
+      if (!state.connected) { log("안내: 먼저 [지갑 연결]을 눌러 주세요."); return; }
+      const to = document.getElementById("toAddr").value.trim() || "원장";
+      const amt = Math.max(0.1, Number(document.getElementById("amount").value) || 0);
+      if (type === "transfer" || type === "payment") state.balance = Math.max(0, state.balance - amt);
+      if (type === "reward") state.balance += amt;
+      refreshBal();
+      log(`[${state.node}] ${type} → ${to} (${amt.toFixed(2)} π)`);
     }
 
-    function updateKPIs() {
-      const b = state.balance;
-      document.getElementById("kpiBalance").textContent = `${b.toFixed(2)} π`;
-      document.getElementById("kpiPool60").textContent = `${(b * 0.6).toFixed(2)} π`;
-      document.getElementById("kpiPool40").textContent = `${(b * 0.4).toFixed(2)} π`;
-    }
-
-    function mineDemo() {
-      state.balance += 10;
-      updateKPIs();
-      logMsg("+10π 시뮬레이션 반영 (60% 운영 / 40% 상생 자동 계산)");
-    }
-
-    function runService(type) {
-      if (!state.connected) {
-        logMsg("안내: 먼저 상단 [지갑 연결]을 눌러 상호 인증을 완료하세요.");
-        return;
-      }
-      const to = document.getElementById("recipientWallet").value.trim() || "플랫폼 원장";
-      const amt = Math.max(0.1, Number(document.getElementById("txAmount").value) || 0);
-      if (type === "transfer" || type === "payment") {
-        state.balance = Math.max(0, state.balance - amt);
-      } else if (type === "reward") {
-        state.balance += amt;
-      }
-      updateKPIs();
-      logMsg(`[${state.activeNode}] ${type} 실행 → 대상: ${to}, 금액: ${amt.toFixed(2)} π`);
-    }
-
-    function renderPattern() {
-      const grid = document.getElementById("patternGrid");
-      grid.innerHTML = Array.from({ length: 9 }, (_, i) => {
+    function renderPat() {
+      const box = document.getElementById("patBox");
+      box.innerHTML = Array.from({ length: 9 }, (_, i) => {
         const n = i + 1;
-        const active = state.picked.includes(n);
-        return `<button type="button" class="pat-cell ${active ? "picked" : ""}" onclick="pickPattern(${n})">${n}</button>`;
+        return `<button type="button" class="pat-btn ${state.pat.includes(n) ? "on" : ""}" onclick="tapPat(${n})">${n}</button>`;
       }).join("");
     }
-    function pickPattern(n) {
-      if (!state.picked.includes(n)) state.picked.push(n);
-      renderPattern();
-    }
-    function resetPattern() {
-      state.picked = [];
-      renderPattern();
-    }
-    function verifyPattern() {
-      const ok = state.picked.join("-") === "1-2-5-8-9";
-      document.getElementById("patternGuide").textContent = ok
-        ? "인증 완료: 패턴이 일치합니다."
-        : "불일치: 1 → 2 → 5 → 8 → 9 순서로 다시 누르세요.";
-      logMsg(`패턴 검증: ${ok ? "성공" : "실패"} (${state.picked.join("-") || "없음"})`);
-      resetPattern();
+    function tapPat(n) { if (!state.pat.includes(n)) state.pat.push(n); renderPat(); }
+    function clearPat() { state.pat = []; renderPat(); }
+    function checkPat() {
+      const ok = state.pat.join("-") === "1-2-5-8-9";
+      document.getElementById("patMsg").textContent = ok ? "인증 성공" : "불일치: 1-2-5-8-9 순서로 누르세요.";
+      log(`패턴 인증: ${ok ? "성공" : "실패"}`);
+      clearPat();
     }
 
-    document.getElementById("connectWalletBtn").addEventListener("click", () => {
+    document.getElementById("walletBtn").addEventListener("click", () => {
       state.connected = !state.connected;
-      document.getElementById("walletStatus").textContent = state.connected
-        ? `연결됨 (${state.wallet.slice(0, 8)}...)`
-        : "미연결";
-      logMsg(state.connected ? "지갑 상호 인증 완료" : "지갑 연결 해제");
+      document.getElementById("walletStatus").textContent = state.connected ? `연결됨 (${state.addr.slice(0, 8)}...)` : "미연결";
+      log(state.connected ? "지갑 상호 인증 완료" : "지갑 연결 해제");
     });
 
-    document.getElementById("langSelect").addEventListener("change", e => applyLang(e.target.value));
-    document.getElementById("langSearch").addEventListener("input", e => renderLangUI(e.target.value));
-
-    renderLangUI();
+    renderLangs();
     renderNodes();
-    renderPattern();
-    updateKPIs();
+    renderPat();
+    refreshBal();
     applyLang(state.lang);
   </script>
 </body>
