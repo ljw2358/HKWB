@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKWB · 웹3 플랫폼 · 30개국어 운영 콘솔</title>
+  <title>HKWB · 웹3 디지털 뱅크 콘솔 (25개국어)</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #131c31;
-      --card-2: #0f172a;
+      --bg: #070b14;
+      --panel: #10182b;
+      --panel-2: #0b1220;
+      --line: #28385c;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --line: #2a3a58;
       --gold: #f5b942;
-      --accent: #38bdf8;
+      --purple: #8b5cf6;
+      --cyan: #38bdf8;
       --ok: #22c55e;
-      --down: #ef4444;
     }
 
     * { box-sizing: border-box; }
@@ -23,904 +23,708 @@
     body {
       margin: 0;
       font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      background: radial-gradient(circle at top, #182646 0%, var(--bg) 55%);
+      background:
+        radial-gradient(circle at 15% 0%, rgba(245, 185, 66, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 10%, rgba(139, 92, 246, 0.2), transparent 45%),
+        var(--bg);
       color: var(--text);
       line-height: 1.5;
     }
 
-    .wrap {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 20px 14px 72px;
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 16px 14px 88px; }
+
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 16px 18px; border-radius: 18px;
+      background: linear-gradient(135deg, rgba(16, 24, 43, 0.96), rgba(28, 22, 54, 0.92));
+      border: 1px solid rgba(245, 185, 66, 0.45); margin-bottom: 12px;
     }
 
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-      padding: 16px;
-      border-radius: 16px;
-      background: rgba(19, 28, 49, 0.94);
-      border: 1px solid var(--line);
+    .brand-title { margin: 0; font-size: 1.32rem; font-weight: 900; color: var(--gold); }
+    .brand-sub { font-size: 0.83rem; color: var(--muted); margin-top: 3px; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    button, input, select {
+      border-radius: 11px; border: 1px solid var(--line); background: var(--panel-2);
+      color: var(--text); font-size: 0.84rem; font-weight: 700; padding: 9px 12px;
     }
+    button { cursor: pointer; transition: 0.15s ease; }
+    button:hover { border-color: var(--gold); }
+    button.gold { background: linear-gradient(135deg, #f5b942, #d97706); color: #070b14; border-color: transparent; }
 
-    h1 { margin: 0; font-size: 1.3rem; color: var(--gold); }
-    .sub { color: var(--muted); font-size: 0.86rem; margin-top: 2px; }
-
-    .menu-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    select, button, input.search-input {
-      border: 1px solid var(--line);
-      background: var(--card-2);
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-
-    button { cursor: pointer; }
-    select#langSelect { min-width: 195px; border-color: var(--gold); }
-
-    button.primary {
-      background: linear-gradient(135deg, #f5b942, #d97706);
-      color: #0b1120;
-      border-color: transparent;
-    }
-
-    .drawer {
-      display: none;
-      margin-bottom: 14px;
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: var(--card-2);
-      border: 1px solid var(--gold);
-    }
-    .drawer.open { display: block; }
-    .drawer-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; width: 100%; }
+    .lang-chip { padding: 5px 9px; font-size: 0.75rem; border-radius: 999px; }
+    .lang-chip.active { border-color: var(--gold); background: rgba(245, 185, 66, 0.2); color: var(--gold); }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
+      background: rgba(16, 24, 43, 0.94); border: 1px solid var(--line);
+      border-radius: 18px; padding: 16px; margin-bottom: 12px;
     }
 
-    .lang-bar-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .section-title { margin: 0; font-size: 1.02rem; font-weight: 800; color: var(--gold); }
+
+    .pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 0.77rem; font-weight: 800;
+      color: var(--cyan); background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
     }
 
-    .lang-grid {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 6px;
-    }
-    @media (max-width: 820px) { .lang-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-    @media (max-width: 560px) { .lang-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-
-    .lang-btn {
-      padding: 7px 6px;
-      font-size: 0.78rem;
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .lang-btn.active {
-      border-color: var(--gold);
-      background: rgba(245, 185, 66, 0.22);
-      color: var(--gold);
+    .promo-banner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 14px 16px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.15), rgba(139, 92, 246, 0.2));
+      border: 1px solid rgba(245, 185, 66, 0.45);
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; }
+    .kpi { background: var(--panel-2); border: 1px solid var(--line); border-radius: 14px; padding: 13px; }
+    .kpi-lbl { font-size: 0.78rem; color: var(--muted); }
+    .kpi-val { font-size: 1.18rem; font-weight: 900; margin-top: 4px; }
+    .kpi-note { font-size: 0.75rem; color: var(--ok); margin-top: 4px; }
+
+    .node-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 780px) { .node-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .node-btn { text-align: left; padding: 12px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line); }
+    .node-btn.active { border-color: var(--gold); background: rgba(245, 185, 66, 0.15); }
+    .node-code { font-size: 0.74rem; color: var(--cyan); font-weight: 800; }
+    .node-name { font-size: 0.92rem; font-weight: 800; margin-top: 2px; }
+    .node-desc { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .field label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select { width: 100%; }
+
+    .calc-box {
+      margin-top: 12px; padding: 13px; border-radius: 14px; background: var(--panel-2);
+      border: 1px dashed rgba(245, 185, 66, 0.55);
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; font-size: 0.85rem;
     }
 
-    .label { color: var(--muted); font-size: 0.84rem; margin-bottom: 6px; }
-    .value { font-size: 1.42rem; font-weight: 800; }
-    .delta { margin-top: 6px; font-size: 0.84rem; color: var(--ok); }
-    .delta.down { color: var(--down); }
-
-    .section-title { font-size: 1rem; font-weight: 700; margin: 18px 0 10px; color: var(--gold); }
-    .top-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
-    .tools-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-
-    .badge {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .cost-form {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-    .field label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
-    .field input {
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--card-2);
-      color: var(--text);
-      font-size: 0.94rem;
-    }
-
-    .partner-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-    }
-    .partner-item {
-      background: var(--card-2);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px;
-    }
-    .partner-name { font-weight: 800; color: var(--gold); margin-bottom: 4px; }
-    .partner-meta { font-size: 0.84rem; color: var(--accent); margin-bottom: 6px; }
-    .partner-desc { font-size: 0.88rem; color: var(--text); margin: 0; }
-
-    .hub-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .hub-item {
-      padding: 11px 13px;
-      border-radius: 10px;
-      background: var(--card-2);
-      border: 1px solid var(--line);
-      font-size: 0.86rem;
-    }
-    .hub-title { font-weight: 700; color: var(--gold); margin-bottom: 3px; }
-    .hub-desc { color: var(--muted); font-size: 0.8rem; }
-
-    .accordion { display: flex; flex-direction: column; gap: 10px; }
-    .acc-item {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--card);
-      overflow: hidden;
-    }
+    .acc-list { display: flex; flex-direction: column; gap: 10px; }
+    .acc-item { border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2); overflow: hidden; }
     .acc-trigger {
-      width: 100%;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      padding: 15px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      text-align: left;
-      font-size: 0.96rem;
-      font-weight: 700;
+      width: 100%; border: 0; border-radius: 0; background: transparent; padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; font-weight: 800; text-align: left;
     }
-    .acc-panel {
-      display: none;
-      padding: 0 18px 16px;
-      border-top: 1px solid var(--line);
-      background: var(--card-2);
-    }
+    .acc-sign { color: var(--gold); font-size: 1.15rem; }
+    .acc-panel { display: none; padding: 12px 16px 16px; border-top: 1px solid var(--line); }
     .acc-item.open .acc-panel { display: block; }
-    .acc-item.open .chev { transform: rotate(180deg); }
-    .chev { transition: transform 0.2s ease; color: var(--muted); }
 
-    .info-list { margin: 12px 0 0; padding-left: 18px; font-size: 0.9rem; }
-    .info-list li { margin-bottom: 6px; }
+    .item-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; margin-top: 10px; }
+    .mini-card { padding: 10px 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); font-size: 0.82rem; }
+    .mini-card strong { color: var(--gold); display: block; margin-bottom: 3px; }
 
-    .sec-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-    .sec-box {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px;
-    }
+    /* 하단 양방향 아코디언 (QR 코드 & 패턴 잠금) */
+    .dual-acc-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 680px) { .dual-acc-row { grid-template-columns: 1fr; } }
 
-    .qr-canvas {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 3px;
-      width: 112px;
-      height: 112px;
-      padding: 8px;
-      background: #ffffff;
-      border-radius: 10px;
-      margin-bottom: 10px;
+    .qr-box {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; width: 118px; height: 118px;
+      padding: 8px; background: #fff; border-radius: 10px; margin: 8px 0;
     }
-    .qr-cell { background: #0b1120; border-radius: 2px; }
-    .qr-cell.off { background: transparent; }
+    .qr-dot { background: #070b14; border-radius: 2px; }
+    .qr-dot.off { background: transparent; }
 
-    .pattern-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 56px);
-      gap: 12px;
-      justify-content: center;
-      margin: 10px 0;
+    .pat-canvas-wrap { position: relative; width: 216px; height: 216px; margin: 10px auto; }
+    .pat-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .pat-grid {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: repeat(3, 56px); gap: 24px; justify-content: center; padding-top: 4px;
     }
-    .p-node {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      border: 2px solid var(--line);
-      background: var(--card-2);
-      color: var(--text);
-      font-weight: 800;
-      padding: 0;
+    .pat-node {
+      width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--line);
+      background: var(--panel); color: var(--text); font-weight: 900; padding: 0;
     }
-    .p-node.active {
-      border-color: var(--gold);
-      background: rgba(245, 185, 66, 0.22);
-      color: var(--gold);
+    .pat-node.on { border-color: var(--gold); background: rgba(245, 185, 66, 0.25); color: var(--gold); }
+
+    .chat-log { max-height: 185px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .msg { padding: 9px 12px; border-radius: 11px; font-size: 0.84rem; background: var(--panel); border: 1px solid var(--line); }
+    .msg.user { border-color: rgba(245, 185, 66, 0.5); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(3, 7, 18, 0.78); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 120;
     }
-    .pattern-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-    .pattern-status { font-size: 0.84rem; color: var(--accent); margin-top: 6px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 520px; background: var(--panel); border: 1px solid var(--gold); border-radius: 18px; padding: 18px; }
 
     .toast {
-      position: fixed;
-      right: 16px;
-      bottom: 16px;
-      background: var(--ok);
-      color: #052e16;
-      font-weight: 800;
-      padding: 10px 14px;
-      border-radius: 10px;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: 0.2s ease;
-      pointer-events: none;
-      z-index: 99;
+      position: fixed; right: 16px; bottom: 16px; background: var(--ok); color: #052e16;
+      font-weight: 900; padding: 10px 14px; border-radius: 11px; opacity: 0; transform: translateY(8px);
+      transition: 0.2s ease; pointer-events: none; z-index: 200;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
+    <header class="topbar">
       <div>
-        <h1 id="t_title">HKWB · 웹3 플랫폼 · 실시간 자산 콘솔</h1>
-        <div class="sub" id="t_sub">30개국어 전체 변환 · 백서 100선 · FAQ 20선 · 로봇 비용/이자 · 보안</div>
+        <h1 class="brand-title" id="tTitle">HKWB · 웹3 디지털 뱅크 콘솔</h1>
+        <div class="brand-sub" id="tSub">hkwb.world · ljw2358 · support@hkwb.world · UBI 30% / HK홀딩스 30% / 운영 40%</div>
       </div>
-      <div class="menu-bar">
-        <button id="hamburgerBtn" type="button">☰ 메뉴</button>
-        <select id="langSelect" aria-label="30개국어 선택"></select>
-        <button id="toggleLangPanelBtn" type="button">30개국어 판 접기/펴기</button>
-        <button id="toggleAutoRate" class="primary" type="button">이자 자동변동: 켜짐</button>
-        <button id="copyCodeBtn" type="button">코드 복사</button>
+      <div class="actions">
+        <select id="langSelect" aria-label="25개국어 선택"></select>
+        <button type="button" class="gold" id="piAuthBtn">Pi SDK 인증</button>
+        <button type="button" id="openCalcModalBtn">노드 계산기</button>
+        <button type="button" id="copyHtmlBtn">전체 코드 복사</button>
       </div>
+      <div class="lang-bar" id="langBar"></div>
     </header>
 
-    <nav class="drawer" id="navDrawer" aria-label="바로가기 메뉴">
-      <strong id="t_drawer_title">빠른 이동</strong>
-      <div class="drawer-links">
-        <button type="button" data-jump="#partnerSection" id="t_jump_partner">제휴 식당</button>
-        <button type="button" data-jump="#wpSection" id="t_jump_wp">백서 100선</button>
-        <button type="button" data-jump="#faqSection" id="t_jump_faq">FAQ 20선</button>
-        <button type="button" data-jump="#costSection" id="t_jump_cost">로봇 비용·이자</button>
-        <button type="button" data-jump="#accSection" id="t_jump_acc">고객센터·보안</button>
-      </div>
-    </nav>
-
-    <section class="card" id="langPanel">
-      <div class="lang-bar-head">
-        <strong id="t_lang_board_title">30개국어 전체 선택판 (30/30)</strong>
-        <span class="badge" id="activeLangBadge">현재: 1. 한국어 (ko)</span>
-      </div>
-      <div class="lang-grid" id="langGrid"></div>
-    </section>
-
-    <section class="grid">
-      <div class="card" style="margin-bottom:0;">
-        <div class="label" id="t_labor_lbl">로봇 인건비 (월 기준)</div>
-        <div class="value" id="laborCostText">₩4,800,000</div>
-        <div class="delta" id="t_labor_sub">투입 대수 자동 반영</div>
-      </div>
-      <div class="card" style="margin-bottom:0;">
-        <div class="label" id="t_usage_lbl">로봇 사용비 (월 기준)</div>
-        <div class="value" id="usageCostText">₩1,650,000</div>
-        <div class="delta" id="t_usage_sub">전력·클라우드·유지보수</div>
-      </div>
-      <div class="card" style="margin-bottom:0;">
-        <div class="label" id="t_rate_lbl">실시간 이자 변동</div>
-        <div class="value" id="interestRateText">3.45%</div>
-        <div class="delta" id="interestDeltaText">직전 변동 대비 +0.00%</div>
-      </div>
-    </section>
-
-    <section class="card" id="partnerSection">
-      <div class="top-row">
-        <div class="section-title" style="margin:0;" id="t_partner_title">제휴 식당 및 로컬 리워드</div>
-        <span class="badge" id="t_partner_badge">울산 · 서울 · 2개 지점</span>
-      </div>
-      <div class="partner-grid" style="margin-top:12px;">
-        <div class="partner-item">
-          <div class="partner-name" id="t_p1_name">HG 다이닝 키친 울산·서울</div>
-          <div class="partner-meta" id="t_p1_meta">혜택: 결제 시 5% 적립 · 로봇 서빙 시연</div>
-          <p class="partner-desc" id="t_p1_desc">울산 북구 및 서울 거점 제휴 다이닝입니다. 테이블 오더와 리워드가 HKWB와 연동됩니다.</p>
+    <section class="card">
+      <div class="promo-banner">
+        <div>
+          <strong style="color:var(--gold);" id="tPromoTitle">제휴 음식점 카드 결제 10% 우대</strong>
+          <div class="brand-sub" id="tPromoDesc">HKWB 연계 카드·QR·Pi 결제 시 제휴 음식점 10% 우대 혜택이 자동 적용됩니다.</div>
         </div>
-        <div class="partner-item">
-          <div class="partner-name" id="t_p2_name">해공 로스터리 브런치</div>
-          <div class="partner-meta" id="t_p2_meta">혜택: 원두·브런치 리워드 · 멤버십 연동</div>
-          <p class="partner-desc" id="t_p2_desc">스페셜티 로스팅과 브런치 제휴 공간입니다. 방문 인증과 적립 내역을 확인합니다.</p>
+        <span class="pill" id="tPromoBadge">10% 우대 적용</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2 class="section-title" id="tWalletTitle">핵심 지갑 및 풀 현황</h2>
+        <span class="pill" id="walletStatusPill">연결 대기 · LP 풀 연동</span>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-lbl" id="tLpLbl">유동성풀 지갑 (LP)</div>
+          <div class="kpi-val" style="font-size:0.83rem; word-break:break-all;">GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC</div>
+          <div class="kpi-note" id="tLpNote">메인넷 검증 준비 완료</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl" id="tUbiLbl">UBI 배분 비율</div>
+          <div class="kpi-val">30%</div>
+          <div class="kpi-note" id="tUbiNote">HK홀딩스 30% · 운영 40%</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl" id="tRateLbl">예금 우대 보너스</div>
+          <div class="kpi-val">+2.0%p</div>
+          <div class="kpi-note" id="tRateNote">중도해지 기준 2.0%</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl" id="tRefLbl">추천인 리워드</div>
+          <div class="kpi-val">1.5%</div>
+          <div class="kpi-note">ljw2358</div>
         </div>
       </div>
     </section>
 
-    <section class="card" id="wpSection">
-      <div class="top-row">
-        <div class="section-title" style="margin:0;" id="t_wp_title">백서 100선 · HKWB 핵심 규격</div>
-        <div class="tools-row">
-          <input id="wpSearch" class="search-input" type="search" placeholder="WP001 / 키워드 검색" />
-          <button id="toggleWpAllBtn" type="button">100선 전체 보기</button>
-          <span class="badge" id="wpCountBadge">12 / 100</span>
-        </div>
+    <section class="card">
+      <div class="section-head">
+        <h2 class="section-title" id="tNodeTitle">10노드 분산 네트워크 그리드</h2>
+        <span class="pill" id="activeNodeBadge">N01 지갑연결</span>
       </div>
-      <div class="hub-grid" id="wpHub"></div>
+      <div class="node-grid" id="nodeGrid"></div>
     </section>
 
-    <section class="card" id="faqSection">
-      <div class="top-row">
-        <div class="section-title" style="margin:0;" id="t_faq_title">FAQ 20선 · 운영 및 자산 관리 Q&A</div>
-        <span class="badge" id="t_faq_badge">20 / 20</span>
+    <section class="card">
+      <div class="section-head">
+        <h2 class="section-title" id="tDepositTitle">변동예금 이자 계산기 (HK-BANK +2%p)</h2>
+        <span class="pill" id="tTermPill">6개월·1년·2년·3년·5년</span>
       </div>
-      <div class="hub-grid" id="faqHub"></div>
-    </section>
-
-    <section class="card" id="costSection">
-      <div class="top-row">
-        <div class="section-title" style="margin:0;" id="t_adjust_title">운용 및 이자 빠른 조정</div>
-        <span class="badge" id="rateClock">기준 시각: --:--:--</span>
-      </div>
-      <div class="cost-form">
+      <div class="form-grid">
         <div class="field">
-          <label for="robotCount" id="t_cnt_lbl">로봇 대수</label>
-          <input type="number" id="robotCount" min="0" value="3" />
+          <label for="depositAmount" id="tPrincipalLbl">예치 원금 (KRW)</label>
+          <input type="number" id="depositAmount" min="0" step="100000" value="10000000" />
         </div>
         <div class="field">
-          <label for="laborPerRobot" id="t_labor_unit">대당 로봇 인건비 (원/월)</label>
-          <input type="number" id="laborPerRobot" min="0" step="10000" value="1600000" />
+          <label for="depositTerm" id="tTermLbl">예치 기간</label>
+          <select id="depositTerm">
+            <option value="0.5|6|9">6개월 (6~9%)</option>
+            <option value="1|8|12" selected>1년 (8~12%)</option>
+            <option value="2|10|16">2년 (10~16%)</option>
+            <option value="3|12|20">3년 (12~20%)</option>
+            <option value="5|17|25">5년 (17~25%)</option>
+          </select>
         </div>
         <div class="field">
-          <label for="usagePerRobot" id="t_usage_unit">대당 로봇 사용비 (원/월)</label>
-          <input type="number" id="usagePerRobot" min="0" step="10000" value="550000" />
-        </div>
-        <div class="field">
-          <label for="manualRate" id="t_rate_unit">기준 이자율 입력 (%)</label>
-          <input type="number" id="manualRate" min="0" max="50" step="0.01" value="3.45" />
+          <label for="rateMode" id="tBandLbl">금리 밴드</label>
+          <select id="rateMode">
+            <option value="min">MIN</option>
+            <option value="mid" selected>MID</option>
+            <option value="max">MAX</option>
+          </select>
         </div>
       </div>
-      <div class="delta" id="totalMonthlyText" style="margin-top:12px; color:var(--accent);">
-        월 총 로봇 비용(인건비+사용비): ₩6,450,000 (3대 기준)
-      </div>
+      <div class="calc-box" id="depositResultBox"></div>
     </section>
 
-    <div class="section-title" id="t_acc_title">채널 고객센터 및 보안 영역 (아코디언)</div>
-    <section class="accordion" id="accSection">
+    <section class="acc-list">
       <div class="acc-item open">
-        <button class="acc-trigger" type="button" data-acc>
-          <span id="t_cs_title">ASI 삐니 고객센터</span>
-          <span class="chev">▼</span>
+        <button type="button" class="acc-trigger" data-acc>
+          <span id="tWpTitle">백서 100선 (WP001 ~ WP100)</span>
+          <span class="acc-sign">-</span>
         </button>
         <div class="acc-panel">
-          <ul class="info-list">
-            <li id="t_cs_1">LP 스테이킹 1·2·3단계 및 전용 팝업 1:1 지원</li>
-            <li id="t_cs_2">패턴락 완료 후 승인 절차 연동 지원</li>
-            <li id="t_cs_3">support@hkwb.world 및 유튜브·틱톡 채널</li>
-          </ul>
+          <div class="actions" style="margin-bottom:8px;">
+            <input type="search" id="wpSearch" placeholder="WP001 / 키워드 검색" style="flex:1; min-width:180px;" />
+            <button type="button" id="wpToggleBtn">100선 전체 보기</button>
+            <span class="pill" id="wpCounter">12 / 100</span>
+          </div>
+          <div class="item-grid" id="wpGrid"></div>
         </div>
       </div>
 
-      <div class="acc-item">
-        <button class="acc-trigger" type="button" data-acc>
-          <span id="t_media_title">유튜브 & 틱톡 공식 채널</span>
-          <span class="chev">▼</span>
+      <div class="acc-item open">
+        <button type="button" class="acc-trigger" data-acc>
+          <span id="tFaqTitle">FAQ 20선 (자주 묻는 질문)</span>
+          <span class="acc-sign">-</span>
         </button>
         <div class="acc-panel">
-          <ul class="info-list">
-            <li id="t_media_1">YouTube: Hyekong2026 채널 하이라이트</li>
-            <li id="t_media_2">TikTok: Hyekong2026 쇼츠 운영</li>
-            <li id="t_media_3">최신 웹3 프로토콜 가이드 배포</li>
-          </ul>
+          <div class="item-grid" id="faqGrid"></div>
         </div>
       </div>
 
-      <div class="acc-item">
-        <button class="acc-trigger" type="button" data-acc>
-          <span id="t_sec_title">하단 보안 영역 (QR코드 & 2단계 패턴락)</span>
-          <span class="chev">▼</span>
+      <div class="acc-item open">
+        <button type="button" class="acc-trigger" data-acc>
+          <span id="tChatTitle">ASI 삐니 고객센터 상담</span>
+          <span class="acc-sign">-</span>
         </button>
         <div class="acc-panel">
-          <div class="sec-grid">
-            <div class="sec-box">
-              <div class="label" id="t_qr_lbl">HKWB QR 코드</div>
-              <div class="qr-canvas" id="qrCanvas" aria-label="HKWB QR 코드"></div>
-              <div class="sub">hkwb.world · Referral: ljw2358</div>
-            </div>
+          <div class="chat-log" id="chatLog"></div>
+          <div class="actions">
+            <input type="text" id="chatInput" placeholder="예: 제휴 음식점 10% 우대, LP 지갑" style="flex:1; min-width:200px;" />
+            <button type="button" class="gold" id="chatSendBtn">전송</button>
+          </div>
+        </div>
+      </div>
 
-            <div class="sec-box">
-              <div class="label" id="t_pat_lbl">2단계 선 그리기 패턴 잠금</div>
-              <div class="pattern-grid" id="patternGrid"></div>
-              <div class="pattern-actions">
-                <button type="button" id="confirmPatternBtn" class="primary">패턴 확정</button>
-                <button type="button" id="resetPatternBtn">초기화</button>
-              </div>
-              <div class="pattern-status" id="patternStatus">1단계: 4점 이상 연결 후 패턴 확정</div>
+      <!-- 하단 QR 코드 & 2단계 패턴 잠금 양방향 아코디언 -->
+      <div class="dual-acc-row">
+        <div class="acc-item" id="qrAccItem">
+          <button type="button" class="acc-trigger" data-acc>
+            <span id="tQrAccTitle">QR 코드 지갑</span>
+            <span class="acc-sign">+</span>
+          </button>
+          <div class="acc-panel">
+            <div class="qr-box" id="qrBox" aria-label="HKWB QR 코드"></div>
+            <div class="brand-sub">hkwb.world · ljw2358</div>
+            <div class="actions" style="margin-top:8px;">
+              <button type="button" id="copyLpBtn">LP 주소 복사</button>
             </div>
+          </div>
+        </div>
+
+        <div class="acc-item" id="patAccItem">
+          <button type="button" class="acc-trigger" data-acc>
+            <span id="tPatAccTitle">2단계 패턴 잠금</span>
+            <span class="acc-sign">+</span>
+          </button>
+          <div class="acc-panel">
+            <div class="pat-canvas-wrap">
+              <svg class="pat-svg" id="patSvg" viewBox="0 0 216 216"></svg>
+              <div class="pat-grid" id="patGrid"></div>
+            </div>
+            <div class="actions">
+              <button type="button" class="gold" id="patConfirmBtn">확정</button>
+              <button type="button" id="patResetBtn">초기화</button>
+            </div>
+            <div class="kpi-note" id="patStatus" style="color:var(--cyan);">1단계: 4점 이상 연결 후 확정</div>
           </div>
         </div>
       </div>
     </section>
   </div>
 
-  <div class="toast" id="toast">전체 HTML 코드가 복사되었습니다.</div>
+  <div class="modal-backdrop" id="calcModal">
+    <div class="modal-card">
+      <div class="section-head">
+        <h3 class="section-title" id="modalNodeTitle">N01 지갑연결</h3>
+        <button type="button" id="closeModalBtn">닫기</button>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="modalAmount">금액 (PI / KRW)</label>
+          <input type="number" id="modalAmount" min="0" value="1000" />
+        </div>
+        <div class="field">
+          <label for="modalApr">APR (%)</label>
+          <input type="number" id="modalApr" min="0" step="0.1" value="14.5" />
+        </div>
+      </div>
+      <div class="calc-box" id="modalCalcResult"></div>
+      <div class="actions" style="margin-top:12px;">
+        <button type="button" class="gold" id="piPayBtn">Pi 결제 콜백 시뮬레이션</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">복사되었습니다.</div>
 
   <script>
-    const LANGS_30 = [
-      ["ko","한국어"],["en","English"],["ja","日本語"],["zh-CN","简体中文"],["zh-TW","繁體中文"],["es","Español"],
-      ["fr","Français"],["de","Deutsch"],["it","Italiano"],["pt","Português"],["ru","Русский"],["ar","العربية","rtl"],
-      ["fa","فارسی","rtl"],["ur","اردو","rtl"],["hi","हिन्दी"],["bn","বাংলা"],["pa","ਪੰਜਾਬੀ"],["te","తెలుగు"],
-      ["mr","मराठी"],["ta","தமிழ்"],["vi","Tiếng Việt"],["th","ไทย"],["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],
-      ["tr","Türkçe"],["nl","Nederlands"],["pl","Polski"],["uk","Українська"],["sv","Svenska"],["no","Norsk"]
-    ];
+    (function () {
+      const LP_WALLET = "GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC";
 
-    const LOCALE_CORE = {
-      ko: {
-        title: "HKWB · 웹3 플랫폼 · 실시간 자산 콘솔",
-        sub: "30개국어 전체 변환 · 백서 100선 · FAQ 20선 · 로봇 비용/이자 · 보안",
-        menuBtn: "☰ 메뉴", foldBtn: "30개국어 판 접기/펴기", autoOn: "이자 자동변동: 켜짐", autoOff: "이자 자동변동: 꺼짐", copyBtn: "코드 복사",
-        drawerTitle: "빠른 이동", jumpPartner: "제휴 식당", jumpWp: "백서 100선", jumpFaq: "FAQ 20선", jumpCost: "로봇 비용·이자", jumpAcc: "고객센터·보안",
-        boardTitle: "30개국어 전체 선택판 (30/30)", currentPrefix: "현재",
-        laborLbl: "로봇 인건비 (월 기준)", laborSub: "투입 대수 자동 반영",
-        usageLbl: "로봇 사용비 (월 기준)", usageSub: "전력·클라우드·유지보수",
-        rateLbl: "실시간 이자 변동", rateDeltaPrefix: "직전 변동 대비", clockPrefix: "기준 시각",
-        partnerTitle: "제휴 식당 및 로컬 리워드", partnerBadge: "울산 · 서울 · 2개 지점",
-        p1Name: "HG 다이닝 키친 울산·서울", p1Meta: "혜택: 결제 시 5% 적립 · 로봇 서빙 시연", p1Desc: "울산 북구 및 서울 거점 제휴 다이닝입니다. 테이블 오더와 리워드가 HKWB와 연동됩니다.",
-        p2Name: "해공 로스터리 브런치", p2Meta: "혜택: 원두·브런치 리워드 · 멤버십 연동", p2Desc: "스페셜티 로스팅과 브런치 제휴 공간입니다. 방문 인증과 적립 내역을 확인합니다.",
-        wpTitle: "백서 100선 · HKWB 핵심 규격", wpSearch: "WP001 / 키워드 검색", wpAll: "100선 전체 보기", wpPreview: "12선 미리보기",
-        faqTitle: "FAQ 20선 · 운영 및 자산 관리 Q&A", faqBadge: "20 / 20",
-        adjustTitle: "운용 및 이자 빠른 조정", cntLbl: "로봇 대수", laborUnit: "대당 로봇 인건비 (원/월)", usageUnit: "대당 로봇 사용비 (원/월)", rateUnit: "기준 이자율 입력 (%)",
-        totalPrefix: "월 총 로봇 비용(인건비+사용비)", unitSuffix: "대 기준",
-        accTitle: "채널 고객센터 및 보안 영역 (아코디언)", csTitle: "ASI 삐니 고객센터",
-        cs1: "LP 스테이킹 1·2·3단계 및 전용 팝업 1:1 지원", cs2: "패턴락 완료 후 승인 절차 연동 지원", cs3: "support@hkwb.world 및 유튜브·틱톡 채널",
-        mediaTitle: "유튜브 & 틱톡 공식 채널", media1: "YouTube: Hyekong2026 채널 하이라이트", media2: "TikTok: Hyekong2026 쇼츠 운영", media3: "최신 웹3 프로토콜 가이드 배포",
-        secTitle: "하단 보안 영역 (QR코드 & 2단계 패턴락)", qrLbl: "HKWB QR 코드", patLbl: "2단계 선 그리기 패턴 잠금",
-        confirmBtn: "패턴 확정", resetBtn: "초기화", patInit: "1단계: 4점 이상 연결 후 패턴 확정",
-        copiedToast: "전체 HTML 코드가 복사되었습니다.", clipFailToast: "클립보드 권한을 확인해 주세요.",
-        wpTopic: "백서 규격", wpDesc: "메인넷·로봇·정산·보안 조항",
-        faqQ: "운영 질문", faqA: "HKWB 정책 및 실시간 자동 반영 기준"
-      },
-      en: {
-        title: "HKWB · Web3 Platform · Live Asset Console",
-        sub: "30-Lang Full Switch · Whitepaper 100 · FAQ 20 · Robot & Rate · Security",
-        menuBtn: "☰ Menu", foldBtn: "30-Lang Grid", autoOn: "Auto Rate: ON", autoOff: "Auto Rate: OFF", copyBtn: "Copy Code",
-        drawerTitle: "Quick Jump", jumpPartner: "Partners", jumpWp: "Whitepaper 100", jumpFaq: "FAQ 20", jumpCost: "Robot & Rate", jumpAcc: "Support & Security",
-        boardTitle: "30-Language Selector Grid (30/30)", currentPrefix: "Active",
-        laborLbl: "Robot Labor (Monthly)", laborSub: "Auto by units",
-        usageLbl: "Robot Usage (Monthly)", usageSub: "Power, cloud & ops",
-        rateLbl: "Live Interest Rate", rateDeltaPrefix: "vs prev", clockPrefix: "Time",
-        partnerTitle: "Partner Restaurants & Rewards", partnerBadge: "Ulsan · Seoul · 2 Sites",
-        p1Name: "HG Dining Kitchen Ulsan·Seoul", p1Meta: "5% Reward · Robot Demo", p1Desc: "Partner dining across Ulsan & Seoul synced with HKWB.",
-        p2Name: "Haegong Roastery Brunch", p2Meta: "Roast & Brunch Perks", p2Desc: "Specialty roastery & brunch partner synced with HKWB.",
-        wpTitle: "Whitepaper 100 · HKWB Specs", wpSearch: "WP001 / Search", wpAll: "Show All 100", wpPreview: "Show 12",
-        faqTitle: "FAQ 20 · Operations & Assets", faqBadge: "20 / 20",
-        adjustTitle: "Quick Operations & Rate", cntLbl: "Robots", laborUnit: "Labor / Robot", usageUnit: "Usage / Robot", rateUnit: "Base Rate (%)",
-        totalPrefix: "Total Monthly Robot Cost", unitSuffix: "units",
-        accTitle: "Support & Security (Accordion)", csTitle: "ASI Bini Support",
-        cs1: "LP Staking 1·2·3 & 1:1 popup", cs2: "Approval after pattern lock", cs3: "support@hkwb.world & socials",
-        mediaTitle: "YouTube & TikTok", media1: "YouTube: Hyekong2026", media2: "TikTok: Hyekong2026", media3: "Web3 protocol updates",
-        secTitle: "Security (QR & 2-Step Pattern)", qrLbl: "HKWB QR", patLbl: "2-Step Pattern Lock",
-        confirmBtn: "Confirm", resetBtn: "Reset", patInit: "Step 1: Link 4+ nodes",
-        copiedToast: "HTML copied.", clipFailToast: "Clipboard blocked.",
-        wpTopic: "Whitepaper Spec", wpDesc: "Mainnet, robotics, settlement & security",
-        faqQ: "Operations FAQ", faqA: "HKWB live policy & automation rule"
-      },
-      ja: {
-        title: "HKWB · Web3プラットフォーム · 資産コンソール",
-        sub: "30言語完全切替 · 白書100選 · FAQ20選 · ロボット費用/金利 · 警備",
-        menuBtn: "☰ メニュー", foldBtn: "30言語盤", autoOn: "自動金利: ON", autoOff: "自動金利: OFF", copyBtn: "コードコピー",
-        drawerTitle: "移動", jumpPartner: "提携店舗", jumpWp: "白書100選", jumpFaq: "FAQ20選", jumpCost: "費用・金利", jumpAcc: "サポート・警備",
-        boardTitle: "30言語選択ボード (30/30)", currentPrefix: "現在",
-        laborLbl: "ロボット人件費（月）", laborSub: "台数で自動反映",
-        usageLbl: "ロボット利用料（月）", usageSub: "電力・クラウド・保守",
-        rateLbl: "リアルタイム金利", rateDeltaPrefix: "前回比", clockPrefix: "時刻",
-        partnerTitle: "提携レストラン＆特典", partnerBadge: "蔚山 · ソウル · 2店舗",
-        p1Name: "HGダイニングキッチン 蔚山・ソウル", p1Meta: "5%還元 · 配膳デモ", p1Desc: "蔚山・ソウル拠点の提携店舗。HKWBと連動します。",
-        p2Name: "ヘゴン ロースタリー ブランチ", p2Meta: "珈琲豆・ブランチ特典", p2Desc: "焙煎とブランチの提携店舗。HKWBと連動します。",
-        wpTitle: "白書100選 · HKWB仕様", wpSearch: "WP001 / 検索", wpAll: "100選すべて", wpPreview: "12件表示",
-        faqTitle: "FAQ20選 · 運用Q&A", faqBadge: "20 / 20",
-        adjustTitle: "運用・金利調整", cntLbl: "台数", laborUnit: "人件費/台", usageUnit: "利用料/台", rateUnit: "基準金利(%)",
-        totalPrefix: "月間ロボット総費用", unitSuffix: "台",
-        accTitle: "サポート＆セキュリティ", csTitle: "ASIビニサポート",
-        cs1: "LPステーキング1〜3・1:1支援", cs2: "パターン後の承認連携", cs3: "support@hkwb.world",
-        mediaTitle: "YouTube＆TikTok", media1: "YouTube: Hyekong2026", media2: "TikTok: Hyekong2026", media3: "Web3ガイド配信",
-        secTitle: "セキュリティ（QR＆パターン）", qrLbl: "QRコード", patLbl: "2段階パターン",
-        confirmBtn: "確定", resetBtn: "リセット", patInit: "第1段階: 4点以上接続",
-        copiedToast: "コピー完了", clipFailToast: "権限エラー",
-        wpTopic: "白書仕様", wpDesc: "メインネット・ロボ・精算・警備",
-        faqQ: "運用FAQ", faqA: "HKWB自動反映ルール"
-      }
-    };
-
-    const EXTRA_30 = {
-      "zh-CN": ["HKWB · 30语种控制台","简体中文","机器人人工费","机器人使用费","合作餐厅","白皮书100","常见问题20","复制代码","全部100","显示12"],
-      "zh-TW": ["HKWB · 30語種控制台","繁體中文","機器人人力費","機器人使用費","合作餐廳","白皮書100","常見問題20","複製程式碼","全部100","顯示12"],
-      es: ["HKWB · 30 Idiomas","Español","Mano de obra","Uso robot","Socios","Whitepaper 100","FAQ 20","Copiar","Ver 100","Ver 12"],
-      fr: ["HKWB · 30 Langues","Français","Main-d'œuvre","Usage robot","Partenaires","Whitepaper 100","FAQ 20","Copier","Tout 100","Aperçu 12"],
-      de: ["HKWB · 30 Sprachen","Deutsch","Personalkosten","Nutzung","Partner","Whitepaper 100","FAQ 20","Kopieren","Alle 100","12 zeigen"],
-      it: ["HKWB · 30 Lingue","Italiano","Lavoro robot","Uso robot","Partner","Whitepaper 100","FAQ 20","Copia","Tutti 100","Mostra 12"],
-      pt: ["HKWB · 30 Idiomas","Português","Mão de obra","Uso robô","Parceiros","Whitepaper 100","FAQ 20","Copiar","Todos 100","Ver 12"],
-      ru: ["HKWB · 30 языков","Русский","ФОТ роботов","Использование","Партнёры","Whitepaper 100","FAQ 20","Копировать","Все 100","Показать 12"],
-      ar: ["HKWB · 30 لغة","العربية","تكلفة العمل","تشغيل الروبوت","الشركاء","الورقة 100","الأسئلة 20","نسخ","الكل 100","عرض 12"],
-      fa: ["HKWB · ۳۰ زبان","فارسی","نیروی ربات","استفاده ربات","همکاران","سپیدنامه ۱۰۰","سوالات ۲۰","کپی","همه ۱۰۰","نمایش ۱۲"],
-      ur: ["HKWB · 30 زبان","اردو","لیبر لاگت","استعمال","شراکت","وائٹ پیپر 100","سوالات 20","کاپی","سب 100","12 دکھائیں"],
-      hi: ["HKWB · 30 भाषा","हिन्दी","श्रम लागत","उपयोग लागत","पार्टनर","व्हाइटपेपर 100","FAQ 20","कॉपी","सभी 100","12 देखें"],
-      bn: ["HKWB · ৩০ ভাষা","বাংলা","শ্রম খরচ","ব্যবহার খরচ","অংশীদার","হোয়াইটপেপার ১০০","FAQ ২০","কপি","সব ১০০","১২ দেখুন"],
-      pa: ["HKWB · 30 ਭਾਸ਼ਾ","ਪੰਜਾਬੀ","ਕਿਰਤ ਲਾਗਤ","ਵਰਤੋਂ ਲਾਗਤ","ਭਾਈਵਾਲ","ਵਾਈਟ ਪੇਪਰ 100","FAQ 20","ਕਾਪੀ","ਸਾਰੇ 100","12 ਵੇਖੋ"],
-      te: ["HKWB · 30 భాషలు","తెలుగు","కార్మిక వ్యయం","వినియోగం","భాగస్వాములు","వైట్ పేపర్ 100","FAQ 20","కాపీ","అన్నీ 100","12 చూడండి"],
-      mr: ["HKWB · 30 भाषा","मराठी","श्रम खर्च","वापर खर्च","भागीदार","व्हाईटपेपर 100","FAQ 20","कॉपी","सर्व 100","12 पहा"],
-      ta: ["HKWB · 30 மொழி","தமிழ்","உழைப்பு செலவு","பயன்பாடு","கூட்டாளர்","வெள்ளை 100","FAQ 20","நகல்","அனைத்து 100","12 காட்டு"],
-      vi: ["HKWB · 30 ngôn ngữ","Tiếng Việt","Nhân công","Vận hành","Đối tác","Whitepaper 100","FAQ 20","Sao chép","Tất cả 100","Xem 12"],
-      th: ["HKWB · 30 ภาษา","ไทย","ค่าแรงหุ่น","ค่าใช้หุ่น","พันธมิตร","ไวท์เปเปอร์ 100","FAQ 20","คัดลอก","ทั้งหมด 100","ดู 12"],
-      id: ["HKWB · 30 Bahasa","Bahasa Indonesia","Biaya kerja","Biaya pakai","Mitra","Whitepaper 100","FAQ 20","Salin","Semua 100","Lihat 12"],
-      ms: ["HKWB · 30 Bahasa","Bahasa Melayu","Kos buruh","Kos guna","Rakan","Whitepaper 100","FAQ 20","Salin","Semua 100","Lihat 12"],
-      tr: ["HKWB · 30 Dil","Türkçe","İşçilik","Kullanım","Ortaklar","Whitepaper 100","SSS 20","Kopyala","Tümü 100","12 Göster"],
-      nl: ["HKWB · 30 Talen","Nederlands","Arbeid","Gebruik","Partners","Whitepaper 100","FAQ 20","Kopiëren","Alle 100","Toon 12"],
-      pl: ["HKWB · 30 Języków","Polski","Praca","Użycie","Partnerzy","Whitepaper 100","FAQ 20","Kopiuj","Wszystkie 100","Pokaż 12"],
-      uk: ["HKWB · 30 Мов","Українська","Оплата","Використання","Партнери","Whitepaper 100","FAQ 20","Копіювати","Усі 100","Показати 12"],
-      sv: ["HKWB · 30 Språk","Svenska","Arbete","Drift","Partner","Whitepaper 100","FAQ 20","Kopiera","Alla 100","Visa 12"],
-      no: ["HKWB · 30 Språk","Norsk","Arbeid","Bruk","Partnere","Whitepaper 100","FAQ 20","Kopier","Alle 100","Vis 12"]
-    };
-
-    function getLocale(code, name) {
-      if (LOCALE_CORE[code]) return LOCALE_CORE[code];
-      const e = EXTRA_30[code] || [
-        `HKWB · ${name}`, name, "Robot Labor", "Robot Usage",
-        "Partners", "Whitepaper 100", "FAQ 20", "Copy Code", "All 100", "Show 12"
+      const LANG_25 = [
+        ["ko", "한국어", "HKWB · 웹3 디지털 뱅크 콘솔", "제휴 음식점 카드·QR·Pi 결제 10% 우대", "HKWB 연계 카드·QR·Pi 결제 시 제휴 음식점 10% 우대가 자동 적용됩니다.", "10% 우대", "백서 100선 (WP001~WP100)", "FAQ 20선 (자주 묻는 질문)", "10노드 분산 그리드", "변동예금 이자 계산기", "ASI 삐니 상담", "QR 코드 지갑", "2단계 패턴 잠금", "핵심 지갑 및 풀", "LP 지갑", "UBI 30%", "우대 +2.0%p", "추천인", "원금", "기간", "금리", "100선 전체 보기", "12선 보기", "전송", "확정", "초기화", "복사됨"],
+        ["en", "English", "HKWB · Web3 Digital Bank Console", "10% Partner Restaurant Card·QR·Pi Perk", "Automatic 10% dining perk with HKWB card, QR & Pi pay.", "10% Off", "Whitepaper 100 (WP001~WP100)", "FAQ 20", "10-Node Distributed Grid", "Variable Deposit Calculator", "ASI Bini Support", "QR Wallet", "2-Step Pattern Lock", "Core Wallets & Pools", "LP Wallet", "UBI 30%", "Bonus +2.0%p", "Referral", "Principal", "Term", "Band", "Show All 100", "Show 12", "Send", "Confirm", "Reset", "Copied"],
+        ["ja", "日本語", "HKWB · Web3デジタルバンク", "提携飲食店カード・QR・Pi決済10%優待", "HKWBカード・QR・Pi決済で提携飲食店10%優待が自動適用。", "10%優待", "白書100選 (WP001~WP100)", "FAQ 20選", "10ノード分散グリッド", "変動預金利息計算機", "ASIビニ相談", "QRウォレット", "2段階パターンロック", "ウォレット＆プール", "LPウォレット", "UBI 30%", "優遇 +2.0%p", "紹介", "元本", "期間", "帯域", "100件表示", "12件表示", "送信", "確定", "リセット", "コピー完了"],
+        ["zh", "中文", "HKWB · Web3数字银行控制台", "合作餐厅刷卡·QR·Pi支付享10%优惠", "使用HKWB卡、QR与Pi支付自动享合作餐厅10%优惠。", "10%优惠", "白皮书100项 (WP001~WP100)", "FAQ 20问", "10节点分布式网格", "浮动存款利息计算器", "ASI比尼客服", "QR钱包", "双重图案锁", "核心钱包与资金池", "LP钱包", "UBI 30%", "加息 +2.0%p", "推荐", "本金", "期限", "档位", "显示全部100", "显示12", "发送", "确认", "重置", "已复制"],
+        ["es", "Español", "HKWB · Consola Bancaria Web3", "10% Restaurantes · Tarjeta, QR y Pi", "10% automático con tarjeta, QR y Pi de HKWB.", "10% Desc.", "Libro Blanco 100 (WP001~WP100)", "FAQ 20", "Red Distribuida 10 Nodos", "Calculadora Depósito Variable", "Soporte ASI Bini", "Billetera QR", "Patrón 2 Pasos", "Billeteras y Pools", "Billetera LP", "UBI 30%", "Bono +2.0%p", "Referido", "Capital", "Plazo", "Tramo", "Ver 100", "Ver 12", "Enviar", "Confirmar", "Reiniciar", "Copiado"],
+        ["fr", "Français", "HKWB · Console Bancaire Web3", "10 % Restaurants · Carte, QR & Pi", "10 % automatique avec carte, QR et Pi HKWB.", "-10 %", "Livre Blanc 100 (WP001~WP100)", "FAQ 20", "Grille Distribuée 10 Nœuds", "Calculateur Dépôt Variable", "Support ASI Bini", "Portefeuille QR", "Motif 2 Étapes", "Portefeuilles & Pools", "Portefeuille LP", "UBI 30%", "Bonus +2.0%p", "Parrain", "Capital", "Durée", "Taux", "Voir 100", "Voir 12", "Envoyer", "Valider", "Réinit.", "Copié"],
+        ["de", "Deutsch", "HKWB · Web3-Bankkonsole", "10 % Partnerrestaurants · Karte, QR & Pi", "Automatisch 10 % mit HKWB-Karte, QR & Pi.", "10 % Rabatt", "Whitepaper 100 (WP001~WP100)", "FAQ 20", "10-Knoten-Verteilnetz", "Zinsrechner Variabel", "ASI Bini Support", "QR-Wallet", "2-Stufen-Muster", "Wallets & Pools", "LP-Wallet", "UBI 30%", "Bonus +2.0%p", "Empfehlung", "Betrag", "Laufzeit", "Band", "Alle 100", "12 zeigen", "Senden", "Bestätigen", "Reset", "Kopiert"],
+        ["vi", "Tiếng Việt", "HKWB · Bảng Điều Khiển Web3", "Ưu Đãi 10% Nhà Hàng · Thẻ, QR & Pi", "Giảm 10% tự động với thẻ, QR & Pi HKWB.", "Giảm 10%", "Sách Trắng 100 (WP001~WP100)", "FAQ 20", "Lưới 10 Nút Phân Tán", "Tính Lãi Tiền Gửi Biến Đổi", "Hỗ Trợ ASI Bini", "Ví QR", "Mẫu 2 Bước", "Ví & Pool Cốt Lõi", "Ví LP", "UBI 30%", "Ưu Đãi +2.0%p", "Giới Thiệu", "Gốc", "Kỳ Hạn", "Biên", "Xem 100", "Xem 12", "Gửi", "Xác Nhận", "Đặt Lại", "Đã Sao Chép"],
+        ["th", "ไทย", "HKWB · คอนโซลธนาคาร Web3", "ลด 10% ร้านอาหาร · บัตร, QR และ Pi", "ลด 10% อัตโนมัติเมื่อจ่ายด้วยบัตร QR และ Pi", "ลด 10%", "สมุดปกขาว 100 (WP001~WP100)", "FAQ 20", "กริด 10 โหนดแบบกระจาย", "คำนวณดอกเบี้ยเงินฝาก", "ผู้ช่วย ASI Bini", "กระเป๋า QR", "แพตเทิร์น 2 ขั้น", "กระเป๋าและพูลหลัก", "กระเป๋า LP", "UBI 30%", "โบนัส +2.0%p", "ผู้แนะนำ", "เงินต้น", "ระยะเวลา", "ช่วง", "ดู 100", "ดู 12", "ส่ง", "ยืนยัน", "รีเซ็ต", "คัดลอกแล้ว"],
+        ["id", "Bahasa", "HKWB · Konsol Bank Web3", "Diskon 10% Restoran · Kartu, QR & Pi", "Otomatis hemat 10% dengan kartu, QR & Pi.", "Diskon 10%", "Whitepaper 100 (WP001~WP100)", "FAQ 20", "Grid 10 Node Terdistribusi", "Kalkulator Deposito", "Bantuan ASI Bini", "Dompet QR", "Pola 2 Langkah", "Dompet & Pool", "Dompet LP", "UBI 30%", "Bonus +2.0%p", "Rujukan", "Pokok", "Tenor", "Rentang", "Lihat 100", "Lihat 12", "Kirim", "Konfirmasi", "Reset", "Tersalin"],
+        ["ru", "Русский", "HKWB · Консоль Web3-банка", "Скидка 10% · Карта, QR и Pi", "Автоскидка 10% по карте, QR и Pi HKWB.", "-10%", "Белая книга 100 (WP001~WP100)", "FAQ 20", "Сеть из 10 узлов", "Калькулятор вклада", "Поддержка ASI Bini", "QR-кошелёк", "Узор в 2 шага", "Кошельки и пулы", "LP-кошелёк", "UBI 30%", "Бонус +2.0%p", "Реферал", "Сумма", "Срок", "Диапазон", "Все 100", "12 шт.", "Отправить", "Подтвердить", "Сброс", "Скопировано"],
+        ["ar", "العربية", "HKWB · منصة بنك الويب 3", "خصم 10% · بطاقة وQR وPi", "خصم تلقائي 10% عبر بطاقة وQR وPi.", "خصم 10%", "الورقة البيضاء 100 (WP001~WP100)", "الأسئلة 20", "شبكة 10 عقد موزعة", "حاسبة الودائع المتغيرة", "دعم ASI بيني", "محفظة QR", "نمط خطوتين", "المحافظ والمجمعات", "محفظة LP", "UBI 30%", "علاوة +2.0%p", "إحالة", "الأصل", "المدة", "النطاق", "عرض 100", "عرض 12", "إرسال", "تأكيد", "إعادة", "تم النسخ"],
+        ["fa", "فارسی", "HKWB · کنسول بانک وب۳", "تخفیف ۱۰٪ · کارت، QR و Pi", "تخفیف خودکار ۱۰٪ با کارت، QR و Pi.", "۱۰٪ تخفیف", "سفیدنامه ۱۰۰ (WP001~WP100)", "سوالات ۲۰", "شبکه ۱۰ گره توزیع شده", "ماشین حساب سپرده شناور", "پشتیبانی ASI بینی", "کیف پول QR", "الگوی ۲ مرحله ای", "کیف پول ها و استخر", "کیف پول LP", "UBI 30%", "پاداش +2.0%p", "معرف", "اصل پول", "مدت", "بازه", "همه ۱۰۰", "۱۲ مورد", "ارسال", "تایید", "بازنشانی", "کپی شد"],
+        ["ur", "اردو", "HKWB · ویب 3 ڈیجیٹل بینک", "10% رعایت · کارڈ، QR اور Pi", "کارڈ، QR اور Pi پر 10% رعایت۔", "10% رعایت", "وائٹ پیپر 100 (WP001~WP100)", "سوالات 20", "10 نوڈ تقسیم شدہ گرڈ", "متغیر ڈپازٹ کیلکولیٹر", "ASI بنی سپورٹ", "QR والٹ", "2 مرحلہ پیٹرن", "والٹس اور پولز", "LP والٹ", "UBI 30%", "بونس +2.0%p", "ریفرل", "اصل رقم", "مدت", "بینڈ", "سب 100", "12 دکھائیں", "بھیجیں", "تصدیق", "ری سیٹ", "کاپی ہو گیا"],
+        ["hi", "हिन्दी", "HKWB · वेब3 डिजिटल बैंक कंसोल", "10% छूट · कार्ड, QR व Pi", "कार्ड, QR व Pi भुगतान पर स्वतः 10% छूट।", "10% छूट", "व्हाइटपेपर 100 (WP001~WP100)", "FAQ 20", "10-नोड वितरित ग्रिड", "जमा ब्याज कैलकुलेटर", "ASI बिनी सहायता", "QR वॉलेट", "2-चरणीय पैटर्न", "वॉलेट और पूल", "LP वॉलेट", "UBI 30%", "बोनस +2.0%p", "रेफरल", "मूलधन", "अवधि", "बैंड", "सभी 100", "12 देखें", "भेजें", "पुष्टि", "रीसेट", "कॉपी हुआ"],
+        ["pt", "Português", "HKWB · Console Bancário Web3", "10% · Cartão, QR e Pi", "10% automático com cartão, QR e Pi.", "10% Off", "Whitepaper 100 (WP001~WP100)", "FAQ 20", "Grade de 10 Nós", "Calculadora de Depósito", "Suporte ASI Bini", "Carteira QR", "Padrão 2 Etapas", "Carteiras e Pools", "Carteira LP", "UBI 30%", "Bônus +2.0%p", "Indicação", "Principal", "Prazo", "Faixa", "Ver 100", "Ver 12", "Enviar", "Confirmar", "Limpar", "Copiado"],
+        ["it", "Italiano", "HKWB · Console Bancaria Web3", "10% · Carta, QR e Pi", "10% automatico con carta, QR e Pi.", "-10%", "Whitepaper 100 (WP001~WP100)", "FAQ 20", "Griglia 10 Nodi", "Calcolatore Deposito", "Supporto ASI Bini", "Wallet QR", "Pattern 2 Fasi", "Wallet e Pool", "Wallet LP", "UBI 30%", "Bonus +2.0%p", "Referral", "Capitale", "Durata", "Fascia", "Vedi 100", "Vedi 12", "Invia", "Conferma", "Reset", "Copiato"],
+        ["tr", "Türkçe", "HKWB · Web3 Dijital Banka", "%10 İndirim · Kart, QR ve Pi", "Kart, QR ve Pi ödemede %10 avantaj.", "%10 İndirim", "Beyaz Kağıt 100 (WP001~WP100)", "SSS 20", "10 Düğümlü Dağıtık Ağ", "Vadeli Mevduat Hesap", "ASI Bini Destek", "QR Cüzdan", "2 Adımlı Desen", "Cüzdan ve Havuz", "LP Cüzdan", "UBI 30%", "Bonus +2.0%p", "Referans", "Anapara", "Vade", "Bant", "100 Gör", "12 Gör", "Gönder", "Onayla", "Sıfırla", "Kopyalandı"],
+        ["nl", "Nederlands", "HKWB · Web3 Bankconsole", "10% · Kaart, QR & Pi", "Automatisch 10% met kaart, QR & Pi.", "10% Korting", "Whitepaper 100 (WP001~WP100)", "FAQ 20", "10-Nodes Netwerk", "Deposito Calculator", "ASI Bini Support", "QR-Wallet", "2-Staps Patroon", "Wallets & Pools", "LP Wallet", "UBI 30%", "Bonus +2.0%p", "Verwijzing", "Inleg", "Looptijd", "Band", "Alle 100", "Toon 12", "Verstuur", "Bevestig", "Reset", "Gekopieerd"],
+        ["pl", "Polski", "HKWB · Konsola Banku Web3", "10% · Karta, QR i Pi", "Automatycznie 10% z kartą, QR i Pi.", "-10%", "Biała Księga 100 (WP001~WP100)", "FAQ 20", "Siatka 10 Węzłów", "Kalkulator Lokaty", "Wsparcie ASI Bini", "Portfel QR", "Wzór 2 Kroki", "Portfele i Pule", "Portfel LP", "UBI 30%", "Bonus +2.0%p", "Polecenie", "Kapitał", "Okres", "Pasmo", "Pokaż 100", "Pokaż 12", "Wyślij", "Potwierdź", "Reset", "Skopiowano"],
+        ["sv", "Svenska", "HKWB · Web3-bankkonsol", "10 % · Kort, QR & Pi", "Automatiskt 10 % med kort, QR & Pi.", "10 % Rabatt", "Whitepaper 100 (WP001~WP100)", "FAQ 20", "10-Noders Nätverk", "Sparkalkylator", "ASI Bini Support", "QR-Plånbok", "2-Stegs Mönster", "Plånböcker & Pooler", "LP-Plånbok", "UBI 30%", "Bonus +2.0%p", "Hänvisning", "Belopp", "Löptid", "Band", "Visa 100", "Visa 12", "Skicka", "Bekräfta", "Återställ", "Kopierat"],
+        ["ms", "Melayu", "HKWB · Konsol Bank Web3", "10% · Kad, QR & Pi", "Diskaun 10% automatik dengan kad, QR & Pi.", "10% Diskaun", "Kertas Putih 100 (WP001~WP100)", "FAQ 20", "Grid 10 Nod Teragih", "Kalkulator Deposit", "Sokongan ASI Bini", "Dompet QR", "Corak 2 Langkah", "Dompet & Pool", "Dompet LP", "UBI 30%", "Bonus +2.0%p", "Rujukan", "Pokok", "Tempoh", "Jalur", "Lihat 100", "Lihat 12", "Hantar", "Sahkan", "Set Semula", "Disalin"],
+        ["tl", "Filipino", "HKWB · Web3 Bank Console", "10% · Card, QR at Pi", "Awtomatikong 10% sa card, QR at Pi.", "10% Bawas", "Whitepaper 100 (WP001~WP100)", "FAQ 20", "10-Node Distributed Grid", "Deposit Calculator", "ASI Bini Support", "QR Wallet", "2-Step Pattern", "Wallets at Pools", "LP Wallet", "UBI 30%", "Bonus +2.0%p", "Referral", "Punong Pera", "Termino", "Band", "Ipakita 100", "Ipakita 12", "Ipadala", "Kumpirma", "I-reset", "Nakopya"],
+        ["bn", "বাংলা", "HKWB · ওয়েব3 ডিজিটাল ব্যাংক", "১০% ছাড় · কার্ড, QR ও Pi", "কার্ড, QR ও Pi পেমেন্টে ১০% ছাড়।", "১০% ছাড়", "হোয়াইটপেপার ১০০ (WP001~WP100)", "FAQ ২০", "১০-নোড ডিস্ট্রিবিউটেড গ্রিড", "ডিপোজিট ক্যালকুলেটর", "ASI বিনি সাপোর্ট", "QR ওয়ালেট", "২-ধাপ প্যাটার্ন", "ওয়ালেট ও পুল", "LP ওয়ালেট", "UBI 30%", "বোনাস +2.0%p", "রেফারেল", "মূলধন", "মেয়াদ", "ব্যান্ড", "সব ১০০", "১২ দেখুন", "পাঠান", "নিশ্চিত", "রিসেট", "কপি হয়েছে"],
+        ["he", "עברית", "HKWB · קונסולת בנק Web3", "10% · כרטיס, QR ו-Pi", "הטבת 10% אוטומטית בכרטיס, QR ו-Pi.", "10% הנחה", "ספר לבן 100 (WP001~WP100)", "שאלות 20", "רשת 10 צמתים", "מחשבון פיקדון", "תמיכת ASI ביני", "ארנק QR", "תבנית דו-שלבית", "ארנקים ובריכות", "ארנק LP", "UBI 30%", "בונוס +2.0%p", "הפניה", "קרן", "תקופה", "טווח", "הצג 100", "הצג 12", "שלח", "אישור", "איפוס", "הועתק"]
       ];
-      return {
-        title: e[0], sub: `${e[1]} (${code}) · 30/30 · WP 100 · FAQ 20`,
-        menuBtn: "☰", foldBtn: "30/30", autoOn: "AUTO: ON", autoOff: "AUTO: OFF", copyBtn: e[7],
-        drawerTitle: e[1], jumpPartner: e[4], jumpWp: e[5], jumpFaq: e[6], jumpCost: e[2], jumpAcc: e[1],
-        boardTitle: `30/30 · ${e[1]}`, currentPrefix: code.toUpperCase(),
-        laborLbl: e[2], laborSub: "30/30", usageLbl: e[3], usageSub: "30/30",
-        rateLbl: "APR / %", rateDeltaPrefix: "Δ", clockPrefix: "TIME",
-        partnerTitle: e[4], partnerBadge: "2",
-        p1Name: `HG Dining · ${e[1]}`, p1Meta: "5% · Robot", p1Desc: `HKWB · ${e[4]}`,
-        p2Name: `Haegong Roastery · ${e[1]}`, p2Meta: "VIP · Sync", p2Desc: `HKWB · ${e[4]}`,
-        wpTitle: e[5], wpSearch: "WP001", wpAll: e[8], wpPreview: e[9],
-        faqTitle: e[6], faqBadge: "20 / 20",
-        adjustTitle: e[1], cntLbl: "N", laborUnit: e[2], usageUnit: e[3], rateUnit: "%",
-        totalPrefix: `${e[2]}+${e[3]}`, unitSuffix: "x",
-        accTitle: e[1], csTitle: "ASI Bini",
-        cs1: "LP 1·2·3 · 1:1", cs2: "Pattern Auth", cs3: "support@hkwb.world",
-        mediaTitle: "YouTube & TikTok", media1: "Hyekong2026", media2: "Hyekong2026", media3: "Web3",
-        secTitle: "QR & Pattern", qrLbl: "QR", patLbl: "2-Step Pattern",
-        confirmBtn: "OK", resetBtn: "CLR", patInit: "4+ nodes",
-        copiedToast: e[7], clipFailToast: "ERR",
-        wpTopic: e[5], wpDesc: `${e[1]} · HKWB`, faqQ: e[6], faqA: `${e[1]} · HKWB`
+
+      const RTL_CODES = new Set(["ar", "fa", "ur", "he"]);
+      const NODES_10 = [
+        ["N01", "지갑연결", "Wallet / LP", 0.5, 14.5],
+        ["N02", "송금", "Transfer 0.5%", 0.5, 10.0],
+        ["N03", "결제", "Pay 10%", 0.0, 12.0],
+        ["N04", "예금", "Deposit +2%p", 0.0, 16.0],
+        ["N05", "리워드", "Referral 1.5%", 1.5, 11.0],
+        ["N06", "UBI", "UBI 30%", 0.0, 13.0],
+        ["N07", "스왑", "Swap", 0.3, 12.5],
+        ["N08", "DEX스왑", "DEX Route", 0.25, 15.0],
+        ["N09", "LP스테이킹", "LP 1·2·3", 0.0, 18.0],
+        ["N10", "PI수량", "PI Balance", 0.0, 14.5]
+      ];
+
+      const WP_TOPICS_I18N = {
+        ko: ["메인넷 합의", "LP 이중방어", "UBI 30% 원장", "HK홀딩스 30%", "변동예금 밴드", "2단계 패턴락", "Pi SDK 결제", "제휴 10% 우대", "중도해지 2%", "25개국어 표준"],
+        en: ["Mainnet Consensus", "LP Dual Guard", "UBI 30% Ledger", "HK Holdings 30%", "Deposit Band", "2-Step Pattern", "Pi SDK Pay", "10% Dining Perk", "2% Early Exit", "25-Lang Standard"]
       };
-    }
 
-    const langSelect = document.getElementById("langSelect");
-    const langGrid = document.getElementById("langGrid");
-    const activeLangBadge = document.getElementById("activeLangBadge");
-    let currentLang = localStorage.getItem("hkwb_lang_30") || "ko";
-    let showAllWp = false;
-    let wpQuery = "";
+      const FAQ_20_DATA = [
+        ["Q01", "제휴 음식점 카드·QR·Pi 10% 우대", "HKWB 연계 결제 시 자동 적용", "10% Partner Dining Perk", "Auto-applied on HKWB card, QR & Pi pay"],
+        ["Q02", "변동예금 이자 기준", "HK-BANK 기준 +2.0%p 반영", "Variable Deposit Rate", "HK-BANK base plus +2.0%p"],
+        ["Q03", "중도해지 기준", "2.0% 기준 적용", "Early Exit Rule", "2.0% reference applied"],
+        ["Q04", "순이익 배분", "UBI 30% · HK홀딩스 30% · 운영 40%", "Net Profit Split", "UBI 30% · HK Holdings 30% · Ops 40%"],
+        ["Q05", "추천인 코드", "ljw2358 (1.5%)", "Referral Code", "ljw2358 (1.5%)"],
+        ["Q06", "LP 지갑 주소", LP_WALLET, "LP Wallet", LP_WALLET],
+        ["Q07", "패턴락 등록", "4점 이상 연결 후 2단계 확인", "Pattern Lock", "Connect 4+ nodes with 2-step check"],
+        ["Q08", "Pi SDK 인증", "createPayment · approve · complete", "Pi SDK Flow", "createPayment · approve · complete"],
+        ["Q09", "고객센터 이메일", "support@hkwb.world", "Support Email", "support@hkwb.world"],
+        ["Q10", "백서 검색", "WP001~WP100 즉시 필터", "Whitepaper Search", "Instant WP001~WP100 filter"],
+        ["Q11", "RTL 언어", "ar · fa · ur · he 자동 전환", "RTL Languages", "Auto dir='rtl' for ar, fa, ur, he"],
+        ["Q12", "송금 수수료", "0.5% 기준", "Transfer Fee", "0.5% baseline"],
+        ["Q13", "LP 스테이킹", "1·2·3단계 시뮬레이션", "LP Staking", "1·2·3 tier simulation"],
+        ["Q14", "QR 코드", "hkwb.world · ljw2358", "QR Code", "hkwb.world · ljw2358"],
+        ["Q15", "캐시 회피", "?v=25 또는 시크릿 창 확인", "Cache Busting", "Verify with ?v=25 or incognito"],
+        ["Q16", "HKWB 특징", "Web3 지갑·LP·Pi SDK 콘솔", "HKWB Scope", "Web3 wallet, LP & Pi SDK console"],
+        ["Q17", "로컬 저장", "브라우저 상태 및 API 연동", "Local State", "Browser state & API sync"],
+        ["Q18", "패턴 불일치", "초기화 후 재등록", "Pattern Mismatch", "Reset and re-register"],
+        ["Q19", "상담 어시스턴트", "ASI 삐니", "Assistant", "ASI Bini"],
+        ["Q20", "전체 복사", "상단 버튼으로 HTML 복사", "Copy All", "Copy HTML from top button"]
+      ];
 
-    function buildLanguageUI() {
-      langSelect.innerHTML = "";
-      langGrid.innerHTML = "";
-      LANGS_30.forEach(([code, name], idx) => {
+      let currentLang = "ko";
+      let wpShowAll = false;
+      let selectedNode = NODES_10[0];
+
+      const langSelect = document.getElementById("langSelect");
+      const langBar = document.getElementById("langBar");
+      const toastEl = document.getElementById("toast");
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        setTimeout(() => toastEl.classList.remove("show"), 1800);
+      }
+
+      function getMeta(code) {
+        return LANG_25.find((m) => m[0] === code) || LANG_25[0];
+      }
+
+      function renderWp() {
+        const q = document.getElementById("wpSearch").value.trim().toLowerCase();
+        const topics = WP_TOPICS_I18N[currentLang] || (currentLang === "ko" ? WP_TOPICS_I18N.ko : WP_TOPICS_I18N.en);
+        const rows = [];
+        for (let i = 1; i <= 100; i++) {
+          const code = "WP" + String(i).padStart(3, "0");
+          const topic = topics[(i - 1) % topics.length];
+          const title = `${code} · ${topic} (${currentLang.toUpperCase()})`;
+          const desc = currentLang === "ko"
+            ? `HKWB 제${i}항 · LP/UBI/10%우대 규격`
+            : `HKWB Clause ${i} · LP/UBI/10% Spec`;
+          if (!q || title.toLowerCase().includes(q) || desc.toLowerCase().includes(q)) {
+            rows.push({ title, desc });
+          }
+        }
+        const visible = (wpShowAll || q) ? rows : rows.slice(0, 12);
+        document.getElementById("wpGrid").innerHTML = visible
+          .map((r) => `<div class="mini-card"><strong>${r.title}</strong>${r.desc}</div>`)
+          .join("");
+        document.getElementById("wpCounter").textContent = `${visible.length} / ${rows.length} (100)`;
+        const m = getMeta(currentLang);
+        document.getElementById("wpToggleBtn").textContent = wpShowAll ? m[22] : m[21];
+      }
+
+      function renderFaq() {
+        const isKo = currentLang === "ko";
+        document.getElementById("faqGrid").innerHTML = FAQ_20_DATA
+          .map(([qCode, qKo, aKo, qEn, aEn]) => `
+            <div class="mini-card">
+              <strong>${qCode} · ${isKo ? qKo : `${qEn} [${currentLang}]`}</strong>
+              ${isKo ? aKo : `${aEn} (${currentLang})`}
+            </div>
+          `)
+          .join("");
+      }
+
+      function updateDepositCalc() {
+        const principal = Math.max(0, Number(document.getElementById("depositAmount").value) || 0);
+        const [yStr, minStr, maxStr] = document.getElementById("depositTerm").value.split("|");
+        const years = Number(yStr);
+        const mode = document.getElementById("rateMode").value;
+        const rate = mode === "min" ? Number(minStr) : mode === "max" ? Number(maxStr) : (Number(minStr) + Number(maxStr)) / 2;
+        const interest = principal * (rate / 100) * years;
+        const penalty = principal * 0.02;
+        const isKo = currentLang === "ko";
+        document.getElementById("depositResultBox").innerHTML = `
+          <div><strong>${isKo ? "금리" : "APR"}:</strong> ${rate.toFixed(1)}%</div>
+          <div><strong>${isKo ? "이자" : "Interest"}:</strong> ${Math.round(interest).toLocaleString("ko-KR")}</div>
+          <div><strong>${isKo ? "만기액" : "Total"}:</strong> ${Math.round(principal + interest).toLocaleString("ko-KR")}</div>
+          <div><strong>${isKo ? "중도해지(2%)" : "Exit(2%)"}:</strong> ${Math.round(penalty).toLocaleString("ko-KR")}</div>
+        `;
+      }
+
+      function applyLang(code) {
+        const m = getMeta(code);
+        currentLang = m[0];
+        document.documentElement.lang = m[0];
+        document.documentElement.dir = RTL_CODES.has(m[0]) ? "rtl" : "ltr";
+
+        document.getElementById("tTitle").textContent = m[2];
+        document.getElementById("tPromoTitle").textContent = m[3];
+        document.getElementById("tPromoDesc").textContent = m[4];
+        document.getElementById("tPromoBadge").textContent = m[5];
+        document.getElementById("tWpTitle").textContent = m[6];
+        document.getElementById("tFaqTitle").textContent = m[7];
+        document.getElementById("tNodeTitle").textContent = m[8];
+        document.getElementById("tDepositTitle").textContent = m[9];
+        document.getElementById("tChatTitle").textContent = m[10];
+        document.getElementById("tQrAccTitle").textContent = m[11];
+        document.getElementById("tPatAccTitle").textContent = m[12];
+        document.getElementById("tWalletTitle").textContent = m[13];
+        document.getElementById("tLpLbl").textContent = m[14];
+        document.getElementById("tUbiLbl").textContent = m[15];
+        document.getElementById("tRateLbl").textContent = m[16];
+        document.getElementById("tRefLbl").textContent = m[17];
+        document.getElementById("tPrincipalLbl").textContent = m[18];
+        document.getElementById("tTermLbl").textContent = m[19];
+        document.getElementById("tBandLbl").textContent = m[20];
+        document.getElementById("chatSendBtn").textContent = m[23];
+        document.getElementById("patConfirmBtn").textContent = m[24];
+        document.getElementById("patResetBtn").textContent = m[25];
+        toastEl.textContent = `${m[26]} (${m[0].toUpperCase()})`;
+
+        langSelect.value = m[0];
+        langBar.querySelectorAll(".lang-chip").forEach((b) => b.classList.toggle("active", b.dataset.lang === m[0]));
+
+        renderWp();
+        renderFaq();
+        updateDepositCalc();
+        try { localStorage.setItem("hkwb_lang_25", m[0]); } catch {}
+      }
+
+      LANG_25.forEach((m, idx) => {
         const opt = document.createElement("option");
-        opt.value = code;
-        opt.textContent = `${idx + 1}. ${name} (${code})`;
+        opt.value = m[0];
+        opt.textContent = `${idx + 1}. ${m[1]} (${m[0]})`;
         langSelect.appendChild(opt);
 
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "lang-chip";
+        chip.dataset.lang = m[0];
+        chip.textContent = m[1];
+        chip.addEventListener("click", () => applyLang(m[0]));
+        langBar.appendChild(chip);
+      });
+      langSelect.addEventListener("change", (e) => applyLang(e.target.value));
+
+      const nodeGrid = document.getElementById("nodeGrid");
+      const calcModal = document.getElementById("calcModal");
+
+      function renderModalCalc() {
+        const amt = Math.max(0, Number(document.getElementById("modalAmount").value) || 0);
+        const apr = Math.max(0, Number(document.getElementById("modalApr").value) || 0);
+        const fee = amt * (selectedNode[3] / 100);
+        const est = amt * (apr / 100);
+        document.getElementById("modalCalcResult").innerHTML = `
+          <div><strong>수수료:</strong> ${fee.toLocaleString("ko-KR")}</div>
+          <div><strong>연 수익:</strong> ${est.toLocaleString("ko-KR")}</div>
+          <div><strong>UBI 30%:</strong> ${(est * 0.3).toLocaleString("ko-KR")}</div>
+        `;
+      }
+
+      function openNodeModal(node) {
+        selectedNode = node;
+        document.getElementById("activeNodeBadge").textContent = `${node[0]} ${node[1]}`;
+        document.getElementById("modalNodeTitle").textContent = `${node[0]} ${node[1]}`;
+        document.getElementById("modalApr").value = node[4];
+        nodeGrid.querySelectorAll(".node-btn").forEach((b, i) => b.classList.toggle("active", NODES_10[i][0] === node[0]));
+        renderModalCalc();
+        calcModal.classList.add("open");
+      }
+
+      NODES_10.forEach((node, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "lang-btn";
-        btn.dataset.langCode = code;
-        btn.textContent = `${idx + 1}. ${name}`;
-        btn.addEventListener("click", () => applyLanguage(code));
-        langGrid.appendChild(btn);
-      });
-    }
-
-    function renderWp100(loc) {
-      const q = wpQuery.trim().toLowerCase();
-      const all = [];
-      for (let i = 1; i <= 100; i++) {
-        const code = "WP" + String(i).padStart(3, "0");
-        const title = `${code} · ${loc.wpTopic} #${i}`;
-        const desc = `${loc.wpDesc} (${i}/100)`;
-        if (!q || title.toLowerCase().includes(q) || desc.toLowerCase().includes(q)) {
-          all.push({ code, title, desc });
-        }
-      }
-      const list = (showAllWp || q) ? all : all.slice(0, 12);
-      document.getElementById("wpHub").innerHTML = list.map(item => `
-        <div class="hub-item">
-          <div class="hub-title">${item.title}</div>
-          <div class="hub-desc">${item.desc}</div>
-        </div>
-      `).join("");
-      document.getElementById("wpCountBadge").textContent = `${list.length} / ${all.length} (100)`;
-      document.getElementById("toggleWpAllBtn").textContent = showAllWp ? loc.wpPreview : loc.wpAll;
-    }
-
-    function renderFaq20(loc) {
-      const items = [];
-      for (let i = 1; i <= 20; i++) {
-        const code = "FAQ" + String(i).padStart(2, "0");
-        items.push(`
-          <div class="hub-item">
-            <div class="hub-title">${code} · ${loc.faqQ} #${i}</div>
-            <div class="hub-desc">${loc.faqA} (${i}/20)</div>
-          </div>
-        `);
-      }
-      document.getElementById("faqHub").innerHTML = items.join("");
-    }
-
-    let currentRate = 3.45;
-    let prevRate = 3.45;
-    let autoRateEnabled = true;
-
-    const fmtKRW = (n) => "₩" + Math.round(n).toLocaleString("ko-KR");
-    const robotCountEl = document.getElementById("robotCount");
-    const laborPerRobotEl = document.getElementById("laborPerRobot");
-    const usagePerRobotEl = document.getElementById("usagePerRobot");
-    const manualRateEl = document.getElementById("manualRate");
-
-    function updateCosts() {
-      const meta = LANGS_30.find(([c]) => c === currentLang) || LANGS_30[0];
-      const loc = getLocale(meta[0], meta[1]);
-      const count = Math.max(0, Number(robotCountEl.value) || 0);
-      const labor = Math.max(0, Number(laborPerRobotEl.value) || 0);
-      const usage = Math.max(0, Number(usagePerRobotEl.value) || 0);
-      const laborTotal = count * labor;
-      const usageTotal = count * usage;
-      document.getElementById("laborCostText").textContent = fmtKRW(laborTotal);
-      document.getElementById("usageCostText").textContent = fmtKRW(usageTotal);
-      document.getElementById("totalMonthlyText").textContent =
-        `${loc.totalPrefix}: ${fmtKRW(laborTotal + usageTotal)} (${count} ${loc.unitSuffix})`;
-    }
-
-    function renderRate(nextRate) {
-      const meta = LANGS_30.find(([c]) => c === currentLang) || LANGS_30[0];
-      const loc = getLocale(meta[0], meta[1]);
-      prevRate = currentRate;
-      currentRate = Math.max(0, Number(nextRate.toFixed(2)));
-      const diff = Number((currentRate - prevRate).toFixed(2));
-      const deltaEl = document.getElementById("interestDeltaText");
-      document.getElementById("interestRateText").textContent = currentRate.toFixed(2) + "%";
-      deltaEl.classList.toggle("down", diff < 0);
-      const sign = diff > 0 ? "+" : "";
-      deltaEl.textContent = `${loc.rateDeltaPrefix} ${sign}${diff.toFixed(2)}%`;
-      document.getElementById("rateClock").textContent = `${loc.clockPrefix}: ` + new Date().toLocaleTimeString(currentLang);
-    }
-
-    function applyLanguage(code) {
-      const idx = LANGS_30.findIndex(([c]) => c === code);
-      const meta = idx >= 0 ? LANGS_30[idx] : LANGS_30[0];
-      currentLang = meta[0];
-      const loc = getLocale(meta[0], meta[1]);
-
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = meta[2] === "rtl" ? "rtl" : "ltr";
-      localStorage.setItem("hkwb_lang_30", currentLang);
-      langSelect.value = currentLang;
-      activeLangBadge.textContent = `${loc.currentPrefix}: ${(idx >= 0 ? idx : 0) + 1}. ${meta[1]} (${currentLang})`;
-
-      langGrid.querySelectorAll(".lang-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.langCode === currentLang);
+        btn.className = "node-btn" + (idx === 0 ? " active" : "");
+        btn.innerHTML = `<div class="node-code">${node[0]}</div><div class="node-name">${node[1]}</div><div class="node-desc">${node[2]}</div>`;
+        btn.addEventListener("click", () => openNodeModal(node));
+        nodeGrid.appendChild(btn);
       });
 
-      const mapText = {
-        t_title: loc.title, t_sub: loc.sub,
-        hamburgerBtn: loc.menuBtn, toggleLangPanelBtn: loc.foldBtn,
-        toggleAutoRate: autoRateEnabled ? loc.autoOn : loc.autoOff, copyCodeBtn: loc.copyBtn,
-        t_drawer_title: loc.drawerTitle, t_jump_partner: loc.jumpPartner, t_jump_wp: loc.jumpWp,
-        t_jump_faq: loc.jumpFaq, t_jump_cost: loc.jumpCost, t_jump_acc: loc.jumpAcc,
-        t_lang_board_title: loc.boardTitle,
-        t_labor_lbl: loc.laborLbl, t_labor_sub: loc.laborSub,
-        t_usage_lbl: loc.usageLbl, t_usage_sub: loc.usageSub,
-        t_rate_lbl: loc.rateLbl,
-        t_partner_title: loc.partnerTitle, t_partner_badge: loc.partnerBadge,
-        t_p1_name: loc.p1Name, t_p1_meta: loc.p1Meta, t_p1_desc: loc.p1Desc,
-        t_p2_name: loc.p2Name, t_p2_meta: loc.p2Meta, t_p2_desc: loc.p2Desc,
-        t_wp_title: loc.wpTitle, t_faq_title: loc.faqTitle, t_faq_badge: loc.faqBadge,
-        t_adjust_title: loc.adjustTitle, t_cnt_lbl: loc.cntLbl, t_labor_unit: loc.laborUnit,
-        t_usage_unit: loc.usageUnit, t_rate_unit: loc.rateUnit,
-        t_acc_title: loc.accTitle, t_cs_title: loc.csTitle,
-        t_cs_1: loc.cs1, t_cs_2: loc.cs2, t_cs_3: loc.cs3,
-        t_media_title: loc.mediaTitle, t_media_1: loc.media1, t_media_2: loc.media2, t_media_3: loc.media3,
-        t_sec_title: loc.secTitle, t_qr_lbl: loc.qrLbl, t_pat_lbl: loc.patLbl,
-        confirmPatternBtn: loc.confirmBtn, resetPatternBtn: loc.resetBtn, patternStatus: loc.patInit
-      };
+      document.getElementById("openCalcModalBtn").addEventListener("click", () => openNodeModal(selectedNode));
+      document.getElementById("closeModalBtn").addEventListener("click", () => calcModal.classList.remove("open"));
+      document.getElementById("modalAmount").addEventListener("input", renderModalCalc);
+      document.getElementById("modalApr").addEventListener("input", renderModalCalc);
+      document.getElementById("piPayBtn").addEventListener("click", () => showToast("Pi 결제 콜백 준비 완료"));
 
-      Object.entries(mapText).forEach(([id, val]) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = val;
-      });
-      document.getElementById("wpSearch").placeholder = loc.wpSearch;
-
-      renderWp100(loc);
-      renderFaq20(loc);
-      updateCosts();
-      renderRate(currentRate);
-    }
-
-    buildLanguageUI();
-    applyLanguage(currentLang);
-    langSelect.addEventListener("change", () => applyLanguage(langSelect.value));
-
-    document.getElementById("wpSearch").addEventListener("input", (e) => {
-      wpQuery = e.target.value;
-      const meta = LANGS_30.find(([c]) => c === currentLang) || LANGS_30[0];
-      renderWp100(getLocale(meta[0], meta[1]));
-    });
-
-    document.getElementById("toggleWpAllBtn").addEventListener("click", () => {
-      showAllWp = !showAllWp;
-      const meta = LANGS_30.find(([c]) => c === currentLang) || LANGS_30[0];
-      renderWp100(getLocale(meta[0], meta[1]));
-    });
-
-    const navDrawer = document.getElementById("navDrawer");
-    document.getElementById("hamburgerBtn").addEventListener("click", () => navDrawer.classList.toggle("open"));
-    document.querySelectorAll("[data-jump]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = document.querySelector(btn.dataset.jump);
-        if (target) target.scrollIntoView({ behavior: "smooth" });
-        navDrawer.classList.remove("open");
-      });
-    });
-
-    const langPanel = document.getElementById("langPanel");
-    document.getElementById("toggleLangPanelBtn").addEventListener("click", () => {
-      langPanel.style.display = langPanel.style.display === "none" ? "block" : "none";
-    });
-
-    [robotCountEl, laborPerRobotEl, usagePerRobotEl].forEach((el) => el.addEventListener("input", updateCosts));
-    manualRateEl.addEventListener("input", () => {
-      const v = Number(manualRateEl.value);
-      if (!Number.isNaN(v)) renderRate(v);
-    });
-
-    document.getElementById("toggleAutoRate").addEventListener("click", () => {
-      autoRateEnabled = !autoRateEnabled;
-      document.getElementById("toggleAutoRate").classList.toggle("primary", autoRateEnabled);
-      applyLanguage(currentLang);
-    });
-
-    setInterval(() => {
-      if (!autoRateEnabled) return;
-      const next = currentRate + (Math.random() - 0.5) * 0.08;
-      manualRateEl.value = next.toFixed(2);
-      renderRate(next);
-    }, 3000);
-
-    document.querySelectorAll("[data-acc]").forEach((btn) => {
-      btn.addEventListener("click", () => btn.closest(".acc-item").classList.toggle("open"));
-    });
-
-    const qrCanvas = document.getElementById("qrCanvas");
-    const qrSeed = "HKWB-LJWWORLD-2358";
-    for (let i = 0; i < 49; i++) {
-      const cell = document.createElement("div");
-      const code = qrSeed.charCodeAt(i % qrSeed.length);
-      const isFinder = (i < 3 || (i >= 7 && i < 10) || i >= 42);
-      const on = isFinder || ((code + i * 7) % 3 !== 0);
-      cell.className = "qr-cell" + (on ? "" : " off");
-      qrCanvas.appendChild(cell);
-    }
-
-    const patternGrid = document.getElementById("patternGrid");
-    const patternStatus = document.getElementById("patternStatus");
-    let currentSeq = [];
-    let firstPattern = null;
-    let verifiedPattern = null;
-
-    function renderPatternNodes() {
-      patternGrid.innerHTML = "";
-      for (let i = 1; i <= 9; i++) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "p-node" + (currentSeq.includes(i) ? " active" : "");
-        btn.textContent = String(i);
-        btn.addEventListener("click", () => {
-          if (!currentSeq.includes(i)) {
-            currentSeq.push(i);
-            renderPatternNodes();
-            patternStatus.textContent = `→ ${currentSeq.join(" → ")}`;
-          }
-        });
-        patternGrid.appendChild(btn);
-      }
-    }
-
-    function resetPattern(msg) {
-      currentSeq = [];
-      renderPatternNodes();
-      patternStatus.textContent = msg;
-    }
-
-    document.getElementById("confirmPatternBtn").addEventListener("click", () => {
-      if (currentSeq.length < 4) {
-        patternStatus.textContent = "4+";
-        return;
-      }
-      const key = currentSeq.join("-");
-      if (!verifiedPattern) {
-        if (!firstPattern) {
-          firstPattern = key;
-          resetPattern("1/2 OK");
-        } else if (firstPattern === key) {
-          verifiedPattern = key;
-          resetPattern("2/2 OK");
+      document.getElementById("piAuthBtn").addEventListener("click", () => {
+        if (window.Pi && typeof window.Pi.authenticate === "function") {
+          window.Pi.authenticate(["username", "payments"], (p) => p)
+            .then((a) => { document.getElementById("walletStatusPill").textContent = a?.user?.username || "PiUser"; })
+            .catch(() => showToast("Pi Browser 환경에서 확인해 주세요."));
         } else {
-          firstPattern = null;
-          resetPattern("RETRY");
+          document.getElementById("walletStatusPill").textContent = "시뮬레이션 · ljw2358";
+          showToast("로컬 시뮬레이션 연결됨");
         }
-      } else if (verifiedPattern === key) {
-        resetPattern("UNLOCKED");
-      } else {
-        resetPattern("MISMATCH");
+      });
+
+      ["depositAmount", "depositTerm", "rateMode"].forEach((id) => document.getElementById(id).addEventListener("input", updateDepositCalc));
+      document.getElementById("wpSearch").addEventListener("input", renderWp);
+      document.getElementById("wpToggleBtn").addEventListener("click", () => { wpShowAll = !wpShowAll; renderWp(); });
+
+      /* 양방향 아코디언 토글 */
+      document.querySelectorAll("[data-acc]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".acc-item");
+          const isDual = item.parentElement && item.parentElement.classList.contains("dual-acc-row");
+          const nextOpen = !item.classList.contains("open");
+          if (isDual && nextOpen) {
+            item.parentElement.querySelectorAll(".acc-item").forEach((sib) => {
+              sib.classList.remove("open");
+              const s = sib.querySelector(".acc-sign");
+              if (s) s.textContent = "+";
+            });
+          }
+          item.classList.toggle("open", nextOpen);
+          btn.querySelector(".acc-sign").textContent = nextOpen ? "-" : "+";
+        });
+      });
+
+      const chatLog = document.getElementById("chatLog");
+      chatLog.innerHTML = `<div class="msg"><strong>ASI 삐니:</strong> LP ${LP_WALLET} · 제휴 음식점 10% 우대 · ljw2358</div>`;
+      function sendChat() {
+        const inp = document.getElementById("chatInput");
+        const txt = inp.value.trim();
+        if (!txt) return;
+        chatLog.innerHTML += `<div class="msg user">${txt}</div>`;
+        chatLog.innerHTML += `<div class="msg"><strong>ASI 삐니:</strong> [${currentLang.toUpperCase()}] 10% 우대 · UBI 30% · ljw2358</div>`;
+        inp.value = "";
+        chatLog.scrollTop = chatLog.scrollHeight;
       }
-    });
+      document.getElementById("chatSendBtn").addEventListener("click", sendChat);
+      document.getElementById("chatInput").addEventListener("keydown", (e) => { if (e.key === "Enter") sendChat(); });
 
-    document.getElementById("resetPatternBtn").addEventListener("click", () => {
-      firstPattern = null;
-      verifiedPattern = null;
-      resetPattern("RESET");
-    });
-
-    renderPatternNodes();
-
-    const toast = document.getElementById("toast");
-    document.getElementById("copyCodeBtn").addEventListener("click", async () => {
-      const meta = LANGS_30.find(([c]) => c === currentLang) || LANGS_30[0];
-      const loc = getLocale(meta[0], meta[1]);
-      const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      try {
-        await navigator.clipboard.writeText(fullHtml);
-        toast.textContent = loc.copiedToast;
-      } catch {
-        toast.textContent = loc.clipFailToast;
+      const qrBox = document.getElementById("qrBox");
+      for (let i = 0; i < 49; i++) {
+        const dot = document.createElement("div");
+        const finder = i < 3 || (i >= 7 && i < 10) || i >= 42;
+        dot.className = "qr-dot" + (finder || ((i * 7 + 3) % 3 !== 0) ? "" : " off");
+        qrBox.appendChild(dot);
       }
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2000);
-    });
+
+      document.getElementById("copyLpBtn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(LP_WALLET);
+          showToast(getMeta(currentLang)[26]);
+        } catch {
+          showToast("복사 실패");
+        }
+      });
+
+      /* 2단계 선 그리기 패턴 잠금 */
+      const patGrid = document.getElementById("patGrid");
+      const patSvg = document.getElementById("patSvg");
+      const patStatus = document.getElementById("patStatus");
+      const NODE_COORDS = {
+        1: [36, 36], 2: [116, 36], 3: [196, 36],
+        4: [36, 116], 5: [116, 116], 6: [196, 116],
+        7: [36, 196], 8: [116, 196], 9: [196, 196]
+      };
+      let seq = [], step1 = null, saved = null;
+
+      function drawPatLines() {
+        let lines = "";
+        for (let i = 0; i < seq.length - 1; i++) {
+          const [x1, y1] = NODE_COORDS[seq[i]];
+          const [x2, y2] = NODE_COORDS[seq[i + 1]];
+          lines += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#f5b942" stroke-width="4" stroke-linecap="round" />`;
+        }
+        patSvg.innerHTML = lines;
+      }
+
+      function drawPat() {
+        patGrid.innerHTML = "";
+        for (let i = 1; i <= 9; i++) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "pat-node" + (seq.includes(i) ? " on" : "");
+          b.textContent = String(i);
+          b.addEventListener("click", () => {
+            if (!seq.includes(i)) {
+              seq.push(i);
+              drawPat();
+              drawPatLines();
+              patStatus.textContent = seq.join(" → ");
+            }
+          });
+          patGrid.appendChild(b);
+        }
+        drawPatLines();
+      }
+      drawPat();
+
+      document.getElementById("patConfirmBtn").addEventListener("click", () => {
+        if (seq.length < 4) { patStatus.textContent = "4개 이상 연결해 주세요."; return; }
+        const key = seq.join("-"); seq = []; drawPat();
+        if (!saved) {
+          if (!step1) { step1 = key; patStatus.textContent = "2단계 확인용으로 한 번 더 연결하세요."; }
+          else if (step1 === key) { saved = key; patStatus.textContent = "2단계 패턴 등록 완료"; }
+          else { step1 = null; patStatus.textContent = "불일치 — 처음부터 다시 등록하세요."; }
+        } else {
+          patStatus.textContent = saved === key ? "해제 완료" : "패턴 불일치";
+        }
+      });
+      document.getElementById("patResetBtn").addEventListener("click", () => { seq = []; step1 = null; saved = null; drawPat(); patStatus.textContent = "1단계: 4점 이상 연결 후 확정"; });
+
+      document.getElementById("copyHtmlBtn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText("<!DOCTYPE html>\n" + document.documentElement.outerHTML);
+          showToast(getMeta(currentLang)[26]);
+        } catch {
+          showToast("클립보드 권한을 확인해 주세요.");
+        }
+      });
+
+      try { applyLang(localStorage.getItem("hkwb_lang_25") || "ko"); } catch { applyLang("ko"); }
+    })();
   </script>
 </body>
 </html>
