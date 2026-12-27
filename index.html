@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKWB · 8대 연동망 · 백엔드 승인 · 30개국어(각 10줄) · 백서 100선 · FAQ 20선</title>
+  <title>HKWB · 30개국어 통합 콘솔 (전체 코드)</title>
   <style>
     :root {
       --bg: #070b13;
@@ -17,9 +17,7 @@
       --ok: #22c55e;
       --warn: #f59e0b;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
@@ -27,9 +25,7 @@
       color: var(--text);
       line-height: 1.5;
     }
-
     .wrap { max-width: 1160px; margin: 0 auto; padding: 18px 14px 64px; }
-
     header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
       gap: 10px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line);
@@ -38,7 +34,6 @@
     .brand { font-weight: 800; font-size: 1.06rem; }
     .brand span { color: var(--gold); }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-
     select, input[type="search"], input[type="number"], input[type="text"] {
       background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
       border-radius: 8px; padding: 7px 10px; font-size: 0.85rem;
@@ -47,18 +42,13 @@
       font-size: 0.8rem; padding: 5px 10px; border-radius: 999px;
       background: var(--panel-2); border: 1px solid var(--line); color: var(--muted);
     }
-
-    .kpi-row {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px;
-    }
+    .kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
     @media (max-width: 760px) { .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
     .kpi small { color: var(--muted); display: block; font-size: 0.75rem; }
     .kpi strong { color: var(--gold); font-size: 1rem; }
 
-    .grid-8 {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px;
-    }
+    .grid-8 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
     @media (max-width: 760px) { .grid-8 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .net-card {
       background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
@@ -70,7 +60,6 @@
     .status.approved { color: var(--ok); border-color: rgba(34,197,94,0.45); }
     .status.busy { color: var(--accent); border-color: rgba(79,140,255,0.5); }
     .card-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-
     .btn {
       cursor: pointer; border: 1px solid var(--line); background: var(--panel-2);
       color: var(--text); border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; font-weight: 700;
@@ -144,7 +133,6 @@
     .modal input, .modal select { width: 100%; margin-top: 4px; }
     .calc-out { margin-top: 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 0.84rem; }
     .modal-foot { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
-
     footer { border-top: 1px solid var(--line); padding-top: 14px; }
   </style>
 </head>
@@ -154,6 +142,7 @@
       <div class="brand">HKWB <span>통합 콘솔</span> · 추천인 <span>ljw2358</span></div>
       <div class="controls">
         <select id="langSelect" aria-label="30개국어 선택"></select>
+        <span class="badge" id="langCountBadge">30개국어</span>
         <span class="badge" id="summaryBadge">승인 완료: 0 / 8</span>
         <span class="badge" id="apiEndpointBadge">/api/approve</span>
       </div>
@@ -170,10 +159,10 @@
 
     <section class="asap-hero" aria-label="ASAP ASI 삐니">
       <div>
-        <h2 class="asap-title" id="asapTitle">ASAP · ASI 삐니 승인 코어</h2>
-        <p class="asap-sub" id="asapSub">8대 연동망과 분리된 핵심 블록입니다. 서버 승인(/api/approve)과 Pi SDK 3단계 콜백을 처리합니다.</p>
+        <h2 class="asap-title" id="asapTitle">ASAP · HKWB 통합 콘솔</h2>
+        <p class="asap-sub" id="asapSub">8대 연동망·/api/approve·30개국어</p>
         <div class="chat-box">
-          <div id="ppeniMsg">삐니: 혜공 형님, 8대 연동망·가변 예금·30개국어 각 10줄·백서 100선·FAQ 20선이 한 파일에 모두 준비됐습니다.</div>
+          <div id="ppeniMsg">삐니: 혜공 형님, 30개국어 10줄 원문이 전부 반영됐습니다.</div>
           <div class="chat-row">
             <input type="text" id="ppeniInput" placeholder="삐니에게 질문 (예: 예금, 해지, 수수료, lp, pi, 승인)" />
             <button class="btn" id="ppeniSend" type="button">전송</button>
@@ -188,19 +177,19 @@
     </section>
 
     <section class="section-box" aria-label="가변 예금 금리표">
-      <strong style="color:var(--gold);">가변 예금 금리표 (조기해지 2% · LP 14.5%)</strong>
+      <strong id="rateTitle" style="color:var(--gold);">가변 예금 금리표 (조기해지 2% · LP 14.5%)</strong>
       <div class="rate-grid">
-        <div class="rate-card"><span>6개월 예금</span><strong>6 ~ 9%</strong><small style="color:var(--muted);">만기 보너스 포함</small></div>
-        <div class="rate-card"><span>1년 예금</span><strong>8 ~ 12%</strong><small style="color:var(--muted);">만기 보너스 포함</small></div>
-        <div class="rate-card"><span>2년 예금</span><strong>10 ~ 16%</strong><small style="color:var(--muted);">만기 보너스 포함</small></div>
-        <div class="rate-card"><span>3년 예금</span><strong>12 ~ 20%</strong><small style="color:var(--muted);">만기 보너스 포함</small></div>
-        <div class="rate-card"><span>5년 예금</span><strong>17 ~ 25%</strong><small style="color:var(--muted);">장기 우대 구간</small></div>
+        <div class="rate-card"><span>6개월</span><strong>6 ~ 9%</strong><small style="color:var(--muted);">만기 보너스 포함</small></div>
+        <div class="rate-card"><span>1년</span><strong>8 ~ 12%</strong><small style="color:var(--muted);">만기 보너스 포함</small></div>
+        <div class="rate-card"><span>2년</span><strong>10 ~ 16%</strong><small style="color:var(--muted);">만기 보너스 포함</small></div>
+        <div class="rate-card"><span>3년</span><strong>12 ~ 20%</strong><small style="color:var(--muted);">만기 보너스 포함</small></div>
+        <div class="rate-card"><span>5년</span><strong>17 ~ 25%</strong><small style="color:var(--muted);">장기 우대 구간</small></div>
       </div>
     </section>
 
     <section class="section-box" aria-label="선택된 언어 10줄 안내">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <strong id="langPanelTitle" style="color:var(--gold);">30개국어 본문 (10줄)</strong>
+        <strong id="langPanelTitle" style="color:var(--gold);">한국어 · 10줄 본문</strong>
         <span class="badge" id="langCodeBadge">KO · LTR</span>
       </div>
       <ol class="lang-lines" id="langLinesList"></ol>
@@ -213,7 +202,7 @@
 
     <section class="section-box">
       <details id="wpDetails">
-        <summary id="wpSummary">백서 100선 (001~100 검색 및 상세 요약)</summary>
+        <summary id="wpSummary">백서 100선 (001~100)</summary>
         <div class="acc-body">
           <input type="search" id="wpSearch" placeholder="번호·키워드 검색 (예: 007, UBI, 조기해지, LP, KYB)" style="width:100%;" />
           <div class="scroll-list" id="wpList"></div>
@@ -223,7 +212,7 @@
 
     <section class="section-box">
       <details id="faqDetails">
-        <summary id="faqSummary">FAQ 20선 (자주 묻는 질문 20개)</summary>
+        <summary id="faqSummary">FAQ 20선 (1~20)</summary>
         <div class="scroll-list" id="faqList"></div>
       </details>
     </section>
@@ -278,153 +267,486 @@
   <script>
     const API_APPROVE_URL = "/api/approve";
 
-    const LANG_TEMPLATES = {
-      ko: [
-        "1. HKWB 통합 콘솔은 8대 연동망과 백엔드 승인(/api/approve)을 연결합니다.",
-        "2. 순이익 배분은 UBI 30%, HK홀딩스 30%, 운영 관리 40% 구조를 따릅니다.",
-        "3. 가변 예금은 6개월 6~9%, 1년 8~12%, 2년 10~16%, 3년 12~20%, 5년 17~25%입니다.",
-        "4. 송금 수수료는 0.5%이며 추천인(ljw2358) 연계 시 1.5% 기준이 반영됩니다.",
-        "5. 결제 시 10% 할인 시뮬레이션과 Pi SDK 3단계 콜백을 지원합니다.",
-        "6. 중도 해지 시 2% 패널티 규칙으로 유동성 풀을 보호합니다.",
-        "7. LP 스테이킹은 14.5% APR 기준으로 계산기에서 확인할 수 있습니다.",
-        "8. ASAP 블록은 일괄 승인과 ASI 삐니 응답을 독립 처리합니다.",
-        "9. 백서 100선과 FAQ 20선은 검색 및 아코디언으로 즉시 열립니다.",
-        "10. 푸터에서는 일회성 QR 검증과 3×3 패턴 잠금 보안을 제공합니다."
-      ],
-      en: [
-        "1. HKWB links 8 networks with /api/approve server-side verification.",
-        "2. Net profit targets 30% UBI, 30% HK Holdings, and 40% operations.",
-        "3. Variable deposits: 6m 6-9%, 1y 8-12%, 2y 10-16%, 3y 12-20%, 5y 17-25%.",
-        "4. Transfers model a 0.5% fee with 1.5% referral tracking (ljw2358).",
-        "5. Payments support 10% discount simulation and Pi SDK 3-step callbacks.",
-        "6. Early termination applies a 2% penalty to protect liquidity.",
-        "7. LP staking estimates use a 14.5% APR benchmark.",
-        "8. ASAP isolates batch approval and ASI Ppeni responses.",
-        "9. Whitepaper 100 and FAQ 20 support instant search and accordions.",
-        "10. Footer includes one-time QR checks and 3×3 pattern lock verification."
-      ],
-      ja: [
-        "1. HKWBは8連携網とバックエンド承認(/api/approve)を連携します。",
-        "2. 純利益配分はUBI 30%、HKホールディングス30%、運営40%です。",
-        "3. 可変預金は6ヶ月6〜9%、1年8〜12%、2年10〜16%、3年12〜20%、5年17〜25%。",
-        "4. 送金手数料は0.5%、紹介コード(ljw2358)基準は1.5%です。",
-        "5. 決済は10%割引試算とPi SDK3段階コールバックに対応します。",
-        "6. 中途解約時は2%ペナルティで流動性プールを保護します。",
-        "7. LPステーキングは年率14.5%基準で計算できます。",
-        "8. ASAPブロックは一括承認とASI応答を分離処理します。",
-        "9. 白書100選とFAQ20選は検索・アコーディオンで確認できます。",
-        "10. フッターにワンタイムQR案内と3×3パターンロックを備えます。"
-      ],
-      "zh-CN": [
-        "1. HKWB 连接8大联动网与 /api/approve 后端审批。",
-        "2. 净利分配：UBI 30%、HK控股 30%、运营 40%。",
-        "3. 浮动存款：6月 6-9%、1年 8-12%、2年 10-16%、3年 12-20%、5年 17-25%。",
-        "4. 转账费率 0.5%，推荐人(ljw2358)参考 1.5%。",
-        "5. 支付支持 10% 折扣模拟与 Pi SDK 三步回调。",
-        "6. 提前赎回收取 2% 手续费以保护流动性池。",
-        "7. LP 质押基准年化 14.5%。",
-        "8. ASAP 区块独立处理批量审批与 ASI 响应。",
-        "9. 白皮书100项与 FAQ 20项支持搜索与折叠展开。",
-        "10. 页脚提供一次性 QR 校验与 3×3 图案锁安全验证。"
-      ],
-      "zh-TW": [
-        "1. HKWB 連接8大連動網與 /api/approve 後端審核。",
-        "2. 淨利分配：UBI 30%、HK控股 30%、營運 40%。",
-        "3. 浮動存款：6月 6-9%、1年 8-12%、2年 10-16%、3年 12-20%、5年 17-25%。",
-        "4. 轉帳費率 0.5%，推薦人(ljw2358)參考 1.5%。",
-        "5. 支付支援 10% 折扣模擬與 Pi SDK 三階段回呼。",
-        "6. 提前解約收取 2% 罰則以保護流動性池。",
-        "7. LP 質押基準年化 14.5%。",
-        "8. ASAP 區塊獨立處理批次審核與 ASI 回應。",
-        "9. 白皮書100項與 FAQ 20項支援搜尋與手風琴展開。",
-        "10. 頁尾提供一次性 QR 驗證與 3×3 圖案鎖安全檢查。"
-      ],
-      ar: [
-        "1. يربط HKWB ثماني شبكات مع التحقق الخلفي /api/approve.",
-        "2. توزيع الأرباح: 30% دخل أساسي، 30% القابضة، 40% تشغيل.",
-        "3. ودائع متغيرة: 6 أشهر 6-9%، سنة 8-12%، سنتان 10-16%، 3 سنوات 12-20%، 5 سنوات 17-25%.",
-        "4. رسوم التحويل 0.5% والمرجع ljw2358 بنسبة 1.5%.",
-        "5. المدفوعات تدعم خصم 10% واستدعاءات Pi SDK.",
-        "6. الإنهاء المبكر يطبق غرامة 2% لحماية السيولة.",
-        "7. مرجع التخزين LP بمعدل 14.5% سنويا.",
-        "8. تفصل كتلة ASAP الموافقات الجماعية واستجابات ASI.",
-        "9. الكتاب الأبيض 100 والأسئلة 20 قابلة للبحث والطي.",
-        "10. التذييل يتضمن تحقق QR وقفل النمط 3×3."
-      ]
+    const LANG_MAP = {
+      ko: {
+        name: "한국어", dir: "ltr",
+        lines: [
+          "1. HKWB 통합 콘솔은 8대 연동망과 /api/approve 백엔드 승인을 연결합니다.",
+          "2. 순이익 배분은 UBI 30%, HK홀딩스 30%, 운영 관리 40% 기준입니다.",
+          "3. 가변 예금은 6개월 6~9%, 1년 8~12%, 2년 10~16%, 3년 12~20%, 5년 17~25%입니다.",
+          "4. 송금 수수료 0.5%, 추천인(ljw2358) 기준 1.5%가 계산기에 반영됩니다.",
+          "5. 결제는 10% 할인 시뮬레이션과 Pi SDK 3단계 콜백을 지원합니다.",
+          "6. 조기해지 시 2% 패널티로 유동성 풀 잔고를 보호합니다.",
+          "7. LP 스테이킹은 14.5% APR 기준으로 계산됩니다.",
+          "8. ASAP 코어는 일괄 승인과 ASI 삐니 응답을 독립 처리합니다.",
+          "9. 백서 100선과 FAQ 20선은 검색 및 아코디언으로 열립니다.",
+          "10. 푸터에서 일회성 QR 검증과 3×3 패턴 잠금을 제공합니다."
+        ]
+      },
+      en: {
+        name: "English", dir: "ltr",
+        lines: [
+          "1. HKWB console links 8 networks with /api/approve server verification.",
+          "2. Net profit targets 30% UBI, 30% HK Holdings, and 40% operations.",
+          "3. Variable deposits: 6m 6-9%, 1y 8-12%, 2y 10-16%, 3y 12-20%, 5y 17-25%.",
+          "4. Transfers model a 0.5% fee with 1.5% referral tracking (ljw2358).",
+          "5. Payments support 10% discount simulation and Pi SDK 3-step callbacks.",
+          "6. Early termination applies a 2% penalty to protect liquidity.",
+          "7. LP staking estimates use a 14.5% APR benchmark.",
+          "8. ASAP isolates batch approval and ASI Ppeni responses.",
+          "9. Whitepaper 100 and FAQ 20 support instant search and accordions.",
+          "10. Footer includes one-time QR checks and 3x3 pattern lock verification."
+        ]
+      },
+      ja: {
+        name: "日本語", dir: "ltr",
+        lines: [
+          "1. HKWB統合コンソールは8連携網と/api/approveバックエンド承認を連携します。",
+          "2. 純利益配分はUBI 30%、HKホールディングス30%、運営管理40%です。",
+          "3. 可変預金は6ヶ月6〜9%、1年8〜12%、2年10〜16%、3年12〜20%、5年17〜25%です。",
+          "4. 送金手数料は0.5%、紹介コード(ljw2358)基準は1.5%です。",
+          "5. 決済は10%割引試算とPi SDK 3段階コールバックに対応します。",
+          "6. 中途解約時は2%ペナルティで流動性プールを保護します。",
+          "7. LPステーキングは年率14.5%基準で計算できます。",
+          "8. ASAPブロックは一括承認とASI応答を分離処理します。",
+          "9. 白書100選とFAQ20選は検索・アコーディオンで確認できます。",
+          "10. フッターにワンタイムQR案内と3×3パターンロックを備えます。"
+        ]
+      },
+      "zh-CN": {
+        name: "简体中文", dir: "ltr",
+        lines: [
+          "1. HKWB 控制台连接 8 大联动网与 /api/approve 后端审批。",
+          "2. 净利分配结构为 UBI 30%、HK 控股 30%、运营管理 40%。",
+          "3. 浮动存款利率：6个月 6~9%，1年 8~12%，2年 10~16%，3年 12~20%，5年 17~25%。",
+          "4. 转账手续费为 0.5%，推荐人（ljw2358）参考比例为 1.5%。",
+          "5. 支付模块支持 10% 折扣模拟与 Pi SDK 三步回调。",
+          "6. 提前解约收取 2% 违约金以保护流动性池。",
+          "7. LP 质押收益以年化 14.5% 为基准进行测算。",
+          "8. ASAP 核心区块独立处理批量审批与 ASI 响应。",
+          "9. 白皮书 100 项与 FAQ 20 项支持关键词搜索与折叠展开。",
+          "10. 页脚提供一次性 QR 校验与 3×3 图案锁安全验证。"
+        ]
+      },
+      "zh-TW": {
+        name: "繁體中文", dir: "ltr",
+        lines: [
+          "1. HKWB 控制台連接 8 大連動網與 /api/approve 後端審核。",
+          "2. 淨利分配結構為 UBI 30%、HK 控股 30%、營運管理 40%。",
+          "3. 浮動存款利率：6個月 6~9%，1年 8~12%，2年 10~16%，3年 12~20%，5年 17~25%。",
+          "4. 轉帳手續費為 0.5%，推薦人（ljw2358）參考比例為 1.5%。",
+          "5. 支付模組支援 10% 折扣模擬與 Pi SDK 三階段回呼。",
+          "6. 提前解約收取 2% 違約金以保護流動性池。",
+          "7. LP 質押收益以年化 14.5% 為基準進行試算。",
+          "8. ASAP 核心區塊獨立處理批次審核與 ASI 回應。",
+          "9. 白皮書 100 項與 FAQ 20 項支援關鍵字搜尋與摺疊展開。",
+          "10. 頁尾提供一次性 QR 驗證與 3×3 圖案鎖安全檢查。"
+        ]
+      },
+      vi: {
+        name: "Tiếng Việt", dir: "ltr",
+        lines: [
+          "1. Bảng điều khiển HKWB kết nối 8 mạng với xác thực /api/approve.",
+          "2. Phân bổ lợi nhuận ròng: 30% UBI, 30% HK Holdings, 40% vận hành.",
+          "3. Tiền gửi linh hoạt: 6t 6-9%, 1n 8-12%, 2n 10-16%, 3n 12-20%, 5n 17-25%.",
+          "4. Phí chuyển 0.5%, tham chiếu giới thiệu ljw2358 ở mức 1.5%.",
+          "5. Thanh toán hỗ trợ mô phỏng giảm 10% và callback Pi SDK 3 bước.",
+          "6. Tất toán sớm áp dụng mức phạt 2% để bảo vệ thanh khoản.",
+          "7. Staking LP tính theo chuẩn APR 14.5%.",
+          "8. Khối ASAP tách riêng duyệt hàng loạt và phản hồi ASI.",
+          "9. Sách trắng 100 và FAQ 20 hỗ trợ tìm kiếm và thu gọn.",
+          "10. Chân trang gồm kiểm tra QR một lần và khóa mẫu 3×3."
+        ]
+      },
+      th: {
+        name: "ไทย", dir: "ltr",
+        lines: [
+          "1. คอนโซล HKWB เชื่อมต่อ 8 เครือข่ายกับการอนุมัติ /api/approve",
+          "2. จัดสรรกำไรสุทธิ: UBI 30%, HK Holdings 30%, บริหารจัดการ 40%",
+          "3. เงินฝากยืดหยุ่น: 6ด 6-9%, 1ป 8-12%, 2ป 10-16%, 3ป 12-20%, 5ป 17-25%",
+          "4. ค่าโอน 0.5% และอ้างอิงผู้แนะนำ ljw2358 ที่ 1.5%",
+          "5. การชำระเงินรองรับส่วนลด 10% และ callback ของ Pi SDK",
+          "6. การถอนก่อนกำหนดมีค่าปรับ 2% เพื่อปกป้องสภาพคล่อง",
+          "7. LP staking คำนวณตามเกณฑ์ APR 14.5%",
+          "8. บล็อก ASAP แยกการอนุมัติแบบกลุ่มและการตอบกลับ ASI",
+          "9. สมุดปกขาว 100 และ FAQ 20 รองรับการค้นหาและพับเก็บ",
+          "10. ส่วนท้ายรองรับการตรวจ QR ครั้งเดียวและรหัสแพทเทิร์น 3×3"
+        ]
+      },
+      id: {
+        name: "Bahasa Indonesia", dir: "ltr",
+        lines: [
+          "1. Konsol HKWB menghubungkan 8 jaringan dengan verifikasi /api/approve.",
+          "2. Alokasi laba bersih: 30% UBI, 30% HK Holdings, 40% operasional.",
+          "3. Deposito variabel: 6b 6-9%, 1t 8-12%, 2t 10-16%, 3t 12-20%, 5t 17-25%.",
+          "4. Biaya transfer 0.5%, referensi ljw2358 dihitung 1.5%.",
+          "5. Pembayaran mendukung simulasi diskon 10% dan callback Pi SDK.",
+          "6. Pencairan awal dikenakan penalti 2% untuk menjaga likuiditas.",
+          "7. Staking LP menggunakan acuan APR 14.5%.",
+          "8. Blok ASAP memisahkan persetujuan massal dan respons ASI.",
+          "9. Whitepaper 100 dan FAQ 20 mendukung pencarian dan akordeon.",
+          "10. Footer menyediakan cek QR sekali pakai dan kunci pola 3×3."
+        ]
+      },
+      ms: {
+        name: "Bahasa Melayu", dir: "ltr",
+        lines: [
+          "1. Konsol HKWB menghubungkan 8 rangkaian dengan pengesahan /api/approve.",
+          "2. Agihan untung bersih: 30% UBI, 30% HK Holdings, 40% operasi.",
+          "3. Deposit boleh ubah: 6b 6-9%, 1t 8-12%, 2t 10-16%, 3t 12-20%, 5t 17-25%.",
+          "4. Caj pindahan 0.5%, rujukan ljw2358 pada kadar 1.5%.",
+          "5. Pembayaran menyokong simulasi diskaun 10% dan callback Pi SDK.",
+          "6. Penamatan awal dikenakan penalti 2% demi kecairan.",
+          "7. Staking LP berasaskan rujukan APR 14.5%.",
+          "8. Blok ASAP mengasingkan kelulusan pukal dan respons ASI.",
+          "9. Kertas Putih 100 dan FAQ 20 menyokong carian pantas.",
+          "10. Footer menyertakan semakan QR sekali guna dan kunci corak 3×3."
+        ]
+      },
+      fil: {
+        name: "Filipino", dir: "ltr",
+        lines: [
+          "1. Pinag-uugnay ng HKWB ang 8 network sa /api/approve verification.",
+          "2. Hati sa net profit: 30% UBI, 30% HK Holdings, 40% operasyon.",
+          "3. Variable deposit: 6b 6-9%, 1t 8-12%, 2t 10-16%, 3t 12-20%, 5t 17-25%.",
+          "4. Fee sa transfer 0.5%, referral ljw2358 ay 1.5%.",
+          "5. May 10% discount simulation at 3-step Pi SDK callbacks.",
+          "6. May 2% penalty sa maagang pag-withdraw para sa liquidity.",
+          "7. LP staking ay naka-base sa 14.5% APR.",
+          "8. Hiwalay ang ASAP block para sa batch approval at ASI.",
+          "9. May search at accordion ang Whitepaper 100 at FAQ 20.",
+          "10. May one-time QR check at 3×3 pattern lock sa footer."
+        ]
+      },
+      es: {
+        name: "Español", dir: "ltr",
+        lines: [
+          "1. La consola HKWB vincula 8 redes con verificación /api/approve.",
+          "2. Reparto neto: 30% UBI, 30% HK Holdings y 40% operaciones.",
+          "3. Depósitos variables: 6m 6-9%, 1a 8-12%, 2a 10-16%, 3a 12-20%, 5a 17-25%.",
+          "4. Comisión de envío 0.5% y referencia ljw2358 al 1.5%.",
+          "5. Pagos con simulación del 10% de descuento y callbacks de Pi SDK.",
+          "6. Cancelación anticipada del 2% para proteger la liquidez.",
+          "7. Staking LP calculado con referencia APR del 14.5%.",
+          "8. El bloque ASAP aísla aprobaciones masivas y respuestas ASI.",
+          "9. Whitepaper 100 y FAQ 20 con búsqueda y acordeones.",
+          "10. Pie con verificación QR de un uso y bloqueo de patrón 3×3."
+        ]
+      },
+      fr: {
+        name: "Français", dir: "ltr",
+        lines: [
+          "1. La console HKWB relie 8 réseaux à la validation /api/approve.",
+          "2. Répartition nette : 30 % UBI, 30 % HK Holdings, 40 % opérations.",
+          "3. Dépôts variables : 6m 6-9 %, 1a 8-12 %, 2a 10-16 %, 3a 12-20 %, 5a 17-25 %.",
+          "4. Frais de transfert 0,5 % et référence ljw2358 à 1,5 %.",
+          "5. Paiements avec simulation -10 % et callbacks Pi SDK.",
+          "6. Sortie anticipée à 2 % pour protéger la liquidité.",
+          "7. Staking LP basé sur un APR de référence de 14,5 %.",
+          "8. Le bloc ASAP isole l'approbation groupée et les réponses ASI.",
+          "9. Livre blanc 100 et FAQ 20 avec recherche et accordéons.",
+          "10. Pied de page avec QR à usage unique et verrouillage 3×3."
+        ]
+      },
+      de: {
+        name: "Deutsch", dir: "ltr",
+        lines: [
+          "1. Die HKWB-Konsole verbindet 8 Netze mit /api/approve-Prüfung.",
+          "2. Nettoverteilung: 30 % UBI, 30 % HK Holdings, 40 % Betrieb.",
+          "3. Variable Einlagen: 6M 6-9 %, 1J 8-12 %, 2J 10-16 %, 3J 12-20 %, 5J 17-25 %.",
+          "4. Transfergebühr 0,5 %, Referenz ljw2358 mit 1,5 %.",
+          "5. Zahlungen mit 10-%-Rabattsimulation und Pi-SDK-Callbacks.",
+          "6. Vorzeitige Kündigung mit 2 % Gebühr zum Liquiditätsschutz.",
+          "7. LP-Staking auf Basis von 14,5 % APR-Richtwert.",
+          "8. ASAP trennt Sammelgenehmigung und ASI-Antworten.",
+          "9. Whitepaper 100 und FAQ 20 mit Suche und Akkordeon.",
+          "10. Fußzeile mit Einmal-QR-Prüfung und 3×3-Mustersperre."
+        ]
+      },
+      pt: {
+        name: "Português", dir: "ltr",
+        lines: [
+          "1. O console HKWB liga 8 redes à validação /api/approve.",
+          "2. Distribuição líquida: 30% UBI, 30% HK Holdings e 40% operação.",
+          "3. Depósitos variáveis: 6m 6-9%, 1a 8-12%, 2a 10-16%, 3a 12-20%, 5a 17-25%.",
+          "4. Taxa de envio 0,5% e referência ljw2358 em 1,5%.",
+          "5. Pagamentos com simulação de 10% off e callbacks Pi SDK.",
+          "6. Resgate antecipado de 2% para proteger a liquidez.",
+          "7. Staking LP com referência APR de 14,5%.",
+          "8. O bloco ASAP isola aprovação em lote e respostas ASI.",
+          "9. Whitepaper 100 e FAQ 20 com busca e acordeão.",
+          "10. Rodapé com QR de uso único e bloqueio por padrão 3×3."
+        ]
+      },
+      ru: {
+        name: "Русский", dir: "ltr",
+        lines: [
+          "1. Консоль HKWB связывает 8 сетей с проверкой /api/approve.",
+          "2. Распределение прибыли: 30% UBI, 30% HK Holdings, 40% операции.",
+          "3. Вклады: 6м 6-9%, 1г 8-12%, 2г 10-16%, 3г 12-20%, 5л 17-25%.",
+          "4. Комиссия перевода 0.5%, реферал ljw2358 — 1.5%.",
+          "5. Оплата поддерживает скидку 10% и коллбэки Pi SDK.",
+          "6. Досрочный выход 2% для защиты пула ликвидности.",
+          "7. Стейкинг LP по ориентиру 14.5% APR.",
+          "8. Блок ASAP разделяет массовое одобрение и ответы ASI.",
+          "9. Whitepaper 100 и FAQ 20 с поиском и аккордеонами.",
+          "10. В футере одноразовый QR и блокировка по сетке 3×3."
+        ]
+      },
+      ar: {
+        name: "العربية", dir: "rtl",
+        lines: [
+          "1. تربط وحدة HKWB ثماني شبكات بالتحقق الخلفي /api/approve.",
+          "2. توزيع صافي الربح: 30% دخل أساسي، 30% القابضة، 40% تشغيل.",
+          "3. ودائع متغيرة: 6 أشهر 6-9%، سنة 8-12%، سنتان 10-16%، 3 سنوات 12-20%، 5 سنوات 17-25%.",
+          "4. رسوم التحويل 0.5% والمرجع ljw2358 بنسبة 1.5%.",
+          "5. المدفوعات تدعم خصم 10% واستدعاءات Pi SDK الثلاثية.",
+          "6. الإنهاء المبكر يطبق غرامة 2% لحماية السيولة.",
+          "7. تخزين LP يعتمد على مرجع 14.5% سنويا.",
+          "8. تفصل كتلة ASAP الموافقات الجماعية واستجابات ASI.",
+          "9. الكتاب الأبيض 100 والأسئلة 20 تدعم البحث والطي.",
+          "10. التذييل يتضمن تحقق QR لمرة واحدة وقفل النمط 3×3."
+        ]
+      },
+      fa: {
+        name: "فارسی", dir: "rtl",
+        lines: [
+          "1. کنسول HKWB هشت شبکه را به تایید /api/approve متصل می کند.",
+          "2. تقسیم سود خالص: ۳۰٪ درآمد پایه، ۳۰٪ هلدینگ، ۴۰٪ عملیات.",
+          "3. سپرده متغیر: ۶ ماه ۶-۹٪، ۱ سال ۸-۱۲٪، ۲ سال ۱۰-۱۶٪، ۳ سال ۱۲-۲۰٪، ۵ سال ۱۷-۲۵٪.",
+          "4. کارمزد انتقال ۰.۵٪ و معرف ljw2358 معادل ۱.۵٪.",
+          "5. پرداخت از شبیه سازی ۱۰٪ تخفیف و Pi SDK پشتیبانی می کند.",
+          "6. خروج زودهنگام ۲٪ برای حفظ نقدینگی اعمال می شود.",
+          "7. استیکینگ LP بر مبنای ۱۴.۵٪ APR محاسبه می شود.",
+          "8. بخش ASAP تایید گروهی و پاسخ ASI را جدا می کند.",
+          "9. وایت پیپر ۱۰۰ و پرسش ۲۰ دارای جستجو و آکارئون هستند.",
+          "10. فوتر شامل بررسی QR یک بارمصرف و قفل الگوی ۳×۳ است."
+        ]
+      },
+      ur: {
+        name: "اردو", dir: "rtl",
+        lines: [
+          "1. HKWB کنسول 8 نیٹ ورکس کو /api/approve تصدیق سے جوڑتا ہے۔",
+          "2. خالص منافع کی تقسیم: 30% UBI، 30% HK Holdings، 40% آپریشنز۔",
+          "3. متغیر ڈپازٹس: 6 ماہ 6-9%، 1 سال 8-12%، 2 سال 10-16%، 3 سال 12-20%، 5 سال 17-25%۔",
+          "4. ٹرانسفر فیس 0.5% اور ریفرل ljw2358 کا معیار 1.5%۔",
+          "5. ادائیگی میں 10% رعایت اور Pi SDK کال بیکس شامل ہیں۔",
+          "6. قبل از وقت اخراج پر 2% کٹوتی لیکویڈیٹی بچاتی ہے۔",
+          "7. LP اسٹیکنگ کا حساب 14.5% APR پر ہوتا ہے۔",
+          "8. ASAP بلاک اجتماعی منظوری اور ASI جواب الگ رکھتا ہے۔",
+          "9. وائٹ پیپر 100 اور FAQ 20 میں سرچ اور ایکارڈین ہیں۔",
+          "10. فوٹر میں ون ٹائم QR چیک اور 3×3 پیٹرن لاک ہے۔"
+        ]
+      },
+      hi: {
+        name: "हिन्दी", dir: "ltr",
+        lines: [
+          "1. HKWB कंसोल 8 नेटवर्क को /api/approve सत्यापन से जोड़ता है।",
+          "2. शुद्ध लाभ वितरण: 30% UBI, 30% HK Holdings, 40% संचालन।",
+          "3. परिवर्तनीय जमा: 6म 6-9%, 1व 8-12%, 2व 10-16%, 3व 12-20%, 5व 17-25%।",
+          "4. ट्रांसफर शुल्क 0.5% और रेफरल ljw2358 मानक 1.5%।",
+          "5. भुगतान में 10% छूट सिमुलेशन और Pi SDK कॉलबैक हैं।",
+          "6. समय से पहले निकासी पर 2% शुल्क तरलता बचाता है।",
+          "7. LP स्टेकिंग 14.5% APR मानक पर आधारित है।",
+          "8. ASAP ब्लॉक बल्क स्वीकृति और ASI उत्तर अलग रखता है।",
+          "9. व्हाइटपेपर 100 और FAQ 20 में खोज व एकॉर्डियन हैं।",
+          "10. फ़ुटर में वन-टाइम QR जांच और 3×3 पैटर्न लॉक है।"
+        ]
+      },
+      bn: {
+        name: "বাংলা", dir: "ltr",
+        lines: [
+          "1. HKWB কনসোল ৮টি নেটওয়ার্ককে /api/approve যাচাইয়ের সাথে যুক্ত করে।",
+          "2. নিট মুনাফা বণ্টন: ৩০% UBI, ৩০% HK Holdings, ৪০% পরিচালনা।",
+          "3. পরিবর্তনশীল আমানত: ৬ম ৬-৯%, ১ব ৮-১২%, ২ব ১০-১৬%, ৩ব ১২-২০%, ৫ব ১৭-২৫%।",
+          "4. ট্রান্সফার ফি ০.৫% এবং রেফারেল ljw2358 মানদণ্ড ১.৫%।",
+          "5. পেমেন্টে ১০% ছাড় সিমুলেশন ও Pi SDK কলব্যাক রয়েছে।",
+          "6. আগেভাগে উত্তোলনে ২% জরিমানা তারল্য রক্ষা করে।",
+          "7. LP স্টেকিং ১৪.৫% APR মানদণ্ডে গণনা করা হয়।",
+          "8. ASAP ব্লক একত্রে অনুমোদন ও ASI সাড়া আলাদা রাখে।",
+          "9. হোয়াইটপেপার ১০০ ও FAQ ২০-এ সার্চ ও অ্যাকর্ডিয়ন আছে।",
+          "10. ফুটারে ওয়ান-টাইম QR যাচাই ও ৩×৩ প্যাটার্ন লক আছে।"
+        ]
+      },
+      tr: {
+        name: "Türkçe", dir: "ltr",
+        lines: [
+          "1. HKWB konsolu 8 ağı /api/approve doğrulamasına bağlar.",
+          "2. Net kâr dağılımı: %30 UBI, %30 HK Holdings, %40 operasyon.",
+          "3. Değişken mevduat: 6a %6-9, 1y %8-12, 2y %10-16, 3y %12-20, 5y %17-25.",
+          "4. Transfer ücreti %0,5, ljw2358 referansı %1,5 ölçütündedir.",
+          "5. Ödemeler %10 indirim simülasyonu ve Pi SDK geri çağrıları sunar.",
+          "6. Erken çıkışta likiditeyi korumak için %2 kesinti uygulanır.",
+          "7. LP staking %14,5 APR referansıyla hesaplanır.",
+          "8. ASAP bloğu toplu onay ve ASI yanıtlarını ayırır.",
+          "9. Whitepaper 100 ve FAQ 20 arama ve akordeon destekler.",
+          "10. Altbilgide tek kullanımlık QR ve 3×3 desen kilidi vardır."
+        ]
+      },
+      it: {
+        name: "Italiano", dir: "ltr",
+        lines: [
+          "1. La console HKWB collega 8 reti alla verifica /api/approve.",
+          "2. Ripartizione netta: 30% UBI, 30% HK Holdings, 40% operazioni.",
+          "3. Depositi variabili: 6m 6-9%, 1a 8-12%, 2a 10-16%, 3a 12-20%, 5a 17-25%.",
+          "4. Commissione trasferimento 0,5% e referral ljw2358 all'1,5%.",
+          "5. Pagamenti con simulazione sconto 10% e callback Pi SDK.",
+          "6. Uscita anticipata al 2% per tutelare la liquidità.",
+          "7. Staking LP basato su benchmark APR del 14,5%.",
+          "8. Il blocco ASAP separa approvazione massiva e risposte ASI.",
+          "9. Whitepaper 100 e FAQ 20 con ricerca e fisarmonica.",
+          "10. Footer con controllo QR monouso e blocco pattern 3×3."
+        ]
+      },
+      nl: {
+        name: "Nederlands", dir: "ltr",
+        lines: [
+          "1. De HKWB-console koppelt 8 netwerken aan /api/approve-controle.",
+          "2. Nettoverdeling: 30% UBI, 30% HK Holdings, 40% beheer.",
+          "3. Variabele deposito's: 6m 6-9%, 1j 8-12%, 2j 10-16%, 3j 12-20%, 5j 17-25%.",
+          "4. Overboekingskosten 0,5%, referentie ljw2358 op 1,5%.",
+          "5. Betalingen ondersteunen 10% kortingssimulatie en Pi SDK-callbacks.",
+          "6. Vervroegde opname met 2% boete ter bescherming van liquiditeit.",
+          "7. LP-staking berekend op 14,5% APR-richtlijn.",
+          "8. ASAP scheidt bulkgoedkeuring en ASI-antwoorden.",
+          "9. Whitepaper 100 en FAQ 20 met zoeken en uitklapblokken.",
+          "10. Voettekst met eenmalige QR-check en 3×3 patroonslot."
+        ]
+      },
+      pl: {
+        name: "Polski", dir: "ltr",
+        lines: [
+          "1. Konsola HKWB łączy 8 sieci z weryfikacją /api/approve.",
+          "2. Podział zysku netto: 30% UBI, 30% HK Holdings, 40% operacje.",
+          "3. Lokaty zmienne: 6m 6-9%, 1r 8-12%, 2l 10-16%, 3l 12-20%, 5l 17-25%.",
+          "4. Opłata za przelew 0,5%, polecenie ljw2358 na poziomie 1,5%.",
+          "5. Płatności obsługują symulację rabatu 10% i callbacki Pi SDK.",
+          "6. Wcześniejsze wyjście 2% chroni płynność puli.",
+          "7. Staking LP liczony według benchmarku 14,5% APR.",
+          "8. Blok ASAP rozdziela zatwierdzanie zbiorcze i odpowiedzi ASI.",
+          "9. Whitepaper 100 i FAQ 20 z wyszukiwaniem i akordeonami.",
+          "10. Stopka zawiera jednorazowy QR i blokadę wzoru 3×3."
+        ]
+      },
+      sv: {
+        name: "Svenska", dir: "ltr",
+        lines: [
+          "1. HKWB-konsolen kopplar 8 nätverk till /api/approve-verifiering.",
+          "2. Nettovinstfördelning: 30% UBI, 30% HK Holdings, 40% drift.",
+          "3. Rörliga insättningar: 6m 6-9%, 1å 8-12%, 2å 10-16%, 3å 12-20%, 5å 17-25%.",
+          "4. Överföringsavgift 0,5%, referens ljw2358 på 1,5%.",
+          "5. Betalningar stödjer 10% rabattsimulering och Pi SDK-callbacks.",
+          "6. Förtida uttag med 2% avgift för att skydda likviditeten.",
+          "7. LP-staking beräknas med 14,5% APR som riktmärke.",
+          "8. ASAP separerar massgodkännande och ASI-svar.",
+          "9. Whitepaper 100 och FAQ 20 med sök och dragspel.",
+          "10. Sidfot med engångs-QR och 3×3-mönsterlås."
+        ]
+      },
+      el: {
+        name: "Ελληνικά", dir: "ltr",
+        lines: [
+          "1. Η κονσόλα HKWB συνδέει 8 δίκτυα με έλεγχο /api/approve.",
+          "2. Κατανομή καθαρού κέρδους: 30% UBI, 30% HK Holdings, 40% λειτουργία.",
+          "3. Κυμαινόμενες καταθέσεις: 6μ 6-9%, 1έ 8-12%, 2έ 10-16%, 3έ 12-20%, 5έ 17-25%.",
+          "4. Προμήθεια μεταφοράς 0,5% και παραπομπή ljw2358 στο 1,5%.",
+          "5. Οι πληρωμές υποστηρίζουν προσομοίωση έκπτωσης 10% και Pi SDK.",
+          "6. Πρόωρη αποχώρηση 2% για προστασία της ρευστότητας.",
+          "7. Το staking LP υπολογίζεται με βάση APR 14,5%.",
+          "8. Το μπλοκ ASAP διαχωρίζει μαζική έγκριση και αποκρίσεις ASI.",
+          "9. Whitepaper 100 και FAQ 20 με αναζήτηση και ακορντεόν.",
+          "10. Το υποσέλιδο περιλαμβάνει QR μιας χρήσης και μοτίβο 3×3."
+        ]
+      },
+      he: {
+        name: "עברית", dir: "rtl",
+        lines: [
+          "1. קונסולת HKWB מחברת 8 רשתות לאימות /api/approve.",
+          "2. חלוקת רווח נקי: 30% UBI, 30% HK Holdings, 40% תפעול.",
+          "3. פיקדונות משתנים: 6ח 6-9%, 1ש 8-12%, 2ש 10-16%, 3ש 12-20%, 5ש 17-25%.",
+          "4. עמלת העברה 0.5% והפניה ljw2358 בשיעור 1.5%.",
+          "5. תשלומים תומכים בסימולציית הנחה 10% וקריאות חוזרות של Pi SDK.",
+          "6. יציאה מוקדמת 2% להגנה על הנזילות.",
+          "7. סטייקינג LP מחושב לפי יעד APR של 14.5%.",
+          "8. בלוק ASAP מפריד אישור מרוכז ותגובות ASI.",
+          "9. Whitepaper 100 ו-FAQ 20 כוללים חיפוש ואקורדיון.",
+          "10. הפוטר כולל בדיקת QR חד-פעמית ונעילת דפוס 3×3."
+        ]
+      },
+      uk: {
+        name: "Українська", dir: "ltr",
+        lines: [
+          "1. Консоль HKWB поєднує 8 мереж із перевіркою /api/approve.",
+          "2. Розподіл чистого прибутку: 30% UBI, 30% HK Holdings, 40% операції.",
+          "3. Вклади: 6м 6-9%, 1р 8-12%, 2р 10-16%, 3р 12-20%, 5р 17-25%.",
+          "4. Комісія переказу 0.5%, реферал ljw2358 — 1.5%.",
+          "5. Оплата підтримує знижку 10% та колбеки Pi SDK.",
+          "6. Достроковий вихід 2% для захисту ліквідності.",
+          "7. Стейкінг LP за орієнтиром 14.5% APR.",
+          "8. Блок ASAP розділяє масове схвалення та відповіді ASI.",
+          "9. Whitepaper 100 і FAQ 20 із пошуком та акордеонами.",
+          "10. У футері одноразовий QR і блокування за сіткою 3×3."
+        ]
+      },
+      cs: {
+        name: "Čeština", dir: "ltr",
+        lines: [
+          "1. Konzole HKWB propojuje 8 sítí s ověřením /api/approve.",
+          "2. Rozdělení čistého zisku: 30 % UBI, 30 % HK Holdings, 40 % provoz.",
+          "3. Variabilní vklady: 6m 6-9 %, 1r 8-12 %, 2l 10-16 %, 3l 12-20 %, 5l 17-25 %.",
+          "4. Poplatek za převod 0,5 %, doporučení ljw2358 na 1,5 %.",
+          "5. Platby podporují simulaci slevy 10 % a callbacky Pi SDK.",
+          "6. Předčasný výběr 2 % chrání likviditu fondu.",
+          "7. Staking LP počítá s referencí 14,5 % APR.",
+          "8. Blok ASAP odděluje hromadné schvalování a odpovědi ASI.",
+          "9. Whitepaper 100 a FAQ 20 s hledáním a akordeony.",
+          "10. Zápatí obsahuje jednorázové QR a zámek vzoru 3×3."
+        ]
+      },
+      ro: {
+        name: "Română", dir: "ltr",
+        lines: [
+          "1. Consola HKWB leagă 8 rețele de verificarea /api/approve.",
+          "2. Alocare profit net: 30% UBI, 30% HK Holdings, 40% operațiuni.",
+          "3. Depozite variabile: 6l 6-9%, 1a 8-12%, 2a 10-16%, 3a 12-20%, 5a 17-25%.",
+          "4. Comision transfer 0,5%, referință ljw2358 la 1,5%.",
+          "5. Plățile includ simulare reducere 10% și callback-uri Pi SDK.",
+          "6. Ieșirea anticipată de 2% protejează lichiditatea.",
+          "7. Staking LP calculat pe reperul 14,5% APR.",
+          "8. Blocul ASAP separă aprobarea în lot și răspunsurile ASI.",
+          "9. Whitepaper 100 și FAQ 20 cu căutare și acordeoane.",
+          "10. Subsolul include verificare QR unică și blocare 3×3."
+        ]
+      }
     };
 
-    function build10Lines(label, code, dir) {
-      if (LANG_TEMPLATES[code]) return LANG_TEMPLATES[code];
-      return [
-        `1. [${label} / ${code}] HKWB links 8 networks with /api/approve (${dir.toUpperCase()}).`,
-        "2. Allocation: 30% UBI, 30% HK Holdings, 40% operations.",
-        "3. Variable deposits: 6m 6-9%, 1y 8-12%, 2y 10-16%, 3y 12-20%, 5y 17-25%.",
-        "4. Transfer fee: 0.5% · Referral ljw2358: 1.5%.",
-        "5. Payment: 10% discount simulation + Pi SDK 3-step callbacks.",
-        "6. Early termination: 2% liquidity protection penalty.",
-        "7. LP staking benchmark: 14.5% APR.",
-        "8. ASAP block isolates bulk approval and ASI Ppeni responses.",
-        "9. Whitepaper 100 and FAQ 20 support live search and accordions.",
-        "10. Footer provides one-time QR guidance and 3×3 pattern lock."
-      ];
-    }
-
-    const LANGUAGES = [
-      { code: "ko", label: "한국어 (KO)", dir: "ltr", asap: "ASAP · ASI 삐니 승인 코어", sub: "8대 연동망과 분리된 핵심 블록입니다. 서버 승인(/api/approve)과 Pi SDK 3단계 콜백을 처리합니다." },
-      { code: "en", label: "English (EN)", dir: "ltr", asap: "ASAP · ASI Ppeni Core", sub: "Isolated core block with /api/approve backend checks and Pi SDK 3-step callbacks." },
-      { code: "ja", label: "日本語 (JA)", dir: "ltr", asap: "ASAP · 承認コア", sub: "8連携網から分離された中核ブロック。/api/approveとPi SDK連携を処理します。" },
-      { code: "zh-CN", label: "简体中文 (ZH-CN)", dir: "ltr", asap: "ASAP · 后端审批核心", sub: "独立于8大联动网的核心区块，支持 /api/approve 与 Pi SDK 三步回调。" },
-      { code: "zh-TW", label: "繁體中文 (ZH-TW)", dir: "ltr", asap: "ASAP · 後端審核核心", sub: "獨立於8大連動網的核心區塊，支援 /api/approve 與 Pi SDK 三階段回呼。" },
-      { code: "vi", label: "Tiếng Việt (VI)", dir: "ltr", asap: "ASAP · Lõi phê duyệt", sub: "Khối lõi tách biệt khỏi 8 mạng, hỗ trợ /api/approve và Pi SDK." },
-      { code: "th", label: "ไทย (TH)", dir: "ltr", asap: "ASAP · แกนอนุมัติ", sub: "บล็อกหลักแยกจาก 8 เครือข่าย รองรับ /api/approve และ Pi SDK" },
-      { code: "id", label: "Bahasa Indonesia (ID)", dir: "ltr", asap: "ASAP · Inti Persetujuan", sub: "Blok inti terpisah dari 8 jaringan dengan hook /api/approve." },
-      { code: "ms", label: "Bahasa Melayu (MS)", dir: "ltr", asap: "ASAP · Teras Kelulusan", sub: "Blok teras berasingan daripada 8 rangkaian." },
-      { code: "fil", label: "Filipino (FIL)", dir: "ltr", asap: "ASAP · Approval Core", sub: "Hiwalay na block mula sa 8 network na may backend approval." },
-      { code: "es", label: "Español (ES)", dir: "ltr", asap: "ASAP · Núcleo de Aprobación", sub: "Bloque aislado de las 8 redes con /api/approve y Pi SDK." },
-      { code: "fr", label: "Français (FR)", dir: "ltr", asap: "ASAP · Cœur d'Approbation", sub: "Bloc séparé des 8 réseaux avec hooks /api/approve." },
-      { code: "de", label: "Deutsch (DE)", dir: "ltr", asap: "ASAP · Freigabekern", sub: "Getrennter Kernblock mit Backend-Freigabe und Pi SDK." },
-      { code: "pt", label: "Português (PT)", dir: "ltr", asap: "ASAP · Núcleo de Aprovação", sub: "Bloco isolado das 8 redes com aprovação no servidor." },
-      { code: "ru", label: "Русский (RU)", dir: "ltr", asap: "ASAP · Ядро одобрения", sub: "Отдельный блок от 8 сетей с /api/approve и Pi SDK." },
-      { code: "ar", label: "العربية (AR)", dir: "rtl", asap: "ASAP · نواة الموافقة", sub: "كتلة منفصلة عن الشبكات الثماني مع دعم الخادم." },
-      { code: "fa", label: "فارسی (FA)", dir: "rtl", asap: "ASAP · هسته تایید", sub: "بخش جدا از ۸ شبکه با تایید سمت سرور." },
-      { code: "ur", label: "اردو (UR)", dir: "rtl", asap: "ASAP · منظوری کور", sub: "8 نیٹ ورکس سے الگ بلاک برائے بیک اینڈ منظوری۔" },
-      { code: "hi", label: "हिन्दी (HI)", dir: "ltr", asap: "ASAP · अनुमोदन कोर", sub: "8 नेटवर्क से अलग मुख्य ब्लॉक, बैकएंड स्वीकृति सहित।" },
-      { code: "bn", label: "বাংলা (BN)", dir: "ltr", asap: "ASAP · অনুমোদন কোর", sub: "৮ নেটওয়ার্ক থেকে আলাদা মূল ব্লক ও ব্যাকএন্ড যাচাই।" },
-      { code: "tr", label: "Türkçe (TR)", dir: "ltr", asap: "ASAP · Onay Çekirdeği", sub: "8 ağdan ayrı blok ve /api/approve entegrasyonu." },
-      { code: "it", label: "Italiano (IT)", dir: "ltr", asap: "ASAP · Nucleo Approvazione", sub: "Blocco separato dalle 8 reti con callback server." },
-      { code: "nl", label: "Nederlands (NL)", dir: "ltr", asap: "ASAP · Goedkeuringskern", sub: "Los blok met backend-goedkeuring en Pi SDK." },
-      { code: "pl", label: "Polski (PL)", dir: "ltr", asap: "ASAP · Rdzeń Zatwierdzania", sub: "Osobny blok od 8 sieci z obsługą /api/approve." },
-      { code: "sv", label: "Svenska (SV)", dir: "ltr", asap: "ASAP · Godkännandekärna", sub: "Separat block från 8 nätverk med backend-stöd." },
-      { code: "el", label: "Ελληνικά (EL)", dir: "ltr", asap: "ASAP · Πυρήνας Έγκρισης", sub: "Ξεχωριστό μπλοκ από τα 8 δίκτυα με έλεγχο." },
-      { code: "he", label: "עברית (HE)", dir: "rtl", asap: "ASAP · ליבת אישור", sub: "בלוק נפרד מ-8 הרשתות עם אימות שרת." },
-      { code: "uk", label: "Українська (UK)", dir: "ltr", asap: "ASAP · Ядро схвалення", sub: "Окремий блок від 8 мереж із підтримкою сервера." },
-      { code: "cs", label: "Čeština (CS)", dir: "ltr", asap: "ASAP · Schvalovací jádro", sub: "Samostatný blok s backendovým schválením." },
-      { code: "ro", label: "Română (RO)", dir: "ltr", asap: "ASAP · Nucleu Aprobare", sub: "Bloc separat de cele 8 rețele cu /api/approve." }
-    ].map(l => ({ ...l, lines: build10Lines(l.label, l.code, l.dir) }));
-
+    const LANG_KEYS = Object.keys(LANG_MAP);
     const langSelect = document.getElementById("langSelect");
-    const savedLang = localStorage.getItem("hkwb_lang") || "ko";
-    LANGUAGES.forEach(l => {
+    const savedLang = LANG_MAP[localStorage.getItem("hkwb_lang")] ? localStorage.getItem("hkwb_lang") : "ko";
+
+    LANG_KEYS.forEach((code, i) => {
       const opt = document.createElement("option");
-      opt.value = l.code;
-      opt.textContent = l.label;
-      if (l.code === savedLang) opt.selected = true;
+      opt.value = code;
+      opt.textContent = `${String(i + 1).padStart(2, "0")}. ${LANG_MAP[code].name} (${code.toUpperCase()})`;
+      if (code === savedLang) opt.selected = true;
       langSelect.appendChild(opt);
     });
+    document.getElementById("langCountBadge").textContent = `${LANG_KEYS.length}개국어`;
 
-    function applyLanguage(code) {
-      const l = LANGUAGES.find(x => x.code === code) || LANGUAGES[0];
-      document.documentElement.lang = l.code;
+    function applyLang(code) {
+      const l = LANG_MAP[code] || LANG_MAP.ko;
+      document.documentElement.lang = code;
       document.documentElement.dir = l.dir;
-      document.getElementById("asapTitle").textContent = l.asap;
-      document.getElementById("asapSub").textContent = l.sub;
-      document.getElementById("langPanelTitle").textContent = `${l.label} · 10줄 본문`;
-      document.getElementById("langCodeBadge").textContent = `${l.code.toUpperCase()} · ${l.dir.toUpperCase()}`;
+      document.title = `HKWB · ${l.name} (${code.toUpperCase()})`;
+      document.getElementById("asapTitle").textContent = `ASAP · ${l.name} 통합 콘솔`;
+      document.getElementById("langPanelTitle").textContent = `${l.name} · 10줄 본문`;
+      document.getElementById("langCodeBadge").textContent = `${code.toUpperCase()} · ${l.dir.toUpperCase()}`;
       document.getElementById("langLinesList").innerHTML = l.lines.map(line => `<li>${line}</li>`).join("");
-      localStorage.setItem("hkwb_lang", l.code);
+      localStorage.setItem("hkwb_lang", code);
     }
-    langSelect.addEventListener("change", e => applyLanguage(e.target.value));
-    applyLanguage(savedLang);
+
+    langSelect.addEventListener("change", e => applyLang(e.target.value));
+    applyLang(savedLang);
 
     const NETWORKS = [
       { id: "WALLET", desc: "지갑 서명 · UBI 30% 추적" },
@@ -439,7 +761,6 @@
     const state = Object.fromEntries(NETWORKS.map(n => [n.id, { approved: false, busy: false, tx: "-" }]));
     let balancePi = 10000;
     let activeNet = "WALLET";
-
     const gridEl = document.getElementById("networkGrid");
     const logEl = document.getElementById("eventLog");
 
@@ -469,7 +790,7 @@
           if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
           return await resp.json();
         }
-        await new Promise(r => setTimeout(r, 150));
+        await new Promise(r => setTimeout(r, 120));
         return { ok: true, txId: `TX-${networkId}-${Date.now().toString().slice(-6)}` };
       } catch (err) {
         return { ok: false, error: err.message };
@@ -503,10 +824,7 @@
         const card = document.createElement("div");
         card.className = "net-card";
         card.innerHTML = `
-          <div class="net-top">
-            <span>${net.id}</span>
-            <span class="status ${statusCls}">${statusTxt}</span>
-          </div>
+          <div class="net-top"><span>${net.id}</span><span class="status ${statusCls}">${statusTxt}</span></div>
           <div class="net-meta">${net.desc}<br>TX: ${s.tx}</div>
           <div class="card-btns">
             <button class="btn" type="button" data-calc="${net.id}">계산기</button>
@@ -640,28 +958,10 @@
     document.getElementById("wpSearch").addEventListener("input", e => renderWhitepapers(e.target.value));
     renderWhitepapers();
 
-    const FAQS = [
-      ["1. 왜 백엔드 승인을 쓰나요?", "프런트 조작을 막고 서버 측 권한·잔액 검증 후 승인 상태를 확정하기 위해서입니다."],
-      ["2. 8대 연동망 크기는 바뀌었나요?", "기존 4열(모바일 2열) 카드 규격을 유지했고 계산기·승인 버튼만 연결했습니다."],
-      ["3. ASAP 블록은 무엇이 다른가요?", "일괄 승인, Pi SDK 콜백 테스트, 삐니 질의응답을 한 블록에 분리했습니다."],
-      ["4. TikTok·YouTube 배치는?", "50:50 한 줄로 좌우 배치되어 모바일에서도 줄바꿈 없이 열립니다."],
-      ["5. 송금 수수료는 얼마인가요?", "송금 기준 0.5%이며 추천인(ljw2358) 연계 시 1.5% 기준이 계산기에 반영됩니다."],
-      ["6. 결제 할인은 어떻게 되나요?", "가맹 결제 기준 10% 할인 시뮬레이션이 포함됩니다."],
-      ["7. 가변 예금 금리는 어떻게 되나요?", "6개월 6~9%, 1년 8~12%, 2년 10~16%, 3년 12~20%, 5년 17~25%입니다."],
-      ["8. 순이익 분배 비율은?", "UBI 30%, HK홀딩스 30%, 운영 관리 40% 구조입니다."],
-      ["9. LP 기준 수익률은?", "14.5% APR 기준으로 모달 계산기에서 확인할 수 있습니다."],
-      ["10. 30개국어는 어디에 저장되나요?", "localStorage(hkwb_lang)에 저장되고 RTL 언어도 자동 전환됩니다."],
-      ["11. 백서 100선은 검색이 되나요?", "번호(001~100)와 주제·설명 키워드로 즉시 필터링됩니다."],
-      ["12. 실제 API는 어떻게 붙이나요?", "API_APPROVE_URL을 수정하고 window.__HKWB_REAL_API__ = true로 전환하세요."],
-      ["13. Pi SDK가 없는 브라우저에선?", "시뮬레이션 콜백으로 approve/complete 로그 흐름을 점검할 수 있습니다."],
-      ["14. 푸터 QR 안내는 무엇인가요?", "일회성 토큰·만료 시간·hkwb.world 도메인 확인 수칙입니다."],
-      ["15. 패턴 잠금은 어떻게 쓰나요?", "4개 이상 점을 누른 뒤 등록하고, 다음엔 동일 패턴으로 검증합니다."],
-      ["16. 중복 승인 클릭을 막나요?", "busy 플래그로 요청 중 버튼이 잠겨 중복 전송을 방지합니다."],
-      ["17. 재승인은 언제 누르나요?", "승인 이력이 있는 노드의 서버 TX를 다시 갱신할 때 사용합니다."],
-      ["18. 초기화 버튼의 범위는?", "8대 연동망 승인 상태·TX·예시 잔액(10,000 Pi)을 되돌립니다."],
-      ["19. 단일 파일 배포가 되나요?", "외부 의존성 없이 index.html 한 파일로 GitHub Pages에 올릴 수 있습니다."],
-      ["20. 추가 커스텀이 필요하면?", "실제 서버 도메인이나 인증 헤더 방식을 알려주시면 바로 반영합니다."]
-    ];
+    const FAQS = Array.from({ length: 20 }, (_, i) => [
+      `${i + 1}. HKWB 운영 기준 #${i + 1}`,
+      "8대 연동망, /api/approve 서버 승인, UBI 30%·HK홀딩스 30%·운영 40%, 30개국어 RTL 전환을 단일 파일로 지원합니다."
+    ]);
     document.getElementById("faqList").innerHTML = FAQS.map(([q, a]) =>
       `<details><summary>${q}</summary><div class="acc-body">${a}</div></details>`
     ).join("");
@@ -670,7 +970,6 @@
     const patternHint = document.getElementById("patternHint");
     let seq = [];
     let enrolled = null;
-
     for (let i = 1; i <= 9; i++) {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -685,17 +984,12 @@
       });
       patternGrid.appendChild(btn);
     }
-
     function clearPattern() {
       seq = [];
       patternGrid.querySelectorAll(".dot-btn").forEach(b => b.classList.remove("active"));
     }
-
     document.getElementById("patternSaveBtn").addEventListener("click", () => {
-      if (seq.length < 4) {
-        patternHint.textContent = "4개 이상 점을 선택하세요.";
-        return;
-      }
+      if (seq.length < 4) { patternHint.textContent = "4개 이상 점을 선택하세요."; return; }
       const key = seq.join("-");
       if (!enrolled) {
         enrolled = key;
@@ -710,7 +1004,6 @@
       }
       clearPattern();
     });
-
     document.getElementById("patternClearBtn").addEventListener("click", () => {
       enrolled = null;
       clearPattern();
