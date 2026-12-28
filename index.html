@@ -214,6 +214,37 @@
     }
     .status-ok { color: var(--ok); }
     .status-warn { color: var(--warn); }
+
+    /* 반짝이(Shimmer & Glow) 효과 */
+    @keyframes hkwbShimmer {
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      100% { transform: translateX(260%) skewX(-22deg); }
+    }
+    .hero, .card, button.btn-gold {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero {
+      box-shadow: 0 0 28px rgba(245, 183, 0, 0.22), inset 0 0 24px rgba(124, 58, 237, 0.22);
+    }
+    .card:hover {
+      border-color: rgba(245, 183, 0, 0.7);
+      box-shadow: 0 0 20px rgba(245, 183, 0, 0.24), 0 0 12px rgba(34, 211, 238, 0.16);
+    }
+    button.btn-gold::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      animation: hkwbShimmer 2.8s infinite;
+      pointer-events: none;
+    }
+    .pattern-dot.active {
+      box-shadow: 0 0 14px rgba(245, 183, 0, 0.85), 0 0 26px rgba(34, 211, 238, 0.45);
+    }
   </style>
 </head>
 <body>
@@ -525,7 +556,6 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return true;
       } catch {
-        // 정적 호스팅(GitHub Pages) 단독 환경 폴백
         logEvent(`백엔드(${PI_CONFIG.approveEndpoint}) 오프라인 — 로컬 2차 승인 시뮬레이션 통과`, "warn");
         return true;
       }
@@ -733,7 +763,9 @@
     initChat();
     initActions();
     initPiSdk();
-    logEvent("HKWB 콘솔 초기화 완료 (Pi SDK · 60개국어 · 이중 승인)");
+    logEvent("HKWB 콘솔 초기화 완료 (Pi SDK · 60개국어 · 이중 승인 · 반짝이 적용)");
   </script>
 </body>
 </html>
+
+
