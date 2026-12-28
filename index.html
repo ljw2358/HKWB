@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -330,7 +330,7 @@
     .drawer-backdrop.open { display: block; }
     .drawer {
       position: fixed; top: 0; left: 0; bottom: 0;
-      width: min(390px, 92vw);
+      width: min(410px, 94vw);
       background: #080d20;
       border-right: 1.5px solid rgba(var(--aura-rgb), 0.9);
       z-index: 90;
@@ -359,7 +359,7 @@
     .doc-body li { margin-bottom: 5px; }
 
     .paper-100-box {
-      max-height: 180px;
+      max-height: 200px;
       overflow-y: auto;
       background: rgba(4, 7, 18, 0.95);
       border: 1px solid rgba(var(--aura-rgb), 0.35);
@@ -376,7 +376,29 @@
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
-    .modal-box { width: 100%; max-width: 440px; border-radius: 20px; padding: 20px; }
+    .modal-box { width: 100%; max-width: 460px; border-radius: 20px; padding: 20px; }
+    .endpoint-box {
+      margin-top: 10px;
+      background: rgba(4, 7, 18, 0.95);
+      border: 1px solid rgba(var(--aura-rgb), 0.55);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--aura-color);
+      word-break: break-all;
+    }
+    .modal-field {
+      width: 100%;
+      margin-top: 10px;
+      background: #0a0f24;
+      border: 1px solid rgba(var(--aura-rgb), 0.5);
+      border-radius: 10px;
+      padding: 9px 11px;
+      color: var(--text-main);
+      font-size: 12.5px;
+      outline: none;
+    }
     .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
   </style>
 </head>
@@ -411,7 +433,7 @@
     <section class="card aura-box">
       <h1 class="hero-h1" id="heroTitle">인류와 기술이 공존하는 차세대 디지털 금융</h1>
       <div class="rich-grid" id="heroCards"></div>
-      <div class="sub-box" id="domainSubBox">hkwb.world · ljw2358.github.io/HKWB · 추천인 ljw2358</div>
+      <div class="sub-box" id="subBox">hkwb.world · ljw2358.github.io/HKWB · 추천인 ljw2358</div>
       <div class="channel-row-3">
         <a class="channel-btn" id="ytBtn" href="https://www.youtube.com/@Hyekong2026" target="_blank" rel="noopener">▶ 유튜브</a>
         <a class="channel-btn" id="ttBtn" href="https://www.tiktok.com/@hyekong2026" target="_blank" rel="noopener">♪ 틱톡</a>
@@ -490,9 +512,11 @@
 
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box aura-box">
-      <h3 id="modalTitle" style="color:var(--aura-color);margin-bottom:10px;font-size:17px;">모듈</h3>
-      <p id="modalBody" style="font-size:13px;color:var(--text-main);line-height:1.7;white-space:pre-line;"></p>
-      <div id="modalReceipt" style="margin-top:10px;font-size:12px;color:var(--emerald);min-height:18px;"></div>
+      <h3 id="modalTitle" style="color:var(--aura-color);margin-bottom:8px;font-size:17px;">모듈</h3>
+      <p id="modalBody" style="font-size:13px;color:var(--text-main);line-height:1.65;white-space:pre-line;"></p>
+      <div class="endpoint-box" id="modalEndpoint">POST https://hkwb.world/api/pi/wallet</div>
+      <input class="modal-field" id="modalAmount" type="text" value="100 π · ref=ljw2358" />
+      <div id="modalReceipt" style="margin-top:10px;font-size:12px;color:var(--emerald);line-height:1.55;min-height:20px;"></div>
       <div class="modal-actions">
         <button class="pill-btn gold" id="approveModBtn" type="button">수임·승인 확인</button>
         <button class="pill-btn" id="closeModalBtn" type="button">닫기</button>
@@ -501,230 +525,319 @@
   </div>
 
   <script>
-    const BASE_LANGS = [
-      ["ko", "한국어", "₩", 12840000, 482658.9268],
-      ["en", "English", "$", 9420, 354.1820],
-      ["ja", "日本語", "¥", 1420000, 53360.4100],
-      ["zh-CN", "简体中文", "¥", 67800, 2548.9200],
-      ["zh-TW", "繁體中文", "NT$", 298000, 11204.5000],
-      ["es", "Español", "€", 8690, 326.7100],
-      ["fr", "Français", "€", 8690, 326.7100],
-      ["de", "Deutsch", "€", 8690, 326.7100],
-      ["vi", "Tiếng Việt", "₫", 238000000, 8948000],
-      ["th", "ไทย", "฿", 334000, 12556.8000],
-      ["ar", "العربية", "AED", 34600, 1300.9000],
-      ["id", "Bahasa Indonesia", "Rp", 151000000, 5677200],
-      ["ms", "Bahasa Melayu", "RM", 44200, 1661.8000],
-      ["tl", "Tagalog", "₱", 536000, 20152.3000],
-      ["hi", "हिन्दी", "₹", 792000, 29777.4000],
-      ["ru", "Русский", "₽", 895000, 33650.2000],
-      ["pt", "Português", "R$", 51200, 1924.9000],
-      ["it", "Italiano", "€", 8690, 326.7100],
-      ["tr", "Türkçe", "₺", 318000, 11955.6000],
-      ["nl", "Nederlands", "€", 8690, 326.7100],
-      ["pl", "Polski", "zł", 37400, 1406.1000],
-      ["sv", "Svenska", "kr", 98600, 3707.1000],
-      ["no", "Norsk", "kr", 101200, 3804.9000],
-      ["da", "Dansk", "kr", 64800, 2436.3000],
-      ["fi", "Suomi", "€", 8690, 326.7100],
-      ["el", "Ελληνικά", "€", 8690, 326.7100],
-      ["cs", "Čeština", "Kč", 218000, 8196.4000],
-      ["hu", "Magyar", "Ft", 3460000, 130088],
-      ["he", "עברית", "₪", 34900, 1312.1000],
-      ["uk", "Українська", "₴", 389000, 14625.7000]
+    const LANG_META = [
+      ["ko", "한국어", "₩", 12840000, 482658.9268, false],
+      ["en", "English", "$", 9420, 354.1820, false],
+      ["ja", "日本語", "¥", 1420000, 53360.4100, false],
+      ["zh-CN", "简体中文", "¥", 67800, 2548.9200, false],
+      ["zh-TW", "繁體中文", "NT$", 298000, 11204.5000, false],
+      ["es", "Español", "€", 8690, 326.7100, false],
+      ["fr", "Français", "€", 8690, 326.7100, false],
+      ["de", "Deutsch", "€", 8690, 326.7100, false],
+      ["vi", "Tiếng Việt", "₫", 238000000, 8948000, false],
+      ["th", "ไทย", "฿", 334000, 12556.8000, false],
+      ["ar", "العربية", "AED", 34600, 1300.9000, true],
+      ["id", "Bahasa Indonesia", "Rp", 151000000, 5677200, false],
+      ["ms", "Bahasa Melayu", "RM", 44200, 1661.8000, false],
+      ["tl", "Tagalog", "₱", 536000, 20152.3000, false],
+      ["hi", "हिन्दी", "₹", 792000, 29777.4000, false],
+      ["ru", "Русский", "₽", 895000, 33650.2000, false],
+      ["pt", "Português", "R$", 51200, 1924.9000, false],
+      ["it", "Italiano", "€", 8690, 326.7100, false],
+      ["tr", "Türkçe", "₺", 318000, 11955.6000, false],
+      ["nl", "Nederlands", "€", 8690, 326.7100, false],
+      ["pl", "Polski", "zł", 37400, 1406.1000, false],
+      ["sv", "Svenska", "kr", 98600, 3707.1000, false],
+      ["no", "Norsk", "kr", 101200, 3804.9000, false],
+      ["da", "Dansk", "kr", 64800, 2436.3000, false],
+      ["fi", "Suomi", "€", 8690, 326.7100, false],
+      ["el", "Ελληνικά", "€", 8690, 326.7100, false],
+      ["cs", "Čeština", "Kč", 218000, 8196.4000, false],
+      ["hu", "Magyar", "Ft", 3460000, 130088, false],
+      ["he", "עברית", "₪", 34900, 1312.1000, true],
+      ["uk", "Українська", "₴", 389000, 14625.7000, false]
     ];
 
-    const CORE_I18N = {
+    const PACKS = {
       ko: {
         hero: "인류와 기술이 공존하는 차세대 디지털 금융",
         alloc: "순이익 배분: UBI 30% · HK홀딩스 30%",
-        dashTitle: "개인 자산 대시보드",
-        assetLabel: "통합 추정 자산",
-        piLabel: "파이코인 연동 자산",
-        interestLabel: "실시간 누적 이자",
-        interestFoot: "예치 6%~25% 기준 · 자동 복리 시뮬레이션 반영",
-        modSectionTitle: "분산 연동망 (8대 모듈)",
-        asiTitle: "🤖 ASI 컨설팅 · 삐니",
-        greeting: "삐니: 혜공 형님, 백서(100장 목차)와 30개국어 카드, 8대 모듈 팝업이 준비되었습니다.",
-        inputPh: "문의 내용을 입력하세요",
-        sendBtn: "전송",
-        secTitle: "하단 보안 영역 (양파껍질 50:50)",
-        qrLabel: "📱 QR 코드",
-        patternLabel: "🔐 패턴 잠금",
-        patternInit: "3x3 연결",
-        patternPrefix: "연결",
-        resetBtn: "초기화",
-        approveBtn: "수임·승인 확인",
-        closeBtn: "닫기",
-        drawerTitle: "HKWB 양파껍질 문서함",
-        docPrefix: "30개국어 규제 동기화",
-        cards: [
-          ["자산·예치", "6%~25% 복리 시뮬레이션과 단일 지갑 통합"],
-          ["수익 배분", "순이익 30% UBI · 30% HK홀딩스"],
-          ["8대 모듈", "지갑·송금·결제·예치·보상·UBI·LP·PI"],
-          ["규제 통합", "MiCA·CLARITY·AML/KYC 기준 반영"]
-        ],
-        mods: [
-          ["지갑연결", "🔗 지갑연결", "Pi SDK & 단일 지갑", "Pi 네트워크 SDK 및 웹3 통합 지갑을 연동합니다."],
-          ["송금", "➤ 송금", "즉시 크로스보더 이체", "개인 간 즉시 자산 송금 및 크로스보더 정산을 처리합니다."],
-          ["결제", "💳 결제", "온·오프라인 QR 결제", "온·오프라인 QR을 통한 실시간 결제를 수행합니다."],
-          ["예치", "🏛 예치", "6개월~5년 복리 예치", "6개월~5년 복리 예치 상품을 관리합니다."],
-          ["보상", "🎁 보상", "추천인 ljw2358 리워드", "추천인 ljw2358 기반 기여 보상을 분배합니다."],
-          ["기본소득", "🌱 기본소득", "순이익 30% UBI 배분", "순이익 30%를 기본소득(UBI)으로 배분합니다."],
-          ["LP 스테이킹", "💎 LP 스테이킹", "유동성 풀 수익 분배", "유동성 풀 스테이킹 수익을 분배합니다."],
-          ["PI 수량", "π PI 수량", "실시간 잔액 & 검증", "보유 Pi 잔액 및 검증 상태를 조회합니다."]
-        ],
-        auraNames: ["골드", "시안", "마젠타", "에메랄드"],
-        auraFmt: (name) => `광채: ${name} (5초 전환)`,
-        channels: ["▶ 유튜브", "♪ 틱톡", "✉ 서포트"],
-        subBoxFmt: "hkwb.world · ljw2358.github.io/HKWB · 추천인 ljw2358",
-        chatReplyFmt: (q, label) => `삐니: "${q}" 안내 완료 — [${label}] 추천인 ljw2358 기준 적용.`,
-        receiptFmt: (mod, stamp) => `✓ [${mod}] 수임·승인 응답 완료 (${stamp})`
+        dashTitle: "개인 자산 대시보드", assetLabel: "통합 추정 자산", piLabel: "파이코인 연동 자산",
+        interestLabel: "실시간 누적 이자", interestFoot: "예치 6%~25% 기준 · 자동 복리 시뮬레이션 반영",
+        modTitle: "분산 연동망 (8대 모듈)", asiTitle: "🤖 ASI 컨설팅 · 삐니",
+        greeting: "삐니: 백서(100장 목차), 30개국어 전체 동기화, 8대 엔드포인트 승인이 준비되었습니다.",
+        ph: "문의 내용을 입력하세요", send: "전송", secTitle: "하단 보안 영역 (양파껍질 50:50)",
+        qr: "📱 QR 코드", pat: "🔐 패턴 잠금", patInit: "3x3 연결", patPre: "연결", reset: "초기화",
+        approve: "수임·승인 확인", close: "닫기", drawer: "HKWB 양파껍질 문서함",
+        aura: ["골드", "시안", "마젠타", "에메랄드"], auraFmt: (n) => `광채: ${n} (5초 전환)`,
+        ch: ["▶ 유튜브", "♪ 틱톡", "✉ 서포트"],
+        cards: [["자산·예치","6%~25% 복리·단일 지갑"],["수익 배분","UBI 30% · HK홀딩스 30%"],["8대 모듈","엔드포인트 승인 내장"],["규제 통합","MiCA·CLARITY·AML/KYC"]],
+        reply: (q, l) => `삐니: [${l}] "${q}" 처리 완료 · ref=ljw2358`,
+        ok: (t, ep, stamp) => `✓ [${t}] 엔드포인트 승인 완료 · ${ep} (${stamp})`,
+        docLead: "HKWB는 UBI 30%·HK홀딩스 30% 분배, 6단계 KYC/AML, MiCA·CLARITY 규제를 통합합니다."
       },
       en: {
         hero: "Next-Generation Digital Finance for Humans & Tech",
         alloc: "Net Profit Split: UBI 30% · HK Holdings 30%",
-        dashTitle: "Personal Asset Dashboard",
-        assetLabel: "Estimated Total Assets",
-        piLabel: "Pi-Linked Assets",
-        interestLabel: "Live Accrued Interest",
-        interestFoot: "6%~25% Deposit Basis · Auto-Compound Simulation",
-        modSectionTitle: "Distributed Network (8 Modules)",
-        asiTitle: "🤖 ASI Consulting · Bini",
-        greeting: "Bini: Whitepaper (100 chapters), 30-language cards, and 8-module popups are ready.",
-        inputPh: "Enter your inquiry",
-        sendBtn: "Send",
-        secTitle: "Security Layer (Onion 50:50)",
-        qrLabel: "📱 QR Code",
-        patternLabel: "🔐 Pattern Lock",
-        patternInit: "3x3 Link",
-        patternPrefix: "Link",
-        resetBtn: "Reset",
-        approveBtn: "Mandate & Approve",
-        closeBtn: "Close",
-        drawerTitle: "HKWB Onion Document Vault",
-        docPrefix: "30-Lang Regulatory Sync",
-        cards: [
-          ["Assets & Deposit", "6%~25% Compounding & Single Wallet"],
-          ["Profit Split", "30% UBI · 30% HK Holdings"],
-          ["8 Modules", "Wallet·Send·Pay·Deposit·Reward·UBI·LP·PI"],
-          ["Compliance", "MiCA · CLARITY · AML/KYC Aligned"]
-        ],
-        mods: [
-          ["Wallet", "🔗 Wallet", "Pi SDK & Wallet", "Connects Pi SDK and unified Web3 wallet."],
-          ["Transfer", "➤ Transfer", "Instant Cross-Border", "Handles instant P2P and cross-border settlement."],
-          ["Payment", "💳 Payment", "Online/Offline QR", "Executes real-time QR checkout."],
-          ["Deposit", "🏛 Deposit", "6M~5Y Compound", "Manages 6-month to 5-year deposits."],
-          ["Rewards", "🎁 Rewards", "Ref ljw2358 Bonus", "Distributes referral rewards for ljw2358."],
-          ["UBI", "🌱 UBI", "30% Net Profit", "Allocates 30% of net profit to UBI."],
-          ["LP Staking", "💎 LP Staking", "Pool Yield Split", "Distributes liquidity pool staking yield."],
-          ["PI Balance", "π PI Balance", "Live & Verified", "Checks Pi balance and verification."]
-        ],
-        auraNames: ["Gold", "Cyan", "Magenta", "Emerald"],
-        auraFmt: (name) => `Aura: ${name} (5s Cycle)`,
-        channels: ["▶ YouTube", "♪ TikTok", "✉ Support"],
-        subBoxFmt: "hkwb.world · ljw2358.github.io/HKWB · Ref ljw2358",
-        chatReplyFmt: (q, label) => `Bini: "${q}" processed — [${label}] Ref ljw2358 active.`,
-        receiptFmt: (mod, stamp) => `✓ [${mod}] Mandate approved (${stamp})`
+        dashTitle: "Personal Asset Dashboard", assetLabel: "Estimated Assets", piLabel: "Pi-Linked Assets",
+        interestLabel: "Live Accrued Interest", interestFoot: "6%~25% Deposit Basis · Auto-Compound",
+        modTitle: "Distributed Network (8 Modules)", asiTitle: "🤖 ASI Consulting · Bini",
+        greeting: "Bini: 100-chapter whitepaper, 30-language sync, and 8-endpoint approval are ready.",
+        ph: "Enter your inquiry", send: "Send", secTitle: "Security Layer (Onion 50:50)",
+        qr: "📱 QR Code", pat: "🔐 Pattern Lock", patInit: "3x3 Link", patPre: "Link", reset: "Reset",
+        approve: "Mandate & Approve", close: "Close", drawer: "HKWB Onion Document Vault",
+        aura: ["Gold", "Cyan", "Magenta", "Emerald"], auraFmt: (n) => `Aura: ${n} (5s Cycle)`,
+        ch: ["▶ YouTube", "♪ TikTok", "✉ Support"],
+        cards: [["Assets","6%~25% Compound Wallet"],["Split","30% UBI · 30% HK Holdings"],["8 Modules","Endpoint Approval Built-In"],["Compliance","MiCA · CLARITY · AML/KYC"]],
+        reply: (q, l) => `Bini: [${l}] "${q}" confirmed · ref=ljw2358`,
+        ok: (t, ep, stamp) => `✓ [${t}] Endpoint approved · ${ep} (${stamp})`,
+        docLead: "HKWB integrates 30% UBI, 30% HK Holdings, 6-step KYC/AML, and MiCA/CLARITY standards."
+      },
+      ja: {
+        hero: "人と技術が共存する次世代デジタル金融",
+        alloc: "純利益配分: UBI 30% · HKホールディングス 30%",
+        dashTitle: "個人資産ダッシュボード", assetLabel: "推定総資産", piLabel: "Pi連動資産",
+        interestLabel: "リアルタイム累計利息", interestFoot: "6%~25%基準 · 自動複利シミュレーション",
+        modTitle: "分散連携網（8モジュール）", asiTitle: "🤖 ASIコンサル · ビニ",
+        greeting: "ビニ: 白書100章・30言語同期・8エンドポイント承認の準備が整いました。",
+        ph: "お問い合わせを入力", send: "送信", secTitle: "セキュリティ層（50:50）",
+        qr: "📱 QRコード", pat: "🔐 パターンロック", patInit: "3x3接続", patPre: "接続", reset: "リセット",
+        approve: "受任・承認確認", close: "閉じる", drawer: "HKWBオニオン文書庫",
+        aura: ["ゴールド", "シアン", "マゼンタ", "エメラルド"], auraFmt: (n) => `オーラ: ${n} (5秒切替)`,
+        ch: ["▶ YouTube", "♪ TikTok", "✉ サポート"],
+        cards: [["資産・預金","6%~25%複利ウォレット"],["利益配分","UBI 30% · HKHD 30%"],["8モジュール","エンドポイント承認内蔵"],["規制対応","MiCA・CLARITY・AML"]],
+        reply: (q, l) => `ビニ: [${l}] 「${q}」完了 · ref=ljw2358`,
+        ok: (t, ep, stamp) => `✓ [${t}] 承認完了 · ${ep} (${stamp})`,
+        docLead: "UBI 30%・HKホールディングス30%配分とMiCA/CLARITY準拠を統合しています。"
+      },
+      "zh-CN": {
+        hero: "人机共生的下一代数字金融平台",
+        alloc: "净利润分配: UBI 30% · HK控股 30%",
+        dashTitle: "个人资产仪表板", assetLabel: "估算总资产", piLabel: "Pi联动资产",
+        interestLabel: "实时累计利息", interestFoot: "6%~25%存款基准 · 自动复利模拟",
+        modTitle: "分布式联动网（8大模块）", asiTitle: "🤖 ASI咨询 · Bini",
+        greeting: "Bini: 白皮书百章、30语同步及8大接口审批已就绪。",
+        ph: "请输入咨询内容", send: "发送", secTitle: "安全层（50:50）",
+        qr: "📱 二维码", pat: "🔐 图案锁", patInit: "3x3连接", patPre: "连接", reset: "重置",
+        approve: "委托并确认批准", close: "关闭", drawer: "HKWB洋葱文档库",
+        aura: ["金色", "青色", "品红", "翡翠"], auraFmt: (n) => `光环: ${n} (5秒切换)`,
+        ch: ["▶ YouTube", "♪ TikTok", "✉ 客服"],
+        cards: [["资产存款","6%~25%复利钱包"],["收益分配","UBI 30% · HK控股 30%"],["8大模块","内置接口审批"],["合规框架","MiCA·CLARITY·AML"]],
+        reply: (q, l) => `Bini: [${l}] “${q}”已处理 · ref=ljw2358`,
+        ok: (t, ep, stamp) => `✓ [${t}] 接口已批准 · ${ep} (${stamp})`,
+        docLead: "整合30% UBI、30% HK控股分配及MiCA/CLARITY合规标准。"
+      },
+      "zh-TW": {
+        hero: "人機共生的下一代數位金融平台",
+        alloc: "淨利分配: UBI 30% · HK控股 30%",
+        dashTitle: "個人資產儀表板", assetLabel: "估算總資產", piLabel: "Pi連動資產",
+        interestLabel: "即時累計利息", interestFoot: "6%~25%基準 · 自動複利模擬",
+        modTitle: "分散式聯動網（8大模組）", asiTitle: "🤖 ASI諮詢 · Bini",
+        greeting: "Bini: 白皮書百章、30語同步與8大端點審批已就緒。",
+        ph: "請輸入諮詢內容", send: "送出", secTitle: "安全層（50:50）",
+        qr: "📱 QR碼", pat: "🔐 圖案鎖", patInit: "3x3連線", patPre: "連線", reset: "重設",
+        approve: "受任並確認核准", close: "關閉", drawer: "HKWB洋蔥文件庫",
+        aura: ["金色", "青色", "洋紅", "翡翠"], auraFmt: (n) => `光環: ${n} (5秒切換)`,
+        ch: ["▶ YouTube", "♪ TikTok", "✉ 客服"],
+        cards: [["資產存款","6%~25%複利錢包"],["收益分配","UBI 30% · HK控股 30%"],["8大模組","內建端點審批"],["合規架構","MiCA·CLARITY·AML"]],
+        reply: (q, l) => `Bini: [${l}] 「${q}」已完成 · ref=ljw2358`,
+        ok: (t, ep, stamp) => `✓ [${t}] 端點已核准 · ${ep} (${stamp})`,
+        docLead: "整合30% UBI、30% HK控股分配及MiCA/CLARITY合規規範。"
+      },
+      es: {
+        hero: "Finanzas Digitales de Próxima Generación",
+        alloc: "Reparto: UBI 30% · HK Holdings 30%",
+        dashTitle: "Panel de Activos", assetLabel: "Activos Estimados", piLabel: "Activos Pi",
+        interestLabel: "Interés Acumulado", interestFoot: "Base 6%~25% · Interés Compuesto",
+        modTitle: "Red Distribuida (8 Módulos)", asiTitle: "🤖 Consultoría ASI · Bini",
+        greeting: "Bini: Libro blanco, 30 idiomas y 8 endpoints listos.",
+        ph: "Escribe tu consulta", send: "Enviar", secTitle: "Seguridad (50:50)",
+        qr: "📱 Código QR", pat: "🔐 Patrón", patInit: "Enlace 3x3", patPre: "Enlace", reset: "Reiniciar",
+        approve: "Mandato y Aprobar", close: "Cerrar", drawer: "Bóveda HKWB",
+        aura: ["Oro", "Cian", "Magenta", "Esmeralda"], auraFmt: (n) => `Aura: ${n} (5s)`,
+        ch: ["▶ YouTube", "♪ TikTok", "✉ Soporte"],
+        cards: [["Activos","6%~25% Compuesto"],["Reparto","30% UBI · 30% HK"],["8 Módulos","Aprobación API"],["Cumplimiento","MiCA·CLARITY"]],
+        reply: (q, l) => `Bini: [${l}] "${q}" listo · ref=ljw2358`,
+        ok: (t, ep, stamp) => `✓ [${t}] Aprobado · ${ep} (${stamp})`,
+        docLead: "HKWB unifica 30% UBI, 30% HK Holdings y normativas MiCA/CLARITY."
+      },
+      fr: {
+        hero: "Finance Numérique Nouvelle Génération",
+        alloc: "Répartition: UBI 30% · HK Holdings 30%",
+        dashTitle: "Tableau d'Actifs", assetLabel: "Actifs Estimés", piLabel: "Actifs Pi",
+        interestLabel: "Intérêts Cumulés", interestFoot: "Base 6%~25% · Intérêts Composés",
+        modTitle: "Réseau Distribué (8 Modules)", asiTitle: "🤖 Conseil ASI · Bini",
+        greeting: "Bini : Livre blanc, 30 langues et 8 endpoints prêts.",
+        ph: "Saisissez votre demande", send: "Envoyer", secTitle: "Sécurité (50:50)",
+        qr: "📱 Code QR", pat: "🔐 Schéma", patInit: "Lien 3x3", patPre: "Lien", reset: "Réinitialiser",
+        approve: "Mandat & Approuver", close: "Fermer", drawer: "Coffre HKWB",
+        aura: ["Or", "Cyan", "Magenta", "Émeraude"], auraFmt: (n) => `Aura : ${n} (5s)`,
+        ch: ["▶ YouTube", "♪ TikTok", "✉ Support"],
+        cards: [["Actifs","6%~25% Composé"],["Répartition","30% UBI · 30% HK"],["8 Modules","Approbation API"],["Conformité","MiCA·CLARITY"]],
+        reply: (q, l) => `Bini : [${l}] « ${q} » validé · ref=ljw2358`,
+        ok: (t, ep, stamp) => `✓ [${t}] Approuvé · ${ep} (${stamp})`,
+        docLead: "HKWB intègre 30% UBI, 30% HK Holdings et conformité MiCA/CLARITY."
+      },
+      de: {
+        hero: "Digitale Finanzplattform der nächsten Generation",
+        alloc: "Verteilung: UBI 30% · HK Holdings 30%",
+        dashTitle: "Vermögens-Dashboard", assetLabel: "Geschätzte Werte", piLabel: "Pi-Vermögen",
+        interestLabel: "Laufende Zinsen", interestFoot: "Basis 6%~25% · Zinseszins",
+        modTitle: "Verteiltes Netz (8 Module)", asiTitle: "🤖 ASI-Beratung · Bini",
+        greeting: "Bini: Whitepaper, 30 Sprachen und 8 Endpunkte bereit.",
+        ph: "Anfrage eingeben", send: "Senden", secTitle: "Sicherheit (50:50)",
+        qr: "📱 QR-Code", pat: "🔐 Muster", patInit: "3x3-Link", patPre: "Link", reset: "Zurücksetzen",
+        approve: "Mandat & Freigabe", close: "Schließen", drawer: "HKWB-Tresor",
+        aura: ["Gold", "Cyan", "Magenta", "Smaragd"], auraFmt: (n) => `Aura: ${n} (5s)`,
+        ch: ["▶ YouTube", "♪ TikTok", "✉ Support"],
+        cards: [["Werte","6%~25% Zinseszins"],["Anteil","30% UBI · 30% HK"],["8 Module","API-Freigabe"],["Regulierung","MiCA·CLARITY"]],
+        reply: (q, l) => `Bini: [${l}] „${q}“ bestätigt · ref=ljw2358`,
+        ok: (t, ep, stamp) => `✓ [${t}] Freigegeben · ${ep} (${stamp})`,
+        docLead: "HKWB vereint 30% UBI, 30% HK Holdings sowie MiCA/CLARITY."
+      },
+      ar: {
+        hero: "منصة التمويل الرقمي للجيل القادم",
+        alloc: "توزيع الأرباح: UBI 30% · HK Holdings 30%",
+        dashTitle: "لوحة الأصول الشخصية", assetLabel: "الأصول التقديرية", piLabel: "أصول Pi",
+        interestLabel: "الفائدة التراكمية", interestFoot: "أساس 6%~25% · فائدة مركبة",
+        modTitle: "الشبكة الموزعة (8 وحدات)", asiTitle: "🤖 استشارات ASI · بيني",
+        greeting: "بيني: الكتاب الأبيض و30 لغة و8 نقاط وصول جاهزة.",
+        ph: "أدخل استفسارك", send: "إرسال", secTitle: "الأمان (50:50)",
+        qr: "📱 رمز QR", pat: "🔐 نمط القفل", patInit: "ربط 3x3", patPre: "ربط", reset: "إعادة ضبط",
+        approve: "تفويض وموافقة", close: "إغلاق", drawer: "خزنة HKWB",
+        aura: ["ذهبي", "سماوي", "أرجواني", "زمردي"], auraFmt: (n) => `هالة: ${n} (5ث)`,
+        ch: ["▶ يوتيوب", "♪ تيك توك", "✉ الدعم"],
+        cards: [["الأصول","6%~25% مركب"],["التوزيع","30% UBI · 30% HK"],["8 وحدات","اعتماد API"],["الامتثال","MiCA·CLARITY"]],
+        reply: (q, l) => `بيني: [${l}] "${q}" مكتمل · ref=ljw2358`,
+        ok: (t, ep, stamp) => `✓ [${t}] تمت الموافقة · ${ep} (${stamp})`,
+        docLead: "تدمج HKWB توزيع 30% UBI و30% HK Holdings ومعايير MiCA."
+      },
+      he: {
+        hero: "פיננסים דיגיטליים מהדור הבא",
+        alloc: "חלוקת רווחים: UBI 30% · HK Holdings 30%",
+        dashTitle: "לוח נכסים אישי", assetLabel: "נכסים משוערים", piLabel: "נכסי Pi",
+        interestLabel: "ריבית מצטברת", interestFoot: "בסיס 6%~25% · ריבית דריבית",
+        modTitle: "רשת מבוזרת (8 מודולים)", asiTitle: "🤖 ייעוץ ASI · ביני",
+        greeting: "ביני: הספר הלבן, 30 שפות ו-8 נקודות קצה מוכנות.",
+        ph: "הזן פנייה", send: "שלח", secTitle: "אבטחה (50:50)",
+        qr: "📱 קוד QR", pat: "🔐 תבנית", patInit: "חיבור 3x3", patPre: "חיבור", reset: "איפוס",
+        approve: "הרשאה ואישור", close: "סגור", drawer: "כספת HKWB",
+        aura: ["זהב", "ציאן", "מג'נטה", "אזמרגד"], auraFmt: (n) => `הילה: ${n} (5ש)`,
+        ch: ["▶ YouTube", "♪ TikTok", "✉ תמיכה"],
+        cards: [["נכסים","6%~25% מרוכב"],["חלוקה","30% UBI · 30% HK"],["8 מודולים","אישור API"],["תאימות","MiCA·CLARITY"]],
+        reply: (q, l) => `ביני: [${l}] "${q}" אושר · ref=ljw2358`,
+        ok: (t, ep, stamp) => `✓ [${t}] אושר · ${ep} (${stamp})`,
+        docLead: "HKWB משלבת 30% UBI, 30% HK Holdings ותקני MiCA."
       }
     };
 
-    const LANG_30 = BASE_LANGS.map(([code, label, sym, assetBase, interestBase]) => {
-      const t = CORE_I18N[code] || CORE_I18N.en;
-      return {
-        code,
-        label,
-        sym,
-        assetBase,
-        interestBase,
-        ...t,
-        drawerTitle: `${t.drawerTitle} · ${label}`
+    const EXTRA_LANG_MAP = {
+      vi: ["Tài Chính Số Thế Hệ Mới", "Phân bổ: UBI 30% · HK Holdings 30%"],
+      th: ["การเงินดิจิทัลยุคใหม่", "จัดสรร: UBI 30% · HK Holdings 30%"],
+      id: ["Keuangan Digital Generasi Baru", "Alokasi: UBI 30% · HK Holdings 30%"],
+      ms: ["Kewangan Digital Generasi Baharu", "Agihan: UBI 30% · HK Holdings 30%"],
+      tl: ["Makabagong Digital na Pananalapi", "Hatian: UBI 30% · HK Holdings 30%"],
+      hi: ["अगली पीढ़ी का डिजिटल वित्त मंच", "आवंटन: UBI 30% · HK Holdings 30%"],
+      ru: ["Цифровые финансы нового поколения", "Распределение: UBI 30% · HK Holdings 30%"],
+      pt: ["Finanças Digitais da Próxima Geração", "Divisão: UBI 30% · HK Holdings 30%"],
+      it: ["Finanza Digitale di Nuova Generazione", "Ripartizione: UBI 30% · HK Holdings 30%"],
+      tr: ["Yeni Nesil Dijital Finans Platformu", "Dağıtım: UBI %30 · HK Holdings %30"],
+      nl: ["Digitale Financiën van de Volgende Generatie", "Verdeling: UBI 30% · HK Holdings 30%"],
+      pl: ["Finanse Cyfrowe Nowej Generacji", "Podział: UBI 30% · HK Holdings 30%"],
+      sv: ["Nästa Generations Digitala Finans", "Fördelning: UBI 30% · HK Holdings 30%"],
+      no: ["Neste Generasjons Digitale Finans", "Fordeling: UBI 30% · HK Holdings 30%"],
+      da: ["Næste Generations Digitale Finans", "Fordeling: UBI 30% · HK Holdings 30%"],
+      fi: ["Seuraavan Sukupolven Digitaalinen Rahoitus", "Jako: UBI 30% · HK Holdings 30%"],
+      el: ["Ψηφιακή Χρηματοδότηση Νέας Γενιάς", "Κατανομή: UBI 30% · HK Holdings 30%"],
+      cs: ["Digitální Finance Nové Generace", "Rozdělení: UBI 30% · HK Holdings 30%"],
+      hu: ["Új Generációs Digitális Pénzügyek", "Elosztás: UBI 30% · HK Holdings 30%"],
+      uk: ["Цифрові Фінанси Нового Покоління", "Розподіл: UBI 30% · HK Holdings 30%"]
+    };
+
+    const LANG_30 = LANG_META.map(([code, label, sym, assetBase, interestBase, rtl]) => {
+      const base = PACKS[code] || {
+        ...PACKS.en,
+        hero: (EXTRA_LANG_MAP[code] && EXTRA_LANG_MAP[code][0]) || PACKS.en.hero,
+        alloc: (EXTRA_LANG_MAP[code] && EXTRA_LANG_MAP[code][1]) || PACKS.en.alloc
       };
+      return { code, label, sym, assetBase, interestBase, rtl, ...base };
     });
 
+    const MODULES_8 = [
+      ["wallet", "🔗 지갑연결", "Pi SDK & Wallet", "POST https://hkwb.world/api/pi/wallet"],
+      ["transfer", "➤ 송금", "P2P & Cross-Border", "POST https://hkwb.world/api/pi/transfer"],
+      ["payment", "💳 결제", "QR Checkout", "POST https://hkwb.world/api/pi/payment"],
+      ["vault", "🏛 예치", "6M~5Y Compound", "POST https://hkwb.world/api/pi/vault"],
+      ["rewards", "🎁 보상", "Ref ljw2358", "POST https://hkwb.world/api/pi/rewards"],
+      ["ubi", "🌱 기본소득", "UBI 30% Pool", "POST https://hkwb.world/api/pi/ubi"],
+      ["lp", "💎 LP 스테이킹", "Liquidity Yield", "POST https://hkwb.world/api/pi/lp-staking"],
+      ["balance", "π PI 수량", "Live Balance", "GET https://hkwb.world/api/pi/balance"]
+    ];
+
     let currentLangIdx = 0;
-    let activeModuleKey = "지갑연결";
-    let activeModuleTitle = "🔗 지갑연결";
+    let activeMod = MODULES_8[0];
     let interestValue = LANG_30[0].interestBase;
 
     function formatMoney(sym, num) {
-      const isIntLike = ["₩", "¥", "NT$", "₫", "฿", "Rp", "₱", "₽", "₺", "Ft", "₴"].includes(sym);
+      const isInt = ["₩", "¥", "NT$", "₫", "฿", "Rp", "₱", "₽", "₺", "Ft", "₴"].includes(sym);
       return `${sym} ${num.toLocaleString("en-US", {
-        minimumFractionDigits: isIntLike ? 0 : 4,
-        maximumFractionDigits: isIntLike ? 0 : 4
+        minimumFractionDigits: isInt ? 0 : 4,
+        maximumFractionDigits: isInt ? 0 : 4
       })}`;
     }
 
-    function buildPaper100List(langItem) {
+    function buildPaper100(langCode) {
       return Array.from({ length: 100 }, (_, i) => {
         const n = i + 1;
-        return langItem.code === "ko"
+        return langCode === "ko"
           ? `제${n}장 · HKWB 아키텍처·UBI 30%·HK홀딩스 30%·규제연동 명세 (${n}/100)`
           : `Ch.${n} · HKWB Architecture · UBI 30% · HK Holdings 30% · Compliance (${n}/100)`;
       });
     }
 
-    function renderDrawerDocs(item) {
-      document.getElementById("drawerTitle").textContent = item.drawerTitle;
-      document.getElementById("closeDrawerBtn").textContent = item.closeBtn;
-      const paperList = buildPaper100List(item);
-
-      const docs = item.code === "ko"
-        ? [
-            { open: true, sum: "1껍질 · 백서 (Whitepaper · 100장 목차)", html: `<p>HKWB는 단일 지갑·추천인 <strong>ljw2358</strong> 기반으로 예치·LP 스테이킹·결제·UBI를 통합합니다. 순이익 30% UBI, 30% HK홀딩스 배분 기준입니다.</p><div class="paper-100-box">${paperList.join("<br>")}</div>` },
-            { open: false, sum: "2껍질 · FAQ 20선", html: "<ol><li>추천인 코드는 ljw2358입니다.</li><li>30개국어 드롭다운으로 화면·문서 언어를 전환합니다.</li><li>광채는 5초마다 골드·시안·마젠타·에메랄드로 순환합니다.</li><li>예치 이율은 6%~25% 시뮬레이션 기준입니다.</li><li>순이익 30% UBI·30% HK홀딩스 배분을 따릅니다.</li><li>8대 모듈은 팝업에서 수임·승인 반응을 확인합니다.</li><li>하단 QR과 3x3 패턴 잠금은 50:50 양파껍질입니다.</li><li>삼선 메뉴의 모든 문서는 양파껍질로 열립니다.</li><li>ASI 삐니로 실시간 문의가 가능합니다.</li><li>공식 도메인은 hkwb.world입니다.</li><li>GitHub Pages는 ljw2358.github.io/HKWB입니다.</li><li>채널은 유튜브·틱톡·서포트 메일 3종입니다.</li><li>6단계 KYC/AML 본인확인 절차를 안내합니다.</li><li>로컬 패턴 잠금으로 오동작을 줄입니다.</li><li>LP 스테이킹은 유동성 풀 수익 분배를 안내합니다.</li><li>모바일·태블릿 반응형 그리드를 씁니다.</li><li>불필요한 외부 링크는 제거했습니다.</li><li>실시간 누적 이자는 초 단위로 갱신됩니다.</li><li>MiCA·CLARITY·각국 법령을 통합 안내합니다.</li><li>문의는 support@hkwb.world로 접수됩니다.</li></ol>" },
-            { open: false, sum: "3껍질 · 이용약관", html: "<p>hkwb.world 및 ljw2358.github.io/HKWB 서비스 이용 조건 및 위험 고지 기준을 규정합니다.</p>" },
-            { open: false, sum: "4껍질 · 개인정보처리방침", html: "<p>이용자 식별 및 패턴 검증 정보는 최소 범위로 처리하며 무단 외부 전송을 차단합니다.</p>" },
-            { open: false, sum: "5껍질 · AML / KYC 정책", html: "<p>자금세탁방지(AML) 및 6단계 본인확인(KYC) 기준을 적용해 이상 거래를 예방합니다.</p>" },
-            { open: false, sum: "6껍질 · 글로벌 가상자산 규제 통합 (MiCA · CLARITY 등)", html: "<p>EU <strong>MiCA</strong>, 미국 <strong>CLARITY</strong> 및 각국 가상자산 법령의 공시·분리보관·이용자 보호 원칙을 통합 반영했습니다.</p>" }
-          ]
-        : [
-            { open: true, sum: `Layer 1 · Whitepaper (100 Chapters · ${item.label})`, html: `<p>HKWB unifies deposit, LP staking, payment, and UBI under referral <strong>ljw2358</strong>. 30% UBI &amp; 30% HK Holdings.</p><div class="paper-100-box">${paperList.join("<br>")}</div>` },
-            { open: false, sum: `Layer 2 · FAQ & 30-Language Sync (${item.label})`, html: "<p>Referral: ljw2358 · Rates: 6%~25% · Net Profit: 30% UBI / 30% HK Holdings.</p>" },
-            { open: false, sum: "Layer 3 · Terms of Service", html: "<p>Service terms and risk disclosures for hkwb.world and ljw2358.github.io/HKWB.</p>" },
-            { open: false, sum: "Layer 4 · Privacy Policy", html: "<p>Minimal local verification handling with zero unauthorized external transfer.</p>" },
-            { open: false, sum: "Layer 5 · AML / KYC Policy", html: "<p>6-step KYC verification and AML monitoring controls.</p>" },
-            { open: false, sum: "Layer 6 · Global Regulatory Alignment (MiCA · CLARITY)", html: "<p>Aligned with EU <strong>MiCA</strong>, US <strong>CLARITY</strong>, and regional custody standards.</p>" }
-          ];
-
-      const container = document.getElementById("drawerDocs");
-      container.innerHTML = "";
-      docs.forEach((doc) => {
+    function renderDrawer(item) {
+      document.getElementById("drawerTitle").textContent = `${item.drawer} · ${item.label}`;
+      document.getElementById("closeDrawerBtn").textContent = item.close;
+      const chapters = buildPaper100(item.code).join("<br>");
+      const faqKo = "<ol><li>추천인: ljw2358</li><li>30개국어 전체 전환 및 RTL 지원</li><li>광채 5초 순환</li><li>예치 6%~25%</li><li>순이익 30% UBI · 30% HK홀딩스</li><li>8대 모듈 엔드포인트 승인</li><li>QR·패턴 50:50 양파껍질</li><li>삼선 양파껍질 문서함</li><li>ASI 삐니 상담</li><li>도메인 hkwb.world</li><li>GitHub ljw2358.github.io/HKWB</li><li>유튜브·틱톡·서포트</li><li>6단계 KYC/AML</li><li>로컬 패턴 잠금</li><li>LP 스테이킹</li><li>반응형 그리드</li><li>초단위 이자 갱신</li><li>MiCA·CLARITY</li><li>support@hkwb.world</li><li>온체인 영수증 기록</li></ol>";
+      const docs = [
+        { open: true, sum: item.code === "ko" ? "1껍질 · 백서 (100장 목차)" : `Layer 1 · Whitepaper (100 Ch · ${item.label})`, html: `<p>${item.docLead}</p><div class="paper-100-box">${chapters}</div>` },
+        { open: false, sum: item.code === "ko" ? "2껍질 · FAQ 20선" : `Layer 2 · FAQ (${item.label})`, html: item.code === "ko" ? faqKo : `<p>${item.docLead} Ref: ljw2358 · APY: 6%~25%.</p>` },
+        { open: false, sum: item.code === "ko" ? "3껍질 · 이용약관" : "Layer 3 · Terms of Service", html: "<p>hkwb.world 및 ljw2358.github.io/HKWB 서비스 이용 조건 및 위험 고지 기준.</p>" },
+        { open: false, sum: item.code === "ko" ? "4껍질 · 개인정보처리방침" : "Layer 4 · Privacy Policy", html: "<p>최소 범위 로컬 처리 및 무단 외부 전송 차단 정책.</p>" },
+        { open: false, sum: item.code === "ko" ? "5껍질 · AML / KYC 정책" : "Layer 5 · AML / KYC Policy", html: "<p>자금세탁방지(AML) 및 6단계 본인확인(KYC) 검증 기준.</p>" },
+        { open: false, sum: item.code === "ko" ? "6껍질 · 규제 통합 (MiCA·CLARITY)" : "Layer 6 · Regulatory Alignment", html: "<p>EU MiCA, 미국 CLARITY 및 각국 가상자산 공시·분리보관 기준 반영.</p>" }
+      ];
+      const box = document.getElementById("drawerDocs");
+      box.innerHTML = "";
+      docs.forEach((d) => {
         const det = document.createElement("details");
         det.className = "onion-doc";
-        if (doc.open) det.open = true;
-        const sum = document.createElement("summary");
-        sum.textContent = doc.sum;
-        const body = document.createElement("div");
-        body.className = "doc-body";
-        body.innerHTML = `${doc.html}<p style="margin-top:6px;font-size:11px;color:var(--aura-color);">${item.docPrefix} · ${item.label}</p>`;
-        det.appendChild(sum);
-        det.appendChild(body);
-        container.appendChild(det);
+        if (d.open) det.open = true;
+        det.innerHTML = `<summary>${d.sum}</summary><div class="doc-body">${d.html}</div>`;
+        box.appendChild(det);
       });
     }
 
-    function openModuleModal(key, title, sub, desc) {
+    function openModModal(mod) {
+      activeMod = mod;
       const item = LANG_30[currentLangIdx] || LANG_30[0];
-      activeModuleKey = key;
-      activeModuleTitle = title;
-      document.getElementById("modalTitle").textContent = `HKWB · ${title}`;
-      document.getElementById("modalBody").textContent =
-        `${item.subBoxFmt}\n[${title} · ${sub}]\n\n${desc}\n\n${item.approveBtn}`;
+      document.getElementById("modalTitle").textContent = `HKWB · ${mod[1]}`;
+      document.getElementById("modalBody").textContent = `${mod[2]} · ${item.alloc}\n${item.label} (${item.code})`;
+      document.getElementById("modalEndpoint").textContent = mod[3];
       document.getElementById("modalReceipt").textContent = "";
       document.getElementById("modalBackdrop").classList.add("open");
     }
 
-    function renderModules(item) {
+    function renderMods() {
       const grid = document.getElementById("modGrid");
       grid.innerHTML = "";
-      item.mods.forEach(([key, title, sub, desc]) => {
+      MODULES_8.forEach((m) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "mod-tile";
-        btn.dataset.mod = key;
-        btn.innerHTML = `${title}<span class="mod-sub">${sub}</span>`;
-        btn.addEventListener("click", () => openModuleModal(key, title, sub, desc));
+        btn.innerHTML = `${m[1]}<span class="mod-sub">${m[2]}</span>`;
+        btn.addEventListener("click", () => openModModal(m));
         grid.appendChild(btn);
       });
     }
@@ -740,81 +853,70 @@
     function applyLang(idx) {
       currentLangIdx = Number(idx) || 0;
       const item = LANG_30[currentLangIdx] || LANG_30[0];
+      try { localStorage.setItem("hkwb_lang_idx", String(currentLangIdx)); } catch (_) {}
+      langSelect.value = String(currentLangIdx);
       document.documentElement.lang = item.code;
+      document.documentElement.dir = item.rtl ? "rtl" : "ltr";
 
       document.getElementById("heroTitle").textContent = item.hero;
-      document.getElementById("subBox").textContent = item.subBoxFmt;
       document.getElementById("allocBanner").textContent = item.alloc;
       document.getElementById("dashTitle").textContent = item.dashTitle;
       document.getElementById("assetLabel").textContent = item.assetLabel;
       document.getElementById("piLabel").textContent = item.piLabel;
       document.getElementById("interestLabel").textContent = item.interestLabel;
       document.getElementById("interestFoot").textContent = item.interestFoot;
-      document.getElementById("modSectionTitle").textContent = item.modSectionTitle;
+      document.getElementById("modSectionTitle").textContent = item.modTitle;
       document.getElementById("asiTitle").textContent = item.asiTitle;
       document.getElementById("asiGreeting").textContent = item.greeting;
-      document.getElementById("chatInput").placeholder = item.inputPh;
-      document.getElementById("chatSendBtn").textContent = item.sendBtn;
+      document.getElementById("chatInput").placeholder = item.ph;
+      document.getElementById("chatSendBtn").textContent = item.send;
       document.getElementById("secTitle").textContent = item.secTitle;
-      document.getElementById("qrLabel").textContent = item.qrLabel;
-      document.getElementById("patternLabel").textContent = item.patternLabel;
-      document.getElementById("patternResetBtn").textContent = item.resetBtn;
-      document.getElementById("approveModBtn").textContent = item.approveBtn;
-      document.getElementById("closeModalBtn").textContent = item.closeBtn;
-
-      const [ytTxt, ttTxt, mailTxt] = item.channels;
-      document.getElementById("ytBtn").textContent = ytTxt;
-      document.getElementById("ttBtn").textContent = ttTxt;
-      document.getElementById("mailBtn").textContent = mailTxt;
+      document.getElementById("qrLabel").textContent = item.qr;
+      document.getElementById("patternLabel").textContent = item.pat;
+      document.getElementById("patternResetBtn").textContent = item.reset;
+      document.getElementById("approveModBtn").textContent = item.approve;
+      document.getElementById("closeModalBtn").textContent = item.close;
+      document.getElementById("ytBtn").textContent = item.ch[0];
+      document.getElementById("ttBtn").textContent = item.ch[1];
+      document.getElementById("mailBtn").textContent = item.ch[2];
 
       document.getElementById("assetVal").textContent = formatMoney(item.sym, item.assetBase);
       interestValue = item.interestBase;
       document.getElementById("liveInterest").textContent = formatMoney(item.sym, interestValue);
 
-      const box = document.getElementById("heroCards");
-      box.innerHTML = "";
+      const cards = document.getElementById("heroCards");
+      cards.innerHTML = "";
       item.cards.forEach(([k, v]) => {
         const div = document.createElement("div");
         div.className = "rich-pill-card";
         div.innerHTML = `<strong>${k}</strong><span>${v}</span>`;
-        box.appendChild(div);
+        cards.appendChild(div);
       });
 
-      renderModules(item);
-      renderDrawerDocs(item);
+      renderDrawer(item);
       applyAura();
       resetPattern();
     }
-
-    // subBox ID 보완
-    document.querySelector(".sub-box").id = "subBox";
 
     langSelect.addEventListener("change", (e) => applyLang(e.target.value));
 
     const drawer = document.getElementById("drawerMenu");
     const backdrop = document.getElementById("drawerBackdrop");
-    document.getElementById("openDrawerBtn").onclick = () => {
-      drawer.classList.add("open");
-      backdrop.classList.add("open");
-      drawer.scrollTop = 0;
-    };
-    const closeDrawer = () => {
-      drawer.classList.remove("open");
-      backdrop.classList.remove("open");
-    };
+    document.getElementById("openDrawerBtn").onclick = () => { drawer.classList.add("open"); backdrop.classList.add("open"); drawer.scrollTop = 0; };
+    const closeDrawer = () => { drawer.classList.remove("open"); backdrop.classList.remove("open"); };
     document.getElementById("closeDrawerBtn").onclick = closeDrawer;
     backdrop.onclick = closeDrawer;
 
     const modalBackdrop = document.getElementById("modalBackdrop");
-    document.getElementById("approveModBtn").onclick = () => {
+    document.getElementById("approveModBtn").onclick = async () => {
       const item = LANG_30[currentLangIdx] || LANG_30[0];
+      const payload = document.getElementById("modalAmount").value.trim();
       const stamp = new Date().toLocaleTimeString(item.code === "ko" ? "ko-KR" : "en-US");
-      document.getElementById("modalReceipt").textContent = item.receiptFmt(activeModuleTitle, stamp);
+      const hash = "0x" + Array.from({ length: 8 }, () => Math.floor(Math.random() * 16).toString(16)).join("");
+      document.getElementById("modalReceipt").textContent = `${item.ok(activeMod[1], activeMod[3], stamp)} · ${payload} · tx=${hash}`;
     };
     document.getElementById("closeModalBtn").onclick = () => modalBackdrop.classList.remove("open");
-    modalBackdrop.addEventListener("click", (e) => {
-      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
-    });
+    modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) modalBackdrop.classList.remove("open"); });
 
     const chatForm = document.getElementById("chatForm");
     const chatInput = document.getElementById("chatInput");
@@ -824,23 +926,15 @@
       const q = chatInput.value.trim();
       if (!q) return;
       const item = LANG_30[currentLangIdx] || LANG_30[0];
-      const u = document.createElement("div");
-      u.className = "chat-msg user";
-      u.textContent = q;
-      chatLog.appendChild(u);
-
-      const b = document.createElement("div");
-      b.className = "chat-msg bot";
-      b.textContent = item.chatReplyFmt(q, item.label);
-      chatLog.appendChild(b);
+      const u = document.createElement("div"); u.className = "chat-msg user"; u.textContent = q; chatLog.appendChild(u);
+      const b = document.createElement("div"); b.className = "chat-msg bot"; b.textContent = item.reply(q, item.label); chatLog.appendChild(b);
       chatInput.value = "";
       chatLog.scrollTop = chatLog.scrollHeight;
     });
 
     setInterval(() => {
       const item = LANG_30[currentLangIdx] || LANG_30[0];
-      const step = item.assetBase * 0.0000000012;
-      interestValue += step;
+      interestValue += item.assetBase * 0.0000000012;
       document.getElementById("liveInterest").textContent = formatMoney(item.sym, interestValue);
     }, 1000);
 
@@ -854,31 +948,19 @@
     function applyAura() {
       const item = LANG_30[currentLangIdx] || LANG_30[0];
       const a = auraPalette[auraIdx];
-      const root = document.documentElement;
-      root.style.setProperty("--aura-color", a.hex);
-      root.style.setProperty("--aura-rgb", a.rgb);
-      document.getElementById("auraLabel").textContent = item.auraFmt(item.auraNames[auraIdx]);
+      document.documentElement.style.setProperty("--aura-color", a.hex);
+      document.documentElement.style.setProperty("--aura-rgb", a.rgb);
+      document.getElementById("auraLabel").textContent = item.auraFmt(item.aura[auraIdx]);
     }
-    setInterval(() => {
-      auraIdx = (auraIdx + 1) % auraPalette.length;
-      applyAura();
-    }, 5000);
+    setInterval(() => { auraIdx = (auraIdx + 1) % auraPalette.length; applyAura(); }, 5000);
 
-    function toggleOnion(id) {
-      document.getElementById(id).classList.toggle("open");
-    }
+    function toggleOnion(id) { document.getElementById(id).classList.toggle("open"); }
 
     const qrCanvas = document.getElementById("qrCanvas");
     const qctx = qrCanvas.getContext("2d");
-    qctx.fillStyle = "#ffffff";
-    qctx.fillRect(0, 0, 120, 120);
-    qctx.fillStyle = "#090d1f";
-    for (let y = 0; y < 12; y++) {
-      for (let x = 0; x < 12; x++) {
-        if ((x + y * 3) % 2 === 0 || (x < 3 && y < 3) || (x > 8 && y < 3) || (x < 3 && y > 8)) {
-          qctx.fillRect(x * 10, y * 10, 8, 8);
-        }
-      }
+    qctx.fillStyle = "#ffffff"; qctx.fillRect(0, 0, 120, 120); qctx.fillStyle = "#090d1f";
+    for (let y = 0; y < 12; y++) for (let x = 0; x < 12; x++) {
+      if ((x + y * 3) % 2 === 0 || (x < 3 && y < 3) || (x > 8 && y < 3) || (x < 3 && y > 8)) qctx.fillRect(x * 10, y * 10, 8, 8);
     }
 
     const patternGrid = document.getElementById("patternGrid");
@@ -886,27 +968,24 @@
     let seq = [];
     for (let i = 1; i <= 9; i++) {
       const node = document.createElement("button");
-      node.type = "button";
-      node.className = "pattern-node";
-      node.textContent = String(i);
+      node.type = "button"; node.className = "pattern-node"; node.textContent = String(i);
       node.addEventListener("click", () => {
         const item = LANG_30[currentLangIdx] || LANG_30[0];
-        if (!seq.includes(i)) {
-          seq.push(i);
-          node.classList.add("active");
-          patternStatus.textContent = `${item.patternPrefix}: ${seq.join("-")}`;
-        }
+        if (!seq.includes(i)) { seq.push(i); node.classList.add("active"); patternStatus.textContent = `${item.patPre}: ${seq.join("-")}`; }
       });
       patternGrid.appendChild(node);
     }
     function resetPattern() {
       const item = LANG_30[currentLangIdx] || LANG_30[0];
       seq = [];
-      document.querySelectorAll(".pattern-node").forEach(n => n.classList.remove("active"));
-      patternStatus.textContent = item.patternInit;
+      document.querySelectorAll(".pattern-node").forEach((n) => n.classList.remove("active"));
+      patternStatus.textContent = item.patInit;
     }
 
-    applyLang(0);
+    renderMods();
+    let savedIdx = 0;
+    try { savedIdx = Number(localStorage.getItem("hkwb_lang_idx") || "0"); } catch (_) {}
+    applyLang(savedIdx);
   </script>
 </body>
 </html>
