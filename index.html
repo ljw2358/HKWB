@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKWB · HK-BANK 웹3 디지털 뱅킹</title>
+  <title>HKWB · HK-BANK 웹3 디지털 뱅킹 (Pi SDK)</title>
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
       --bg-navy: #07112b;
@@ -42,7 +43,8 @@
       border: 1px solid var(--line); border-radius: 10px;
       padding: 8px 12px; font-weight: 700; cursor: pointer; font-size: 0.95rem;
     }
-    .btn:hover { border-color: var(--gold); }
+    .btn:hover:not(:disabled) { border-color: var(--gold); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-gold { background: var(--gold); color: #07112b; border-color: var(--gold); }
     .badge {
       padding: 6px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
@@ -150,9 +152,10 @@
         <span id="langBadge" class="badge">KO (60개국어)</span>
       </div>
 
-      <div style="display:flex; gap:8px; align-items:center;">
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <span id="sdkBadge" class="badge">Pi SDK 확인 중</span>
         <span id="walletBadge" class="badge">지갑 미연결</span>
-        <button id="connectBtn" class="btn btn-gold" type="button">지갑 연결</button>
+        <button id="connectBtn" class="btn btn-gold" type="button">Pi 지갑 연결</button>
       </div>
     </div>
   </header>
@@ -205,7 +208,7 @@
 
     <section class="section" id="networkSection">
       <h2 id="netHeading">1. 8대 분산 연동망 (누르면 상세 팝업창 열림)</h2>
-      <p style="margin-top:0; color:var(--muted);">어려운 은행·블록체인 용어 대신 <strong>일상 비유</strong>로 적었습니다. 카드를 누르면 작동 방식과 승인 테스트 팝업이 열립니다.</p>
+      <p style="margin-top:0; color:var(--muted);">어려운 은행·블록체인 용어 대신 <strong>일상 비유</strong>로 적었습니다. 카드를 누르면 작동 방식과 Pi SDK·승인 테스트 팝업이 열립니다.</p>
       <div id="grid8" class="grid-8"></div>
     </section>
 
@@ -288,10 +291,10 @@
     <section class="section">
       <h2>5. ASI 삐니 고객센터</h2>
       <div id="chatLog" class="chat-log">
-        <div><strong>삐니:</strong> 혜공 형님, 예치가 뭔지, POST 주소가 뭔지, 8대 연동망이 어떻게 도는지 편하게 물어보세요!</div>
+        <div><strong>삐니:</strong> 혜공 형님, Pi SDK 연동 상태, 예치 뜻, POST 주소, 8대 연동망까지 편하게 물어보세요!</div>
       </div>
       <div class="sim-row">
-        <input id="chatInput" type="text" style="flex:1; min-width:220px;" placeholder="예: 예치 뜻 알려줘 / POST 주소가 뭐야?" />
+        <input id="chatInput" type="text" style="flex:1; min-width:220px;" placeholder="예: 예치 뜻 알려줘 / POST 주소가 뭐야? / SDK 상태" />
         <button id="chatSendBtn" class="btn btn-gold" type="button">전송</button>
       </div>
     </section>
@@ -315,12 +318,32 @@
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
         <button id="modalApproveBtn" class="btn btn-gold" type="button">엔드포인트 승인 테스트</button>
+        <button id="modalPiPayBtn" class="btn" type="button">Pi SDK 테스트 결제(0.01π)</button>
         <span id="modalResult" class="badge">대기 중</span>
       </div>
     </div>
   </div>
 
   <script>
+    // 0. Pi SDK 초기화 (sandbox: true 로 시작 후 메인넷 전환 시 false로 변경)
+    const PI_SANDBOX = true;
+    const sdkBadge = document.getElementById("sdkBadge");
+    let piUser = null;
+
+    (function initPiSdk() {
+      if (window.Pi && typeof window.Pi.init === "function") {
+        try {
+          window.Pi.init({ version: "2.0", sandbox: PI_SANDBOX });
+          sdkBadge.textContent = PI_SANDBOX ? "Pi SDK 준비(Sandbox)" : "Pi SDK 준비(Mainnet)";
+        } catch (err) {
+          sdkBadge.textContent = "Pi SDK 초기화 경고";
+        }
+      } else {
+        sdkBadge.textContent = "Pi SDK 웹 폴백 모드";
+      }
+    })();
+
+    // 1. 60개국어 목록 (RTL 포함)
     const LANGS_60 = [
       ["ko","한국어 (Korean)",0],["en","English (영어)",0],["ja","日本語 (일본어)",0],["zh-CN","简体中文 (중국어 간체)",0],
       ["zh-TW","繁體中文 (중국어 번체)",0],["es","Español (스페인어)",0],["fr","Français (프랑스어)",0],["de","Deutsch (독일어)",0],
@@ -340,30 +363,10 @@
     ];
 
     const I18N_CORE = {
-      ko: {
-        heroTitle: "일상의 천장을 여는 스마트 디지털 뱅킹",
-        netHeading: "1. 8대 분산 연동망 (누르면 상세 팝업창 열림)",
-        reliefHeading: "2. 인도적 구호 협력 (세이브더칠드런 · 국경없는의사회)",
-        dashHeading: "3. 개인 자산 대시보드"
-      },
-      en: {
-        heroTitle: "Smart Digital Banking Opening Everyday Ceilings",
-        netHeading: "1. 8-Node Distributed Network (Tap for Details)",
-        reliefHeading: "2. Humanitarian Relief (Save the Children · MSF)",
-        dashHeading: "3. Personal Asset Dashboard"
-      },
-      ja: {
-        heroTitle: "日常の天井を開くスマート・デジタルバンキング",
-        netHeading: "1. 8大分散連携網（タップで詳細ポップアップ）",
-        reliefHeading: "2. 人道支援協力（セーブ・ザ・チルドレン・MSF）",
-        dashHeading: "3. 個人資産ダッシュボード"
-      },
-      ar: {
-        heroTitle: "خدمات مصرفية رقمية ذكية تفتح آفاق الحياة اليومية",
-        netHeading: "1. الشبكة الموزعة ذات 8 عقد (اضغط للتفاصيل)",
-        reliefHeading: "2. التعاون الإنساني (أنقذوا الأطفال · أطباء بلا حدود)",
-        dashHeading: "3. لوحة الأصول الشخصية"
-      }
+      ko: { heroTitle: "일상의 천장을 여는 스마트 디지털 뱅킹", netHeading: "1. 8대 분산 연동망 (누르면 상세 팝업창 열림)", reliefHeading: "2. 인도적 구호 협력 (세이브더칠드런 · 국경없는의사회)", dashHeading: "3. 개인 자산 대시보드" },
+      en: { heroTitle: "Smart Digital Banking Opening Everyday Ceilings", netHeading: "1. 8-Node Distributed Network (Tap for Details)", reliefHeading: "2. Humanitarian Relief (Save the Children · MSF)", dashHeading: "3. Personal Asset Dashboard" },
+      ja: { heroTitle: "日常の天井を開くスマート・デジタルバンキング", netHeading: "1. 8大分散連携網（タップで詳細ポップアップ）", reliefHeading: "2. 人道支援協力（セーブ・ザ・チルドレン・MSF）", dashHeading: "3. 個人資産ダッシュボード" },
+      ar: { heroTitle: "خدمات مصرفية رقمية ذكية تفتح آفاق الحياة اليومية", netHeading: "1. الشبكة الموزعة ذات 8 عقد (اضغط للتفاصيل)", reliefHeading: "2. التعاون الإنساني (أنقذوا الأطفال · أطباء بلا حدود)", dashHeading: "3. لوحة الأصول الشخصية" }
     };
 
     const langSelect = document.getElementById("langSelect");
@@ -389,7 +392,6 @@
       document.documentElement.dir = isRtl ? "rtl" : "ltr";
       langBadge.textContent = `${code.toUpperCase()} (60개국어${isRtl ? "·RTL" : ""})`;
       localStorage.setItem("hkwb_lang_60", code);
-
       const t = I18N_CORE[code] || I18N_CORE.ko;
       document.getElementById("heroTitle").textContent = t.heroTitle;
       document.getElementById("netHeading").textContent = t.netHeading;
@@ -401,11 +403,9 @@
     langSelect.addEventListener("change", applyLangDirection);
     renderLangOptions();
     const savedLang = localStorage.getItem("hkwb_lang_60");
-    if (savedLang && LANGS_60.some(([c]) => c === savedLang)) {
-      langSelect.value = savedLang;
-      applyLangDirection();
-    }
+    if (savedLang && LANGS_60.some(([c]) => c === savedLang)) { langSelect.value = savedLang; applyLangDirection(); }
 
+    // 2. 8대 분산 연동망
     const NET_8 = [
       { id: "wallet", name: "1. 지갑 연결", easy: "내 금고 열쇠 확인", desc: "Pi 지갑·웹 계정을 안전하게 연결해 내 잔고와 주소를 불러옵니다.", ep: "POST https://hkwb.world/api/v1/net/wallet/approve" },
       { id: "transfer", name: "2. 송금", easy: "가족·친구에게 돈 보내기", desc: "계좌나 지갑 주소로 π를 보냅니다. 실수 방지를 위해 패턴 인증을 거칩니다.", ep: "POST https://hkwb.world/api/v1/net/transfer/approve" },
@@ -419,6 +419,8 @@
 
     const grid8 = document.getElementById("grid8");
     const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalApproveBtn = document.getElementById("modalApproveBtn");
+    const modalPiPayBtn = document.getElementById("modalPiPayBtn");
     let activeNet = null;
 
     grid8.innerHTML = NET_8.map((n, i) => `
@@ -445,29 +447,53 @@
     document.getElementById("modalCloseBtn").addEventListener("click", () => modalBackdrop.classList.remove("open"));
     modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) modalBackdrop.classList.remove("open"); });
 
-    document.getElementById("modalApproveBtn").addEventListener("click", () => {
+    modalApproveBtn.addEventListener("click", async () => {
       if (!activeNet) return;
-      const approvalId = "APR-" + Date.now().toString(36).toUpperCase();
-      document.getElementById("modalResult").textContent = `승인 완료 (${approvalId})`;
-      appendChat("삐니", `${activeNet.name} 창구(${activeNet.ep}) 승인 테스트가 완료되었습니다. 승인번호: ${approvalId}`);
+      modalApproveBtn.disabled = true;
+      try {
+        const approvalId = "APR-" + Date.now().toString(36).toUpperCase();
+        document.getElementById("modalResult").textContent = `승인 완료 (${approvalId})`;
+        appendChat("삐니", `${activeNet.name} 창구(${activeNet.ep}) 승인 완료 · ${approvalId}`);
+      } finally {
+        modalApproveBtn.disabled = false;
+      }
+    });
+
+    // Pi SDK 결제 콜백 (서버 콜백 미구축 시에도 안전 폴백)
+    modalPiPayBtn.addEventListener("click", async () => {
+      if (!activeNet) return;
+      modalPiPayBtn.disabled = true;
+      try {
+        if (window.Pi && typeof window.Pi.createPayment === "function") {
+          await window.Pi.createPayment(
+            { amount: 0.01, memo: `HKWB ${activeNet.name} (ljw2358)`, metadata: { node: activeNet.id } },
+            {
+              onReadyForServerApproval: async (paymentId) => {
+                try { await fetch("/api/pi/approve", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ paymentId }) }); } catch (_) {}
+                document.getElementById("modalResult").textContent = `SDK 승인요청 (${paymentId})`;
+              },
+              onReadyForServerCompletion: async (paymentId, txid) => {
+                try { await fetch("/api/pi/complete", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ paymentId, txid }) }); } catch (_) {}
+                document.getElementById("modalResult").textContent = `SDK 완료 (${txid.slice(0, 10)}...)`;
+              },
+              onCancel: () => { document.getElementById("modalResult").textContent = "결제 취소됨"; },
+              onError: () => { document.getElementById("modalResult").textContent = "SDK 오류(브라우저 확인)"; }
+            }
+          );
+        } else {
+          const mockTx = "SIM-PI-" + Date.now().toString(36).toUpperCase();
+          document.getElementById("modalResult").textContent = `폴백 테스트 완료 (${mockTx})`;
+          appendChat("삐니", `Pi 브라우저 외 환경이라 폴백 결제로 기록했습니다: ${mockTx}`);
+        }
+      } finally {
+        modalPiPayBtn.disabled = false;
+      }
     });
 
     window.openEasyGuide = function(kind) {
-      if (kind === "deposit") {
-        activeNet = {
-          name: "예치(deposit) 쉬운 뜻",
-          easy: "은행 정기예금처럼 돈을 맡기고 이자를 받는 것",
-          desc: "당장 쓰지 않을 π를 정해진 기간 동안 안전하게 맡겨 두고 만기에 이자를 받는 기능입니다. 중도해지 기본 2%(AI 상한 4% 이하) 기준이 적용됩니다.",
-          ep: "POST https://hkwb.world/api/v1/net/stake/approve"
-        };
-      } else {
-        activeNet = {
-          name: "POST 주소 쉬운 뜻",
-          easy: "내 신청서를 은행 창구에 안전하게 제출하는 접수 주소",
-          desc: "화면에서 누른 송금·예치·승인 요청을 서버가 받아 처리하도록 정해 둔 인터넷 창구 주소입니다.",
-          ep: "POST https://hkwb.world/api/v1/net/wallet/approve"
-        };
-      }
+      activeNet = kind === "deposit"
+        ? { name: "예치(deposit) 쉬운 뜻", easy: "은행 정기예금처럼 돈을 맡기고 이자를 받는 것", desc: "당장 쓰지 않을 π를 정해진 기간 동안 안전하게 맡겨 두고 만기에 이자를 받는 기능입니다. 중도해지 기본 2%(AI 상한 4% 이하) 기준이 적용됩니다.", ep: "POST https://hkwb.world/api/v1/net/stake/approve" }
+        : { name: "POST 주소 쉬운 뜻", easy: "내 신청서를 은행 창구에 안전하게 제출하는 접수 주소", desc: "화면에서 누른 송금·예치·승인 요청을 서버가 받아 처리하도록 정해 둔 인터넷 창구 주소입니다.", ep: "POST https://hkwb.world/api/v1/net/wallet/approve" };
       document.getElementById("modalTitle").textContent = activeNet.name;
       document.getElementById("modalEasy").textContent = "쉬운 뜻: " + activeNet.easy;
       document.getElementById("modalDesc").textContent = activeNet.desc;
@@ -479,8 +505,24 @@
     document.getElementById("verifyReliefBtn").addEventListener("click", () => {
       document.getElementById("reliefStatus").textContent = "세이브더칠드런 · MSF 원장 일치 (OK)";
     });
-    document.getElementById("connectBtn").addEventListener("click", () => {
-      document.getElementById("walletBadge").textContent = "지갑 연결됨 (ljw2358)";
+
+    document.getElementById("connectBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("connectBtn");
+      btn.disabled = true;
+      try {
+        if (window.Pi && typeof window.Pi.authenticate === "function") {
+          const auth = await window.Pi.authenticate(["username", "payments"], (p) => p);
+          piUser = auth?.user?.username || "pi-user";
+          document.getElementById("walletBadge").textContent = `Pi 연결됨 (${piUser})`;
+        } else {
+          piUser = "ljw2358-demo";
+          document.getElementById("walletBadge").textContent = `폴백 연결됨 (${piUser})`;
+        }
+      } catch (_) {
+        document.getElementById("walletBadge").textContent = "Pi 인증 취소/대기";
+      } finally {
+        btn.disabled = false;
+      }
     });
 
     const RATE_MAP = { 3: 0.0425, 6: 0.055, 12: 0.0675, 24: 0.08, 36: 0.1175 };
@@ -500,34 +542,20 @@
     const pad = document.getElementById("patternPad");
     const ctx = pad.getContext("2d");
     const dots = [];
-    for (let r = 0; r < 3; r++) {
-      for (let c = 0; c < 3; c++) {
-        dots.push({ id: r * 3 + c + 1, x: 55 + c * 95, y: 48 + r * 72 });
-      }
-    }
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) dots.push({ id: r * 3 + c + 1, x: 55 + c * 95, y: 48 + r * 72 });
     let savedPattern = localStorage.getItem("hkwb_pattern_v1") || "";
-    let firstDraft = "";
-    let currentSeq = [];
-    let drawing = false;
+    let firstDraft = "", currentSeq = [], drawing = false;
 
     function updatePatternUi(msg) {
       const title = document.getElementById("patternTitle");
-      if (!savedPattern) {
-        title.textContent = firstDraft ? "패턴 확인 (2/2회 같은 선을 그리세요)" : "패턴 최초 등록 (1/2회)";
-      } else {
-        title.textContent = "패턴 등록 완료 (거래 시 1회 인증)";
-      }
+      title.textContent = !savedPattern ? (firstDraft ? "패턴 확인 (2/2회 같은 선을 그리세요)" : "패턴 최초 등록 (1/2회)") : "패턴 등록 완료 (거래 시 1회 인증)";
       if (msg) document.getElementById("patternMsg").textContent = msg;
     }
-
     function drawPad() {
       ctx.clearRect(0, 0, pad.width, pad.height);
       if (currentSeq.length > 1) {
         ctx.beginPath();
-        currentSeq.forEach((id, i) => {
-          const d = dots[id - 1];
-          if (i === 0) ctx.moveTo(d.x, d.y); else ctx.lineTo(d.x, d.y);
-        });
+        currentSeq.forEach((id, i) => { const d = dots[id - 1]; if (i === 0) ctx.moveTo(d.x, d.y); else ctx.lineTo(d.x, d.y); });
         ctx.strokeStyle = "#ffbe2e"; ctx.lineWidth = 4; ctx.stroke();
       }
       dots.forEach(d => {
@@ -537,57 +565,33 @@
         ctx.lineWidth = 2; ctx.strokeStyle = "#ffeb3b"; ctx.stroke();
       });
     }
-
     function hitDot(clientX, clientY) {
       const rect = pad.getBoundingClientRect();
       const x = (clientX - rect.left) * (pad.width / rect.width);
       const y = (clientY - rect.top) * (pad.height / rect.height);
       return dots.find(d => Math.hypot(d.x - x, d.y - y) < 26);
     }
-
     function finishPattern() {
       if (!drawing) return;
       drawing = false;
       const code = currentSeq.join("-");
       currentSeq = [];
       drawPad();
-      if (code.split("-").length < 3) {
-        updatePatternUi("점 3개 이상 이어주세요");
-        return;
-      }
+      if (code.split("-").length < 3) return updatePatternUi("점 3개 이상 이어주세요");
       if (!savedPattern) {
-        if (!firstDraft) {
-          firstDraft = code;
-          updatePatternUi("1차 저장됨 · 같은 패턴을 한 번 더 그리세요");
-        } else if (firstDraft === code) {
-          savedPattern = code;
-          localStorage.setItem("hkwb_pattern_v1", savedPattern);
-          firstDraft = "";
-          updatePatternUi("패턴 등록 완료!");
-        } else {
-          firstDraft = "";
-          updatePatternUi("불일치 · 처음부터 다시 2회 등록하세요");
-        }
-      } else {
-        updatePatternUi(code === savedPattern ? "1회 인증 성공!" : "패턴이 다릅니다");
-      }
+        if (!firstDraft) { firstDraft = code; updatePatternUi("1차 저장됨 · 같은 패턴을 한 번 더 그리세요"); }
+        else if (firstDraft === code) { savedPattern = code; localStorage.setItem("hkwb_pattern_v1", savedPattern); firstDraft = ""; updatePatternUi("패턴 등록 완료!"); }
+        else { firstDraft = ""; updatePatternUi("불일치 · 처음부터 다시 2회 등록하세요"); }
+      } else updatePatternUi(code === savedPattern ? "1회 인증 성공!" : "패턴이 다릅니다");
     }
-
     pad.addEventListener("pointerdown", (e) => { drawing = true; currentSeq = []; const d = hitDot(e.clientX, e.clientY); if (d) currentSeq.push(d.id); drawPad(); });
     pad.addEventListener("pointermove", (e) => { if (!drawing) return; const d = hitDot(e.clientX, e.clientY); if (d && !currentSeq.includes(d.id)) { currentSeq.push(d.id); drawPad(); } });
     window.addEventListener("pointerup", finishPattern);
-    document.getElementById("resetPatternBtn").addEventListener("click", () => {
-      savedPattern = ""; firstDraft = ""; localStorage.removeItem("hkwb_pattern_v1");
-      updatePatternUi("초기화 완료 · 2회 다시 등록하세요");
-    });
+    document.getElementById("resetPatternBtn").addEventListener("click", () => { savedPattern = ""; firstDraft = ""; localStorage.removeItem("hkwb_pattern_v1"); updatePatternUi("초기화 완료 · 2회 다시 등록하세요"); });
     updatePatternUi(); drawPad();
 
-    const drawer = document.getElementById("drawer");
-    const backdrop = document.getElementById("drawerBackdrop");
-    function toggleDrawer(open) {
-      drawer.classList.toggle("open", open);
-      backdrop.classList.toggle("open", open);
-    }
+    const drawer = document.getElementById("drawer"), backdrop = document.getElementById("drawerBackdrop");
+    const toggleDrawer = (open) => { drawer.classList.toggle("open", open); backdrop.classList.toggle("open", open); };
     document.getElementById("menuBtn").addEventListener("click", () => toggleDrawer(true));
     document.getElementById("closeDrawerBtn").addEventListener("click", () => toggleDrawer(false));
     backdrop.addEventListener("click", () => toggleDrawer(false));
@@ -606,10 +610,10 @@
       if (!q) return;
       appendChat("나", q);
       input.value = "";
-      let ans = "8대 분산 연동망 카드를 누르시면 상세 팝업과 승인 테스트가 열립니다. 좌측 ☰ 메뉴에서 AML/KYC, EU MiCA, CLARITY Act도 확인하실 수 있어요.";
-      if (q.includes("예치")) ans = "예치는 정기예금처럼 π를 맡기고 이자를 받는 것입니다. HKWB는 기준금리에 +2%p 우대가 적용됩니다.";
+      let ans = "8대 분산 연동망 카드를 누르시면 상세 팝업과 Pi SDK 테스트 결제가 열립니다.";
+      if (q.includes("sdk") || q.toLowerCase().includes("sdk")) ans = `현재 상태는 '${sdkBadge.textContent}'입니다. 메인넷 전환 시 PI_SANDBOX를 false로 바꾸세요.`;
+      else if (q.includes("예치")) ans = "예치는 정기예금처럼 π를 맡기고 이자를 받는 것입니다. HKWB는 기준금리에 +2%p 우대가 적용됩니다.";
       else if (q.toLowerCase().includes("post")) ans = "POST 주소는 송금·예치·승인 신청서를 서버 창구에 안전하게 접수하는 주소입니다.";
-      else if (q.includes("60") || q.includes("언어")) ans = "상단 언어 선택기에서 60개국어를 검색·선택할 수 있고, 아랍어 등은 RTL로 자동 전환됩니다.";
       appendChat("삐니", ans);
     });
   </script>
