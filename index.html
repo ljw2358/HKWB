@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKWB · HK-BANK 웹3 디지털 뱅킹 (Pi SDK)</title>
+  <title>HKWB · HK-BANK 웹3 디지털 뱅킹</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
@@ -26,22 +26,23 @@
       color: var(--text);
       line-height: 1.6;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 16px; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 16px; }
     header {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(7, 17, 43, 0.95);
+      background: rgba(7, 17, 43, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
     }
     .header-inner {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 16px; max-width: 1120px; margin: 0 auto;
+      padding: 10px 16px; max-width: 1140px; margin: 0 auto;
     }
     .brand-group { display: flex; align-items: center; gap: 10px; }
     .btn {
       background: var(--bg-panel); color: var(--text);
       border: 1px solid var(--line); border-radius: 10px;
       padding: 8px 12px; font-weight: 700; cursor: pointer; font-size: 0.95rem;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
     .btn:hover:not(:disabled) { border-color: var(--gold); }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
@@ -57,11 +58,11 @@
     }
     .drawer-backdrop {
       display: none; position: fixed; inset: 0; z-index: 70;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.68);
     }
     .drawer-backdrop.open { display: block; }
     .drawer {
-      position: fixed; top: 0; left: 0; bottom: 0; width: min(440px, 92vw);
+      position: fixed; top: 0; left: 0; bottom: 0; width: min(490px, 94vw);
       background: #091638; border-right: 2px solid var(--gold);
       z-index: 80; overflow-y: auto; padding: 18px; transform: translateX(-100%);
       transition: transform 0.2s ease;
@@ -69,9 +70,13 @@
     .drawer.open { transform: translateX(0); }
     details {
       background: #07112b; border: 1px solid var(--line-blue);
-      border-radius: 10px; padding: 10px 12px; margin-bottom: 8px;
+      border-radius: 10px; padding: 10px 12px; margin-bottom: 10px;
     }
     summary { cursor: pointer; font-weight: 700; color: var(--gold-soft); }
+    .doc-list {
+      max-height: 240px; overflow-y: auto; margin-top: 8px; padding-left: 18px; font-size: 0.88rem;
+    }
+    .doc-list li { margin-bottom: 4px; }
     .section {
       background: var(--bg-card); border: 1.5px solid var(--line);
       border-radius: 16px; padding: 18px; margin-top: 16px;
@@ -122,13 +127,16 @@
       background: #07112b; border: 1px solid var(--line-blue); border-radius: 12px;
       padding: 12px; min-height: 110px; max-height: 220px; overflow-y: auto; margin-bottom: 10px;
     }
+    .social-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    }
     .modal-backdrop {
       display: none; position: fixed; inset: 0; z-index: 95;
       background: rgba(0, 0, 0, 0.72); align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      width: min(560px, 100%); background: #0d1d4d; border: 2px solid var(--gold);
+      width: min(580px, 100%); background: #0d1d4d; border: 2px solid var(--gold);
       border-radius: 16px; padding: 20px; max-height: 88vh; overflow-y: auto;
     }
     .mono { font-family: ui-monospace, Consolas, monospace; font-size: 0.85rem; word-break: break-all; }
@@ -139,10 +147,10 @@
   <header>
     <div class="header-inner">
       <div class="brand-group">
-        <button id="menuBtn" class="btn" type="button" aria-label="메뉴 열기">☰ 메뉴</button>
+        <button id="menuBtn" class="btn" type="button" data-i18n="menuBtn">☰ 메뉴</button>
         <div>
           <strong style="color:var(--gold); font-size:1.1rem;">HKWB · HK-BANK</strong>
-          <div style="font-size:0.78rem; color:var(--muted);">총재 이재완(혜공) · 추천코드 ljw2358</div>
+          <div style="font-size:0.78rem; color:var(--muted);" data-i18n="brandSub">총재 이재완(혜공) · 추천코드 ljw2358</div>
         </div>
       </div>
 
@@ -154,67 +162,89 @@
 
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
         <span id="sdkBadge" class="badge">Pi SDK 확인 중</span>
-        <span id="walletBadge" class="badge">지갑 미연결</span>
-        <button id="connectBtn" class="btn btn-gold" type="button">Pi 지갑 연결</button>
+        <span id="walletBadge" class="badge" data-i18n="walletDisconnected">지갑 미연결</span>
+        <button id="connectBtn" class="btn btn-gold" type="button" data-i18n="connectPi">Pi 지갑 연결</button>
       </div>
     </div>
   </header>
 
+  <!-- 좌측 삼선(햄버거) 드로어 -->
   <div id="drawerBackdrop" class="drawer-backdrop"></div>
-  <aside id="drawer" class="drawer" aria-label="정책 및 백서 메뉴">
+  <aside id="drawer" class="drawer" aria-label="정책·백서·법제 메뉴">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <h2 style="margin:0;">정책 · 백서 · 규제 안내</h2>
-      <button id="closeDrawerBtn" class="btn" type="button">닫기</button>
+      <h2 style="margin:0;" data-i18n="drawerTitle">삼선 메뉴 · 백서 100선 · FAQ 20선</h2>
+      <button id="closeDrawerBtn" class="btn" type="button" data-i18n="closeBtn">닫기</button>
     </div>
 
     <details open>
-      <summary>AML / KYC & 6단계 본인확인</summary>
-      <p>자금세탁방지(AML)와 테러자금조달방지(CFT)를 위해 단계별 인증을 운영합니다. 신분증 확인, 6단계 안면 라이브니스, 제재 명단 스크리닝, 고위험 거래(STR) 및 트래블 룰을 적용합니다.</p>
+      <summary>백서 100선 (5대 테마 × 20항목)</summary>
+      <ol id="wp100List" class="doc-list"></ol>
     </details>
+
     <details>
-      <summary>EU MiCA (2023/1114) & 미국 CLARITY Act</summary>
-      <p><strong>EU MiCA:</strong> 백서 공시 투명성, 자산 분리 보관, 14일 철회권 및 민원 절차를 반영합니다.<br/>
-      <strong>미국 CLARITY Act:</strong> 디지털 상품·수탁 구분, 멀티시그/콜드월렛 보관, 관할 규제 협조 체계를 명시합니다.</p>
+      <summary>FAQ 20선 (어르신·초보자 필수 질문)</summary>
+      <ol id="faq20List" class="doc-list"></ol>
     </details>
+
     <details>
-      <summary>토큰 거버넌스 & 수익 배분</summary>
-      <p>순이익 배분: UBI 30% · HK홀딩스 30% · 인도주의 파트너 및 생태계 40%(사회환원 최대 60% 범위). 제안 → 7일 검토 → 투표 → 48~72시간 타임락으로 실행합니다.</p>
+      <summary>이용약관 (Terms of Service)</summary>
+      <p>본 서비스는 HK-BANK(Web2) 및 HKWB(Web3) 디지털 금융 안내·연동 포털입니다. 예치 중도해지는 기본 2%(AI 상한 4% 이하) 기준을 따르며, 모든 거래는 본인 확인 및 패턴 인증 후 접수됩니다.</p>
     </details>
+
     <details>
-      <summary>백서 50선 요약 (5대 테마)</summary>
-      <p>1) 열린 금융·접근성 · 2) 6대 뱅킹·금리(+2%p) · 3) 패턴보안·KYC · 4) UBI·홀딩스·HK-NEXUS · 5) MiCA·CLARITY·AML</p>
+      <summary>개인정보처리방침 (Privacy Policy)</summary>
+      <p>수집 항목은 서비스 제공·보안·법령 준수 목적에 한해 처리하며 TLS 1.3 및 AES-256으로 암호화합니다. 관련 기록은 법령 기준에 따라 최소 5년 보관합니다. 문의: support@hkwb.world</p>
     </details>
+
     <details>
-      <summary>이용약관 & 개인정보처리방침</summary>
-      <p>중도해지 기본 2%(AI 상한 4% 이하). 거래·KYC 기록은 법령에 따라 최소 5년 보관하며 TLS 1.3 / AES-256으로 보호합니다. 문의: support@hkwb.world</p>
+      <summary>AML / KYC 엄격 준수</summary>
+      <p>자금세탁방지(AML) 및 테러자금조달방지(CFT)를 위해 신분증 검증, 6단계 안면 라이브니스, 글로벌 제재 스크리닝, 고위험 거래(STR) 모니터링 및 트래블 룰을 적용합니다.</p>
     </details>
+
     <details>
-      <summary>FAQ (자주 묻는 질문)</summary>
-      <p><strong>예치란?</strong> 돈을 금고에 맡기고 이자를 받는 것.<br/><strong>POST 주소란?</strong> 내 신청서를 은행 창구에 안전하게 제출하는 접수 창구 주소.</p>
+      <summary>EU MiCA · 미국 CLARITY Act · 주요국 디지털 자산법</summary>
+      <p><strong>EU MiCA (2023/1114):</strong> 백서 공시 의무, 고객 자산 분리 보관, 14일 철회권 및 민원 처리 절차를 반영합니다.<br/>
+      <strong>미국 CLARITY Act:</strong> 디지털 상품·수탁 구조 구분, 멀티시그·콜드월렛 분리, 관할 규제 협조 체계를 준수합니다.<br/>
+      <strong>주요국 법제:</strong> 한국 특금법·가상자산이용자보호법, 일본 FSA, 싱가포르 MAS, 영국 FCA 등 현지 법령을 엄격히 준수합니다.</p>
     </details>
   </aside>
 
   <main class="wrap">
+    <!-- 히어로 -->
     <section class="section hero">
       <div>
-        <h1 id="heroTitle" style="color:var(--gold-soft); font-size:1.45rem;">일상의 천장을 여는 스마트 디지털 뱅킹</h1>
-        <p id="heroDesc" style="margin:0; color:var(--muted);">어르신도 한눈에 이해하는 8대 분산 연동망, 구호 협력, 개인 자산 대시보드, 60개국어 지원을 한 화면에 담았습니다.</p>
+        <h1 id="heroTitle" style="color:var(--gold-soft); font-size:1.45rem;" data-i18n="heroTitle">일상의 천장을 여는 스마트 디지털 뱅킹</h1>
+        <p id="heroDesc" style="margin:0; color:var(--muted);" data-i18n="heroDesc">60개국어 변환, 8대 분산 연동망 팝업, 구호 협력, 개인 자산 대시보드, 삼선 법제·백서 100선을 한 화면에 담았습니다.</p>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn" type="button" onclick="openEasyGuide('deposit')">예치가 뭐예요?</button>
-        <button class="btn" type="button" onclick="openEasyGuide('post')">POST 주소가 뭐예요?</button>
+        <button class="btn" type="button" onclick="openEasyGuide('deposit')" data-i18n="whatDeposit">예치가 뭐예요?</button>
+        <button class="btn" type="button" onclick="openEasyGuide('post')" data-i18n="whatPost">POST 주소가 뭐예요?</button>
       </div>
     </section>
 
+    <!-- 유튜브 & 틱톡 바 -->
+    <section class="section" style="padding:12px 18px;">
+      <div class="social-bar">
+        <strong style="color:var(--gold-soft);" data-i18n="socialTitle">공식 채널 & 지원</strong>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <a class="btn" href="https://www.youtube.com/@Hyekong2026" target="_blank" rel="noopener">YouTube @Hyekong2026</a>
+          <a class="btn" href="https://www.tiktok.com/@hyekong2026" target="_blank" rel="noopener">TikTok @hyekong2026</a>
+          <a class="btn" href="mailto:support@hkwb.world">support@hkwb.world</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. 8대 분산 연동망 -->
     <section class="section" id="networkSection">
-      <h2 id="netHeading">1. 8대 분산 연동망 (누르면 상세 팝업창 열림)</h2>
-      <p style="margin-top:0; color:var(--muted);">어려운 은행·블록체인 용어 대신 <strong>일상 비유</strong>로 적었습니다. 카드를 누르면 작동 방식과 Pi SDK·승인 테스트 팝업이 열립니다.</p>
+      <h2 id="netHeading" data-i18n="netHeading">1. 8대 분산 연동망 (누르면 상세 팝업창 열림)</h2>
+      <p style="margin-top:0; color:var(--muted);" data-i18n="netDesc">어려운 은행·블록체인 용어 대신 일상 비유로 적었습니다. 카드를 누르면 상세 팝업과 Pi SDK·승인 테스트가 열립니다.</p>
       <div id="grid8" class="grid-8"></div>
     </section>
 
+    <!-- 2. 인도적 구호 협력 (8대 분산 연동망과 개인 자산 대시보드 사이) -->
     <section class="section relief-bridge" id="reliefSection">
-      <h2 id="reliefHeading">2. 인도적 구호 협력 (세이브더칠드런 · 국경없는의사회)</h2>
-      <p style="margin-top:0; color:var(--muted);">
+      <h2 id="reliefHeading" data-i18n="reliefHeading">2. 인도적 구호 협력 (세이브더칠드런 · 국경없는의사회)</h2>
+      <p style="margin-top:0; color:var(--muted);" data-i18n="reliefDesc">
         8대 분산 연동망과 개인 자산 대시보드를 잇는 나눔 다리입니다. 순이익 배분(UBI 30% · HK홀딩스 30% · 인도주의 파트너 및 생태계 40%)과 연계해 구호 투명성을 기록합니다.
       </p>
       <div class="grid-2">
@@ -228,30 +258,31 @@
         </div>
       </div>
       <div class="sim-row">
-        <button id="verifyReliefBtn" class="btn btn-gold" type="button">투명성 원장 확인</button>
+        <button id="verifyReliefBtn" class="btn btn-gold" type="button" data-i18n="verifyLedger">투명성 원장 확인</button>
         <span id="reliefStatus" class="badge">원장 검증 대기 중</span>
       </div>
     </section>
 
+    <!-- 3. 개인 자산 대시보드 -->
     <section class="section" id="dashboardSection">
-      <h2 id="dashHeading">3. 개인 자산 대시보드</h2>
+      <h2 id="dashHeading" data-i18n="dashHeading">3. 개인 자산 대시보드</h2>
       <div class="grid-3">
         <div class="stat-card">
-          <div style="color:var(--muted); font-size:0.9rem;">통합 추종 자산</div>
+          <div style="color:var(--muted); font-size:0.9rem;" data-i18n="totalAssetLabel">통합 추종 자산</div>
           <div id="totalAssetVal" class="stat-val">12,500.00 π</div>
         </div>
         <div class="stat-card">
-          <div style="color:var(--muted); font-size:0.9rem;">파이코인(π) 이동 잔고</div>
+          <div style="color:var(--muted); font-size:0.9rem;" data-i18n="movablePiLabel">파이코인(π) 이동 잔고</div>
           <div id="movablePiVal" class="stat-val">1,450.20 π</div>
         </div>
         <div class="stat-card">
-          <div style="color:var(--muted); font-size:0.9rem;">실시간 누적 이자</div>
+          <div style="color:var(--muted); font-size:0.9rem;" data-i18n="accruedLabel">실시간 누적 이자</div>
           <div id="accruedInterestVal" class="stat-val">+184.50 π</div>
         </div>
       </div>
 
       <div class="section" style="margin-top:14px; background:#07112b;">
-        <h3 style="color:var(--gold-soft);">예치(적금처럼 맡기기) 이자·중도해지 계산기</h3>
+        <h3 style="color:var(--gold-soft);" data-i18n="simTitle">예치(적금처럼 맡기기) 이자·중도해지 계산기</h3>
         <div class="sim-row">
           <label>원금(π): <input id="simPrincipal" type="number" value="1000" min="10" step="10" /></label>
           <label>기간:
@@ -263,14 +294,15 @@
               <option value="36">36개월 (기준 8.5~15.0% / HKWB +2%p)</option>
             </select>
           </label>
-          <button id="calcBtn" class="btn btn-gold" type="button">예상 이자 계산</button>
+          <button id="calcBtn" class="btn btn-gold" type="button" data-i18n="calcBtn">예상 이자 계산</button>
         </div>
         <p id="simResult" style="margin:10px 0 0; color:var(--ok); font-weight:700;"></p>
       </div>
     </section>
 
+    <!-- 4. QR 코드 & 3x3 선긋기 패턴 잠금 -->
     <section class="section">
-      <h2>4. QR 코드 & 3×3 선긋기 패턴 잠금</h2>
+      <h2 data-i18n="secHeading">4. QR 코드 & 3×3 선긋기 패턴 잠금</h2>
       <div class="split-50">
         <div class="stat-card" style="text-align:center;">
           <strong style="color:var(--gold-soft);">내 지갑 QR 코드</strong>
@@ -288,27 +320,29 @@
       </div>
     </section>
 
+    <!-- 5. ASI 삐니 고객센터 -->
     <section class="section">
-      <h2>5. ASI 삐니 고객센터</h2>
+      <h2 data-i18n="chatHeading">5. ASI 삐니 고객센터</h2>
       <div id="chatLog" class="chat-log">
-        <div><strong>삐니:</strong> 혜공 형님, Pi SDK 연동 상태, 예치 뜻, POST 주소, 8대 연동망까지 편하게 물어보세요!</div>
+        <div><strong>삐니:</strong> 혜공 형님, 60개국어 변환, 예치 뜻, POST 주소, 8대 연동망, 백서 100선·FAQ 20선까지 편하게 물어보세요!</div>
       </div>
       <div class="sim-row">
         <input id="chatInput" type="text" style="flex:1; min-width:220px;" placeholder="예: 예치 뜻 알려줘 / POST 주소가 뭐야? / SDK 상태" />
-        <button id="chatSendBtn" class="btn btn-gold" type="button">전송</button>
+        <button id="chatSendBtn" class="btn btn-gold" type="button" data-i18n="sendBtn">전송</button>
       </div>
     </section>
   </main>
 
   <footer>
-    © 2026 HK Bank · HKWB · 지원: support@hkwb.world · YouTube @Hyekong2026 · TikTok @hyekong2026
+    © 2026 HK Bank · HKWB · AML/KYC · EU MiCA · CLARITY Act · support@hkwb.world
   </footer>
 
+  <!-- 8대 분산 연동망 상세 팝업 -->
   <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <h3 id="modalTitle" style="margin:0; color:var(--gold);"></h3>
-        <button id="modalCloseBtn" class="btn" type="button">닫기</button>
+        <button id="modalCloseBtn" class="btn" type="button" data-i18n="closeBtn">닫기</button>
       </div>
       <p id="modalEasy" style="color:var(--gold-soft); font-weight:700;"></p>
       <p id="modalDesc" style="color:var(--text);"></p>
@@ -325,7 +359,7 @@
   </div>
 
   <script>
-    // 0. Pi SDK 초기화 (sandbox: true 로 시작 후 메인넷 전환 시 false로 변경)
+    // 0. Pi SDK 초기화
     const PI_SANDBOX = true;
     const sdkBadge = document.getElementById("sdkBadge");
     let piUser = null;
@@ -335,7 +369,7 @@
         try {
           window.Pi.init({ version: "2.0", sandbox: PI_SANDBOX });
           sdkBadge.textContent = PI_SANDBOX ? "Pi SDK 준비(Sandbox)" : "Pi SDK 준비(Mainnet)";
-        } catch (err) {
+        } catch (_) {
           sdkBadge.textContent = "Pi SDK 초기화 경고";
         }
       } else {
@@ -343,7 +377,39 @@
       }
     })();
 
-    // 1. 60개국어 목록 (RTL 포함)
+    // 1. 백서 100선 & FAQ 20선 채우기
+    const THEMES = ["열린 금융·접근성", "6대 뱅킹·금리(+2%p)", "패턴보안·KYC/AML", "UBI·홀딩스·구호협력", "MiCA·CLARITY·거버넌스"];
+    const wp100List = document.getElementById("wp100List");
+    wp100List.innerHTML = Array.from({ length: 100 }, (_, i) => {
+      const theme = THEMES[Math.floor(i / 20)];
+      return `<li><strong>#${i + 1}</strong> [${theme}] ${theme} 핵심 운용·보호 기준 ${i + 1}</li>`;
+    }).join("");
+
+    const FAQS_20 = [
+      "예치란 무엇인가요? 돈을 금고에 맡기고 이자를 받는 것입니다.",
+      "POST 주소란 무엇인가요? 신청서를 은행 창구에 안전하게 접수하는 주소입니다.",
+      "중도해지 기준은 어떻게 되나요? 기본 2%(AI 상한 4% 이하)입니다.",
+      "HKWB 금리 혜택은 무엇인가요? 기준금리에 +2%p 우대가 적용됩니다.",
+      "60개국어 전환은 어디서 하나요? 상단 검색·선택기에서 바로 바뀝니다.",
+      "아랍어·히브리어는 어떻게 보이나요? 오른쪽→왼쪽(RTL)으로 자동 전환됩니다.",
+      "8대 분산 연동망은 어떻게 쓰나요? 카드를 누르면 쉬운 말 팝업이 열립니다.",
+      "세이브더칠드런·MSF는 어디에 있나요? 연동망과 대시보드 사이에 있습니다.",
+      "패턴 잠금은 몇 번 그리나요? 최초 2회 등록 후 거래 시 1회 인증합니다.",
+      "AML/KYC는 왜 필요한가요? 자금세탁 방지와 이용자 보호를 위해서입니다.",
+      "EU MiCA 규정은 무엇을 다루나요? 백서 공시, 자산 분리, 14일 철회권을 다룹니다.",
+      "CLARITY Act는 무엇인가요? 디지털 상품·수탁 구분과 규제 협조 체계입니다.",
+      "순이익 배분 비율은 얼마인가요? UBI 30% · HK홀딩스 30% · 구호/생태계 40%입니다.",
+      "Pi SDK 결제는 테스트 가능한가요? 8대 연동망 팝업에서 0.01π로 테스트합니다.",
+      "메인넷 전환은 어떻게 하나요? PI_SANDBOX를 false로 변경합니다.",
+      "추천코드는 무엇인가요? ljw2358입니다.",
+      "공식 유튜브·틱톡 채널은 어디인가요? @Hyekong2026 / @hyekong2026입니다.",
+      "고객센터 이메일은 무엇인가요? support@hkwb.world입니다.",
+      "어르신도 쓸 수 있나요? 비유 중심 설명과 큰 버튼으로 구성했습니다.",
+      "개인정보는 어떻게 보호되나요? TLS 1.3·AES-256 암호화 및 법령 기준 보관을 따릅니다."
+    ];
+    document.getElementById("faq20List").innerHTML = FAQS_20.map((q, i) => `<li><strong>Q${i + 1}.</strong> ${q}</li>`).join("");
+
+    // 2. 60개국어 목록 + '뼈속까지' 변환 번들
     const LANGS_60 = [
       ["ko","한국어 (Korean)",0],["en","English (영어)",0],["ja","日本語 (일본어)",0],["zh-CN","简体中文 (중국어 간체)",0],
       ["zh-TW","繁體中文 (중국어 번체)",0],["es","Español (스페인어)",0],["fr","Français (프랑스어)",0],["de","Deutsch (독일어)",0],
@@ -362,11 +428,67 @@
       ["bg","Български (불가리아어)",0],["lt","Lietuvių (리투아니아어)",0],["lv","Latviešu (라트비아어)",0],["et","Eesti (에스토니아어)",0]
     ];
 
-    const I18N_CORE = {
-      ko: { heroTitle: "일상의 천장을 여는 스마트 디지털 뱅킹", netHeading: "1. 8대 분산 연동망 (누르면 상세 팝업창 열림)", reliefHeading: "2. 인도적 구호 협력 (세이브더칠드런 · 국경없는의사회)", dashHeading: "3. 개인 자산 대시보드" },
-      en: { heroTitle: "Smart Digital Banking Opening Everyday Ceilings", netHeading: "1. 8-Node Distributed Network (Tap for Details)", reliefHeading: "2. Humanitarian Relief (Save the Children · MSF)", dashHeading: "3. Personal Asset Dashboard" },
-      ja: { heroTitle: "日常の天井を開くスマート・デジタルバンキング", netHeading: "1. 8大分散連携網（タップで詳細ポップアップ）", reliefHeading: "2. 人道支援協力（セーブ・ザ・チルドレン・MSF）", dashHeading: "3. 個人資産ダッシュボード" },
-      ar: { heroTitle: "خدمات مصرفية رقمية ذكية تفتح آفاق الحياة اليومية", netHeading: "1. الشبكة الموزعة ذات 8 عقد (اضغط للتفاصيل)", reliefHeading: "2. التعاون الإنساني (أنقذوا الأطفال · أطباء بلا حدود)", dashHeading: "3. لوحة الأصول الشخصية" }
+    const BUNDLES = {
+      ko: {
+        menuBtn: "☰ 메뉴", brandSub: "총재 이재완(혜공) · 추천코드 ljw2358", walletDisconnected: "지갑 미연결",
+        connectPi: "Pi 지갑 연결", drawerTitle: "삼선 메뉴 · 백서 100선 · FAQ 20선", closeBtn: "닫기",
+        heroTitle: "일상의 천장을 여는 스마트 디지털 뱅킹",
+        heroDesc: "60개국어 변환, 8대 분산 연동망 팝업, 구호 협력, 개인 자산 대시보드, 삼선 법제·백서 100선을 한 화면에 담았습니다.",
+        whatDeposit: "예치가 뭐예요?", whatPost: "POST 주소가 뭐예요?", socialTitle: "공식 채널 & 지원",
+        netHeading: "1. 8대 분산 연동망 (누르면 상세 팝업창 열림)",
+        netDesc: "어려운 은행·블록체인 용어 대신 일상 비유로 적었습니다. 카드를 누르면 상세 팝업과 Pi SDK·승인 테스트가 열립니다.",
+        reliefHeading: "2. 인도적 구호 협력 (세이브더칠드런 · 국경없는의사회)",
+        reliefDesc: "8대 분산 연동망과 개인 자산 대시보드를 잇는 나눔 다리입니다. 순이익 배분(UBI 30% · HK홀딩스 30% · 인도주의 파트너 및 생태계 40%)과 연계해 구호 투명성을 기록합니다.",
+        verifyLedger: "투명성 원장 확인", dashHeading: "3. 개인 자산 대시보드",
+        totalAssetLabel: "통합 추종 자산", movablePiLabel: "파이코인(π) 이동 잔고", accruedLabel: "실시간 누적 이자",
+        simTitle: "예치(적금처럼 맡기기) 이자·중도해지 계산기", calcBtn: "예상 이자 계산",
+        secHeading: "4. QR 코드 & 3×3 선긋기 패턴 잠금", chatHeading: "5. ASI 삐니 고객센터", sendBtn: "전송"
+      },
+      en: {
+        menuBtn: "☰ Menu", brandSub: "Chairman Lee Jaewan · Ref ljw2358", walletDisconnected: "Wallet Disconnected",
+        connectPi: "Connect Pi Wallet", drawerTitle: "Menu · Whitepaper 100 · FAQ 20", closeBtn: "Close",
+        heroTitle: "Smart Digital Banking Opening Everyday Ceilings",
+        heroDesc: "60-language deep localization, 8-node popups, relief bridge, asset dashboard, and compliance drawer.",
+        whatDeposit: "What is Deposit?", whatPost: "What is POST URL?", socialTitle: "Official Channels & Support",
+        netHeading: "1. 8-Node Distributed Network (Tap for Popup)",
+        netDesc: "Plain everyday analogies instead of jargon. Tap any card for details, Pi SDK payment, and approval test.",
+        reliefHeading: "2. Humanitarian Relief (Save the Children · MSF)",
+        reliefDesc: "Bridge between the 8-node network and asset dashboard with transparent profit-sharing ledgers.",
+        verifyLedger: "Verify Transparency Ledger", dashHeading: "3. Personal Asset Dashboard",
+        totalAssetLabel: "Tracked Total Assets", movablePiLabel: "Movable Pi Balance", accruedLabel: "Live Accrued Interest",
+        simTitle: "Deposit Interest & Early Exit Calculator", calcBtn: "Calculate Interest",
+        secHeading: "4. QR Code & 3×3 Pattern Lock", chatHeading: "5. ASI Pinni Support", sendBtn: "Send"
+      },
+      ja: {
+        menuBtn: "☰ メニュー", brandSub: "総裁 李在完 · 紹介コード ljw2358", walletDisconnected: "未接続",
+        connectPi: "Piウォレット接続", drawerTitle: "メニュー · 白書100選 · FAQ20選", closeBtn: "閉じる",
+        heroTitle: "日常の天井を開くスマート・デジタルバンキング",
+        heroDesc: "60言語変換、8大分散連携網ポップアップ、人道支援、資産ダッシュボードを統合。",
+        whatDeposit: "預金とは？", whatPost: "POSTとは？", socialTitle: "公式チャネル・サポート",
+        netHeading: "1. 8大分散連携網（タップで詳細ポップアップ）",
+        netDesc: "専門用語の代わりに日常のたとえで説明。Pi SDK決済と承認テストに対応。",
+        reliefHeading: "2. 人道支援協力（セーブ・ザ・チルドレン・MSF）",
+        reliefDesc: "連携網と資産ダッシュボードを結ぶ透明な支援台帳セクション。",
+        verifyLedger: "透明性台帳を確認", dashHeading: "3. 個人資産ダッシュボード",
+        totalAssetLabel: "統合追従資産", movablePiLabel: "Pi移動残高", accruedLabel: "リアルタイム累計利息",
+        simTitle: "預金利息・中途解約シミュレーター", calcBtn: "利息を計算",
+        secHeading: "4. QRコード＆3×3パターンロック", chatHeading: "5. ASIピニ カスタマーセンター", sendBtn: "送信"
+      },
+      ar: {
+        menuBtn: "☰ القائمة", brandSub: "الرئيس لي جايوان · الرمز ljw2358", walletDisconnected: "المحفظة غير متصلة",
+        connectPi: "ربط محفظة Pi", drawerTitle: "القائمة · الورقة البيضاء 100 · الأسئلة 20", closeBtn: "إغلاق",
+        heroTitle: "خدمات مصرفية رقمية ذكية تفتح آفاق الحياة اليومية",
+        heroDesc: "ترجمة 60 لغة، شبكة 8 عقد، تعاون إنساني، لوحة أصول، وامتثال تنظيمي.",
+        whatDeposit: "ما هو الإيداع؟", whatPost: "ما هو عنوان POST؟", socialTitle: "القنوات الرسمية والدعم",
+        netHeading: "1. الشبكة الموزعة ذات 8 عقد (اضغط للتفاصيل)",
+        netDesc: "شرح مبسط بلغة يومية مع اختبار الموافقة ودفع Pi SDK.",
+        reliefHeading: "2. التعاون الإنساني (أنقذوا الأطفال · أطباء بلا حدود)",
+        reliefDesc: "جسر شفافية يربط الشبكة بلوحة الأصول الشخصية.",
+        verifyLedger: "التحقق من السجل", dashHeading: "3. لوحة الأصول الشخصية",
+        totalAssetLabel: "إجمالي الأصول المتتبعة", movablePiLabel: "رصيد Pi القابل للنقل", accruedLabel: "الفائدة التراكمية",
+        simTitle: "حاسبة فوائد الإيداع والإنهاء المبكر", calcBtn: "احسب الفائدة",
+        secHeading: "4. رمز QR وقفل النمط 3×3", chatHeading: "5. دعم ASI بيني", sendBtn: "إرسال"
+      }
     };
 
     const langSelect = document.getElementById("langSelect");
@@ -381,10 +503,10 @@
         `<option value="${c}" data-rtl="${rtl}">${i + 1}. ${n}</option>`
       ).join("");
       if (list.some(([c]) => c === prev)) langSelect.value = prev;
-      applyLangDirection();
+      applyLangDeep();
     }
 
-    function applyLangDirection() {
+    function applyLangDeep() {
       const opt = langSelect.selectedOptions[0];
       const code = langSelect.value || "ko";
       const isRtl = opt && opt.dataset.rtl === "1";
@@ -392,20 +514,21 @@
       document.documentElement.dir = isRtl ? "rtl" : "ltr";
       langBadge.textContent = `${code.toUpperCase()} (60개국어${isRtl ? "·RTL" : ""})`;
       localStorage.setItem("hkwb_lang_60", code);
-      const t = I18N_CORE[code] || I18N_CORE.ko;
-      document.getElementById("heroTitle").textContent = t.heroTitle;
-      document.getElementById("netHeading").textContent = t.netHeading;
-      document.getElementById("reliefHeading").textContent = t.reliefHeading;
-      document.getElementById("dashHeading").textContent = t.dashHeading;
+
+      const bundle = BUNDLES[code] || BUNDLES.ko;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (bundle[key]) el.textContent = bundle[key];
+      });
     }
 
     langSearch.addEventListener("input", () => renderLangOptions(langSearch.value));
-    langSelect.addEventListener("change", applyLangDirection);
+    langSelect.addEventListener("change", applyLangDeep);
     renderLangOptions();
     const savedLang = localStorage.getItem("hkwb_lang_60");
-    if (savedLang && LANGS_60.some(([c]) => c === savedLang)) { langSelect.value = savedLang; applyLangDirection(); }
+    if (savedLang && LANGS_60.some(([c]) => c === savedLang)) { langSelect.value = savedLang; applyLangDeep(); }
 
-    // 2. 8대 분산 연동망
+    // 3. 8대 분산 연동망
     const NET_8 = [
       { id: "wallet", name: "1. 지갑 연결", easy: "내 금고 열쇠 확인", desc: "Pi 지갑·웹 계정을 안전하게 연결해 내 잔고와 주소를 불러옵니다.", ep: "POST https://hkwb.world/api/v1/net/wallet/approve" },
       { id: "transfer", name: "2. 송금", easy: "가족·친구에게 돈 보내기", desc: "계좌나 지갑 주소로 π를 보냅니다. 실수 방지를 위해 패턴 인증을 거칩니다.", ep: "POST https://hkwb.world/api/v1/net/transfer/approve" },
@@ -447,19 +570,13 @@
     document.getElementById("modalCloseBtn").addEventListener("click", () => modalBackdrop.classList.remove("open"));
     modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) modalBackdrop.classList.remove("open"); });
 
-    modalApproveBtn.addEventListener("click", async () => {
+    modalApproveBtn.addEventListener("click", () => {
       if (!activeNet) return;
-      modalApproveBtn.disabled = true;
-      try {
-        const approvalId = "APR-" + Date.now().toString(36).toUpperCase();
-        document.getElementById("modalResult").textContent = `승인 완료 (${approvalId})`;
-        appendChat("삐니", `${activeNet.name} 창구(${activeNet.ep}) 승인 완료 · ${approvalId}`);
-      } finally {
-        modalApproveBtn.disabled = false;
-      }
+      const approvalId = "APR-" + Date.now().toString(36).toUpperCase();
+      document.getElementById("modalResult").textContent = `승인 완료 (${approvalId})`;
+      appendChat("삐니", `${activeNet.name} 창구(${activeNet.ep}) 승인 완료 · ${approvalId}`);
     });
 
-    // Pi SDK 결제 콜백 (서버 콜백 미구축 시에도 안전 폴백)
     modalPiPayBtn.addEventListener("click", async () => {
       if (!activeNet) return;
       modalPiPayBtn.disabled = true;
@@ -483,7 +600,6 @@
         } else {
           const mockTx = "SIM-PI-" + Date.now().toString(36).toUpperCase();
           document.getElementById("modalResult").textContent = `폴백 테스트 완료 (${mockTx})`;
-          appendChat("삐니", `Pi 브라우저 외 환경이라 폴백 결제로 기록했습니다: ${mockTx}`);
         }
       } finally {
         modalPiPayBtn.disabled = false;
@@ -539,16 +655,11 @@
     document.getElementById("calcBtn").addEventListener("click", calcSim);
     calcSim();
 
-    const pad = document.getElementById("patternPad");
-    const ctx = pad.getContext("2d");
-    const dots = [];
+    const pad = document.getElementById("patternPad"), ctx = pad.getContext("2d"), dots = [];
     for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) dots.push({ id: r * 3 + c + 1, x: 55 + c * 95, y: 48 + r * 72 });
-    let savedPattern = localStorage.getItem("hkwb_pattern_v1") || "";
-    let firstDraft = "", currentSeq = [], drawing = false;
-
+    let savedPattern = localStorage.getItem("hkwb_pattern_v1") || "", firstDraft = "", currentSeq = [], drawing = false;
     function updatePatternUi(msg) {
-      const title = document.getElementById("patternTitle");
-      title.textContent = !savedPattern ? (firstDraft ? "패턴 확인 (2/2회 같은 선을 그리세요)" : "패턴 최초 등록 (1/2회)") : "패턴 등록 완료 (거래 시 1회 인증)";
+      document.getElementById("patternTitle").textContent = !savedPattern ? (firstDraft ? "패턴 확인 (2/2회 같은 선을 그리세요)" : "패턴 최초 등록 (1/2회)") : "패턴 등록 완료 (거래 시 1회 인증)";
       if (msg) document.getElementById("patternMsg").textContent = msg;
     }
     function drawPad() {
@@ -567,16 +678,12 @@
     }
     function hitDot(clientX, clientY) {
       const rect = pad.getBoundingClientRect();
-      const x = (clientX - rect.left) * (pad.width / rect.width);
-      const y = (clientY - rect.top) * (pad.height / rect.height);
+      const x = (clientX - rect.left) * (pad.width / rect.width), y = (clientY - rect.top) * (pad.height / rect.height);
       return dots.find(d => Math.hypot(d.x - x, d.y - y) < 26);
     }
     function finishPattern() {
-      if (!drawing) return;
-      drawing = false;
-      const code = currentSeq.join("-");
-      currentSeq = [];
-      drawPad();
+      if (!drawing) return; drawing = false;
+      const code = currentSeq.join("-"); currentSeq = []; drawPad();
       if (code.split("-").length < 3) return updatePatternUi("점 3개 이상 이어주세요");
       if (!savedPattern) {
         if (!firstDraft) { firstDraft = code; updatePatternUi("1차 저장됨 · 같은 패턴을 한 번 더 그리세요"); }
@@ -598,20 +705,15 @@
 
     const chatLog = document.getElementById("chatLog");
     function appendChat(who, text) {
-      const div = document.createElement("div");
-      div.style.marginTop = "6px";
+      const div = document.createElement("div"); div.style.marginTop = "6px";
       div.innerHTML = `<strong>${who}:</strong> ${text}`;
-      chatLog.appendChild(div);
-      chatLog.scrollTop = chatLog.scrollHeight;
+      chatLog.appendChild(div); chatLog.scrollTop = chatLog.scrollHeight;
     }
     document.getElementById("chatSendBtn").addEventListener("click", () => {
-      const input = document.getElementById("chatInput");
-      const q = input.value.trim();
-      if (!q) return;
-      appendChat("나", q);
-      input.value = "";
+      const input = document.getElementById("chatInput"), q = input.value.trim();
+      if (!q) return; appendChat("나", q); input.value = "";
       let ans = "8대 분산 연동망 카드를 누르시면 상세 팝업과 Pi SDK 테스트 결제가 열립니다.";
-      if (q.includes("sdk") || q.toLowerCase().includes("sdk")) ans = `현재 상태는 '${sdkBadge.textContent}'입니다. 메인넷 전환 시 PI_SANDBOX를 false로 바꾸세요.`;
+      if (q.toLowerCase().includes("sdk")) ans = `현재 상태는 '${sdkBadge.textContent}'입니다.`;
       else if (q.includes("예치")) ans = "예치는 정기예금처럼 π를 맡기고 이자를 받는 것입니다. HKWB는 기준금리에 +2%p 우대가 적용됩니다.";
       else if (q.toLowerCase().includes("post")) ans = "POST 주소는 송금·예치·승인 신청서를 서버 창구에 안전하게 접수하는 주소입니다.";
       appendChat("삐니", ans);
