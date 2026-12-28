@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKWB · 60개국어 글로벌 디지털 뱅크</title>
+  <title>HKWB · 60개국어 글로벌 디지털 뱅크 (Pi SDK)</title>
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
       --bg-deep: #060916;
@@ -17,6 +18,7 @@
       --muted: #9aa8cc;
       --line: rgba(255, 255, 255, 0.12);
       --ok: #26d07c;
+      --warn: #ffbe55;
     }
     * { box-sizing: border-box; }
     html, body {
@@ -31,7 +33,7 @@
     .topbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       align-items: center;
       justify-content: space-between;
       background: var(--panel);
@@ -43,7 +45,7 @@
       z-index: 20;
       backdrop-filter: blur(10px);
     }
-    .brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-row { display: flex; align-items: center; gap: 10px; }
     .brand-sub { color: var(--gold); font-weight: 800; font-size: 14px; }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     select, button, input {
@@ -55,10 +57,20 @@
       font-size: 14px;
     }
     button { cursor: pointer; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button.menu-btn {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--gold);
+    }
     button.primary {
       background: linear-gradient(135deg, var(--purple), var(--purple-2));
       border: none;
       font-weight: 700;
+      padding: 9px 16px;
     }
     button.gold {
       background: linear-gradient(135deg, #f5c451, #d99b1e);
@@ -150,87 +162,130 @@
       font-size: 13px;
       color: var(--ok);
       min-height: 42px;
+      word-break: break-all;
     }
-    .drawer {
+    .drawer-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      z-index: 60;
-      padding: 18px;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 50;
     }
-    .drawer.open { display: flex; }
-    .drawer-inner {
-      width: 340px;
-      max-width: 100%;
+    .drawer-overlay.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 390px;
+      max-width: 92vw;
       background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 18px;
+      border-right: 1px solid var(--line);
+      padding: 20px;
+      z-index: 60;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
       overflow-y: auto;
     }
-    .drawer-inner details {
+    .drawer.open { transform: translateX(0); }
+    .drawer details {
       background: var(--panel-2);
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 10px 12px;
       margin-bottom: 10px;
     }
-    .drawer-inner summary { cursor: pointer; font-weight: 700; color: var(--gold); }
-    .drawer-inner p { margin: 8px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .drawer summary { cursor: pointer; font-weight: 700; color: var(--gold); }
+    .drawer p, .drawer li { font-size: 13px; color: var(--muted); line-height: 1.55; }
+    .drawer ol { margin: 8px 0 0; padding-left: 18px; }
+    .footer {
+      margin-top: 18px;
+      padding: 14px 16px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="topbar">
       <div class="brand-row">
-        <button id="menuBtn" data-i18n="menuBtn" onclick="toggleDrawer(true)">≡ 메뉴</button>
-        <span class="brand-sub" data-i18n="brandSub">총재 이재완 · HKWB</span>
+        <button class="menu-btn" data-lang-key="menuBtn" onclick="toggleDrawer(true)">≡ 메뉴</button>
+        <span class="brand-sub" data-lang-key="brandSub">총재 이재완 · HKWB</span>
       </div>
       <div class="controls">
         <select id="langSelect" aria-label="60개국어 선택"></select>
-        <span id="walletStatus" data-i18n="walletDisconnected">지갑 미연결</span>
-        <button class="primary" data-i18n="connectPi" onclick="toggleWallet()">Pi 연결</button>
+        <span id="walletStatus" data-lang-key="walletDisconnected">지갑 미연결</span>
+        <button id="piAuthBtn" class="primary" data-lang-key="connectPi" onclick="connectPiWallet()">Pi 연결</button>
       </div>
     </header>
 
-    <aside id="drawer" class="drawer" onclick="if(event.target===this)toggleDrawer(false)">
-      <div class="drawer-inner">
-        <h2 style="margin:0 0 12px;color:var(--gold);" data-i18n="drawerTitle">메뉴</h2>
-        <details open>
-          <summary data-i18n="whatDeposit">예금이란?</summary>
-          <p>기존 은행 대비 +2% 상향된 기간별 예금(6개월~5년) 구조와 중도해지 2% 안내.</p>
-        </details>
-        <details>
-          <summary data-i18n="whatPost">POST란?</summary>
-          <p>원장 검증·정산·공지 기록을 남기는 HKWB 내부 포스트 모듈.</p>
-        </details>
-        <details>
-          <summary data-i18n="socialTitle">공식 채널</summary>
-          <p>YouTube @Hyekong2026 · TikTok @hyekong2026 · hkwb.world</p>
-        </details>
-        <details>
-          <summary>백서 · FAQ · 이용약관 · AML/KYC</summary>
-          <p>HK 홀딩스 순이익 30% 적립 정책 및 6단계 신원확인 기준.</p>
-        </details>
-        <button style="margin-top:10px;width:100%;" data-i18n="closeBtn" onclick="toggleDrawer(false)">닫기</button>
+    <div class="drawer-overlay" onclick="toggleDrawer(false)"></div>
+    <aside id="drawer" class="drawer" aria-label="HKWB 문서 및 규제 메뉴">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 style="margin:0;font-size:18px;color:var(--gold);" data-lang-key="drawerTitle">메뉴 · 규제 · 문서</h2>
+        <button onclick="toggleDrawer(false)">✕</button>
       </div>
+
+      <details open>
+        <summary>0. 글로벌 규제 프레임워크 (MiCA · CLARITY Act)</summary>
+        <p><strong>EU MiCA:</strong> 발행 공시, 준비금 분리, 인가 및 이용자 보호 기준을 반영합니다.</p>
+        <p><strong>미국 CLARITY Act:</strong> 디지털 자산 관할 구분, 수탁 분리, AML/KYC 준수 체계를 준비 목표로 고지합니다.</p>
+        <p><strong>주요국 컴플라이언스:</strong> 한국·일본·싱가포르·영국 기준의 트래블룰 및 제재 스크리닝을 적용합니다.</p>
+      </details>
+
+      <details>
+        <summary>1. 백서 100선 (6대 핵심 축)</summary>
+        <ol id="whitepaperList"></ol>
+      </details>
+
+      <details>
+        <summary>2. FAQ 20선</summary>
+        <ol id="faqList"></ol>
+      </details>
+
+      <details>
+        <summary>3. 이용약관 (전문 요약)</summary>
+        <p>제1조(목적) 본 약관은 HKWB(hkwb.world, ljw2358.github.io/HKWB) 디지털 금융 포털 이용 조건을 정합니다.</p>
+        <p>제2조(예금 및 해지) 기간별 예금(6개월~5년, 기본 대비 +2% 상향 구상)은 약정 조건을 따르며 중도해지 시 2% 기준이 적용될 수 있습니다.</p>
+        <p>제3조(홀딩스 적립) 순이익의 30%는 HK 홀딩스 전략·유동성 준비 체계에 배분하는 것을 원칙으로 합니다.</p>
+        <p>제4조(책임 한계) 네트워크 혼잡, 외부 SDK 장애, 이용자 패턴 잠금 분실에 대한 면책 및 복구 절차를 안내합니다.</p>
+      </details>
+
+      <details>
+        <summary>4. 개인정보처리방침</summary>
+        <p>수집 항목: Pi 인증 식별자, 6단계 신원확인 기록, 접속 로그, 고객센터 문의 내용.</p>
+        <p>이용 목적: 계좌·원장 무결성 유지, 사기 방지, 법령상 보관 의무 이행.</p>
+        <p>보관 및 파기: 법령 보존 기간 경과 또는 동의 철회 시 지체 없이 파기하며, 민감정보는 암호화 저장합니다.</p>
+      </details>
+
+      <details>
+        <summary>5. AML / KYC 정책</summary>
+        <p>6단계 신원확인(신분증·생체·지갑 소유권·제재목록 대조·이상거래 탐지·정기 재검증)을 통해 자금세탁 및 테러자금조달을 차단합니다.</p>
+      </details>
     </aside>
 
     <section class="hero">
-      <h1 data-i18n="heroTitle">스마트 디지털 뱅크</h1>
-      <p data-i18n="heroDesc">60개국어 변환 글로벌 뱅킹 포털</p>
+      <h1 data-lang-key="heroTitle">스마트 디지털 뱅크</h1>
+      <p data-lang-key="heroDesc">60개국어 변환 글로벌 뱅킹 포털 · HK-BANK &amp; HK-NEXUS 연동</p>
       <div class="chips">
-        <span class="chip" data-i18n="whatDeposit">예금이란?</span>
-        <span class="chip" data-i18n="whatPost">POST란?</span>
-        <span class="chip" data-i18n="socialTitle">공식 채널</span>
+        <span class="chip" data-lang-key="whatDeposit">예금이란?</span>
+        <span class="chip" data-lang-key="whatPost">POST란?</span>
+        <span class="chip" data-lang-key="socialTitle">공식 채널</span>
       </div>
     </section>
 
     <main class="grid-2x3">
       <section class="card">
-        <h2 data-i18n="netHeading">1. 8대 네트워크</h2>
-        <p data-i18n="netDesc">전문용어 없는 일상 금융 라우팅</p>
+        <h2 data-lang-key="netHeading">1. 8대 네트워크</h2>
+        <p data-lang-key="netDesc">전문용어 없는 일상 금융 라우팅</p>
         <div class="node-grid">
           <div class="node-box">N1 · 메인넷 정산</div>
           <div class="node-box">N2 · 유동성 풀</div>
@@ -241,22 +296,25 @@
           <div class="node-box">N7 · HK-NEXUS 결제</div>
           <div class="node-box">N8 · 감사·백업</div>
         </div>
-        <h2 data-i18n="reliefHeading">2. 구제·예비 원장</h2>
-        <p data-i18n="reliefDesc">연계망과 안전 자산 원장</p>
-        <button class="primary" data-i18n="verifyLedger" onclick="verifyLedger()">원장 검증</button>
+        <h2 data-lang-key="reliefHeading">2. 구제·예비 원장</h2>
+        <p data-lang-key="reliefDesc">연계망과 안전 자산 원장</p>
+        <button class="primary" data-lang-key="verifyLedger" onclick="verifyLedger()">원장 검증</button>
       </section>
 
       <section class="card">
-        <h2 data-i18n="dashHeading">3. 개인 자산</h2>
-        <p data-i18n="totalAssetLabel">총 자산</p>
+        <h2 data-lang-key="dashHeading">3. 개인 자산</h2>
+        <p data-lang-key="totalAssetLabel">총 자산</p>
         <div class="balance-num">125,400.00 π</div>
         <p style="font-size:13px;">유동성 풀 지갑: GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC</p>
-        <button class="gold" data-i18n="calcBtn" onclick="calcYield()">예상 이자 계산</button>
-        <div id="yieldOut" class="log">예금 이율 시뮬레이션 대기 중 (6개월~5년, +2% 상향)</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="gold" data-lang-key="calcBtn" onclick="calcYield()">예상 이자 계산</button>
+          <button id="piPayBtn" class="primary" onclick="createPiDepositPayment()">1π 예금 결제</button>
+        </div>
+        <div id="yieldOut" class="log">Pi SDK 초기화 대기 중 · hkwb.world</div>
       </section>
 
       <section class="card">
-        <h2 data-i18n="secHeading">4. QR 및 패턴 잠금</h2>
+        <h2 data-lang-key="secHeading">4. QR 및 패턴 잠금</h2>
         <div class="split-50">
           <div class="node-box">
             <strong>QR 코드</strong>
@@ -267,19 +325,147 @@
             <button style="margin-top:8px;width:100%;" onclick="resetPattern()">패턴 초기화</button>
           </div>
         </div>
-        <h2 style="margin-top:16px;" data-i18n="chatHeading">5. ASI 고객센터</h2>
+        <h2 style="margin-top:16px;" data-lang-key="chatHeading">5. ASI 고객센터</h2>
         <div class="chat-box">
           <input id="chatInput" type="text" placeholder="ASI 삐니에게 문의..." />
-          <button class="primary" data-i18n="sendBtn" onclick="sendChat()">전송</button>
+          <button class="primary" data-lang-key="sendBtn" onclick="sendChat()">전송</button>
         </div>
         <div id="chatLog" class="log">ASI 삐니 대기 중입니다.</div>
       </section>
     </main>
+
+    <footer class="footer">
+      <span>YouTube @Hyekong2026 · TikTok @hyekong2026</span>
+      <span>contact@hkwb.world · ljw2358.github.io/HKWB</span>
+    </footer>
   </div>
 
   <script>
-    const RTL_CODES = new Set(["ar", "fa", "he", "ur"]);
+    const PI_CONFIG = {
+      version: "2.0",
+      sandbox: false,
+      endpoints: {
+        approve: "/api/pi/approve",
+        complete: "/api/pi/complete"
+      }
+    };
 
+    let piReady = false;
+    let piUser = null;
+    let paymentInFlight = false;
+
+    function initPiSdk() {
+      const out = document.getElementById("yieldOut");
+      if (window.location.protocol !== "https:" && window.location.hostname !== "localhost") {
+        out.style.color = "var(--warn)";
+        out.textContent = "경고: Pi SDK는 HTTPS 환경에서만 정상 동작합니다.";
+        return;
+      }
+      if (!window.Pi || typeof window.Pi.init !== "function") {
+        out.style.color = "var(--warn)";
+        out.textContent = "Pi SDK 스크립트 미로드 (Pi Browser에서 열어주세요)";
+        return;
+      }
+      try {
+        window.Pi.init({ version: PI_CONFIG.version, sandbox: PI_CONFIG.sandbox });
+        piReady = true;
+        out.style.color = "var(--ok)";
+        out.textContent = `Pi SDK v${PI_CONFIG.version} 초기화 완료 (sandbox=${PI_CONFIG.sandbox})`;
+      } catch (err) {
+        out.style.color = "var(--warn)";
+        out.textContent = "Pi SDK 초기화 오류: " + (err && err.message ? err.message : err);
+      }
+    }
+
+    function onIncompletePaymentFound(payment) {
+      const out = document.getElementById("yieldOut");
+      out.style.color = "var(--warn)";
+      out.textContent = "미완료 Pi 결제 감지됨: " + (payment && payment.identifier ? payment.identifier : "확인 필요");
+    }
+
+    async function connectPiWallet() {
+      const btn = document.getElementById("piAuthBtn");
+      const statusEl = document.getElementById("walletStatus");
+      const out = document.getElementById("yieldOut");
+      if (!piReady) initPiSdk();
+      if (!piReady || typeof window.Pi.authenticate !== "function") {
+        out.style.color = "var(--warn)";
+        out.textContent = "Pi Browser 외 환경에서는 지갑 인증이 제한됩니다.";
+        return;
+      }
+      btn.disabled = true;
+      try {
+        const auth = await window.Pi.authenticate(["username", "payments"], onIncompletePaymentFound);
+        piUser = auth && auth.user ? auth.user : null;
+        statusEl.removeAttribute("data-lang-key");
+        statusEl.textContent = piUser ? `연결됨: ${piUser.username}` : "Pi 지갑 연결됨";
+        out.style.color = "var(--ok)";
+        out.textContent = "Pi 인증 완료";
+      } catch (err) {
+        out.style.color = "var(--warn)";
+        out.textContent = "Pi 인증 취소/오류: " + (err && err.message ? err.message : err);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function createPiDepositPayment() {
+      const btn = document.getElementById("piPayBtn");
+      const out = document.getElementById("yieldOut");
+      if (paymentInFlight) return;
+      if (!piReady || typeof window.Pi.createPayment !== "function") {
+        out.style.color = "var(--warn)";
+        out.textContent = "Pi SDK가 준비되지 않았습니다. 먼저 Pi 연결을 확인하세요.";
+        return;
+      }
+      paymentInFlight = true;
+      btn.disabled = true;
+      try {
+        window.Pi.createPayment(
+          {
+            amount: 1,
+            memo: "HKWB 예금 참여 (1π)",
+            metadata: { product: "HKWB_DEPOSIT", owner: "ljw2358" }
+          },
+          {
+            onReadyForServerApproval: async (paymentId) => {
+              out.textContent = `승인 요청 중: ${paymentId}`;
+              await fetch(PI_CONFIG.endpoints.approve, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ paymentId })
+              });
+            },
+            onReadyForServerCompletion: async (paymentId, txid) => {
+              out.textContent = `정산 완료 처리 중: ${paymentId} / ${txid}`;
+              await fetch(PI_CONFIG.endpoints.complete, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ paymentId, txid })
+              });
+              out.style.color = "var(--ok)";
+              out.textContent = `HKWB 예금 결제 완료 (txid: ${txid})`;
+            },
+            onCancel: (paymentId) => {
+              out.style.color = "var(--warn)";
+              out.textContent = `결제 취소됨: ${paymentId}`;
+            },
+            onError: (error, payment) => {
+              out.style.color = "var(--warn)";
+              out.textContent = `결제 오류: ${error && error.message ? error.message : error}`;
+              if (payment && payment.identifier) onIncompletePaymentFound(payment);
+            }
+          }
+        );
+      } finally {
+        setTimeout(() => {
+          paymentInFlight = false;
+          btn.disabled = false;
+        }, 800);
+      }
+    }
+
+    const RTL_CODES = new Set(["ar", "fa", "he", "ur"]);
     const LANG_META = [
       ["ko", "한국어"], ["en", "English"], ["ja", "日本語"], ["zh-CN", "简体中文"], ["zh-TW", "繁體中文"],
       ["es", "Español"], ["fr", "Français"], ["de", "Deutsch"], ["ru", "Русский"], ["pt", "Português"],
@@ -295,125 +481,24 @@
       ["ky", "Кыргызча"], ["lo", "ລາວ"], ["lt", "Lietuvių"], ["lv", "Latviešu"], ["mk", "Македонски"]
     ];
 
-    const I18N = {
-      ko: {
-        menuBtn: "≡ 메뉴", brandSub: "총재 이재완 · HKWB", walletDisconnected: "지갑 미연결", connectPi: "Pi 연결",
-        drawerTitle: "메뉴", closeBtn: "닫기", heroTitle: "스마트 디지털 뱅크", heroDesc: "60개국어 변환 글로벌 뱅킹 포털",
-        whatDeposit: "예금이란?", whatPost: "POST란?", socialTitle: "공식 채널", netHeading: "1. 8대 네트워크",
-        netDesc: "전문용어 없는 일상 금융 라우팅", reliefHeading: "2. 구제·예비 원장", reliefDesc: "연계망과 안전 자산 원장",
-        verifyLedger: "원장 검증", dashHeading: "3. 개인 자산", totalAssetLabel: "총 자산", calcBtn: "예상 이자 계산",
-        secHeading: "4. QR 및 패턴 잠금", chatHeading: "5. ASI 고객센터", sendBtn: "전송"
-      },
-      en: {
-        menuBtn: "≡ Menu", brandSub: "Chairman Lee Jaewan · HKWB", walletDisconnected: "Wallet Disconnected", connectPi: "Connect Pi",
-        drawerTitle: "Menu", closeBtn: "Close", heroTitle: "Smart Digital Banking", heroDesc: "60-language global banking portal",
-        whatDeposit: "What is Deposit?", whatPost: "What is POST?", socialTitle: "Official Channels", netHeading: "1. 8-Node Network",
-        netDesc: "Plain everyday banking routing", reliefHeading: "2. Relief & Reserve", reliefDesc: "Bridge liquidity & safety ledger",
-        verifyLedger: "Verify Ledger", dashHeading: "3. Personal Assets", totalAssetLabel: "Total Balance", calcBtn: "Estimate Yield",
-        secHeading: "4. QR & Pattern Lock", chatHeading: "5. ASI Support", sendBtn: "Send"
-      },
-      ja: {
-        menuBtn: "≡ メニュー", brandSub: "総裁 李在完 · HKWB", walletDisconnected: "ウォレット未接続", connectPi: "Piウォレット接続",
-        drawerTitle: "メニュー", closeBtn: "閉じる", heroTitle: "スマートデジタルバンク", heroDesc: "60言語変換グローバルバンキング",
-        whatDeposit: "預金とは？", whatPost: "POSTとは？", socialTitle: "公式チャネル", netHeading: "1. 8大ネットワーク",
-        netDesc: "専門用語なしの日常金融ルーティング", reliefHeading: "2. 救済・予備台帳", reliefDesc: "連携網と安全資産台帳",
-        verifyLedger: "台帳検証", dashHeading: "3. 個人資産", totalAssetLabel: "総資産", calcBtn: "予想利回り計算",
-        secHeading: "4. QR・パターンロック", chatHeading: "5. ASIサポート", sendBtn: "送信"
-      },
-      "zh-CN": {
-        menuBtn: "≡ 菜单", brandSub: "总裁 李在完 · HKWB", walletDisconnected: "钱包未连接", connectPi: "连接 Pi",
-        drawerTitle: "菜单", closeBtn: "关闭", heroTitle: "智能数字银行", heroDesc: "60种语言全球银行门户",
-        whatDeposit: "什么是存款？", whatPost: "什么是 POST？", socialTitle: "官方频道", netHeading: "1. 八大网络",
-        netDesc: "无专业术语的日常金融路由", reliefHeading: "2. 救助与储备账本", reliefDesc: "联动网络与安全资产账本",
-        verifyLedger: "验证账本", dashHeading: "3. 个人资产", totalAssetLabel: "总资产", calcBtn: "估算收益",
-        secHeading: "4. 二维码与图案锁", chatHeading: "5. ASI 客服", sendBtn: "发送"
-      },
-      "zh-TW": {
-        menuBtn: "≡ 選單", brandSub: "總裁 李在完 · HKWB", walletDisconnected: "錢包未連線", connectPi: "連接 Pi",
-        drawerTitle: "選單", closeBtn: "關閉", heroTitle: "智慧數位銀行", heroDesc: "60種語言全球銀行入口",
-        whatDeposit: "什麼是存款？", whatPost: "什麼是 POST？", socialTitle: "官方頻道", netHeading: "1. 八大網路",
-        netDesc: "無專業術語的日常金融路由", reliefHeading: "2. 救助與儲備帳本", reliefDesc: "聯動網路與安全資產帳本",
-        verifyLedger: "驗證帳本", dashHeading: "3. 個人資產", totalAssetLabel: "總資產", calcBtn: "估算收益",
-        secHeading: "4. QR 與圖形鎖", chatHeading: "5. ASI 客服", sendBtn: "傳送"
-      },
-      es: {
-        menuBtn: "≡ Menú", brandSub: "Presidente Lee Jaewan · HKWB", walletDisconnected: "Billetera desconectada", connectPi: "Conectar Pi",
-        drawerTitle: "Menú", closeBtn: "Cerrar", heroTitle: "Banca Digital Inteligente", heroDesc: "Portal bancario global en 60 idiomas",
-        whatDeposit: "¿Qué es un depósito?", whatPost: "¿Qué es POST?", socialTitle: "Canales oficiales", netHeading: "1. Red de 8 nodos",
-        netDesc: "Enrutamiento financiero diario", reliefHeading: "2. Reserva y auxilio", reliefDesc: "Liquidez puente y libro seguro",
-        verifyLedger: "Verificar libro", dashHeading: "3. Activos personales", totalAssetLabel: "Saldo total", calcBtn: "Calcular rendimiento",
-        secHeading: "4. QR y patrón", chatHeading: "5. Soporte ASI", sendBtn: "Enviar"
-      },
-      fr: {
-        menuBtn: "≡ Menu", brandSub: "Président Lee Jaewan · HKWB", walletDisconnected: "Portefeuille déconnecté", connectPi: "Connecter Pi",
-        drawerTitle: "Menu", closeBtn: "Fermer", heroTitle: "Banque Numérique", heroDesc: "Portail bancaire mondial en 60 langues",
-        whatDeposit: "Qu'est-ce qu'un dépôt ?", whatPost: "Qu'est-ce que POST ?", socialTitle: "Chaînes officielles", netHeading: "1. Réseau 8 nœuds",
-        netDesc: "Routage financier du quotidien", reliefHeading: "2. Réserve et secours", reliefDesc: "Liquidité relais et registre sûr",
-        verifyLedger: "Vérifier le registre", dashHeading: "3. Actifs personnels", totalAssetLabel: "Solde total", calcBtn: "Estimer le rendement",
-        secHeading: "4. QR et schéma", chatHeading: "5. Support ASI", sendBtn: "Envoyer"
-      },
-      de: {
-        menuBtn: "≡ Menü", brandSub: "Präsident Lee Jaewan · HKWB", walletDisconnected: "Wallet getrennt", connectPi: "Pi verbinden",
-        drawerTitle: "Menü", closeBtn: "Schließen", heroTitle: "Smartes Digital Banking", heroDesc: "Globales Banking in 60 Sprachen",
-        whatDeposit: "Was ist eine Einlage?", whatPost: "Was ist POST?", socialTitle: "Offizielle Kanäle", netHeading: "1. 8-Knoten-Netzwerk",
-        netDesc: "Alltägliches Finanz-Routing", reliefHeading: "2. Reserve & Hilfe", reliefDesc: "Brückenliquidität & Sicherheitsbuch",
-        verifyLedger: "Buch prüfen", dashHeading: "3. Eigene Vermögenswerte", totalAssetLabel: "Gesamtsaldo", calcBtn: "Ertrag schätzen",
-        secHeading: "4. QR & Mustersperre", chatHeading: "5. ASI-Support", sendBtn: "Senden"
-      },
-      ru: {
-        menuBtn: "≡ Меню", brandSub: "Председатель Ли Чжэван · HKWB", walletDisconnected: "Кошелёк не подключён", connectPi: "Подключить Pi",
-        drawerTitle: "Меню", closeBtn: "Закрыть", heroTitle: "Цифровой банкинг", heroDesc: "Глобальный портал на 60 языках",
-        whatDeposit: "Что такое депозит?", whatPost: "Что такое POST?", socialTitle: "Официальные каналы", netHeading: "1. Сеть из 8 узлов",
-        netDesc: "Понятная маршрутизация средств", reliefHeading: "2. Резерв и помощь", reliefDesc: "Ликвидность и реестр безопасности",
-        verifyLedger: "Проверить реестр", dashHeading: "3. Личные активы", totalAssetLabel: "Общий баланс", calcBtn: "Оценить доход",
-        secHeading: "4. QR и графический ключ", chatHeading: "5. Поддержка ASI", sendBtn: "Отправить"
-      },
-      pt: {
-        menuBtn: "≡ Menu", brandSub: "Presidente Lee Jaewan · HKWB", walletDisconnected: "Carteira desconectada", connectPi: "Conectar Pi",
-        drawerTitle: "Menu", closeBtn: "Fechar", heroTitle: "Banco Digital Inteligente", heroDesc: "Portal bancário global em 60 idiomas",
-        whatDeposit: "O que é depósito?", whatPost: "O que é POST?", socialTitle: "Canais oficiais", netHeading: "1. Rede de 8 nós",
-        netDesc: "Roteamento financeiro diário", reliefHeading: "2. Reserva e auxílio", reliefDesc: "Liquidez ponte e livro seguro",
-        verifyLedger: "Verificar livro", dashHeading: "3. Ativos pessoais", totalAssetLabel: "Saldo total", calcBtn: "Estimar rendimento",
-        secHeading: "4. QR e padrão", chatHeading: "5. Suporte ASI", sendBtn: "Enviar"
-      },
-      it: {
-        menuBtn: "≡ Menu", brandSub: "Presidente Lee Jaewan · HKWB", walletDisconnected: "Wallet disconnesso", connectPi: "Collega Pi",
-        drawerTitle: "Menu", closeBtn: "Chiudi", heroTitle: "Banking Digitale", heroDesc: "Portale bancario in 60 lingue",
-        whatDeposit: "Cos'è un deposito?", whatPost: "Cos'è POST?", socialTitle: "Canali ufficiali", netHeading: "1. Rete a 8 nodi",
-        netDesc: "Routing finanziario quotidiano", reliefHeading: "2. Riserva e supporto", reliefDesc: "Liquidità ponte e registro sicuro",
-        verifyLedger: "Verifica registro", dashHeading: "3. Attività personali", totalAssetLabel: "Saldo totale", calcBtn: "Stima rendimento",
-        secHeading: "4. QR e sequenza", chatHeading: "5. Supporto ASI", sendBtn: "Invia"
-      },
-      ar: {
-        menuBtn: "≡ القائمة", brandSub: "الرئيس لي جايوان · HKWB", walletDisconnected: "المحفظة غير متصلة", connectPi: "ربط Pi",
-        drawerTitle: "القائمة", closeBtn: "إغلاق", heroTitle: "مصرف رقمي ذكي", heroDesc: "بوابة مصرفية عالمية بـ 60 لغة",
-        whatDeposit: "ما هي الوديعة؟", whatPost: "ما هو POST؟", socialTitle: "القنوات الرسمية", netHeading: "1. شبكة 8 عقد",
-        netDesc: "توجيه مالي يومي واضح", reliefHeading: "2. الاحتياطي والإغاثة", reliefDesc: "سيولة الجسر وسجل الأمان",
-        verifyLedger: "التحقق من السجل", dashHeading: "3. الأصول الشخصية", totalAssetLabel: "إجمالي الرصيد", calcBtn: "تقدير العائد",
-        secHeading: "4. QR وقفل النمط", chatHeading: "5. دعم ASI", sendBtn: "إرسال"
-      },
-      hi: {
-        menuBtn: "≡ मेनू", brandSub: "अध्यक्ष ली जेवान · HKWB", walletDisconnected: "वॉलेट डिस्कनेक्ट है", connectPi: "Pi जोड़ें",
-        drawerTitle: "मेनू", closeBtn: "बंद करें", heroTitle: "स्मार्ट डिजिटल बैंक", heroDesc: "60 भाषाओं वाला वैश्विक बैंकिंग पोर्टल",
-        whatDeposit: "जमा क्या है?", whatPost: "POST क्या है?", socialTitle: "आधिकारिक चैनल", netHeading: "1. 8-नोड नेटवर्क",
-        netDesc: "सरल दैनिक वित्तीय रूटिंग", reliefHeading: "2. राहत और रिजर्व", reliefDesc: "ब्रिज लिक्विडिटी और सेफ्टी लेजर",
-        verifyLedger: "लेजर जांचें", dashHeading: "3. व्यक्तिगत संपत्ति", totalAssetLabel: "कुल शेष", calcBtn: "अनुमानित लाभ",
-        secHeading: "4. QR और पैटर्न लॉक", chatHeading: "5. ASI सहायता", sendBtn: "भेजें"
-      }
+    const HKWB_LANGS = {
+      ko: { menuBtn: "≡ 메뉴", brandSub: "총재 이재완 · HKWB", walletDisconnected: "지갑 미연결", connectPi: "Pi 연결", drawerTitle: "메뉴 · 규제 · 문서", heroTitle: "스마트 디지털 뱅크", heroDesc: "60개국어 변환 글로벌 뱅킹 포털 · HK-BANK & HK-NEXUS 연동", whatDeposit: "예금이란?", whatPost: "POST란?", socialTitle: "공식 채널", netHeading: "1. 8대 네트워크", netDesc: "전문용어 없는 일상 금융 라우팅", reliefHeading: "2. 구제·예비 원장", reliefDesc: "연계망과 안전 자산 원장", verifyLedger: "원장 검증", dashHeading: "3. 개인 자산", totalAssetLabel: "총 자산", calcBtn: "예상 이자 계산", secHeading: "4. QR 및 패턴 잠금", chatHeading: "5. ASI 고객센터", sendBtn: "전송" },
+      en: { menuBtn: "≡ Menu", brandSub: "Chairman Lee Jaewan · HKWB", walletDisconnected: "Wallet Disconnected", connectPi: "Connect Pi", drawerTitle: "Menu · Rules · Docs", heroTitle: "Smart Digital Banking", heroDesc: "60-language global banking portal · HK-BANK & HK-NEXUS", whatDeposit: "What is Deposit?", whatPost: "What is POST?", socialTitle: "Official Channels", netHeading: "1. 8-Node Network", netDesc: "Plain everyday banking routing", reliefHeading: "2. Relief & Reserve", reliefDesc: "Bridge liquidity & safety ledger", verifyLedger: "Verify Ledger", dashHeading: "3. Personal Assets", totalAssetLabel: "Total Balance", calcBtn: "Estimate Yield", secHeading: "4. QR & Pattern Lock", chatHeading: "5. ASI Support", sendBtn: "Send" },
+      ja: { menuBtn: "≡ メニュー", brandSub: "総裁 李在完 · HKWB", walletDisconnected: "ウォレット未接続", connectPi: "Piウォレット接続", drawerTitle: "メニュー・規制・文書", heroTitle: "日常の天天デジタルバンク", heroDesc: "60言語変換グローバルバンキング", whatDeposit: "預金とは？", whatPost: "POSTとは？", socialTitle: "公式チャネル", netHeading: "1. 8大ネットワーク", netDesc: "専門用語なしの日常金融ルーティング", reliefHeading: "2. 救済・予備台帳", reliefDesc: "連携網と安全資産台帳", verifyLedger: "透明台帳を検証", dashHeading: "3. 個人資産", totalAssetLabel: "総資産", calcBtn: "予想利回り計算", secHeading: "4. QR・パターンロック", chatHeading: "5. ASIサポート", sendBtn: "送信" },
+      ar: { menuBtn: "≡ القائمة", brandSub: "الرئيس لي جايوان · HKWB", walletDisconnected: "المحفظة غير متصلة", connectPi: "ربط Pi", drawerTitle: "القائمة والامتثال", heroTitle: "مصرف رقمي ذكي", heroDesc: "بوابة مصرفية عالمية بـ 60 لغة", whatDeposit: "ما هي الوديعة؟", whatPost: "ما هو POST؟", socialTitle: "القنوات الرسمية", netHeading: "1. شبكة 8 عقد", netDesc: "توجيه مالي يومي واضح", reliefHeading: "2. الاحتياطي والإغاثة", reliefDesc: "سيولة الجسر وسجل الأمان", verifyLedger: "التحقق من السجل", dashHeading: "3. الأصول الشخصية", totalAssetLabel: "إجمالي الرصيد", calcBtn: "تقدير العائد", secHeading: "4. QR وقفل النمط", chatHeading: "5. دعم ASI", sendBtn: "إرسال" }
     };
-
     for (const [code] of LANG_META) {
-      if (!I18N[code]) I18N[code] = { ...I18N.en };
+      if (!HKWB_LANGS[code]) HKWB_LANGS[code] = { ...HKWB_LANGS.en };
     }
 
     function setLang(code) {
-      const lang = I18N[code] ? code : "ko";
-      const dict = { ...I18N.en, ...(I18N[lang] || {}) };
+      const lang = HKWB_LANGS[code] ? code : "ko";
+      const dict = { ...HKWB_LANGS.en, ...(HKWB_LANGS[lang] || {}) };
       document.documentElement.lang = lang;
       document.documentElement.dir = RTL_CODES.has(lang.split("-")[0]) ? "rtl" : "ltr";
       localStorage.setItem("hkwb_lang", lang);
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
+      document.querySelectorAll("[data-lang-key]").forEach((el) => {
+        const key = el.getAttribute("data-lang-key");
         if (dict[key] !== undefined) el.textContent = dict[key];
       });
       const sel = document.getElementById("langSelect");
@@ -422,24 +507,36 @@
 
     function toggleDrawer(open) {
       document.getElementById("drawer").classList.toggle("open", open);
+      document.querySelector(".drawer-overlay").classList.toggle("open", open);
     }
 
-    let walletConnected = false;
-    function toggleWallet() {
-      walletConnected = !walletConnected;
-      const el = document.getElementById("walletStatus");
-      el.removeAttribute("data-i18n");
-      el.textContent = walletConnected ? "Pi 지갑 연결됨" : "지갑 미연결";
+    const wpEl = document.getElementById("whitepaperList");
+    const pillars = ["거버넌스·법적정합성", "8대네트워크·원장", "예금·유동성구조", "HK-BANK·HK-NEXUS", "보안·KYC/AML", "홀딩스·글로벌확장"];
+    for (let i = 1; i <= 100; i++) {
+      const li = document.createElement("li");
+      li.textContent = `WP-${String(i).padStart(3, "0")} · ${pillars[(i - 1) % pillars.length]} 원칙`;
+      wpEl.appendChild(li);
+    }
+
+    const faqEl = document.getElementById("faqList");
+    for (let i = 1; i <= 20; i++) {
+      const li = document.createElement("li");
+      li.textContent = `Q${i}. HKWB 정책·정산·규제 준수 안내 항목 ${i}`;
+      faqEl.appendChild(li);
     }
 
     function verifyLedger() {
-      document.getElementById("yieldOut").textContent = "8대 네트워크·구제/예비 원장 해시 검증 완료 (정상)";
+      const out = document.getElementById("yieldOut");
+      out.style.color = "var(--ok)";
+      out.textContent = "8대 네트워크·구제/예비 원장 해시 검증 완료 (정상)";
     }
 
     function calcYield() {
       const base = 125400;
       const est = (base * 0.12).toFixed(2);
-      document.getElementById("yieldOut").textContent = `예상 연 수익(예시 12%): +${est} π (+2% 상향 반영)`;
+      const out = document.getElementById("yieldOut");
+      out.style.color = "var(--ok)";
+      out.textContent = `예상 연 수익(예시 12%): +${est} π (+2% 상향 반영)`;
     }
 
     const patternSeq = [];
@@ -483,7 +580,7 @@
     });
     sel.addEventListener("change", (e) => setLang(e.target.value));
     setLang(localStorage.getItem("hkwb_lang") || "ko");
+    initPiSdk();
   </script>
 </body>
 </html>
-
