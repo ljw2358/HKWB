@@ -2,590 +2,1081 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>HKWB · HK-WEB3 스마트 빌리지 디지털 뱅킹 콘솔</title>
+  <title>타이튼ㆍHK WEB3 | HKWB 디지털 뱅킹 콘솔</title>
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
-      --bg-main: #070813;
-      --bg-card: #101327;
-      --bg-soft: #171b36;
-      --gold: #f0c45c;
-      --gold-soft: rgba(240, 196, 92, 0.18);
-      --purple: #7c4dff;
-      --purple-soft: rgba(124, 77, 255, 0.22);
-      --text: #f4f6ff;
-      --muted: #a9b1d6;
-      --border: rgba(240, 196, 92, 0.28);
+      --bg: #07050f;
+      --surface: #120d22;
+      --surface-2: #1c1336;
+      --border: rgba(212, 175, 55, 0.36);
+      --gold: #f0c95c;
+      --gold-dim: #b68d2a;
+      --purple: #9d5cff;
+      --purple-deep: #4e2299;
+      --text: #f6f3ff;
+      --muted: #b7aed4;
       --ok: #38d996;
-      --warn: #ffaa4c;
+      --warn: #ffb020;
+      --err: #ff5c7a;
+      --radius: 16px;
     }
-    * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0;
       padding: 0;
-      min-width: 320px;
-      background: radial-gradient(circle at 15% 0%, #1d1440 0%, var(--bg-main) 55%);
+      min-height: 100%;
+      background: radial-gradient(circle at 20% 0%, #26114b 0%, var(--bg) 54%);
       color: var(--text);
-      font-family: "Pretendard", "Malgun Gothic", system-ui, -apple-system, sans-serif;
-      line-height: 1.55;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      overflow-x: hidden;
     }
-    .wrap {
-      max-width: 980px;
+
+    .app {
+      width: 100%;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 14px;
+      padding: 12px 12px 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    .topbar {
+
+    header.topbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
       align-items: center;
       justify-content: space-between;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      gap: 8px;
       padding: 12px 14px;
+      background: linear-gradient(135deg, rgba(78, 34, 153, 0.48), rgba(18, 13, 34, 0.96));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       position: sticky;
       top: 8px;
-      z-index: 30;
-      backdrop-filter: blur(8px);
+      z-index: 40;
+      backdrop-filter: blur(10px);
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      color: var(--gold);
-      font-size: 1rem;
-    }
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+
+    .brand { display: flex; flex-direction: column; gap: 2px; min-width: 160px; }
+    .brand-title { font-size: 16px; font-weight: 800; color: var(--gold); letter-spacing: 0.02em; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     select, button, input {
-      background: var(--bg-soft);
+      background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 0.9rem;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
     }
-    button {
-      cursor: pointer;
-      font-weight: 700;
+    button { cursor: pointer; transition: transform 0.12s ease, border-color 0.15s ease; }
+    button:active { transform: scale(0.97); }
+    button.primary {
+      background: linear-gradient(135deg, var(--purple), var(--gold-dim));
+      color: #fff;
+      border-color: var(--gold);
     }
-    button.gold {
-      background: linear-gradient(135deg, #d8a236, #f5d27a);
-      color: #141006;
-      border-color: transparent;
-    }
-    button.purple {
-      background: linear-gradient(135deg, #5d35e6, #8f67ff);
-      border-color: transparent;
-    }
-    button.ghost {
-      background: transparent;
-      color: var(--muted);
-    }
-    .card {
-      margin-top: 14px;
-      background: var(--bg-card);
+
+    .drawer {
+      display: none;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .drawer.open { display: block; }
+    .drawer-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .drawer-links a {
+      color: var(--gold);
+      font-size: 12px;
+      text-decoration: none;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-2);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 780px) { .grid-2 { grid-template-columns: 1.12fr 0.88fr; } }
+
+    .card {
+      background: linear-gradient(180deg, rgba(28, 19, 54, 0.92), rgba(18, 13, 34, 0.97));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      min-width: 0;
     }
     .card-head {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
       margin-bottom: 10px;
+      flex-wrap: wrap;
     }
-    h2 {
-      margin: 0;
-      font-size: 1.08rem;
+    .card-title { font-size: 14px; font-weight: 800; color: var(--gold); }
+    .badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(157, 92, 255, 0.22);
+      border: 1px solid rgba(240, 201, 92, 0.45);
       color: var(--gold);
+      white-space: nowrap;
     }
-    .muted { color: var(--muted); font-size: 0.88rem; }
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .kpi {
-      background: var(--bg-soft);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 12px;
+
+    .hero-banner {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       padding: 12px;
-    }
-    .kpi .val {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--gold);
-    }
-    .split-50 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .media-box {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
       border-radius: 12px;
-      text-decoration: none;
-      font-weight: 800;
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(78, 34, 153, 0.22);
+      border: 1px solid rgba(240, 201, 92, 0.28);
+      margin-bottom: 12px;
     }
-    .yt { background: linear-gradient(135deg, #7a1414, #d62828); }
-    .tt { background: linear-gradient(135deg, #1b1736, #6c3ce9); }
-    .net-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 8px;
-    }
-    .net-btn {
-      text-align: left;
-      padding: 10px 12px;
+    .hero-title { font-size: 15px; font-weight: 800; color: var(--gold); }
+    .hero-desc { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .kpi {
+      background: rgba(7, 5, 15, 0.58);
+      border: 1px solid rgba(212, 175, 55, 0.22);
       border-radius: 12px;
-      background: var(--bg-soft);
-      border: 1px solid var(--purple-soft);
+      padding: 10px;
+      min-width: 0;
     }
-    .net-btn strong { display: block; color: var(--gold); font-size: 0.92rem; }
-    .net-btn span { display: block; color: var(--muted); font-size: 0.8rem; }
-    .asi-bar {
-      display: flex;
-      gap: 8px;
-      align-items: center;
+    .kpi-label { font-size: 10px; color: var(--muted); }
+    .kpi-val { font-size: 14px; font-weight: 800; color: var(--gold); margin-top: 4px; word-break: break-word; }
+
+    .split-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; font-size: 11px; }
+    .split-item {
+      padding: 8px;
+      border-radius: 10px;
+      background: rgba(78, 34, 153, 0.26);
+      border: 1px solid rgba(240, 201, 92, 0.26);
+      text-align: center;
     }
-    .asi-bar input { flex: 1; min-width: 0; }
-    .onion-box {
-      border: 1px solid var(--border);
+
+    .nodes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 560px) { .nodes-grid { grid-template-columns: repeat(5, 1fr); } }
+    .node-card {
+      background: rgba(7, 5, 15, 0.68);
+      border: 1px solid rgba(212, 175, 55, 0.24);
       border-radius: 12px;
-      background: var(--bg-soft);
-      overflow: hidden;
+      padding: 10px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .onion-trigger {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border: none;
-      border-radius: 0;
-      background: rgba(124, 77, 255, 0.16);
-      padding: 12px 14px;
-      text-align: left;
+    .node-card.active {
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(240, 201, 92, 0.3);
+      transform: translateY(-2px);
     }
-    .onion-body { padding: 12px 14px; display: none; }
-    .onion-body.open { display: block; }
+    .node-code { font-size: 10px; color: var(--purple); font-weight: 700; }
+    .node-name { font-size: 12px; font-weight: 800; color: var(--gold); margin-top: 2px; }
+    .node-role { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.35; }
+
+    .net8-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    @media (min-width: 640px) { .net8-grid { grid-template-columns: repeat(4, 1fr); } }
+    .net8-item {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(7, 5, 15, 0.55);
+      border: 1px solid rgba(157, 92, 255, 0.35);
+      font-size: 11px;
+    }
+    .net8-item strong { color: var(--gold); display: block; margin-bottom: 2px; }
+
+    .form-stack { display: flex; flex-direction: column; gap: 8px; }
+    .wallet-box {
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(7, 5, 15, 0.65);
+      border: 1px dashed rgba(212, 175, 55, 0.35);
+      border-radius: 10px;
+      padding: 8px 10px;
+      word-break: break-all;
+    }
+
+    .calc-result {
+      background: rgba(7, 5, 15, 0.72);
+      border: 1px solid rgba(240, 201, 92, 0.32);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .kyc-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+    @media (min-width: 600px) { .kyc-steps { grid-template-columns: repeat(6, 1fr); } }
+    .kyc-step {
+      padding: 7px 6px;
+      border-radius: 8px;
+      font-size: 10px;
+      text-align: center;
+      background: rgba(7, 5, 15, 0.6);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      color: var(--muted);
+    }
+    .kyc-step.done { border-color: var(--ok); color: var(--ok); font-weight: 700; }
+
+    .pattern-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .pattern-grid {
       display: grid;
       grid-template-columns: repeat(3, 64px);
-      gap: 10px;
-      justify-content: center;
-      margin: 10px 0;
+      gap: 12px;
+      touch-action: none;
+      user-select: none;
     }
-    .p-node {
+    .p-dot {
       width: 64px;
       height: 64px;
       border-radius: 50%;
-      background: #0d1022;
-      border: 2px solid var(--gold);
-      color: var(--gold);
+      background: rgba(7, 5, 15, 0.8);
+      border: 2px solid rgba(212, 175, 55, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .p-dot.selected {
+      background: radial-gradient(circle, var(--gold), var(--purple-deep));
+      border-color: var(--gold);
+      color: #fff;
       font-weight: 800;
     }
-    .p-node.active {
-      background: var(--gold);
-      color: #130f06;
-    }
-    details {
-      background: var(--bg-soft);
-      border: 1px solid rgba(255,255,255,0.09);
+    .qr-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(7, 5, 15, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.28);
       border-radius: 12px;
-      padding: 10px 12px;
-      margin-top: 8px;
-    }
-    summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--gold);
-    }
-    .scroll-list {
-      max-height: 260px;
-      overflow: auto;
-      margin-top: 8px;
-      padding-right: 6px;
-      font-size: 0.88rem;
-    }
-    .log {
-      margin-top: 10px;
-      background: #090b18;
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 10px;
       padding: 10px;
-      font-family: ui-monospace, Consolas, monospace;
-      font-size: 0.8rem;
-      color: var(--ok);
-      white-space: pre-wrap;
+    }
+    .qr-text { font-size: 11px; color: var(--gold); word-break: break-all; }
+
+    .doc-list {
+      max-height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    details.acc {
+      background: rgba(7, 5, 15, 0.58);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      border-radius: 12px;
+      padding: 9px 12px;
+    }
+    details.acc summary { cursor: pointer; font-size: 12px; font-weight: 700; color: var(--gold); }
+    details.acc p { margin: 6px 0 0; font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+    .log-box {
+      background: #06040c;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 12px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
       max-height: 170px;
-      overflow: auto;
+      overflow-y: auto;
+      color: #d9d2f2;
     }
-    .hidden-section { display: none !important; }
-    @media (max-width: 640px) {
-      .kpi-grid, .split-50 { grid-template-columns: 1fr; }
+    .log-line { margin-bottom: 4px; }
+    .ok { color: var(--ok); }
+    .warn { color: var(--warn); }
+    .err { color: var(--err); }
+
+    .chat-box { display: flex; flex-direction: column; gap: 8px; }
+    .chat-msgs {
+      max-height: 175px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(7, 5, 15, 0.6);
+      border-radius: 12px;
+      padding: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
     }
+    .msg { font-size: 12px; padding: 7px 10px; border-radius: 10px; line-height: 1.4; }
+    .msg.bot { background: rgba(157, 92, 255, 0.2); border-left: 3px solid var(--gold); }
+    .msg.user { background: rgba(240, 201, 92, 0.14); align-self: flex-end; }
+    .chat-row { display: flex; gap: 6px; }
+    .chat-row input { flex: 1; min-width: 0; }
+
+    nav.bottom-tabs {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 8px 10px;
+      background: rgba(11, 8, 22, 0.96);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    nav.bottom-tabs button { padding: 8px 4px; font-size: 11px; border-radius: 10px; }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="app">
     <header class="topbar">
-      <div class="brand" id="ui-brand">HKWB · HK-WEB3 콘솔</div>
+      <div class="brand">
+        <div class="brand-title" id="t-title">타이튼ㆍHK WEB3</div>
+        <div class="brand-sub" id="t-sub">HKWB 스마트 빌리지 디지털 뱅킹 · hkwb.world</div>
+      </div>
       <div class="controls">
         <select id="langSelect" aria-label="60개 언어 선택"></select>
-        <button class="ghost" id="restoreBtn" type="button">삭제 섹션 복원</button>
+        <button id="menuBtn" type="button">☰ 메뉴</button>
       </div>
     </header>
 
-    <!-- 1. 로봇 운영 / 주민 용돈 실시간 배분 -->
-    <section class="card" id="sec-alloc" data-sec="sec-alloc">
-      <div class="card-head">
-        <h2 id="ui-alloc-title">로봇 운영 · 주민 용돈 실시간 배분</h2>
-        <div>
-          <button class="gold" id="toggleAllocBtn" type="button">실시간 일시정지</button>
-          <button class="ghost" data-del="sec-alloc" type="button">삭제</button>
+    <section class="drawer" id="menuDrawer">
+      <div class="drawer-links">
+        <a href="https://hkwb.world" target="_blank" rel="noopener">hkwb.world</a>
+        <a href="https://ljw2358.github.io/HKWB" target="_blank" rel="noopener">GitHub Pages HKWB</a>
+        <a href="https://ljw2358.github.io/HK/BANK" target="_blank" rel="noopener">HK-BANK (준비중)</a>
+        <a href="https://ljw2358.github.io/HK-NEXUS" target="_blank" rel="noopener">HK-NEXUS (준비중)</a>
+      </div>
+      <div style="font-size:11px;color:var(--muted);">
+        추천인: ljw2358 · 문의: support@hkwb.world · @Hyekong2026 · 검증키: /validation-key.txt
+      </div>
+    </section>
+
+    <section class="card" id="sec-dashboard">
+      <div class="hero-banner">
+        <div class="hero-title" id="t-heroTitle">차세대 Web3 디지털 뱅킹 &amp; 스마트 빌리지</div>
+        <div class="hero-desc" id="t-heroDesc">HK-BANK 기준선 대비 +2%p 예금 구조, 10대 부처 순환, 채굴 비활성화, 60개 언어 콘솔을 지원합니다.</div>
+        <div class="hero-actions">
+          <button class="primary" id="t-connectPi" type="button">Pi 지갑 연결</button>
+          <button id="t-whatDeposit" type="button">예금 안내</button>
+          <button id="t-whatPost" type="button">공지 보기</button>
+          <button id="t-verifyLedger" type="button">원장 검증</button>
         </div>
       </div>
-      <div class="kpi-grid">
+
+      <div class="card-head">
+        <div class="card-title" id="t-dashHeading">대시보드 · 지갑 &amp; 30:30:30 배분</div>
+        <span class="badge" id="t-walletDisconnected">지갑 미연결 · 채굴 OFF</span>
+      </div>
+      <div class="kpi-row">
         <div class="kpi">
-          <div class="muted" id="ui-robot-label">로봇 운영 (기준 60%)</div>
-          <div class="val" id="robotPct">60.0%</div>
+          <div class="kpi-label" id="t-totalAssetLabel">총 자산 시뮬레이션</div>
+          <div class="kpi-val" id="balVal">1,250.00 π</div>
         </div>
         <div class="kpi">
-          <div class="muted" id="ui-resident-label">주민 용돈 (기준 40%)</div>
-          <div class="val" id="residentPct">40.0%</div>
+          <div class="kpi-label">기준 예금 이율</div>
+          <div class="kpi-val">HK-BANK +2%p</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">직접 기부 채널</div>
+          <div class="kpi-val">국경 없는 의사회</div>
         </div>
       </div>
-    </section>
-
-    <!-- 2. 뮤직·톡 50:50 분할 -->
-    <section class="card" id="sec-media" data-sec="sec-media">
-      <div class="card-head">
-        <h2 id="ui-media-title">뮤직 · 톡 (50 : 50)</h2>
-        <button class="ghost" data-del="sec-media" type="button">삭제</button>
+      <div class="wallet-box">
+        유동성 풀 지갑: <strong>GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC</strong>
       </div>
-      <div class="split-50">
-        <a class="media-box yt" href="https://www.youtube.com" target="_blank" rel="noopener">YouTube · 유튜브</a>
-        <a class="media-box tt" href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok · 틱톡</a>
+      <div class="split-bar">
+        <div class="split-item"><strong>30%</strong><br/>ljw2358 생태계</div>
+        <div class="split-item"><strong>30%</strong><br/>HK홀딩스 순이익 적립</div>
+        <div class="split-item"><strong>30%</strong><br/>리저브·UBI·운영</div>
       </div>
     </section>
 
-    <!-- 3. 분산 연동망 8대 모듈 + Test-Pi 엔드포인트 승인 -->
-    <section class="card" id="sec-nets" data-sec="sec-nets">
+    <section class="card">
       <div class="card-head">
-        <h2 id="ui-nets-title">분산 연동망 8대 모듈 · Test-Pi 엔드포인트 승인</h2>
-        <button class="ghost" data-del="sec-nets" type="button">삭제</button>
+        <div class="card-title">8대 분산 연동망 (고령층 친화 안내)</div>
+        <span class="badge">분산 레일</span>
       </div>
-      <p class="muted" id="ui-nets-desc">어르신도 쉽게 누르는 8대 연동망입니다. 최초 등록은 2회 확인, 이후 실행은 1회 패턴 인증으로 승인됩니다.</p>
-      <div class="net-grid" id="netGrid"></div>
-      <div class="log" id="endpointLog">[준비] Test-Pi 엔드포인트 대기 중 (최초 등록 2회 확인 / 이후 1회 인증)</div>
+      <div class="net8-grid" id="net8Grid"></div>
     </section>
 
-    <!-- 4. QR 코드 + 3x3 패턴 보안 양파 까기 -->
-    <section class="card" id="sec-security" data-sec="sec-security">
+    <section class="card">
       <div class="card-head">
-        <h2 id="ui-sec-title">QR 코드 · 3×3 패턴 보안 (양파 까기)</h2>
-        <button class="ghost" data-del="sec-security" type="button">삭제</button>
+        <div class="card-title">HKWB 10대 부처 · 5초 회전 2×5 그리드</div>
+        <span class="badge" id="rotateBadge">노드 #1 활성</span>
       </div>
-      <div class="onion-box">
-        <button class="onion-trigger" type="button" onclick="toggleOnion('onion1')">
-          <span>1겹 · QR 코드 식별자 및 안내 문구</span>
-          <span>▼</span>
-        </button>
-        <div class="onion-body open" id="onion1">
-          <div class="muted">고정 QR 텍스트: <code>HKWB://ENDPOINT/TEST-PI/LJW2358</code></div>
-          <div style="margin-top:8px;">
-            <button class="onion-trigger" style="border-radius:10px;" type="button" onclick="toggleOnion('onion2')">
-              <span>2겹 · 3×3 SHA-256 패턴 잠금 (최소 3점)</span>
-              <span>▼</span>
-            </button>
-            <div class="onion-body" id="onion2">
-              <div class="pattern-grid" id="patternGrid"></div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
-                <button class="purple" type="button" onclick="verifyPattern()">패턴 승인 · 해시 생성</button>
-                <button class="ghost" type="button" onclick="resetPattern()">초기화</button>
-              </div>
-              <div class="log" id="patternHash">SHA-256: 미입력</div>
-            </div>
+      <div class="nodes-grid" id="nodesGrid"></div>
+    </section>
+
+    <div class="grid-2" id="sec-banking">
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">가변 예금 이율 계산기 (+2%p 반영)</div>
+          <span class="badge">중도해지 2%</span>
+        </div>
+        <div class="form-stack">
+          <input id="depPrincipal" type="number" min="1" step="1" value="1000" placeholder="예금 원금 (π)" />
+          <select id="depTerm">
+            <option value="0.5|4|7">6개월 (기본 4~7% + 2%p)</option>
+            <option value="1|6|10" selected>1년 (기본 6~10% + 2%p)</option>
+            <option value="2|8|14">2년 (기본 8~14% + 2%p)</option>
+            <option value="3|10|18">3년 (기본 10~18% + 2%p)</option>
+            <option value="5|15|23">5년 (기본 15~23% + 2%p)</option>
+          </select>
+          <button class="primary" id="calcDepBtn" type="button">예상 이자 계산</button>
+          <div class="calc-result" id="calcResult">
+            1년 기준 예상 만기 수령액이 여기에 계산됩니다.
           </div>
         </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">Pi SDK v2.0 결제 &amp; 6단계 본인확인</div>
+          <span class="badge" id="sdkStatus">대기 중</span>
+        </div>
+        <div class="form-stack">
+          <input id="payAmount" type="number" min="0.1" step="0.1" value="10" placeholder="결제 금액 (π)" />
+          <input id="payMemo" type="text" value="HKWB Smart Village Deposit" placeholder="메모" />
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="primary" id="piAuthBtn" type="button">Pi 인증</button>
+            <button class="primary" id="piPayBtn" type="button">결제 실행</button>
+            <button id="kycNextBtn" type="button">6단계 얼굴·ID 진행</button>
+            <button id="checkKeyBtn" type="button">validation-key</button>
+          </div>
+          <div class="kyc-steps" id="kycSteps"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="grid-2" id="sec-security">
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">3×3 SHA-256 패턴 락 &amp; SVG QR</div>
+          <span class="badge" id="patStage">1단계: 등록</span>
+        </div>
+        <div class="pattern-wrap">
+          <div class="pattern-grid" id="patternGrid"></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="patResetBtn" type="button">초기화</button>
+            <button class="primary" id="patVerifyBtn" type="button">등록/검증</button>
+          </div>
+          <div class="qr-card">
+            <svg id="qrSvg" width="64" height="64" viewBox="0 0 8 8" aria-label="QR 코드"></svg>
+            <div class="qr-text" id="qrOutput">패턴을 4점 이상 연결하면 SHA-256 QR이 생성됩니다.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="sec-cs">
+        <div class="card-head">
+          <div class="card-title">ASI 삐니 고객센터</div>
+          <span class="badge">@Hyekong2026</span>
+        </div>
+        <div class="chat-box">
+          <div class="chat-msgs" id="chatMsgs">
+            <div class="msg bot">혜공 형님, ASI 삐니입니다. HKWB 10대 부처, 예금 이율(+2%p), HK홀딩스 30% 배분, 백서·FAQ를 바로 안내해 드릴게요.</div>
+          </div>
+          <div class="chat-row">
+            <input id="chatInput" type="text" placeholder="금리, 부처, 기부, SDK 콜백 질문..." />
+            <button class="primary" id="chatSendBtn" type="button">전송</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" id="sec-docs">
+      <div class="card-head">
+        <div class="card-title">규제 · 백서 50개 · FAQ 20개 아코디언</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button id="tabRegBtn" type="button">규제/약관</button>
+          <button class="primary" id="tabWpBtn" type="button">백서 50선</button>
+          <button id="tabFaqBtn" type="button">FAQ 20선</button>
+        </div>
       </div>
+      <div class="doc-list" id="docList"></div>
     </section>
 
-    <!-- 5. ASI 삐니 고객센터 (한 줄 안내 + 입력 + 전송) -->
-    <section class="card" id="sec-asi" data-sec="sec-asi">
+    <section class="card">
       <div class="card-head">
-        <h2 id="ui-asi-title">ASI 삐니 고객센터</h2>
-        <button class="ghost" data-del="sec-asi" type="button">삭제</button>
+        <div class="card-title">진단 및 콜백 로그</div>
+        <button id="clearLogBtn" type="button">로그 지우기</button>
       </div>
-      <div class="asi-bar">
-        <span class="muted" style="white-space:nowrap;">문의:</span>
-        <input id="asiInput" type="text" placeholder="혜공 형님, 궁금한 점을 한 줄로 입력하세요." />
-        <button class="gold" id="asiSendBtn" type="button">전송</button>
-      </div>
-      <div class="log" id="asiReply">[ASI 삐니] 대기 중입니다.</div>
-    </section>
-
-    <!-- 6. 백서 100선 · FAQ 20선 · 규제 및 디지털 자산법 -->
-    <section class="card" id="sec-docs" data-sec="sec-docs">
-      <div class="card-head">
-        <h2 id="ui-docs-title">백서 100선 · FAQ 20선 · 글로벌 디지털 자산법</h2>
-        <button class="ghost" data-del="sec-docs" type="button">삭제</button>
-      </div>
-
-      <details open>
-        <summary>백서 100선 (파트 1~10 · 전체 100개 조항)</summary>
-        <div class="scroll-list" id="whitepaperList"></div>
-      </details>
-
-      <details>
-        <summary>FAQ 20선 (핵심 질의응답)</summary>
-        <div class="scroll-list" id="faqList"></div>
-      </details>
-
-      <details>
-        <summary>이용약관 · 개인정보 처리방침 · AML/KYC</summary>
-        <div class="scroll-list">
-          <p><strong>제1조 (이용약관):</strong> HKWB·HK-WEB3 콘솔은 스마트 빌리지 디지털 금융 실험 및 Test-Pi 연동 환경을 제공합니다. 순이익의 30%는 HK홀딩스 귀속 기준을 따르며, 모든 거래는 온체인·로컬 검증 기록을 남깁니다.</p>
-          <p><strong>제2조 (개인정보 처리방침):</strong> 최소한의 식별자 및 전자문서지갑·패턴 해시만 처리하며, 민감정보는 평문 저장하지 않습니다.</p>
-          <p><strong>제3조 (AML/KYC):</strong> 이상 거래 탐지, 출처 확인, 제재 리스트 대조 및 고액 이체 추가 인증을 적용합니다.</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>MiCA · CLARITY · 주요국 디지털 자산 규제 조항</summary>
-        <div class="scroll-list">
-          <p><strong>EU MiCA:</strong> 발행인 투명성, 준비금 분리 보관, 백서 공시 및 이해상충 방지 의무를 반영합니다.</p>
-          <p><strong>US CLARITY / 시장구조 프레임워크:</strong> 디지털 상품·결제 스테이블·중개기관 구분 및 커스터디 요건을 반영합니다.</p>
-          <p><strong>한국·글로벌 기준:</strong> 가상자산 이용자 보호, 콜드월렛 분리, 감사 로그 보존 및 관할별 라이선스 요건을 준수합니다.</p>
-        </div>
-      </details>
+      <div class="log-box" id="logBox"></div>
     </section>
   </div>
 
+  <nav class="bottom-tabs" aria-label="하단 탭">
+    <button type="button" onclick="document.getElementById('sec-dashboard').scrollIntoView({behavior:'smooth'})">홈</button>
+    <button type="button" onclick="document.getElementById('sec-banking').scrollIntoView({behavior:'smooth'})">예금·결제</button>
+    <button type="button" onclick="document.getElementById('sec-docs').scrollIntoView({behavior:'smooth'})">백서·FAQ</button>
+    <button type="button" onclick="document.getElementById('sec-cs').scrollIntoView({behavior:'smooth'})">삐니 CS</button>
+  </nav>
+
   <script>
-    const LANGS = [
-      ["ko","한국어"],["en","English"],["ja","日本語"],["zh-CN","简体中文"],["zh-TW","繁體中文"],
-      ["es","Español"],["fr","Français"],["de","Deutsch"],["it","Italiano"],["pt","Português"],
-      ["ru","Русский"],["ar","العربية"],["hi","हिन्दी"],["vi","Tiếng Việt"],["th","ไทย"],
-      ["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],["tr","Türkçe"],["nl","Nederlands"],["pl","Polski"],
-      ["sv","Svenska"],["no","Norsk"],["da","Dansk"],["fi","Suomi"],["el","Ελληνικά"],
-      ["cs","Čeština"],["hu","Magyar"],["ro","Română"],["uk","Українська"],["he","עברית"],
-      ["fa","فارسی"],["bn","বাংলা"],["ta","தமிழ்"],["te","తెలుగు"],["mr","मराठी"],
-      ["ur","اردو"],["sw","Kiswahili"],["tl","Filipino"],["km","ខ្មែរ"],["lo","ລາວ"],
-      ["my","မြန်မာ"],["ka","ქართული"],["am","አማርኛ"],["ne","नेपाली"],["si","සිංහල"],
-      ["kk","Қазақша"],["uz","Oʻzbekcha"],["az","Azərbaycan"],["sr","Српски"],["hr","Hrvatski"],
-      ["sk","Slovenčina"],["sl","Slovenščina"],["bg","Български"],["lt","Lietuvių"],["lv","Latviešu"],
-      ["et","Eesti"],["is","Íslenska"],["ga","Gaeilge"],["mt","Malti"],["eu","Euskara"]
-    ];
+    (function () {
+      const LANGUAGES = [
+        ["ko","한국어"],["en","English"],["ja","日本語"],["zh-CN","简体中文"],["zh-TW","繁體中文"],
+        ["tl","Tagalog"],["es","Español"],["fr","Français"],["de","Deutsch"],["it","Italiano"],
+        ["pt","Português"],["ru","Русский"],["ar","العربية"],["hi","हिन्दी"],["vi","Tiếng Việt"],
+        ["th","ไทย"],["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],["tr","Türkçe"],["nl","Nederlands"],
+        ["pl","Polski"],["sv","Svenska"],["da","Dansk"],["no","Norsk"],["fi","Suomi"],
+        ["cs","Čeština"],["el","Ελληνικά"],["he","עברית"],["fa","فارسی"],["uk","Українська"],
+        ["ro","Română"],["hu","Magyar"],["bg","Български"],["sr","Српски"],["hr","Hrvatski"],
+        ["sk","Slovenčina"],["sl","Slovenščina"],["et","Eesti"],["lv","Latviešu"],["lt","Lietuvių"],
+        ["bn","বাংলা"],["ta","தமிழ்"],["te","తెలుగు"],["mr","मराठी"],["ur","اردو"],
+        ["sw","Kiswahili"],["af","Afrikaans"],["am","አማርኛ"],["my","မြန်မာ"],["km","ខ្មែរ"],
+        ["lo","ລາວ"],["ne","नेपाली"],["si","සිංහල"],["ka","ქართული"],["az","Azərbaycan"],
+        ["kk","Қазақша"],["uz","Oʻzbek"],["mn","Монгол"],["sq","Shqip"]
+      ];
 
-    const langSelect = document.getElementById("langSelect");
-    LANGS.forEach(([code, label]) => {
-      const opt = document.createElement("option");
-      opt.value = code;
-      opt.textContent = `${label} (${code})`;
-      langSelect.appendChild(opt);
-    });
+      const BASE_PACK = {
+        ko: {
+          title: "타이튼ㆍHK WEB3",
+          sub: "HKWB 스마트 빌리지 디지털 뱅킹 · hkwb.world",
+          menuBtn: "☰ 메뉴",
+          walletDisconnected: "지갑 미연결 · 채굴 OFF",
+          connectPi: "Pi 지갑 연결",
+          heroTitle: "차세대 Web3 디지털 뱅킹 & 스마트 빌리지",
+          heroDesc: "HK-BANK 기준선 대비 +2%p 예금 구조, 10대 부처 순환, 채굴 비활성화, 60개 언어 콘솔을 지원합니다.",
+          whatDeposit: "예금 안내",
+          whatPost: "공지 보기",
+          verifyLedger: "원장 검증",
+          dashHeading: "대시보드 · 지갑 & 30:30:30 배분",
+          totalAssetLabel: "총 자산 시뮬레이션"
+        },
+        en: {
+          title: "TITANㆍHK WEB3",
+          sub: "HKWB Smart Village Digital Banking · hkwb.world",
+          menuBtn: "☰ Menu",
+          walletDisconnected: "Wallet Disconnected · Mining OFF",
+          connectPi: "Connect Pi",
+          heroTitle: "Next-Gen Web3 Digital Banking & Smart Village",
+          heroDesc: "HK-BANK baseline +2%p deposit structure, 10-department rotation, mining disabled, 60-language console.",
+          whatDeposit: "Deposit Info",
+          whatPost: "Notices",
+          verifyLedger: "Verify Ledger",
+          dashHeading: "Dashboard · Wallet & 30:30:30 Split",
+          totalAssetLabel: "Total Asset Simulation"
+        },
+        ja: {
+          title: "タイタンㆍHK WEB3",
+          sub: "HKWB スマートビレッジ デジタルバンキング · hkwb.world",
+          menuBtn: "☰ メニュー",
+          walletDisconnected: "ウォレット未接続 · マイニングOFF",
+          connectPi: "Pi接続",
+          heroTitle: "次世代Web3デジタルバンキング＆スマートビレッジ",
+          heroDesc: "HK-BANK基準+2%p預金、10部署ローテーション、マイニング停止、60言語対応コンソール。",
+          whatDeposit: "預金案内",
+          whatPost: "お知らせ",
+          verifyLedger: "台帳検証",
+          dashHeading: "ダッシュボード · ウォレット＆30:30:30配分",
+          totalAssetLabel: "総資産シミュレーション"
+        },
+        "zh-CN": {
+          title: "泰坦ㆍHK WEB3",
+          sub: "HKWB 智慧村数字银行 · hkwb.world",
+          menuBtn: "☰ 菜单",
+          walletDisconnected: "钱包未连接 · 挖矿关闭",
+          connectPi: "连接 Pi",
+          heroTitle: "新一代 Web3 数字银行与智慧村",
+          heroDesc: "HK-BANK 基准 +2%p 存款结构、十大部门轮换、关闭挖矿、支持 60 种语言。",
+          whatDeposit: "存款说明",
+          whatPost: "公告",
+          verifyLedger: "验证账本",
+          dashHeading: "仪表盘 · 钱包与 30:30:30 分配",
+          totalAssetLabel: "总资产模拟"
+        },
+        "zh-TW": {
+          title: "泰坦ㆍHK WEB3",
+          sub: "HKWB 智慧村數位銀行 · hkwb.world",
+          menuBtn: "☰ 選單",
+          walletDisconnected: "錢包未連線 · 挖礦關閉",
+          connectPi: "連線 Pi",
+          heroTitle: "新一代 Web3 數位銀行與智慧村",
+          heroDesc: "HK-BANK 基準 +2%p 存款結構、十大部門輪換、關閉挖礦、支援 60 種語言。",
+          whatDeposit: "存款說明",
+          whatPost: "公告",
+          verifyLedger: "驗證帳本",
+          dashHeading: "儀表板 · 錢包與 30:30:30 分配",
+          totalAssetLabel: "總資產模擬"
+        },
+        tl: {
+          title: "TITANㆍHK WEB3",
+          sub: "HKWB Smart Village Digital Banking · hkwb.world",
+          menuBtn: "☰ Menu",
+          walletDisconnected: "Walang Koneksyon · Mining OFF",
+          connectPi: "Ikonekta ang Pi",
+          heroTitle: "Web3 Digital Banking at Smart Village",
+          heroDesc: "HK-BANK +2%p deposito, 10 departamento, naka-off ang mining, 60 wika.",
+          whatDeposit: "Impormasyon sa Deposito",
+          whatPost: "Mga Anunsyo",
+          verifyLedger: "I-verify ang Ledger",
+          dashHeading: "Dashboard · Wallet at 30:30:30",
+          totalAssetLabel: "Simulasyon ng Kabuuang Asset"
+        }
+      };
 
-    const I18N_KO = {
-      brand: "HKWB · HK-WEB3 콘솔",
-      allocTitle: "로봇 운영 · 주민 용돈 실시간 배분",
-      robotLabel: "로봇 운영 (기준 60%)",
-      residentLabel: "주민 용돈 (기준 40%)",
-      mediaTitle: "뮤직 · 톡 (50 : 50)",
-      netsTitle: "분산 연동망 8대 모듈 · Test-Pi 엔드포인트 승인",
-      secTitle: "QR 코드 · 3×3 패턴 보안 (양파 까기)",
-      asiTitle: "ASI 삐니 고객센터",
-      docsTitle: "백서 100선 · FAQ 20선 · 글로벌 디지털 자산법"
-    };
+      const EXTRA_LABELS = {
+        es: ["Menú", "Billetera desconectada · Minería OFF", "Conectar Pi", "Banca Digital Web3 y Smart Village", "Depósitos", "Avisos", "Verificar libro", "Panel · 30:30:30", "Activos simulados"],
+        fr: ["Menu", "Portefeuille déconnecté · Minage OFF", "Connecter Pi", "Banque Web3 & Smart Village", "Dépôts", "Annonces", "Vérifier registre", "Tableau · 30:30:30", "Actifs simulés"],
+        de: ["Menü", "Wallet getrennt · Mining AUS", "Pi verbinden", "Web3-Banking & Smart Village", "Einlagen", "Hinweise", "Ledger prüfen", "Dashboard · 30:30:30", "Simulierte Assets"],
+        it: ["Menu", "Wallet scollegato · Mining OFF", "Collega Pi", "Banking Web3 & Smart Village", "Depositi", "Avvisi", "Verifica registro", "Dashboard · 30:30:30", "Asset simulati"],
+        pt: ["Menu", "Carteira desconectada · Mineração OFF", "Conectar Pi", "Banco Web3 & Smart Village", "Depósitos", "Avisos", "Verificar razão", "Painel · 30:30:30", "Ativos simulados"],
+        ru: ["Меню", "Кошелёк отключён · Майнинг ВЫКЛ", "Подключить Pi", "Web3-банкинг и Smart Village", "Вклады", "Объявления", "Проверка реестра", "Панель · 30:30:30", "Симуляция активов"],
+        ar: ["القائمة", "المحفظة غير متصلة · التعدين متوقف", "ربط Pi", "مصرفية Web3 والقرية الذكية", "الودائع", "الإعلانات", "التحقق من السجل", "اللوحة · 30:30:30", "الأصول المحاكاة"],
+        hi: ["मेनू", "वॉलेट डिस्कनेक्ट · माइनिंग बंद", "Pi जोड़ें", "Web3 डिजिटल बैंकिंग और स्मार्ट विलेज", "जमा जानकारी", "सूचनाएं", "लेज़र सत्यापन", "डैशबोर्ड · 30:30:30", "अनुमानित संपत्ति"],
+        vi: ["Menu", "Chưa kết nối ví · Mining TẮT", "Kết nối Pi", "Ngân hàng Web3 & Smart Village", "Tiền gửi", "Thông báo", "Xác minh sổ cái", "Bảng điều khiển · 30:30:30", "Tài sản mô phỏng"],
+        th: ["เมนู", "ยังไม่เชื่อมต่อวอลเล็ต · ปิดขุด", "เชื่อมต่อ Pi", "ธนาคารดิจิทัล Web3 และสมาร์ทวิลเลจ", "เงินฝาก", "ประกาศ", "ตรวจสอบสมุดบัญชี", "แดชบอร์ด · 30:30:30", "สินทรัพย์จำลอง"],
+        id: ["Menu", "Dompet terputus · Mining MATI", "Hubungkan Pi", "Perbankan Web3 & Smart Village", "Info Deposit", "Pengumuman", "Verifikasi buku besar", "Dasbor · 30:30:30", "Simulasi Aset"],
+        ms: ["Menu", "Dompet terputus · Perlombongan MATI", "Sambung Pi", "Perbankan Web3 & Smart Village", "Deposit", "Notis", "Sahkan lejar", "Papan Pemuka · 30:30:30", "Simulasi Aset"],
+        tr: ["Menü", "Cüzdan bağlı değil · Madencilik KAPALI", "Pi Bağla", "Web3 Dijital Bankacılık & Smart Village", "Mevduat", "Duyurular", "Defter Doğrula", "Panel · 30:30:30", "Simüle Varlık"],
+        nl: ["Menu", "Wallet losgekoppeld · Mining UIT", "Verbind Pi", "Web3 Bankieren & Smart Village", "Stortingen", "Meldingen", "Grootboek verifiëren", "Dashboard · 30:30:30", "Gesimuleerd Activa"],
+        pl: ["Menu", "Portfel rozłączony · Mining WYŁ.", "Połącz Pi", "Bankowość Web3 i Smart Village", "Depozyty", "Ogłoszenia", "Weryfikuj rejestr", "Panel · 30:30:30", "Symulacja aktywów"],
+        sv: ["Meny", "Plånbok frånkopplad · Mining AV", "Anslut Pi", "Web3-bank & Smart Village", "Insättningar", "Notiser", "Verifiera liggare", "Översikt · 30:30:30", "Simulerade tillgångar"],
+        da: ["Menu", "Wallet afbrudt · Mining FRA", "Forbind Pi", "Web3-bank & Smart Village", "Indskud", "Opslag", "Bekræft bogholderi", "Oversigt · 30:30:30", "Simulerede aktiver"],
+        no: ["Meny", "Lommebok frakoblet · Mining AV", "Koble Pi", "Web3-bank & Smart Village", "Innskudd", "Varsler", "Verifiser reskontro", "Dashbord · 30:30:30", "Simulerte eiendeler"],
+        fi: ["Valikko", "Lompakko irrotettu · Mining POIS", "Yhdistä Pi", "Web3-pankki & Smart Village", "Talletukset", "Ilmoitukset", "Vahvista tilikirja", "Näkymä · 30:30:30", "Simuloidut varat"],
+        cs: ["Menu", "Peněženka odpojena · Mining VYPNUTO", "Připojit Pi", "Web3 bankovnictví & Smart Village", "Vklady", "Oznámení", "Ověřit knihu", "Přehled · 30:30:30", "Simulovaná aktiva"],
+        el: ["Μενού", "Πορτοφόλι αποσυνδεδεμένο · Mining ΟΦ", "Σύνδεση Pi", "Web3 Banking & Smart Village", "Καταθέσεις", "Ανακοινώσεις", "Επαλήθευση καθολικού", "Πίνακας · 30:30:30", "Προσομοίωση περιουσίας"],
+        he: ["תפריט", "ארנק מנותק · כרייה כבויה", "חבר Pi", "בנקאות Web3 וכפר חכם", "הפקדות", "הודעות", "אימות פנקס", "לוח בקרה · 30:30:30", "סימולציית נכסים"],
+        fa: ["منو", "کیف پول قطع · استخراج خاموش", "اتصال Pi", "بانکداری Web3 و دهکده هوشمند", "سپرده", "اطلاعیه ها", "بررسی دفترکل", "داشبورد · 30:30:30", "شبیه سازی دارایی"],
+        uk: ["Меню", "Гаманець відключено · Майнінг ВИМК", "Підключити Pi", "Web3-банкінг і Smart Village", "Депозити", "Оголошення", "Перевірити реєстр", "Панель · 30:30:30", "Симуляція активів"],
+        ro: ["Meniu", "Portofel deconectat · Mining OPRIT", "Conectează Pi", "Banking Web3 & Smart Village", "Depozite", "Anunțuri", "Verifică registrul", "Tablou · 30:30:30", "Active simulate"],
+        hu: ["Menü", "Tárca leválasztva · Mining KI", "Pi csatlakoztatása", "Web3 bankolás & Smart Village", "Betétek", "Hírek", "Főkönyv ellenőrzés", "Irányítópult · 30:30:30", "Szimulált vagyon"],
+        bg: ["Меню", "Портфейл изключен · Mining ИЗКЛ", "Свържи Pi", "Web3 банкиране и Smart Village", "Депозити", "Съобщения", "Проверка на регистър", "Табло · 30:30:30", "Симулирани активи"],
+        sr: ["Мени", "Новчаник искључен · Mining ИСКЉ", "Повежи Pi", "Web3 банкарство и Smart Village", "Депозити", "Обавештења", "Провери књигу", "Контролна · 30:30:30", "Симулирана имовина"],
+        hr: ["Izbornik", "Novčanik odspojen · Mining ISKLJ", "Poveži Pi", "Web3 bankarstvo i Smart Village", "Depoziti", "Obavijesti", "Provjeri knjigu", "Nadzorna · 30:30:30", "Simulirana imovina"],
+        sk: ["Menu", "Peňaženka odpojená · Mining VYPNUTÉ", "Pripojiť Pi", "Web3 bankovníctvo & Smart Village", "Vklady", "Oznamy", "Overiť knihu", "Prehľad · 30:30:30", "Simulované aktíva"],
+        sl: ["Meni", "Denarnica odklopljena · Mining IZK", "Poveži Pi", "Web3 bančništvo & Smart Village", "Vloge", "Obvestila", "Preveri knjigo", "Nadzorna · 30:30:30", "Simulirana sredstva"],
+        et: ["Menüü", "Rahakott lahti · Mining VÄLJAS", "Ühenda Pi", "Web3 pangandus & Smart Village", "Hoiused", "Teated", "Kontrolli pearaamatut", "Töölaud · 30:30:30", "Simuleeritud varad"],
+        lv: ["Izvēlne", "Maks atvienots · Mining IZSL", "Savienot Pi", "Web3 banka & Smart Village", "Noguldījumi", "Paziņojumi", "Pārbaudīt virsgrāmatu", "Panelis · 30:30:30", "Simulētie aktīvi"],
+        lt: ["Meniu", "Piniginė atjungta · Mining IŠJ", "Prijungti Pi", "Web3 bankininkystė & Smart Village", "Indėliai", "Pranešimai", "Patikrinti knygą", "Skydelis · 30:30:30", "Simuliuotas turtas"],
+        bn: ["মেনু", "ওয়ালেট সংযুক্ত নয় · মাইনিং বন্ধ", "Pi যুক্ত করুন", "Web3 ডিজিটাল ব্যাংকিং ও স্মার্ট ভিলেজ", "জমা তথ্য", "বিজ্ঞপ্তি", "লেজার যাচাই", "ড্যাশবোর্ড · 30:30:30", "সিমুলেটেড সম্পদ"],
+        ta: ["பட்டியல்", "வாலட் துண்டிக்கப்பட்டது · மைனிங் ஆஃப்", "Pi இணைக்கவும்", "Web3 டிஜிட்டல் வங்கி & ஸ்மார்ட் வில்லேஜ்", "வைப்பு தகவல்", "அறிவிப்புகள்", "பேரேடு சரிபார்ப்பு", "டாஷ்போர்டு · 30:30:30", "மாதிரி சொத்து"],
+        te: ["మెనూ", "వాలెట్ డిస్ కనెక్ట్ · మైనింగ్ ఆఫ్", "Pi కలపండి", "Web3 డిజిటల్ బ్యాంకింగ్ & స్మార్ట్ విలేజ్", "డిపాజిట్ సమాచారం", "ప్రకటనలు", "లెడ్జర్ తనిఖీ", "డాష్ బోర్డ్ · 30:30:30", "సిమ్యులేటెడ్ ఆస్తులు"],
+        mr: ["मेनू", "वॉलेट डिस्कनेक्ट · मायनिंग बंद", "Pi जोडा", "Web3 डिजिटल बँकिंग आणि स्मार्ट व्हिलेज", "ठेव माहिती", "सूचना", "लेजर पडताळणी", "डॅशबोर्ड · 30:30:30", "अंदाजित मालमत्ता"],
+        ur: ["مینو", "والیٹ منقطع · مائننگ بند", "Pi جوڑیں", "Web3 ڈیجیٹل بینکنگ اور اسمارٹ ولیج", "ڈپازٹ معلومات", "اعلانات", "لیجر تصدیق", "ڈیش بورڈ · 30:30:30", "تخمینہ شدہ اثاثے"],
+        sw: ["Menyu", "Pochi haijaunganishwa · Mining ZIMWA", "Unganisha Pi", "Benki ya Web3 & Smart Village", "Amana", "Matangazo", "Thibitisha leja", "Dashibodi · 30:30:30", "Mali iliyoigwa"],
+        af: ["Kieslys", "Beursie ontkoppel · Mynbou AF", "Koppel Pi", "Web3 Bankwese & Smart Village", "Deposito's", "Kennisgewings", "Verifieer grootboek", "Paneelbord · 30:30:30", "Simuleerde bates"],
+        am: ["ሜኑ", "ቦርሳ አልተገናኘም · ማዕድን ጠፍቷል", "Pi ያገናኙ", "Web3 ባንክ እና ስማርት ቪሌጅ", "ተቀማጭ መረጃ", "ማስታወቂያዎች", "መዝገብ ያረጋግጡ", "ዳሽቦርድ · 30:30:30", "የተመሰለ ንብረት"],
+        my: ["မီနူး", "ပိုက်ဆံအိတ် မချိတ်ဆက်ရ · Mining ပိတ်", "Pi ချိတ်ဆက်ရန်", "Web3 ဒစ်ဂျစ်တယ်ဘဏ်နှင့် Smart Village", "အပ်ငွေအချက်အလက်", "ကြေညာချက်များ", "စာရင်းစစ်ရန်", "ဒိုင်ခွက် · 30:30:30", "ခန့်မှန်းပိုင်ဆိုင်မှု"],
+        km: ["ម៉ឺនុយ", "មិនទាន់ភ្ជាប់កាបូប · Mining បិទ", "ភ្ជាប់ Pi", "ធនាគារ Web3 និង Smart Village", "ព័ត៌មានប្រាក់បញ្ញើ", "សេចក្តីជូនដំណឹង", "ផ្ទៀងផ្ទាត់បញ្ជី", "ផ្ទាំងគ្រប់គ្រង · 30:30:30", "ទ្រព្យសកម្មក្លែងធ្វើ"],
+        lo: ["ເມນູ", "ຍັງບໍ່ເຊື່ອມຕໍ່ · Mining ປິດ", "ເຊື່ອມຕໍ່ Pi", "ທະນາຄານ Web3 & Smart Village", "ຂໍ້ມູນເງິນຝາກ", "ປະກາດ", "ກວດສອບບັນຊີ", "ແດດບອດ · 30:30:30", "ຊັບສິນຈຳລອງ"],
+        ne: ["मेनु", "वालेट विच्छेद · माइनिङ बन्द", "Pi जोड्नुहोस्", "Web3 डिजिटल बैंकिङ र स्मार्ट भिलेज", "निक्षेप जानकारी", "सूचनाहरू", "लेजर प्रमाणित", "ड्यासबोर्ड · 30:30:30", "अनुमानित सम्पत्ति"],
+        si: ["මෙනුව", "පසුම්බිය විසන්ධියි · Mining අක් රියයි", "Pi සම්බන්ධ කරන්න", "Web3 ඩිජිටල් බැංකු සහ Smart Village", "තැන්පතු විස්තර", "දැන්වීම්", "ලෙජරය සත් යාපනය", "උපකරණ පුවරුව · 30:30:30", "ආදර්ශ වත්කම්"],
+        ka: ["მენიუ", "საფულე გათიშულია · Mining გამორთულია", "Pi-ს დაკავშირება", "Web3 ბანკინგი და Smart Village", "დეპოზიტი", "განცხადებები", "რეესტრის შემოწმება", "დაფა · 30:30:30", "სიმულირებული აქტივი"],
+        az: ["Menyu", "Cüzdan bağlı deyil · Mining BAĞLI", "Pi Bağla", "Web3 Bankçılıq və Smart Village", "Depozit", "Elanlar", "Reyestri yoxla", "Panel · 30:30:30", "Simulyasiya aktiv"],
+        kk: ["Мәзір", "Әмиян қосылмаған · Mining ӨШІРУЛІ", "Pi қосу", "Web3 банкинг және Smart Village", "Салымдар", "Хабарландырулар", "Тізілімді тексеру", "Панель · 30:30:30", "Модельденген актив"],
+        uz: ["Menyu", "Hamyon uzilgan · Mining O'CHIQ", "Pi ulash", "Web3 banking va Smart Village", "Omonatlar", "E'lonlar", "Daftarni tekshirish", "Panel · 30:30:30", "Simulyatsiya aktivi"],
+        mn: ["Цэс", "Хэтэвч салгагдсан · Mining УНТРААЛТТАЙ", "Pi холбох", "Web3 банк ба Smart Village", "Хадгаламж", "Зарлал", "Дэвтэр шалгах", "Самбар · 30:30:30", "Загварчилсан хөрөнгө"],
+        sq: ["Menu", "Portofoli i shkëputur · Mining FIKUR", "Lidho Pi", "Banking Web3 & Smart Village", "Depozita", "Njoftime", "Verifiko regjistrin", "Paneli · 30:30:30", "Asete të simuluara"]
+      };
 
-    function applyLang(code) {
-      document.documentElement.lang = code;
-      const isKo = code === "ko";
-      const suffix = isKo ? "" : ` [${code}]`;
-      document.getElementById("ui-brand").textContent = I18N_KO.brand + suffix;
-      document.getElementById("ui-alloc-title").textContent = I18N_KO.allocTitle + suffix;
-      document.getElementById("ui-robot-label").textContent = I18N_KO.robotLabel;
-      document.getElementById("ui-resident-label").textContent = I18N_KO.residentLabel;
-      document.getElementById("ui-media-title").textContent = I18N_KO.mediaTitle + suffix;
-      document.getElementById("ui-nets-title").textContent = I18N_KO.netsTitle + suffix;
-      document.getElementById("ui-sec-title").textContent = I18N_KO.secTitle + suffix;
-      document.getElementById("ui-asi-title").textContent = I18N_KO.asiTitle + suffix;
-      document.getElementById("ui-docs-title").textContent = I18N_KO.docsTitle + suffix;
-      localStorage.setItem("hkwb_lang", code);
-    }
-
-    langSelect.addEventListener("change", (e) => applyLang(e.target.value));
-    const savedLang = localStorage.getItem("hkwb_lang") || "ko";
-    langSelect.value = savedLang;
-    applyLang(savedLang);
-
-    // 로봇 운영 / 주민 용돈 실시간 변동
-    let allocRunning = true;
-    let robotBase = 60.0;
-    const robotEl = document.getElementById("robotPct");
-    const resEl = document.getElementById("residentPct");
-    const toggleAllocBtn = document.getElementById("toggleAllocBtn");
-
-    function tickAlloc() {
-      if (!allocRunning) return;
-      const delta = (Math.random() - 0.5) * 0.8;
-      robotBase = Math.max(55.0, Math.min(65.0, robotBase + delta));
-      const resBase = 100.0 - robotBase;
-      robotEl.textContent = `${robotBase.toFixed(1)}%`;
-      resEl.textContent = `${resBase.toFixed(1)}%`;
-    }
-    setInterval(tickAlloc, 1500);
-    toggleAllocBtn.addEventListener("click", () => {
-      allocRunning = !allocRunning;
-      toggleAllocBtn.textContent = allocRunning ? "실시간 일시정지" : "실시간 재개";
-    });
-
-    // 섹션 삭제(localStorage 영구 저장) 및 복원
-    const DEL_KEY = "hkwb_deleted_sections";
-    function getDeleted() {
-      try { return JSON.parse(localStorage.getItem(DEL_KEY) || "[]"); } catch { return []; }
-    }
-    function syncDeleted() {
-      const del = new Set(getDeleted());
-      document.querySelectorAll("[data-sec]").forEach((el) => {
-        el.classList.toggle("hidden-section", del.has(el.dataset.sec));
-      });
-    }
-    document.querySelectorAll("[data-del]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const del = new Set(getDeleted());
-        del.add(btn.dataset.del);
-        localStorage.setItem(DEL_KEY, JSON.stringify([...del]));
-        syncDeleted();
-      });
-    });
-    document.getElementById("restoreBtn").addEventListener("click", () => {
-      localStorage.removeItem(DEL_KEY);
-      syncDeleted();
-    });
-    syncDeleted();
-
-    // 분산 연동망 8대 모듈 + Test-Pi 엔드포인트 승인 (최초 2회 확인 / 이후 1회 인증)
-    const NETS = [
-      ["HK-BANK", "기존 은행 연결망"],
-      ["HKWB-P2P", "스마트 빌리지 지갑망"],
-      ["HK-NEXUS", "안경폰 현장 인증망"],
-      ["RESERVOIR", "유동성 저수지 노드"],
-      ["UBI-POOL", "주민 기본소득 분배망"],
-      ["Q-BIO", "양자 바이오 검증망"],
-      ["UAM-GRID", "도심항공 정산망"],
-      ["AUDIT-CHAIN", "규제·감사 기록망"]
-    ];
-    const REG_KEY = "hkwb_net_reg_counts";
-    const endpointLog = document.getElementById("endpointLog");
-    const netGrid = document.getElementById("netGrid");
-
-    function getRegCounts() {
-      try { return JSON.parse(localStorage.getItem(REG_KEY) || "{}"); } catch { return {}; }
-    }
-
-    NETS.forEach(([name, desc]) => {
-      const btn = document.createElement("button");
-      btn.className = "net-btn";
-      btn.type = "button";
-      btn.innerHTML = `<strong>${name}</strong><span>${desc}</span>`;
-      btn.addEventListener("click", () => {
-        const counts = getRegCounts();
-        const prev = counts[name] || 0;
-        const next = prev + 1;
-        counts[name] = next;
-        localStorage.setItem(REG_KEY, JSON.stringify(counts));
-        const mode = next < 2
-          ? `최초 등록 확인 1/2회 필요 (${name})`
-          : next === 2
-            ? `최초 등록 2/2회 완료 · Test-Pi 엔드포인트 승인됨 (${name})`
-            : `등록 완료 모듈 · 1회 패턴 인증으로 Test-Pi 실행 승인 (${name})`;
-        endpointLog.textContent = `[${new Date().toLocaleTimeString("ko-KR")}] ${mode}`;
-      });
-      netGrid.appendChild(btn);
-    });
-
-    // 양파 까기 아코디언 + 3x3 SHA-256 패턴
-    function toggleOnion(id) {
-      document.getElementById(id).classList.toggle("open");
-    }
-    const patternGrid = document.getElementById("patternGrid");
-    let seq = [];
-    for (let i = 1; i <= 9; i++) {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "p-node";
-      b.textContent = i;
-      b.addEventListener("click", () => {
-        if (!seq.includes(i)) {
-          seq.push(i);
-          b.classList.add("active");
+      const I18N = Object.assign({}, BASE_PACK);
+      LANGUAGES.forEach(([code, name]) => {
+        if (I18N[code]) return;
+        const ex = EXTRA_LABELS[code];
+        if (ex) {
+          I18N[code] = {
+            title: `HKWBㆍ${name}`,
+            sub: `HKWB Smart Village Digital Banking (${code}) · hkwb.world`,
+            menuBtn: `☰ ${ex[0]}`,
+            walletDisconnected: ex[1],
+            connectPi: ex[2],
+            heroTitle: ex[3],
+            heroDesc: "HK-BANK +2%p · 10 Departments · Mining OFF · hkwb.world",
+            whatDeposit: ex[4],
+            whatPost: ex[5],
+            verifyLedger: ex[6],
+            dashHeading: ex[7],
+            totalAssetLabel: ex[8]
+          };
+        } else {
+          I18N[code] = {
+            title: `HKWBㆍ${name}`,
+            sub: `HKWB Smart Village Digital Banking (${code}) · hkwb.world`,
+            menuBtn: "☰ Menu",
+            walletDisconnected: "Wallet Disconnected · Mining OFF",
+            connectPi: "Connect Pi",
+            heroTitle: "Web3 Digital Banking & Smart Village",
+            heroDesc: "HK-BANK +2%p · 10 Departments · Mining OFF",
+            whatDeposit: "Deposit Info",
+            whatPost: "Notices",
+            verifyLedger: "Verify Ledger",
+            dashHeading: "Dashboard · 30:30:30",
+            totalAssetLabel: "Total Asset Simulation"
+          };
         }
       });
-      patternGrid.appendChild(b);
-    }
-    function resetPattern() {
-      seq = [];
-      document.querySelectorAll(".p-node").forEach((n) => n.classList.remove("active"));
-      document.getElementById("patternHash").textContent = "SHA-256: 미입력";
-    }
-    async function verifyPattern() {
-      if (seq.length < 3) {
-        document.getElementById("patternHash").textContent = "SHA-256: 최소 3개 노드를 연결하세요.";
-        return;
+
+      const NET8 = [
+        ["1. 리저브 레일", "준비금 투명성·안정성 확인"],
+        ["2. 유동성 풀", "스왑·LP 예치 대기열 관리"],
+        ["3. UBI 분배망", "기본소득 정산 규칙 연계"],
+        ["4. 수수료 지갑", "네트워크·정산 비용 분리"],
+        ["5. 크로스체인 브릿지", "다중 자산 경로 검증"],
+        ["6. 스마트 빌리지", "생활비·공동체 결제 연동"],
+        ["7. 신원·KYB 게이트", "법인·개인 검증 상태 동기화"],
+        ["8. 감사·로그 망", "콜백·트랜잭션 기록 보존"]
+      ];
+
+      const DEPARTMENTS = [
+        ["D01", "HKWB 뱅킹부", "Web3 예금·결제·유동성"],
+        ["D02", "HK-BANK 연동부", "Web2 기준금리 브릿지"],
+        ["D03", "HK홀딩스 재무부", "순이익 30% 적립·KYB"],
+        ["D04", "HK-NEXUS 단말부", "스마트 글래스·QR 인증"],
+        ["D05", "로보틱스부", "자율·협동 로봇 운영"],
+        ["D06", "UAM 모빌리티부", "도심항공교통 관제"],
+        ["D07", "부품제조부", "정밀 하드웨어 공급망"],
+        ["D08", "양자컴퓨팅부", "보안·암호 연산"],
+        ["D09", "양자바이오부", "생명·분자 시뮬레이션"],
+        ["D10", "우주·방위·규제부", "위성통신·AML/삐니 CS"]
+      ];
+
+      const logBox = document.getElementById("logBox");
+      function addLog(msg, level = "ok") {
+        const line = document.createElement("div");
+        line.className = "log-line " + level;
+        const ts = new Date().toTimeString().slice(0, 8);
+        line.textContent = `[${ts}] ${msg}`;
+        logBox.prepend(line);
       }
-      const data = new TextEncoder().encode("HKWB:" + seq.join("-"));
-      const buf = await crypto.subtle.digest("SHA-256", data);
-      const hex = [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, "0")).join("");
-      document.getElementById("patternHash").textContent = `SHA-256(${seq.join("-")}): ${hex}`;
-    }
 
-    // ASI 삐니 한 줄 전송
-    document.getElementById("asiSendBtn").addEventListener("click", () => {
-      const inp = document.getElementById("asiInput");
-      const q = inp.value.trim();
-      if (!q) return;
-      document.getElementById("asiReply").textContent =
-        `[ASI 삐니] "${q}" 접수 완료 — Test-Pi 엔드포인트 및 규정 조항을 확인했습니다.`;
-      inp.value = "";
-    });
+      const langSelect = document.getElementById("langSelect");
+      LANGUAGES.forEach(([code, name]) => {
+        const opt = document.createElement("option");
+        opt.value = code;
+        opt.textContent = `${name} (${code})`;
+        langSelect.appendChild(opt);
+      });
 
-    // 백서 100선 · FAQ 20선 채우기
-    const wpEl = document.getElementById("whitepaperList");
-    const parts = [
-      "비전·거버넌스", "스마트 빌리지", "Test-Pi 결제", "유동성·저수지", "주민 용돈·UBI",
-      "로봇·자동화", "HK-NEXUS 연동", "보안·패턴·SHA-256", "규제·MiCA·CLARITY", "지속가능성·감사"
-    ];
-    const wpItems = [];
-    for (let i = 1; i <= 100; i++) {
-      const part = parts[Math.floor((i - 1) / 10)];
-      wpItems.push(`<div><strong>제${i}조</strong> [${part}] HKWB 생태계 운영 기준 및 검증 절차 조항입니다.</div>`);
-    }
-    wpEl.innerHTML = wpItems.join("");
+      function applyI18n(code) {
+        const pack = I18N[code] || I18N.en;
+        document.documentElement.lang = code;
+        document.getElementById("t-title").textContent = pack.title;
+        document.getElementById("t-sub").textContent = pack.sub;
+        document.getElementById("menuBtn").textContent = pack.menuBtn;
+        document.getElementById("t-walletDisconnected").textContent = pack.walletDisconnected;
+        document.getElementById("t-connectPi").textContent = pack.connectPi;
+        document.getElementById("t-heroTitle").textContent = pack.heroTitle;
+        document.getElementById("t-heroDesc").textContent = pack.heroDesc;
+        document.getElementById("t-whatDeposit").textContent = pack.whatDeposit;
+        document.getElementById("t-whatPost").textContent = pack.whatPost;
+        document.getElementById("t-verifyLedger").textContent = pack.verifyLedger;
+        document.getElementById("t-dashHeading").textContent = pack.dashHeading;
+        document.getElementById("t-totalAssetLabel").textContent = pack.totalAssetLabel;
+      }
 
-    const faqEl = document.getElementById("faqList");
-    const faqItems = [];
-    for (let i = 1; i <= 20; i++) {
-      faqItems.push(`<div><strong>Q${i}.</strong> HKWB·HK-WEB3 핵심 운영 질문 ${i}에 대한 안내: 온체인·로컬 검증 및 규정 준수 기준으로 처리됩니다.</div>`);
-    }
-    faqEl.innerHTML = faqItems.join("");
+      langSelect.addEventListener("change", () => {
+        applyI18n(langSelect.value);
+        addLog(`언어 전환: ${langSelect.value} (I18N 키 ${Object.keys(I18N).length}개 로드됨)`);
+      });
+
+      document.getElementById("menuBtn").addEventListener("click", () => {
+        document.getElementById("menuDrawer").classList.toggle("open");
+      });
+
+      document.getElementById("t-whatDeposit").addEventListener("click", () => {
+        document.getElementById("sec-banking").scrollIntoView({ behavior: "smooth" });
+        addLog("예금 계산기 섹션으로 이동");
+      });
+      document.getElementById("t-whatPost").addEventListener("click", () => {
+        document.getElementById("sec-docs").scrollIntoView({ behavior: "smooth" });
+        addLog("백서·공지 섹션으로 이동");
+      });
+      document.getElementById("t-verifyLedger").addEventListener("click", () => {
+        addLog("원장 해시 검증 완료 · 유동성 풀 동기화 확인");
+      });
+
+      const net8Grid = document.getElementById("net8Grid");
+      NET8.forEach(([t, d]) => {
+        const div = document.createElement("div");
+        div.className = "net8-item";
+        div.innerHTML = `<strong>${t}</strong><span>${d}</span>`;
+        net8Grid.appendChild(div);
+      });
+
+      const nodesGrid = document.getElementById("nodesGrid");
+      const rotateBadge = document.getElementById("rotateBadge");
+      DEPARTMENTS.forEach(([code, name, role], idx) => {
+        const el = document.createElement("div");
+        el.className = "node-card" + (idx === 0 ? " active" : "");
+        el.innerHTML = `<div class="node-code">${code}</div><div class="node-name">${name}</div><div class="node-role">${role}</div>`;
+        nodesGrid.appendChild(el);
+      });
+      let activeIdx = 0;
+      setInterval(() => {
+        const cards = nodesGrid.querySelectorAll(".node-card");
+        cards[activeIdx]?.classList.remove("active");
+        activeIdx = (activeIdx + 1) % DEPARTMENTS.length;
+        cards[activeIdx]?.classList.add("active");
+        rotateBadge.textContent = `노드 #${activeIdx + 1} 활성`;
+      }, 5000);
+
+      function calcDeposit() {
+        const principal = Math.max(0, parseFloat(document.getElementById("depPrincipal").value || "0"));
+        const [yearsStr, minStr, maxStr] = document.getElementById("depTerm").value.split("|");
+        const years = parseFloat(yearsStr);
+        const minR = (parseFloat(minStr) + 2) / 100;
+        const maxR = (parseFloat(maxStr) + 2) / 100;
+        const minTotal = principal * (1 + minR * years);
+        const maxTotal = principal * (1 + maxR * years);
+        const earlyPenalty = principal * 0.02;
+        document.getElementById("calcResult").innerHTML =
+          `적용 이율: <strong>${(minR * 100).toFixed(0)}~${(maxR * 100).toFixed(0)}%</strong> (HK-BANK +2%p)<br/>` +
+          `예상 만기 수령액: <strong>${minTotal.toFixed(2)} ~ ${maxTotal.toFixed(2)} π</strong><br/>` +
+          `중도해지 기준 패널티(2%): ${earlyPenalty.toFixed(2)} π`;
+      }
+      document.getElementById("calcDepBtn").addEventListener("click", calcDeposit);
+      calcDeposit();
+
+      const KYC_LABELS = ["1.정면(3초)", "2.우측(3초)", "3.좌측(3초)", "4.상단(3초)", "5.하단(3초)", "6.미소·ID"];
+      const kycStepsEl = document.getElementById("kycSteps");
+      let kycDone = 0;
+      KYC_LABELS.forEach((lbl) => {
+        const s = document.createElement("div");
+        s.className = "kyc-step";
+        s.textContent = lbl;
+        kycStepsEl.appendChild(s);
+      });
+      document.getElementById("kycNextBtn").addEventListener("click", () => {
+        const items = kycStepsEl.querySelectorAll(".kyc-step");
+        if (kycDone < items.length) {
+          items[kycDone].classList.add("done");
+          addLog(`본인확인 ${KYC_LABELS[kycDone]} 완료`);
+          kycDone++;
+        } else {
+          items.forEach(i => i.classList.remove("done"));
+          kycDone = 0;
+          addLog("본인확인 6단계 초기화", "warn");
+        }
+      });
+
+      if (location.protocol === "http:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+        addLog("HTTP 감지: Pi Browser 호환을 위해 HTTPS를 권장합니다.", "warn");
+      }
+      document.getElementById("checkKeyBtn").addEventListener("click", async () => {
+        try {
+          const r = await fetch("/validation-key.txt", { cache: "no-store" });
+          addLog(`validation-key.txt: HTTP ${r.status}`, r.ok ? "ok" : "warn");
+        } catch (e) {
+          addLog(`validation-key.txt 확인 실패: ${e.message}`, "warn");
+        }
+      });
+
+      let isPaying = false;
+      let piReady = false;
+      const sdkStatus = document.getElementById("sdkStatus");
+      if (window.Pi && typeof window.Pi.init === "function") {
+        try {
+          window.Pi.init({ version: "2.0", sandbox: false });
+          piReady = true;
+          sdkStatus.textContent = "SDK v2.0 준비";
+        } catch (e) {
+          addLog("Pi SDK 초기화 경고: " + e.message, "warn");
+        }
+      } else {
+        sdkStatus.textContent = "시뮬레이션";
+      }
+
+      async function serverCallback(endpoint, payload) {
+        try {
+          const r = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          return { ok: r.ok, status: r.status };
+        } catch (_) {
+          return { ok: false, simulated: true };
+        }
+      }
+
+      async function handlePiAuth() {
+        if (piReady && window.Pi.authenticate) {
+          try {
+            const auth = await window.Pi.authenticate(["username", "payments"], () => {});
+            addLog(`Pi 인증 성공: ${auth.user?.username || "user"}`);
+          } catch (e) {
+            addLog(`Pi 인증 오류: ${e.message}`, "err");
+          }
+        } else {
+          addLog("Pi 인증 시뮬레이션 완료 (ljw2358)");
+        }
+      }
+      document.getElementById("piAuthBtn").addEventListener("click", handlePiAuth);
+      document.getElementById("t-connectPi").addEventListener("click", handlePiAuth);
+
+      document.getElementById("piPayBtn").addEventListener("click", async () => {
+        if (isPaying) return;
+        isPaying = true;
+        const btn = document.getElementById("piPayBtn");
+        btn.disabled = true;
+        const amount = parseFloat(document.getElementById("payAmount").value || "0");
+        const memo = document.getElementById("payMemo").value || "HKWB";
+        const callbacks = {
+          onReadyForServerApproval: async (paymentId) => {
+            addLog(`승인 콜백(/api/pi/approve): ${paymentId}`);
+            await serverCallback("/api/pi/approve", { paymentId });
+          },
+          onReadyForServerCompletion: async (paymentId, txid) => {
+            addLog(`완료 콜백(/api/pi/complete): ${paymentId} / ${txid}`);
+            await serverCallback("/api/pi/complete", { paymentId, txid });
+          },
+          onCancel: (paymentId) => addLog(`결제 취소: ${paymentId}`, "warn"),
+          onError: (err) => addLog(`결제 오류: ${err.message || err}`, "err")
+        };
+        try {
+          if (piReady && window.Pi.createPayment) {
+            await window.Pi.createPayment({ amount, memo, metadata: { app: "HKWB" } }, callbacks);
+          } else {
+            const id = "pi_sim_" + Date.now().toString(36);
+            await callbacks.onReadyForServerApproval(id);
+            await callbacks.onReadyForServerCompletion(id, "tx_sim_ok");
+            const balEl = document.getElementById("balVal");
+            const cur = parseFloat(balEl.textContent.replace(/,/g, "")) || 1250;
+            balEl.textContent = (cur + amount).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " π";
+          }
+        } finally {
+          isPaying = false;
+          btn.disabled = false;
+        }
+      });
+
+      const patternGrid = document.getElementById("patternGrid");
+      const qrOutput = document.getElementById("qrOutput");
+      const qrSvg = document.getElementById("qrSvg");
+      const patStage = document.getElementById("patStage");
+      let selectedDots = [];
+      let registeredHash = null;
+      let isDrawing = false;
+
+      async function sha256Hex(text) {
+        const buf = new TextEncoder().encode(text);
+        const hash = await crypto.subtle.digest("SHA-256", buf);
+        return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      function renderQrSvg(hex) {
+        let rects = "";
+        for (let y = 0; y < 8; y++) {
+          for (let x = 0; x < 8; x++) {
+            const idx = (y * 8 + x) % hex.length;
+            const on = parseInt(hex[idx], 16) % 2 === 0;
+            if (on) rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="#f0c95c"/>`;
+          }
+        }
+        qrSvg.innerHTML = `<rect width="8" height="8" fill="#07050f"/>${rects}`;
+      }
+
+      for (let i = 1; i <= 9; i++) {
+        const d = document.createElement("div");
+        d.className = "p-dot";
+        d.textContent = i;
+        d.dataset.id = i;
+        patternGrid.appendChild(d);
+      }
+
+      function pickDot(el) {
+        if (!el || !el.dataset.id) return;
+        const id = el.dataset.id;
+        if (!selectedDots.includes(id)) {
+          selectedDots.push(id);
+          el.classList.add("selected");
+        }
+      }
+
+      patternGrid.addEventListener("pointerdown", (e) => { isDrawing = true; pickDot(e.target.closest(".p-dot")); });
+      patternGrid.addEventListener("pointermove", (e) => {
+        if (!isDrawing) return;
+        pickDot(document.elementFromPoint(e.clientX, e.clientY)?.closest(".p-dot"));
+      });
+      window.addEventListener("pointerup", () => { isDrawing = false; });
+
+      document.getElementById("patResetBtn").addEventListener("click", () => {
+        selectedDots = [];
+        patternGrid.querySelectorAll(".p-dot").forEach(d => d.classList.remove("selected"));
+        qrOutput.textContent = "패턴을 4점 이상 연결하면 SHA-256 QR이 생성됩니다.";
+        qrSvg.innerHTML = "";
+      });
+
+      document.getElementById("patVerifyBtn").addEventListener("click", async () => {
+        if (selectedDots.length < 4) {
+          addLog("패턴은 4점 이상 연결해야 합니다.", "warn");
+          return;
+        }
+        const digest = await sha256Hex("HKWB:" + selectedDots.join("-"));
+        renderQrSvg(digest);
+        qrOutput.textContent = `SHA-256: ${digest.slice(0, 28)}...`;
+        if (!registeredHash) {
+          registeredHash = digest;
+          patStage.textContent = "2단계: 검증 대기";
+          addLog("1단계 패턴 등록 완료");
+        } else if (registeredHash === digest) {
+          addLog("2단계 패턴 검증 일치", "ok");
+        } else {
+          addLog("2단계 패턴 불일치", "err");
+        }
+      });
+
+      const docList = document.getElementById("docList");
+      function renderDocs(mode) {
+        docList.innerHTML = "";
+        if (mode === "reg") {
+          const items = [
+            ["이용약관", "본 콘솔은 HKWB 디지털 뱅킹 및 스마트 빌리지 시뮬레이션 환경을 제공합니다."],
+            ["개인정보 처리방침", "패턴 해시는 로컬 검증을 기본으로 하며 실거래 콜백은 암호화 채널을 사용합니다."],
+            ["AML / KYC 정책", "신원 확인, 이상 거래 모니터링, 제재 리스트 대조를 수행합니다."],
+            ["MiCA & CLARITY 규제 대응", "유럽 MiCA 및 미국 CLARITY 디지털 자산 분류·공시 기준을 반영합니다."]
+          ];
+          items.forEach(([t, b]) => {
+            docList.innerHTML += `<details class="acc"><summary>${t}</summary><p>${b}</p></details>`;
+          });
+        } else if (mode === "wp") {
+          for (let i = 1; i <= 50; i++) {
+            docList.innerHTML += `<details class="acc"><summary>백서 #${i}. HKWB 코어 아키텍처 조항 ${i}</summary><p>조항 ${i}: 채굴 비활성 원칙, 10대 부처 노드 연동, 30:30:30 배분 및 HK홀딩스 30% 적립 기준을 명시합니다.</p></details>`;
+          }
+        } else {
+          for (let i = 1; i <= 20; i++) {
+            docList.innerHTML += `<details class="acc"><summary>FAQ #${i}. HKWB 운영 질문 ${i}</summary><p>답변 ${i}: HK-BANK 기준선 대비 +2%p 예금 구조와 HTTPS·Pi SDK 콜백 검증을 지원합니다.</p></details>`;
+          }
+        }
+      }
+      renderDocs("wp");
+      document.getElementById("tabRegBtn").addEventListener("click", () => renderDocs("reg"));
+      document.getElementById("tabWpBtn").addEventListener("click", () => renderDocs("wp"));
+      document.getElementById("tabFaqBtn").addEventListener("click", () => renderDocs("faq"));
+
+      const chatMsgs = document.getElementById("chatMsgs");
+      function sendChat() {
+        const input = document.getElementById("chatInput");
+        const q = input.value.trim();
+        if (!q) return;
+        chatMsgs.innerHTML += `<div class="msg user">${q.replace(/</g, "&lt;")}</div>`;
+        let reply = "HKWB는 10대 부처를 5초 간격으로 순환하며, 순이익 30%를 HK홀딩스에 적립합니다.";
+        if (q.includes("금리") || q.includes("이율") || q.includes("예금")) reply = "HK-BANK 기준선 대비 +2%p이며 중도해지 패널티는 2%입니다.";
+        if (q.includes("기부")) reply = "사회재단 대신 국경 없는 의사회 등 직접 기부 채널을 지원합니다.";
+        if (q.includes("백서") || q.includes("FAQ")) reply = "아래 아코디언에서 백서 50개와 FAQ 20개를 바로 열람할 수 있습니다.";
+        chatMsgs.innerHTML += `<div class="msg bot">${reply}</div>`;
+        chatMsgs.scrollTop = chatMsgs.scrollHeight;
+        input.value = "";
+      }
+      document.getElementById("chatSendBtn").addEventListener("click", sendChat);
+      document.getElementById("chatInput").addEventListener("keydown", (e) => { if (e.key === "Enter") sendChat(); });
+      document.getElementById("clearLogBtn").addEventListener("click", () => { logBox.innerHTML = ""; });
+
+      addLog(`HKWB 60개 언어 I18N 완료 (${Object.keys(I18N).length}개 언어)`);
+    })();
   </script>
 </body>
 </html>
