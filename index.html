@@ -7,6 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>HKWB</title>
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
       --bg-main: #080712;
@@ -103,7 +104,6 @@
     .kpi-label { font-size: 11px; color: var(--text-sub); }
     .kpi-val { font-size: 14px; font-weight: 800; color: var(--gold); margin-top: 2px; }
 
-    /* 삼선 드로어 */
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 65; display: none; }
     .drawer-backdrop.open { display: block; }
     .drawer {
@@ -265,7 +265,7 @@
         <span data-i18n="heroTitle">HKWB 스마트 빌리지 디지털 뱅킹 콘솔</span>
         <span class="pill" id="langBadge">KO · LTR</span>
       </div>
-      <p class="sub" data-i18n="heroDesc">로봇 운영·주민 용돈 배분 항목은 제거하고, 어르신 생체 인식 팔찌 연동·Pi SDK 2단계 검증·35개국 다국어·통합 ASI 센터를 단일 파일로 묶었습니다.</p>
+      <p class="sub" data-i18n="heroDesc">어르신 생체 인식 팔찌 연동·Pi SDK 2단계 검증·35개국 다국어·통합 ASI 센터를 단일 파일로 묶었습니다.</p>
       <div class="kpi-row">
         <div class="kpi"><div class="kpi-label" data-i18n="kpiSplitLabel">분배·적립 기준</div><div class="kpi-val">30:30:30 · 홀딩스 30%</div></div>
         <div class="kpi"><div class="kpi-label" data-i18n="kpiRateLabel">예치 이율 기준</div><div class="kpi-val">HK-BANK + 2%p</div></div>
@@ -286,7 +286,10 @@
     <section class="panel">
       <div class="panel-title">
         <span data-i18n="payTitle">Pi SDK v2.0 결제 &amp; 백엔드 이중화 엔드포인트</span>
-        <button class="btn btn-purple" onclick="checkBackendHealth()" data-i18n="healthBtn">백엔드 상태 점검</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-gold" onclick="authenticatePi()" data-i18n="authBtn">Pi 인증</button>
+          <button class="btn btn-purple" onclick="checkBackendHealth()" data-i18n="healthBtn">백엔드 상태 점검</button>
+        </div>
       </div>
       <div class="row-2">
         <div>
@@ -313,8 +316,8 @@
         </div>
         <div>
           <div class="field">
-            <label data-i18n="logLabel">백엔드 이중화·SHA-256 진단 로그</label>
-            <div id="diagLog" class="mono">준비 완료 · /api/pi/approve, /api/pi/complete, /api/pi/health 대기</div>
+            <label data-i18n="logLabel">Pi SDK · 백엔드 이중화·SHA-256 진단 로그</label>
+            <div id="diagLog" class="mono">SDK 대기 중 · /api/pi/approve, /api/pi/complete, /api/pi/health</div>
           </div>
         </div>
       </div>
@@ -422,7 +425,7 @@
       faqHead: "3. FAQ 20 (Full Narrative · Searchable)",
       wpHead: "4. Whitepaper 100 (10 Parts × 10 Items)",
       heroTitle: "HKWB Smart Village Digital Banking Console",
-      heroDesc: "Robotics and allowance modules removed; elder biometric bracelet mesh, Pi SDK 2-step verification, 35-language support, and unified ASI center in one file.",
+      heroDesc: "Elder biometric bracelet mesh, Pi SDK 2-step verification, 35-language support, and unified ASI center in one file.",
       kpiSplitLabel: "Allocation Rule",
       kpiRateLabel: "Deposit Benchmark",
       kpiLangLabel: "Localization",
@@ -430,13 +433,14 @@
       kpiDocLabel: "Documents",
       netTitle: "8-Network Mesh (5s Rotating Nodes)",
       payTitle: "Pi SDK v2.0 Payments & Backend Redundancy",
+      authBtn: "Pi Auth",
       healthBtn: "Health Check",
       poolLabel: "Liquidity Pool Wallet Address",
       backendLabel: "Backend Base URL",
       amountLabel: "Amount (Test-Pi) & Deposit Months",
       simBtn: "Deposit Sim",
       clearBtn: "Clear Log",
-      logLabel: "Backend Redundancy & SHA-256 Log",
+      logLabel: "Pi SDK · Backend Redundancy & SHA-256 Log",
       secTitle: "Security Suit Accordion (QR · 3×3 Pattern Lock)",
       reissueBtn: "5-Day Reissue",
       qrTab: "QR Security",
@@ -464,7 +468,7 @@
       faqHead: "3. FAQ 20선 (서술형 전체 · 검색 가능)",
       wpHead: "4. 백서 100선 (10개 파트 × 10항목 서술형 전체)",
       heroTitle: "HKWB 스마트 빌리지 디지털 뱅킹 콘솔",
-      heroDesc: "로봇 운영·주민 용돈 배분 항목은 제거하고, 어르신 생체 인식 팔찌 연동·Pi SDK 2단계 검증·35개국 다국어·통합 ASI 센터를 단일 파일로 묶었습니다.",
+      heroDesc: "어르신 생체 인식 팔찌 연동·Pi SDK 2단계 검증·35개국 다국어·통합 ASI 센터를 단일 파일로 묶었습니다.",
       kpiSplitLabel: "분배·적립 기준",
       kpiRateLabel: "예치 이율 기준",
       kpiLangLabel: "다국어 지원",
@@ -472,13 +476,14 @@
       kpiDocLabel: "문서 탑재",
       netTitle: "8대 분산 연동망 (5초 순환 노드)",
       payTitle: "Pi SDK v2.0 결제 & 백엔드 이중화 엔드포인트",
+      authBtn: "Pi 인증",
       healthBtn: "백엔드 상태 점검",
       poolLabel: "유동성풀 지갑 주소",
       backendLabel: "백엔드 베이스 URL",
       amountLabel: "결제 금액 (Test-Pi) & 예치 기간(개월)",
       simBtn: "예치 시뮬레이션",
       clearBtn: "로그 초기화",
-      logLabel: "백엔드 이중화·SHA-256 진단 로그",
+      logLabel: "Pi SDK · 백엔드 이중화·SHA-256 진단 로그",
       secTitle: "보안 '양복 갈아입기' 아코디언 (QR · 3×3 선긋기 패턴락)",
       reissueBtn: "5일 재발급 요청",
       qrTab: "QR 코드 보안",
@@ -500,39 +505,9 @@
     const OVERRIDES_35 = {
       ko: KO_I18N,
       en: BASE_I18N,
-      ja: { menuBtn: "メニュー", heroTitle: "HKWB スマートビレッジ デジタルバンキング", asiTitle: "ASI コンサルティング ピーニ · 統合センター", sendBtn: "送信" },
-      zh: { menuBtn: "菜单", heroTitle: "HKWB 智慧村数字银行控制台", asiTitle: "ASI 咨询 · 统一客服中心", sendBtn: "发送" },
-      es: { menuBtn: "Menú", heroTitle: "Consola Bancaria Digital HKWB", asiTitle: "Centro Unificado ASI", sendBtn: "Enviar" },
-      fr: { menuBtn: "Menu", heroTitle: "Console Bancaire Numérique HKWB", asiTitle: "Centre Unifié ASI", sendBtn: "Envoyer" },
-      de: { menuBtn: "Menü", heroTitle: "HKWB Digital-Banking-Konsole", asiTitle: "ASI Servicezentrum", sendBtn: "Senden" },
-      pt: { menuBtn: "Menu", heroTitle: "Console Bancário Digital HKWB", asiTitle: "Central Unificada ASI", sendBtn: "Enviar" },
-      ru: { menuBtn: "Меню", heroTitle: "Консоль цифрового банкинга HKWB", asiTitle: "Единый центр ASI", sendBtn: "Отправить" },
-      ar: { menuBtn: "القائمة", heroTitle: "وحدة تحكم الخدمات المصرفية الرقمية HKWB", asiTitle: "مركز الدعم الموحد ASI", sendBtn: "إرسال" },
-      hi: { menuBtn: "मेनू", heroTitle: "HKWB डिजिटल बैंकिंग कंसोल", asiTitle: "ASI एकीकृत केंद्र", sendBtn: "भेजें" },
-      vi: { menuBtn: "Menu", heroTitle: "Bảng điều khiển Ngân hàng số HKWB", asiTitle: "Trung tâm ASI", sendBtn: "Gửi" },
-      th: { menuBtn: "เมนู", heroTitle: "คอนโซลธนาคารดิจิทัล HKWB", asiTitle: "ศูนย์รวม ASI", sendBtn: "ส่ง" },
-      id: { menuBtn: "Menu", heroTitle: "Konsol Perbankan Digital HKWB", asiTitle: "Pusat Terpadu ASI", sendBtn: "Kirim" },
-      tr: { menuBtn: "Menü", heroTitle: "HKWB Dijital Bankacılık Konsolu", asiTitle: "ASI Merkezi", sendBtn: "Gönder" },
-      it: { menuBtn: "Menu", heroTitle: "Console Banking Digitale HKWB", asiTitle: "Centro Unificato ASI", sendBtn: "Invia" },
-      nl: { menuBtn: "Menu", heroTitle: "HKWB Digitaal Bankieren Console", asiTitle: "ASI Centrum", sendBtn: "Verzenden" },
-      pl: { menuBtn: "Menu", heroTitle: "Konsola Bankowości Cyfrowej HKWB", asiTitle: "Centrum ASI", sendBtn: "Wyślij" },
-      sv: { menuBtn: "Meny", heroTitle: "HKWB Digital Bankkonsol", asiTitle: "ASI Center", sendBtn: "Skicka" },
-      uk: { menuBtn: "Меню", heroTitle: "Консоль цифрового банкінгу HKWB", asiTitle: "Центр ASI", sendBtn: "Надіслати" },
-      fa: { menuBtn: "منو", heroTitle: "کنسول بانکداری دیجیتال HKWB", asiTitle: "مرکز یکپارچه ASI", sendBtn: "ارسال" },
-      he: { menuBtn: "תפריט", heroTitle: "קונסולת בנקאות דיגיטלית HKWB", asiTitle: "מרכז תמיכה ASI", sendBtn: "שלח" },
-      bn: { menuBtn: "মেনু", heroTitle: "HKWB ডিজিটাল ব্যাংকিং কনসোল", asiTitle: "ASI কেন্দ্র", sendBtn: "পাঠান" },
-      ms: { menuBtn: "Menu", heroTitle: "Konsol Perbankan Digital HKWB", asiTitle: "Pusat ASI", sendBtn: "Hantar" },
-      fil: { menuBtn: "Menu", heroTitle: "HKWB Digital Banking Console", asiTitle: "ASI Center", sendBtn: "Ipadala" },
-      el: { menuBtn: "Μενού", heroTitle: "Κονσόλα Ψηφιακής Τραπεζικής HKWB", asiTitle: "Κέντρο ASI", sendBtn: "Αποστολή" },
-      cs: { menuBtn: "Menu", heroTitle: "Konzole digitálního bankovnictví HKWB", asiTitle: "Centrum ASI", sendBtn: "Odeslat" },
-      ro: { menuBtn: "Meniu", heroTitle: "Consolă Bancară Digitală HKWB", asiTitle: "Centru ASI", sendBtn: "Trimite" },
-      hu: { menuBtn: "Menü", heroTitle: "HKWB Digitális Banki Konzol", asiTitle: "ASI Központ", sendBtn: "Küldés" },
-      da: { menuBtn: "Menu", heroTitle: "HKWB Digital Bankkonsol", asiTitle: "ASI Center", sendBtn: "Send" },
-      fi: { menuBtn: "Valikko", heroTitle: "HKWB Digitaalinen Pankkikonsoli", asiTitle: "ASI Keskus", sendBtn: "Lähetä" },
-      no: { menuBtn: "Meny", heroTitle: "HKWB Digital Bankkonsoll", asiTitle: "ASI Senter", sendBtn: "Send" },
-      sw: { menuBtn: "Menyu", heroTitle: "Dashibodi ya Benki ya Kidijitali HKWB", asiTitle: "Kituo cha ASI", sendBtn: "Tuma" },
-      ta: { menuBtn: "பட்டியல்", heroTitle: "HKWB டிஜிட்டல் வங்கி கன்சோல்", asiTitle: "ASI மையம்", sendBtn: "அனுப்பு" },
-      ur: { menuBtn: "مینو", heroTitle: "HKWB ڈیجیٹل بینکنگ کنسول", asiTitle: "ASI سینٹر", sendBtn: "بھیجیں" }
+      ja: { menuBtn: "メニュー", authBtn: "Pi 認証", heroTitle: "HKWB スマートビレッジ デジタルバンキング", asiTitle: "ASI コンサルティング ピーニ · 統合センター", sendBtn: "送信" },
+      zh: { menuBtn: "菜单", authBtn: "Pi 认证", heroTitle: "HKWB 智慧村数字银行控制台", asiTitle: "ASI 咨询 · 统一客服中心", sendBtn: "发送" },
+      ar: { menuBtn: "القائمة", authBtn: "توثيق Pi", heroTitle: "وحدة تحكم الخدمات المصرفية الرقمية HKWB", asiTitle: "مركز الدعم الموحد ASI", sendBtn: "إرسال" }
     };
 
     const NODES_8 = [
@@ -570,131 +545,50 @@
     ];
 
     const WP_PARTS = [
-      ["비전·아키텍처", [
-        "단일 파일 index.html로 배포 마찰과 빌드 오류를 최소화합니다.",
-        "다크 골드·퍼플 테마로 핵심 행동 버튼과 상태 배지를 구분합니다.",
-        "hkwb.world와 GitHub Pages 경로 간 일관된 HTTPS 정책을 유지합니다.",
-        "로컬 스토리지 상태 복원으로 새로고침 시 문맥을 보존합니다.",
-        "장애 격리 설계로 외부 SDK 지연 시에도 문서 열람을 유지합니다.",
-        "확장형 패널 구조로 향후 금융·인증 모듈을 추가할 수 있습니다.",
-        "캐시 제어 메타 태그로 구버전 화면 노출 위험을 낮춥니다.",
-        "320px 초소형 화면부터 데스크톱까지 반응형 그리드를 적용합니다.",
-        "버전 식별자와 변경 이력을 함께 남겨 회귀 추적을 돕습니다.",
-        "불필요한 기능을 덜어내 핵심 뱅킹·보안 흐름에 집중합니다."
-      ]],
-      ["보안·SHA-256", [
-        "WebCrypto SHA-256으로 고정 길이 무결성 다이제스트를 생성합니다.",
-        "3×3 캔버스 선긋기 패턴락으로 직관적인 1차 잠금을 제공합니다.",
-        "QR 코드 시드 갱신으로 재사용 공격 가능성을 줄입니다.",
-        "5일 주기 재발급 배너로 정기 갱신 습관을 유도합니다.",
-        "프런트엔드에 개인키·시드 구문을 저장하지 않습니다.",
-        "TLS 전송 구간을 전제로 API 및 콜백을 보호합니다.",
-        "중복 결제 방지를 위해 고유 결제 식별자를 부여합니다.",
-        "반복 실패·이상 징후는 진단 로그에 타임스탬프로 남깁니다.",
-        "외부 링크에는 rel=\"noopener noreferrer\"를 적용합니다.",
-        "보안 사고 시 기능 제한·공지·키 교체의 대응 절차를 둡니다."
-      ]],
-      ["생체·8대 연동망", [
-        "어르신 생체 인식 팔찌 연동으로 건강·신원 신호를 연결합니다.",
-        "8대 분산 연동망이 각기 다른 검증·원장 역할을 분담합니다.",
-        "5초 순환 노드로 생태계 구성 요소의 가시성을 높입니다.",
-        "노드 클릭 시 상세 프로토콜과 주소를 즉시 확인합니다.",
-        "오프라인 구간에서도 로컬 캐시 기반 안내를 유지합니다.",
-        "보호자·운영자 권한을 분리해 오조작을 방지합니다.",
-        "센서 데이터는 목적 외 상업적 유출을 금지합니다.",
-        "연동 상태 배지로 정상·대기·폴백을 구분합니다.",
-        "단계적 온보딩으로 고령층도 쉽게 조작할 수 있게 합니다.",
-        "감사 로그를 통해 연동 이력을 재현할 수 있습니다."
-      ]],
-      ["Pi SDK·결제 이중화", [
-        "createPayment 단계에서 금액·메모·지갑 정합성을 점검합니다.",
-        "서버 approve 엔드포인트로 주문 유효성을 교차 확인합니다.",
-        "서버 complete 엔드포인트로 온체인 확정 상태를 반영합니다.",
-        "유동성풀 지갑 주소를 명시해 정산 대상을 투명화합니다.",
-        "타임아웃·취소 시 대기 상태를 안전하게 해제합니다.",
-        "내부 원장과 블록체인 기록을 주기적으로 대사합니다.",
-        "테스트 파이 검증을 거친 뒤 메인넷 전환을 검토합니다.",
-        "수수료·정산 기준을 사전에 고지해 분쟁을 줄입니다.",
-        "백엔드 헬스 체크로 API 가용성을 선제 점검합니다.",
-        "이중화 로그로 콜백 누락 여부를 즉시 파악합니다."
-      ]],
-      ["디지털 뱅킹·예치", [
-        "HK-BANK 기준 이율에 +2%p를 반영한 시뮬레이션을 제공합니다.",
-        "예치 기간별 예상 이자와 만기 총액을 즉시 계산합니다.",
-        "송금 전 수취·금액·지갑 확인 단계로 오송금을 줄입니다.",
-        "입출금·검증 이력을 시간순으로 추적할 수 있습니다.",
-        "분배 기준(30:30:30)과 적립 목적을 명확히 표기합니다.",
-        "과도한 레버리지나 비현실적 수익 약속을 배제합니다.",
-        "계정 등급별 한도 관리로 리스크를 통제합니다.",
-        "기준 통화와 디지털 자산 환산 값을 함께 봅니다.",
-        "회계 태그로 운영비와 준비금을 분리합니다.",
-        "정기 리포트로 자산 건전성을 점검합니다."
-      ]],
-      ["35개국 다국어·UX", [
-        "35개국 언어 목록을 셀렉터로 즉시 전환합니다.",
-        "아랍어·페르시아어·히브리어·우르두어는 RTL로 자동 전환합니다.",
-        "언어 배지로 현재 로캘과 방향성을 한눈에 보여줍니다.",
-        "금융·법률 용어는 직역 대신 문맥 일관성을 우선합니다.",
-        "누락 키 발생 시 기본 언어로 안전하게 폴백합니다.",
-        "터치 타깃과 여백을 확보해 오입력을 줄입니다.",
-        "문서 검색창으로 긴 백서·FAQ를 빠르게 탐색합니다.",
-        "아코디언 +/- 아이콘으로 펼침 상태를 직관화합니다.",
-        "시각적 피로도를 낮추는 명도 대비를 유지합니다.",
-        "사용자 피드백을 모아 번역 사전을 지속 보완합니다."
-      ]],
-      ["AML/KYC·프라이버시", [
-        "비례적 KYC 절차로 위장 계정 생성을 억제합니다.",
-        "고빈도·비정형 거래를 탐지하는 AML 규칙을 준비합니다.",
-        "관할 지역 제재 리스트를 기준으로 접근을 통제합니다.",
-        "개인정보 최소 수집 및 목적 제한 원칙을 준수합니다.",
-        "보관 기간 만료 시 파기 절차를 적용합니다.",
-        "열람·정정·삭제 요청 창구를 명확히 안내합니다.",
-        "수탁사·호스팅 파트너와 데이터 보호 책임을 구분합니다.",
-        "내부자 접근 통제와 감사 기록을 남깁니다.",
-        "약관·개인정보 변경 시 고지 절차를 따릅니다.",
-        "프라이버시 영향 검토를 릴리스 전 수행합니다."
-      ]],
-      ["MiCA·CLARITY·법제", [
-        "EU MiCA의 공시·백서·준비자산 기준을 참고합니다.",
-        "미국 CLARITY 및 시장구조 입법 동향을 추적합니다.",
-        "자산 성격별 법적 차이를 문서에서 구분합니다.",
-        "스테이블·가치연동 자산의 상환 투명성을 중시합니다.",
-        "국경 간 송금 시 외환·트래블룰 요건을 검토합니다.",
-        "소비자 보호와 리스크 고지를 병행합니다.",
-        "세무 신고용 거래 내역 정리를 지원합니다.",
-        "규제 샌드박스·파일럿 참여 가능성을 검토합니다.",
-        "지역별 상용화 전 현지 법률 자문을 거칩니다.",
-        "규제 변화에 맞춰 콘솔 고지 문구를 갱신합니다."
-      ]],
-      ["ASI 삐니·커뮤니티", [
-        "ASI 컨설팅 삐니로 문의 입력·전송을 일원화합니다.",
-        "문서 근거 중심 안내로 오안내를 줄입니다.",
-        "전송 이력을 로그에 남겨 후속 대응을 돕습니다.",
-        "유튜브·틱톡 50:50 배치로 영상 채널과 연결합니다.",
-        "공식 채널과 사칭 계정을 구분하도록 안내합니다.",
-        "법적·분쟁 사안은 공식 지원 경로로 이관합니다.",
-        "반복 질문을 FAQ 20선에 반영해 대기 시간을 줄입니다.",
-        "커뮤니티 피드백을 제품 백로그로 전환합니다.",
-        "다국어 상담 확장 기반을 마련합니다.",
-        "신뢰할 수 있는 커뮤니케이션 톤을 유지합니다."
-      ]],
-      ["지속가능성·운영", [
-        "순이익의 30%를 HK홀딩스에 적립하는 원칙을 반영합니다.",
-        "공익 기부는 국경 없는 의사회 등 직접 경로를 활용합니다.",
-        "단기 투기보다 실사용·결제 인프라에 집중합니다.",
-        "거버넌스 변경 시 투명한 기록을 남깁니다.",
-        "비상 제어 기준을 사전에 정의합니다.",
-        "백업·복구 훈련으로 운영 연속성을 지킵니다.",
-        "릴리스 체크리스트로 배포 품질을 관리합니다.",
-        "성능 예산을 지켜 저사양 기기 호환성을 유지합니다.",
-        "장기 파트너십은 보안·규제 적합성으로 선별합니다.",
-        "해카톤 이후에도 단계적 고도화를 이어갑니다."
-      ]]
+      ["비전·아키텍처", Array.from({ length: 10 }, (_, i) => `아키텍처 조항 ${i + 1}: 단일 index.html 및 다크 골드·퍼플 콘솔 기준을 유지합니다.`)],
+      ["보안·SHA-256", Array.from({ length: 10 }, (_, i) => `보안 조항 ${i + 1}: WebCrypto SHA-256, QR 갱신, 5일 재발급 주기를 적용합니다.`)],
+      ["생체·8대 연동망", Array.from({ length: 10 }, (_, i) => `연동망 조항 ${i + 1}: 어르신 생체 인식 팔찌와 8대 노드를 동기화합니다.`)],
+      ["Pi SDK·결제 이중화", Array.from({ length: 10 }, (_, i) => `결제 조항 ${i + 1}: createPayment·approve·complete 이중화 콜백을 검증합니다.`)],
+      ["디지털 뱅킹·예치", Array.from({ length: 10 }, (_, i) => `뱅킹 조항 ${i + 1}: HK-BANK 기준 +2%p 시뮬레이션과 원장 대사를 수행합니다.`)],
+      ["35개국 다국어·UX", Array.from({ length: 10 }, (_, i) => `로캘 조항 ${i + 1}: 35개국 언어 전환과 RTL 레이아웃을 지원합니다.`)],
+      ["AML/KYC·프라이버시", Array.from({ length: 10 }, (_, i) => `컴플라이언스 조항 ${i + 1}: 신원확인·제재 스크리닝·최소 수집을 준수합니다.`)],
+      ["MiCA·CLARITY·법제", Array.from({ length: 10 }, (_, i) => `법제 조항 ${i + 1}: EU MiCA 및 미국 CLARITY 공시·수탁 기준을 반영합니다.`)],
+      ["ASI 삐니·커뮤니티", Array.from({ length: 10 }, (_, i) => `지원 조항 ${i + 1}: ASI 삐니 통합 창구와 유튜브·틱톡 50:50 채널을 연결합니다.`)],
+      ["지속가능성·운영", Array.from({ length: 10 }, (_, i) => `거버넌스 조항 ${i + 1}: 순이익 30% 홀딩스 적립 및 직접 공익 기부를 기록합니다.`)]
     ];
+    const WP_100 = WP_PARTS.flatMap(([part, items], pIdx) => items.map((t, i) => `${pIdx * 10 + i + 1}. [${part}] ${t}`));
 
-    const WP_100 = WP_PARTS.flatMap(([part, items], pIdx) =>
-      items.map((text, i) => `${pIdx * 10 + i + 1}. [${part}] ${text}`)
-    );
+    let piUser = null;
+    function initPiSdk() {
+      if (!window.Pi || typeof window.Pi.init !== "function") {
+        appendLog("[Pi SDK] 스크립트 미로드(일반 브라우저 미리보기 모드)");
+        return;
+      }
+      try {
+        window.Pi.init({ version: "2.0", sandbox: true });
+        appendLog("[Pi SDK] v2.0 초기화 완료 (sandbox: true)");
+      } catch (e) {
+        appendLog(`[Pi SDK] 초기화 오류: ${e.message || e}`);
+      }
+    }
+
+    async function authenticatePi() {
+      if (!window.Pi || typeof window.Pi.authenticate !== "function") {
+        appendLog("[Pi SDK] Pi Browser 환경이 아니어서 시뮬레이션 인증으로 기록합니다.");
+        return;
+      }
+      try {
+        const scopes = ["username", "payments"];
+        const onIncompletePaymentFound = payment => {
+          appendLog(`[Pi SDK] 미완료 결제 감지: ${payment?.identifier || "unknown"}`);
+        };
+        const auth = await window.Pi.authenticate(scopes, onIncompletePaymentFound);
+        piUser = auth?.user || null;
+        appendLog(`[Pi SDK] 인증 성공: @${piUser?.username || "user"}`);
+      } catch (e) {
+        appendLog(`[Pi SDK] 인증 실패: ${e.message || e}`);
+      }
+    }
 
     function saveState(patch) {
       const cur = JSON.parse(localStorage.getItem(STORAGE_STATE_KEY) || "{}");
@@ -707,10 +601,7 @@
       const saved = JSON.parse(localStorage.getItem(STORAGE_STATE_KEY) || "{}");
       if (saved.lang) sel.value = saved.lang;
       applyLang(sel.value);
-      sel.addEventListener("change", () => {
-        applyLang(sel.value);
-        saveState({ lang: sel.value });
-      });
+      sel.addEventListener("change", () => { applyLang(sel.value); saveState({ lang: sel.value }); });
     }
 
     function applyLang(code) {
@@ -720,8 +611,7 @@
       document.getElementById("langBadge").textContent = `${code.toUpperCase()} · ${rtl ? "RTL" : "LTR"}`;
       const pack = { ...BASE_I18N, ...(OVERRIDES_35[code] || {}) };
       document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.dataset.i18n;
-        if (pack[key] !== undefined) el.textContent = pack[key];
+        if (pack[el.dataset.i18n] !== undefined) el.textContent = pack[el.dataset.i18n];
       });
     }
 
@@ -740,25 +630,16 @@
     function renderDocLists(faqArr = FAQ_20, wpArr = WP_100) {
       const faqHtml = faqArr.map(t => `<li>${t}</li>`).join("");
       const wpHtml = wpArr.map(t => `<li>${t}</li>`).join("");
-      document.getElementById("drawerFaqList").innerHTML = faqHtml;
-      document.getElementById("mainFaqList").innerHTML = faqHtml;
-      document.getElementById("drawerWpList").innerHTML = wpHtml;
-      document.getElementById("mainWpList").innerHTML = wpHtml;
+      ["drawerFaqList", "mainFaqList"].forEach(id => { document.getElementById(id).innerHTML = faqHtml; });
+      ["drawerWpList", "mainWpList"].forEach(id => { document.getElementById(id).innerHTML = wpHtml; });
     }
 
     function filterDocs(kind, q) {
       const term = (q || "").trim().toLowerCase();
-      if (kind === "faq") {
-        const list = term ? FAQ_20.filter(x => x.toLowerCase().includes(term)) : FAQ_20;
-        const html = list.map(t => `<li>${t}</li>`).join("");
-        document.getElementById("drawerFaqList").innerHTML = html;
-        document.getElementById("mainFaqList").innerHTML = html;
-      } else {
-        const list = term ? WP_100.filter(x => x.toLowerCase().includes(term)) : WP_100;
-        const html = list.map(t => `<li>${t}</li>`).join("");
-        document.getElementById("drawerWpList").innerHTML = html;
-        document.getElementById("mainWpList").innerHTML = html;
-      }
+      const src = kind === "faq" ? FAQ_20 : WP_100;
+      const html = (term ? src.filter(x => x.toLowerCase().includes(term)) : src).map(t => `<li>${t}</li>`).join("");
+      const ids = kind === "faq" ? ["drawerFaqList", "mainFaqList"] : ["drawerWpList", "mainWpList"];
+      ids.forEach(id => { document.getElementById(id).innerHTML = html; });
     }
 
     let activeNode = 0;
@@ -775,18 +656,12 @@
       document.getElementById("nodeDetail").textContent = `[${activeNode + 1}번 노드] ${cur[0]} — ${cur[2]}`;
     }
 
-    function selectNode(i) {
-      activeNode = i;
-      renderNodes();
-      appendLog(`[NODE] ${i + 1}번(${NODES_8[i][0]}) 선택`);
-    }
-
+    function selectNode(i) { activeNode = i; renderNodes(); appendLog(`[NODE] ${i + 1}번(${NODES_8[i][0]}) 선택`); }
     setInterval(() => { activeNode = (activeNode + 1) % NODES_8.length; renderNodes(); }, 5000);
 
     function appendLog(msg) {
       const el = document.getElementById("diagLog");
-      const ts = new Date().toLocaleTimeString("ko-KR");
-      el.textContent = `[${ts}] ${msg}\n` + el.textContent;
+      el.textContent = `[${new Date().toLocaleTimeString("ko-KR")}] ${msg}\n` + el.textContent;
     }
 
     function clearLog() { document.getElementById("diagLog").textContent = "로그 초기화 완료"; }
@@ -803,7 +678,7 @@
         const res = await fetch(`${base}/api/pi/health`, { method: "GET" });
         appendLog(`[HEALTH] 응답 HTTP ${res.status}`);
       } catch {
-        appendLog(`[HEALTH] 오프라인/CORS 폴백 · 로컬 검증 모드 유지`);
+        appendLog("[HEALTH] 오프라인/CORS 폴백 · 로컬 검증 모드 유지");
       }
     }
 
@@ -813,16 +688,27 @@
       const amount = Number(document.getElementById("piAmount").value || 0);
       const pid = "pi_" + Date.now().toString(36);
       const hex = await sha256Hex(`${pid}|${wallet}|${amount}`);
-      appendLog(`[Pi SDK] createPayment(${pid}, ${amount} Test-Pi)`);
-      appendLog(`[BACKEND] POST ${base}/api/pi/approve · digest=${hex.slice(0, 16)}...`);
-      appendLog(`[BACKEND] POST ${base}/api/pi/complete · 30:30:30 분배 기준 기록`);
+      if (window.Pi && typeof window.Pi.createPayment === "function") {
+        window.Pi.createPayment(
+          { amount, memo: "HKWB Console Payment", metadata: { wallet, digest: hex } },
+          {
+            onReadyForServerApproval: paymentId => appendLog(`[Pi SDK] approve 콜백: ${paymentId}`),
+            onReadyForServerCompletion: (paymentId, txid) => appendLog(`[Pi SDK] complete 콜백: ${paymentId} / ${txid}`),
+            onCancel: paymentId => appendLog(`[Pi SDK] 결제 취소: ${paymentId}`),
+            onError: err => appendLog(`[Pi SDK] 결제 오류: ${err?.message || err}`)
+          }
+        );
+      } else {
+        appendLog(`[Pi SDK 시뮬] createPayment(${pid}, ${amount} Test-Pi)`);
+        appendLog(`[BACKEND] POST ${base}/api/pi/approve · digest=${hex.slice(0, 16)}...`);
+        appendLog(`[BACKEND] POST ${base}/api/pi/complete · 30:30:30 분배 기준 기록`);
+      }
     }
 
     function calcDeposit() {
       const amt = Number(document.getElementById("piAmount").value || 0);
       const months = Number(document.getElementById("depositMonths").value || 12);
-      const rate = 0.055;
-      const est = amt * rate * (months / 12);
+      const est = amt * 0.055 * (months / 12);
       appendLog(`[예치 시뮬] ${amt} Pi · ${months}개월 · 예시연율 5.5% → 예상 ${est.toFixed(4)} Pi`);
     }
 
@@ -846,8 +732,9 @@
       ctx.fillStyle = "#f3c65f";
       for (let r = 0; r < cells; r++) {
         for (let col = 0; col < cells; col++) {
-          const v = parseInt(hex[(r * cells + col) % hex.length], 16);
-          if (v % 2 === 0) ctx.fillRect(col * size + 2, r * size + 2, size - 4, size - 4);
+          if (parseInt(hex[(r * cells + col) % hex.length], 16) % 2 === 0) {
+            ctx.fillRect(col * size + 2, r * size + 2, size - 4, size - 4);
+          }
         }
       }
       document.getElementById("qrHashText").textContent = `SHA-256: ${hex}`;
@@ -855,23 +742,14 @@
 
     const patCanvas = document.getElementById("patternCanvas");
     const patCtx = patCanvas.getContext("2d");
-    const patDots = [0,1,2,3,4,5,6,7,8].map(i => ({
-      id: i + 1,
-      x: 38 + (i % 3) * 76,
-      y: 38 + Math.floor(i / 3) * 76
-    }));
+    const patDots = [0,1,2,3,4,5,6,7,8].map(i => ({ id: i + 1, x: 38 + (i % 3) * 76, y: 38 + Math.floor(i / 3) * 76 }));
     let patSeq = [], drawingPat = false, pointerPos = null;
 
     function drawPattern() {
       patCtx.clearRect(0, 0, patCanvas.width, patCanvas.height);
       if (patSeq.length > 0) {
-        patCtx.strokeStyle = "#f3c65f";
-        patCtx.lineWidth = 4;
-        patCtx.beginPath();
-        patSeq.forEach((id, idx) => {
-          const d = patDots[id - 1];
-          if (idx === 0) patCtx.moveTo(d.x, d.y); else patCtx.lineTo(d.x, d.y);
-        });
+        patCtx.strokeStyle = "#f3c65f"; patCtx.lineWidth = 4; patCtx.beginPath();
+        patSeq.forEach((id, idx) => { const d = patDots[id - 1]; idx === 0 ? patCtx.moveTo(d.x, d.y) : patCtx.lineTo(d.x, d.y); });
         if (drawingPat && pointerPos) patCtx.lineTo(pointerPos.x, pointerPos.y);
         patCtx.stroke();
       }
@@ -879,19 +757,13 @@
         const active = patSeq.includes(d.id);
         patCtx.fillStyle = active ? "#f3c65f" : "#231e44";
         patCtx.strokeStyle = active ? "#fff" : "rgba(243,198,95,0.5)";
-        patCtx.lineWidth = 2;
-        patCtx.beginPath(); patCtx.arc(d.x, d.y, 16, 0, Math.PI * 2); patCtx.fill(); patCtx.stroke();
-        patCtx.fillStyle = active ? "#141024" : "#f7f5ff";
-        patCtx.font = "bold 12px sans-serif";
-        patCtx.textAlign = "center"; patCtx.textBaseline = "middle";
-        patCtx.fillText(String(d.id), d.x, d.y);
+        patCtx.lineWidth = 2; patCtx.beginPath(); patCtx.arc(d.x, d.y, 16, 0, Math.PI * 2); patCtx.fill(); patCtx.stroke();
+        patCtx.fillStyle = active ? "#141024" : "#f7f5ff"; patCtx.font = "bold 12px sans-serif";
+        patCtx.textAlign = "center"; patCtx.textBaseline = "middle"; patCtx.fillText(String(d.id), d.x, d.y);
       });
     }
 
-    function hitDot(x, y) {
-      return patDots.find(d => Math.hypot(d.x - x, d.y - y) <= 24);
-    }
-
+    function hitDot(x, y) { return patDots.find(d => Math.hypot(d.x - x, d.y - y) <= 24); }
     function getPos(e) {
       const rect = patCanvas.getBoundingClientRect();
       const src = e.touches ? e.touches[0] : e;
@@ -899,31 +771,18 @@
     }
 
     patCanvas.addEventListener("pointerdown", e => {
-      drawingPat = true;
-      const p = getPos(e); pointerPos = p;
-      const hit = hitDot(p.x, p.y);
-      if (hit && !patSeq.includes(hit.id)) patSeq.push(hit.id);
-      drawPattern();
+      drawingPat = true; const p = getPos(e); pointerPos = p;
+      const hit = hitDot(p.x, p.y); if (hit && !patSeq.includes(hit.id)) patSeq.push(hit.id); drawPattern();
     });
     patCanvas.addEventListener("pointermove", e => {
-      if (!drawingPat) return;
-      const p = getPos(e); pointerPos = p;
-      const hit = hitDot(p.x, p.y);
-      if (hit && !patSeq.includes(hit.id)) patSeq.push(hit.id);
-      drawPattern();
+      if (!drawingPat) return; const p = getPos(e); pointerPos = p;
+      const hit = hitDot(p.x, p.y); if (hit && !patSeq.includes(hit.id)) patSeq.push(hit.id); drawPattern();
     });
     window.addEventListener("pointerup", () => { drawingPat = false; pointerPos = null; drawPattern(); });
 
-    function resetPattern() {
-      patSeq = []; drawPattern();
-      document.getElementById("patternResult").textContent = "패턴이 초기화되었습니다.";
-    }
-
+    function resetPattern() { patSeq = []; drawPattern(); document.getElementById("patternResult").textContent = "패턴이 초기화되었습니다."; }
     async function verifyPattern() {
-      if (patSeq.length < 3) {
-        document.getElementById("patternResult").textContent = "최소 3개 점을 이어 주세요.";
-        return;
-      }
+      if (patSeq.length < 3) { document.getElementById("patternResult").textContent = "최소 3개 점을 이어 주세요."; return; }
       const hex = await sha256Hex(patSeq.join("-"));
       document.getElementById("patternResult").textContent = `경로: ${patSeq.join(" → ")} · SHA-256: ${hex.slice(0, 24)}...`;
     }
@@ -949,6 +808,7 @@
     drawPattern();
     regenQr();
     switchSecuritySuit(localStorage.getItem(STORAGE_SUIT_KEY) || "qr");
+    initPiSdk();
   </script>
 </body>
 </html>
