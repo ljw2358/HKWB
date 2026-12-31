@@ -309,7 +309,7 @@
             </div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="btn btn-gold" onclick="runPiFlow()">create → approve → complete</button>
+            <button id="piPayBtn" class="btn btn-gold" onclick="runPiFlow()">create → approve → complete</button>
             <button class="btn" onclick="calcDeposit()" data-i18n="simBtn">예치 시뮬레이션</button>
             <button class="btn" onclick="clearLog()" data-i18n="clearBtn">로그 초기화</button>
           </div>
@@ -559,6 +559,8 @@
     const WP_100 = WP_PARTS.flatMap(([part, items], pIdx) => items.map((t, i) => `${pIdx * 10 + i + 1}. [${part}] ${t}`));
 
     let piUser = null;
+    let piPayBusy = false;
+
     function initPiSdk() {
       if (!window.Pi || typeof window.Pi.init !== "function") {
         appendLog("[Pi SDK] 스크립트 미로드(일반 브라우저 미리보기 모드)");
@@ -682,26 +684,75 @@
       }
     }
 
+    function setPiPayBusy(busy) {
+      piPayBusy = busy;
+      const btn = document.getElementById("piPayBtn");
+      if (btn) btn.disabled = busy;
+    }
+
     async function runPiFlow() {
+      if (piPayBusy) return;
       const wallet = document.getElementById("poolWallet").value.trim();
       const base = document.getElementById("backendUrl").value.replace(/\/+$/, "");
       const amount = Number(document.getElementById("piAmount").value || 0);
       const pid = "pi_" + Date.now().toString(36);
-      const hex = await sha256Hex(`${pid}|${wallet}|${amount}`);
-      if (window.Pi && typeof window.Pi.createPayment === "function") {
+      const digest = await sha256Hex(`${pid}|${wallet}|${amount}`);
+
+      if (!window.Pi || typeof window.Pi.createPayment !== "function") {
+        appendLog(`[Pi SDK 시뮬] createPayment(${pid}, ${amount} Test-Pi)`);
+        appendLog(`[BACKEND] POST ${base}/api/pi/approve · digest=${digest.slice(0, 16)}...`);
+        appendLog(`[BACKEND] POST ${base}/api/pi/complete · 30:30:30 분배 기준 기록`);
+        return;
+      }
+
+      setPiPayBusy(true);
+      try {
         window.Pi.createPayment(
-          { amount, memo: "HKWB Console Payment", metadata: { wallet, digest: hex } },
+          { amount, memo: "HKWB Console Payment", metadata: { wallet, digest } },
           {
-            onReadyForServerApproval: paymentId => appendLog(`[Pi SDK] approve 콜백: ${paymentId}`),
-            onReadyForServerCompletion: (paymentId, txid) => appendLog(`[Pi SDK] complete 콜백: ${paymentId} / ${txid}`),
-            onCancel: paymentId => appendLog(`[Pi SDK] 결제 취소: ${paymentId}`),
-            onError: err => appendLog(`[Pi SDK] 결제 오류: ${err?.message || err}`)
+            onReadyForServerApproval: async paymentId => {
+              appendLog(`[Pi SDK] approve 요청 → ${base}/api/pi/approve (${paymentId})`);
+              try {
+                const res = await fetch(`${base}/api/pi/approve`, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ paymentId, digest, wallet })
+                });
+                const data = await res.json().catch(() => ({}));
+                appendLog(`[SERVER APPROVE] ${res.status} · ${JSON.stringify(data)}`);
+              } catch (e) {
+                appendLog(`[SERVER APPROVE 오류] ${e?.message || e}`);
+              }
+            },
+            onReadyForServerCompletion: async (paymentId, txid) => {
+              appendLog(`[Pi SDK] complete 요청 → ${base}/api/pi/complete (${paymentId} / ${txid})`);
+              try {
+                const res = await fetch(`${base}/api/pi/complete`, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ paymentId, txid })
+                });
+                const data = await res.json().catch(() => ({}));
+                appendLog(`[SERVER COMPLETE] ${res.status} · ${JSON.stringify(data)}`);
+              } catch (e) {
+                appendLog(`[SERVER COMPLETE 오류] ${e?.message || e}`);
+              } finally {
+                setPiPayBusy(false);
+              }
+            },
+            onCancel: paymentId => {
+              appendLog(`[Pi SDK] 결제 취소: ${paymentId}`);
+              setPiPayBusy(false);
+            },
+            onError: err => {
+              appendLog(`[Pi SDK] 결제 오류: ${err?.message || err}`);
+              setPiPayBusy(false);
+            }
           }
         );
-      } else {
-        appendLog(`[Pi SDK 시뮬] createPayment(${pid}, ${amount} Test-Pi)`);
-        appendLog(`[BACKEND] POST ${base}/api/pi/approve · digest=${hex.slice(0, 16)}...`);
-        appendLog(`[BACKEND] POST ${base}/api/pi/complete · 30:30:30 분배 기준 기록`);
+      } catch (e) {
+        appendLog(`[Pi SDK 실행 오류] ${e?.message || e}`);
+        setPiPayBusy(false);
       }
     }
 
@@ -812,3 +863,100 @@
   </script>
 </body>
 </html>
+
+// server.js (Node.js / Express — HKWB Pi SDK v2.0 서버 콜백)
+import express from "express";
+import crypto from "crypto";
+
+const app = express();
+app.use(express.json());
+
+// CORS 허용 (hkwb.world 및 ljw2358.github.io 배포 환경 대응)
+app.use((req, res, next) => {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  if (req.method === "OPTIONS") return res.sendStatus(204);
+  next();
+});
+
+const PORT = process.env.PORT || 3000;
+const PI_API_KEY = process.env.PI_API_KEY || "";
+const PI_API_BASE = "https://api.minepi.com/v2/payments";
+const POOL_WALLET = "GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC";
+const paymentLedger = new Map();
+
+function sha256(input) {
+  return crypto.createHash("sha256").update(input).digest("hex");
+}
+
+async function piApiRequest(path, method = "GET", body = null) {
+  if (!PI_API_KEY) throw new Error("PI_API_KEY 환경변수가 설정되지 않았습니다.");
+  const res = await fetch(`${PI_API_BASE}${path}`, {
+    method,
+    headers: { Authorization: `Key ${PI_API_KEY}`, "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(`Pi API ${res.status}: ${JSON.stringify(data)}`);
+  return data;
+}
+
+app.get("/api/pi/health", (_req, res) => {
+  res.json({
+    ok: true,
+    service: "hkwb-pi-callback",
+    poolWallet: POOL_WALLET,
+    sdkConfigured: Boolean(PI_API_KEY),
+    trackedPayments: paymentLedger.size,
+    timestamp: new Date().toISOString()
+  });
+});
+
+app.post("/api/pi/approve", async (req, res) => {
+  const { paymentId, digest, wallet } = req.body || {};
+  if (!paymentId) return res.status(400).json({ ok: false, error: "paymentId가 필요합니다." });
+  const existing = paymentLedger.get(paymentId);
+  if (existing?.status === "approved" || existing?.status === "completed") {
+    return res.json({ ok: true, idempotent: true, paymentId, status: existing.status });
+  }
+  try {
+    const payment = await piApiRequest(`/${encodeURIComponent(paymentId)}`);
+    if (payment.transaction?.verified) return res.status(409).json({ ok: false, error: "이미 검증된 결제입니다." });
+    const approved = await piApiRequest(`/${encodeURIComponent(paymentId)}/approve`, "POST");
+    const record = {
+      paymentId,
+      amount: payment.amount,
+      memo: payment.memo,
+      poolWallet: wallet || POOL_WALLET,
+      digest: digest || sha256(`${paymentId}|${POOL_WALLET}|${payment.amount}`),
+      allocationRule: { holdingsPct: 30, split: "30:30:30", directCharity: "MSF" },
+      status: "approved",
+      approvedAt: new Date().toISOString()
+    };
+    paymentLedger.set(paymentId, record);
+    return res.json({ ok: true, paymentId, status: "approved", pi: approved });
+  } catch (err) {
+    return res.status(502).json({ ok: false, paymentId, error: String(err.message || err) });
+  }
+});
+
+app.post("/api/pi/complete", async (req, res) => {
+  const { paymentId, txid } = req.body || {};
+  if (!paymentId || !txid) return res.status(400).json({ ok: false, error: "paymentId와 txid가 필요합니다." });
+  const existing = paymentLedger.get(paymentId);
+  if (existing?.status === "completed" && existing?.txid === txid) {
+    return res.json({ ok: true, idempotent: true, paymentId, txid, status: "completed" });
+  }
+  try {
+    const completed = await piApiRequest(`/${encodeURIComponent(paymentId)}/complete`, "POST", { txid });
+    const updated = { ...(existing || { paymentId, poolWallet: POOL_WALLET }), txid, status: "completed", completedAt: new Date().toISOString() };
+    paymentLedger.set(paymentId, updated);
+    return res.json({ ok: true, paymentId, txid, status: "completed", ledger: updated, pi: completed });
+  } catch (err) {
+    return res.status(502).json({ ok: false, paymentId, txid, error: String(err.message || err) });
+  }
+});
+
+app.listen(PORT, () => console.log(`HKWB Pi callback server listening on :${PORT}`));
+
