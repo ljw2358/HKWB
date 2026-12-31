@@ -341,11 +341,11 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-title" id="t-title">타이튼ㆍHK WEB3</div>
-        <div class="brand-sub" id="t-sub">HKWB 스마트 빌리지 디지털 뱅킹 · hkwb.world</div>
+        <div class="brand-sub" id="t-brandSub">HKWB 스마트 빌리지 디지털 뱅킹 · hkwb.world</div>
       </div>
       <div class="controls">
         <select id="langSelect" aria-label="60개 언어 선택"></select>
-        <button id="menuBtn" type="button">☰ 메뉴</button>
+        <button id="t-menuBtn" type="button">☰ 메뉴</button>
       </div>
     </header>
 
@@ -542,7 +542,7 @@
       const BASE_PACK = {
         ko: {
           title: "타이튼ㆍHK WEB3",
-          sub: "HKWB 스마트 빌리지 디지털 뱅킹 · hkwb.world",
+          brandSub: "HKWB 스마트 빌리지 디지털 뱅킹 · hkwb.world",
           menuBtn: "☰ 메뉴",
           walletDisconnected: "지갑 미연결 · 채굴 OFF",
           connectPi: "Pi 지갑 연결",
@@ -556,7 +556,7 @@
         },
         en: {
           title: "TITANㆍHK WEB3",
-          sub: "HKWB Smart Village Digital Banking · hkwb.world",
+          brandSub: "HKWB Smart Village Digital Banking · hkwb.world",
           menuBtn: "☰ Menu",
           walletDisconnected: "Wallet Disconnected · Mining OFF",
           connectPi: "Connect Pi",
@@ -570,7 +570,7 @@
         },
         ja: {
           title: "タイタンㆍHK WEB3",
-          sub: "HKWB スマートビレッジ デジタルバンキング · hkwb.world",
+          brandSub: "HKWB スマートビレッジ デジタルバンキング · hkwb.world",
           menuBtn: "☰ メニュー",
           walletDisconnected: "ウォレット未接続 · マイニングOFF",
           connectPi: "Pi接続",
@@ -584,7 +584,7 @@
         },
         "zh-CN": {
           title: "泰坦ㆍHK WEB3",
-          sub: "HKWB 智慧村数字银行 · hkwb.world",
+          brandSub: "HKWB 智慧村数字银行 · hkwb.world",
           menuBtn: "☰ 菜单",
           walletDisconnected: "钱包未连接 · 挖矿关闭",
           connectPi: "连接 Pi",
@@ -598,7 +598,7 @@
         },
         "zh-TW": {
           title: "泰坦ㆍHK WEB3",
-          sub: "HKWB 智慧村數位銀行 · hkwb.world",
+          brandSub: "HKWB 智慧村數位銀行 · hkwb.world",
           menuBtn: "☰ 選單",
           walletDisconnected: "錢包未連線 · 挖礦關閉",
           connectPi: "連線 Pi",
@@ -612,7 +612,7 @@
         },
         tl: {
           title: "TITANㆍHK WEB3",
-          sub: "HKWB Smart Village Digital Banking · hkwb.world",
+          brandSub: "HKWB Smart Village Digital Banking · hkwb.world",
           menuBtn: "☰ Menu",
           walletDisconnected: "Walang Koneksyon · Mining OFF",
           connectPi: "Ikonekta ang Pi",
@@ -686,37 +686,20 @@
       LANGUAGES.forEach(([code, name]) => {
         if (I18N[code]) return;
         const ex = EXTRA_LABELS[code];
-        if (ex) {
-          I18N[code] = {
-            title: `HKWBㆍ${name}`,
-            sub: `HKWB Smart Village Digital Banking (${code}) · hkwb.world`,
-            menuBtn: `☰ ${ex[0]}`,
-            walletDisconnected: ex[1],
-            connectPi: ex[2],
-            heroTitle: ex[3],
-            heroDesc: "HK-BANK +2%p · 10 Departments · Mining OFF · hkwb.world",
-            whatDeposit: ex[4],
-            whatPost: ex[5],
-            verifyLedger: ex[6],
-            dashHeading: ex[7],
-            totalAssetLabel: ex[8]
-          };
-        } else {
-          I18N[code] = {
-            title: `HKWBㆍ${name}`,
-            sub: `HKWB Smart Village Digital Banking (${code}) · hkwb.world`,
-            menuBtn: "☰ Menu",
-            walletDisconnected: "Wallet Disconnected · Mining OFF",
-            connectPi: "Connect Pi",
-            heroTitle: "Web3 Digital Banking & Smart Village",
-            heroDesc: "HK-BANK +2%p · 10 Departments · Mining OFF",
-            whatDeposit: "Deposit Info",
-            whatPost: "Notices",
-            verifyLedger: "Verify Ledger",
-            dashHeading: "Dashboard · 30:30:30",
-            totalAssetLabel: "Total Asset Simulation"
-          };
-        }
+        I18N[code] = {
+          title: `HKWBㆍ${name}`,
+          brandSub: `HKWB Smart Village Digital Banking (${code}) · hkwb.world`,
+          menuBtn: ex ? `☰ ${ex[0]}` : "☰ Menu",
+          walletDisconnected: ex ? ex[1] : "Wallet Disconnected · Mining OFF",
+          connectPi: ex ? ex[2] : "Connect Pi",
+          heroTitle: ex ? ex[3] : "Web3 Digital Banking & Smart Village",
+          heroDesc: "HK-BANK +2%p · 10 Departments · Mining OFF · hkwb.world",
+          whatDeposit: ex ? ex[4] : "Deposit Info",
+          whatPost: ex ? ex[5] : "Notices",
+          verifyLedger: ex ? ex[6] : "Verify Ledger",
+          dashHeading: ex ? ex[7] : "Dashboard · 30:30:30",
+          totalAssetLabel: ex ? ex[8] : "Total Asset Simulation"
+        };
       });
 
       const NET8 = [
@@ -764,8 +747,8 @@
         const pack = I18N[code] || I18N.en;
         document.documentElement.lang = code;
         document.getElementById("t-title").textContent = pack.title;
-        document.getElementById("t-sub").textContent = pack.sub;
-        document.getElementById("menuBtn").textContent = pack.menuBtn;
+        document.getElementById("t-brandSub").textContent = pack.brandSub;
+        document.getElementById("t-menuBtn").textContent = pack.menuBtn;
         document.getElementById("t-walletDisconnected").textContent = pack.walletDisconnected;
         document.getElementById("t-connectPi").textContent = pack.connectPi;
         document.getElementById("t-heroTitle").textContent = pack.heroTitle;
@@ -779,20 +762,18 @@
 
       langSelect.addEventListener("change", () => {
         applyI18n(langSelect.value);
-        addLog(`언어 전환: ${langSelect.value} (I18N 키 ${Object.keys(I18N).length}개 로드됨)`);
+        addLog(`언어 전환: ${langSelect.value} (${Object.keys(I18N).length}개 언어 지원)`);
       });
 
-      document.getElementById("menuBtn").addEventListener("click", () => {
+      document.getElementById("t-menuBtn").addEventListener("click", () => {
         document.getElementById("menuDrawer").classList.toggle("open");
       });
 
       document.getElementById("t-whatDeposit").addEventListener("click", () => {
         document.getElementById("sec-banking").scrollIntoView({ behavior: "smooth" });
-        addLog("예금 계산기 섹션으로 이동");
       });
       document.getElementById("t-whatPost").addEventListener("click", () => {
         document.getElementById("sec-docs").scrollIntoView({ behavior: "smooth" });
-        addLog("백서·공지 섹션으로 이동");
       });
       document.getElementById("t-verifyLedger").addEventListener("click", () => {
         addLog("원장 해시 검증 완료 · 유동성 풀 동기화 확인");
@@ -1075,7 +1056,7 @@
       document.getElementById("chatInput").addEventListener("keydown", (e) => { if (e.key === "Enter") sendChat(); });
       document.getElementById("clearLogBtn").addEventListener("click", () => { logBox.innerHTML = ""; });
 
-      addLog(`HKWB 60개 언어 I18N 완료 (${Object.keys(I18N).length}개 언어)`);
+      addLog(`HKWB 단일 index.html 준비 완료 (${Object.keys(I18N).length}개 언어)`);
     })();
   </script>
 </body>
