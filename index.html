@@ -95,7 +95,16 @@
       margin-top: 12px; padding: 14px 16px; border-radius: 16px;
       background: #101633; border: 1px solid var(--line-soft);
       font-size: calc(var(--font-base) * 0.88); color: var(--muted);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      line-height: 1.5; word-break: break-word;
+    }
+    .live-card {
+      margin-top: 12px; padding: 14px 16px; border-radius: 18px;
+      background: linear-gradient(135deg, rgba(79, 99, 232, 0.22), rgba(16, 22, 51, 0.98));
+      border: 1.5px solid var(--line);
+    }
+    .live-list {
+      margin: 8px 0 0; padding-left: 18px;
+      font-size: calc(var(--font-base) * 0.82); color: var(--muted); line-height: 1.5;
     }
     .stat-box {
       background: #121836; border: 1.5px solid var(--line-soft); border-radius: 18px; padding: 16px;
@@ -188,7 +197,7 @@
       </div>
     </header>
 
-    <!-- 스마트 빌리지 (2×3 메인 카드 + 2×5 전체 라인업) -->
+    <!-- 스마트 빌리지 (2×3 메인 카드 + 실시간 로봇 활동 피드 + 2×5 전체 라인업) -->
     <section class="panel">
       <div class="sec-head">
         <h2 class="sec-title">🏠 스마트 빌리지 (2×3 핵심 · 2×5 전체)</h2>
@@ -196,6 +205,17 @@
       </div>
 
       <div class="grid-2" id="villageMainGrid"></div>
+
+      <div class="live-card" id="robotLiveCard">
+        <div class="sec-head" style="margin-bottom:6px;">
+          <strong style="color:var(--gold);" id="robotLiveTitle">🤖 현재 가동: 순찰 로봇</strong>
+          <span class="chip" id="robotLiveMeta">구역 A-01 · 배터리 94% · 정상</span>
+        </div>
+        <div id="robotLiveFeed" style="font-size:calc(var(--font-base) * 0.9); color:var(--text);">
+          야간 자율 방범 경로 스캔 중 · 초기 동기화 대기
+        </div>
+        <ul class="live-list" id="robotLiveHistory"></ul>
+      </div>
 
       <div class="pay-bar">
         <select id="robotSelect" aria-label="결제 로봇 선택"></select>
@@ -205,7 +225,7 @@
 
       <div class="btn-row-3">
         <button id="btnAutoDemo" class="gold">자동 데모</button>
-        <button id="btnVoteYes" id="voteYesBtn">찬성 (142)</button>
+        <button id="btnVoteYes">찬성 (142)</button>
         <button id="btnVoteNo" class="ghost">반대 (9)</button>
       </div>
 
@@ -383,7 +403,7 @@
 
   <script>
     (() => {
-      const STORAGE_KEY = "HK_WEB3_1000_V1";
+      const STORAGE_KEY = "HK_WEB3_LIVE_V1";
       const LANG_60 = [
         ["ko","한국어 (KO)"],["en","English (EN)"],["ja","日本語 (JA)"],["tl","Tagalog (TL)"],["zh","中文简体 (ZH)"],["zh-TW","中文繁體 (ZH-TW)"],
         ["es","Español (ES)"],["fr","Français (FR)"],["de","Deutsch (DE)"],["it","Italiano (IT)"],["pt","Português (PT)"],["ru","Русский (RU)"],
@@ -408,6 +428,18 @@
         ["1. 순찰 로봇","야간 방범·관제"],["2. 상점 로봇","공동 배송·물류"],["3. 안전 로봇","가스·전력 점검"],["4. 시니어 로봇","돌봄·복약 케어"],["5. 농촌 로봇","파종·수확 보조"],
         ["6. 어촌 로봇","양식·선착장 작업"],["7. 의료 로봇","원격 문진 동기화"],["8. 물류 로봇","허브 이송 정산"],["9. 건설 로봇","계측·안전 로그"],["10. 정산 로봇","UBI·30/30/40"]
       ];
+      const ROBOT_TELEMETRY = [
+        ["구역 A-01", "94%", "야간 자율 방범 경로 스캔 및 이상 소음 감지"],
+        ["구역 B-04", "89%", "골목 상권 공동 배송 3건 적재·이동 중"],
+        ["구역 C-02", "97%", "가스 배관·고압 분전반 열화상 점검 완료"],
+        ["구역 D-01", "91%", "시니어 허브 복약 알림·음성 안부 동기화"],
+        ["구역 E-07", "86%", "농촌 스마트팜 파종·수확 보조 경로 주행"],
+        ["구역 F-03", "92%", "어촌 선착장·가두리 센서 텔레메트리 수집"],
+        ["구역 G-02", "95%", "원격 문진 키오스크 상태 체크 및 암호화 전송"],
+        ["구역 H-05", "88%", "물류 허브 팔레트 이송 및 SLA 타임스탬프 기록"],
+        ["구역 I-06", "90%", "건설 현장 계측기 좌표 보정 및 안전 로그 저장"],
+        ["구역 J-01", "99%", "UBI 30%·HK홀딩스 30%·운영 40% 원장 대조"]
+      ];
       const WP_TITLES = [
         "HK-WEB3 비전","스마트 빌리지 2×3/2×5","파이 SDK v2.0 연동","30% UBI 기본소득","30% HK 홀딩스 적립","40% 운영·R&D 유동성",
         "부스트 +15% 구조","예금 우대 +2.0%p","중도해지 2% 제어","순찰 로봇 프로토콜","상점 로봇 물류","안전 로봇 진단",
@@ -427,6 +459,7 @@
         lang: "ko", xlFont: false, sdkMode: "sandbox", activeVillage: 0, deptIdx: 0, rotating: true,
         mining: false, boosted: false, minedPi: 128.45, uptimeSec: 0, linkedPi: 1250.0,
         voteYes: 142, voteNo: 9, firstHash: null, savedHash: null,
+        robotHistory: ["순찰 로봇 · 구역 A-01 야간 자율 방범 경로 스캔 시작"],
         logs: ["[초기화] HK-WEB3 스마트 빌리지 준비 완료"]
       });
       const loadState = () => {
@@ -444,6 +477,23 @@
         $("activityLog").textContent = state.logs.join("\n");
       };
       const sha256 = async (t) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))).map(b => b.toString(16).padStart(2, "0")).join("");
+
+      const syncRobotTelemetry = (reason = "순환") => {
+        const [name, role] = DEPTS_10[state.deptIdx] || DEPTS_10[0];
+        const [zone, bat, task] = ROBOT_TELEMETRY[state.deptIdx % ROBOT_TELEMETRY.length];
+        const timeStr = new Date().toLocaleTimeString("ko-KR");
+        $("robotLiveTitle").textContent = `🤖 현재 가동: ${name}`;
+        $("robotLiveMeta").textContent = `${zone} · 배터리 ${bat} · ${role}`;
+        $("robotLiveFeed").textContent = `${task} (${reason} · ${timeStr})`;
+        $("tickerBox").textContent = `[${name}] ${zone} · ${task}`;
+        const entry = `[${timeStr}] ${name} (${zone}, ${bat}) — ${task}`;
+        if (state.robotHistory[0] !== entry) {
+          state.robotHistory.unshift(entry);
+          state.robotHistory = state.robotHistory.slice(0, 5);
+          saveState();
+        }
+        $("robotLiveHistory").innerHTML = state.robotHistory.map(item => `<li>${item}</li>`).join("");
+      };
 
       const langSel = $("langSelect");
       LANG_60.forEach(([code, label], i) => {
@@ -483,8 +533,9 @@
         `).join("");
         document.querySelectorAll("#villageMainGrid .tile").forEach(el => el.addEventListener("click", () => {
           state.activeVillage = Number(el.dataset.i);
+          state.deptIdx = state.activeVillage % DEPTS_10.length;
           $("robotSelect").value = String(state.activeVillage);
-          saveState(); renderVillage();
+          saveState(); renderVillage(); renderDepts(); syncRobotTelemetry("카드 선택");
           pushLog(`선택: ${VILLAGE_6[state.activeVillage].name}`);
         }));
       };
@@ -495,12 +546,25 @@
       const renderDepts = () => {
         $("deptGrid").innerHTML = DEPTS_10.map(([n, d], i) => `<div class="tile ${i === state.deptIdx ? "active" : ""}" data-i="${i}"><strong>${n}</strong><span class="tile-desc">${d}</span></div>`).join("");
         document.querySelectorAll("#deptGrid .tile").forEach(el => el.addEventListener("click", () => {
-          state.deptIdx = Number(el.dataset.i); saveState(); renderDepts(); pushLog(`라인업 고정: ${DEPTS_10[state.deptIdx][0]}`);
+          state.deptIdx = Number(el.dataset.i); saveState(); renderDepts(); syncRobotTelemetry("라인업 고정");
+          pushLog(`라인업 고정: ${DEPTS_10[state.deptIdx][0]}`);
         }));
       };
       renderDepts();
-      setInterval(() => { if (state.rotating) { state.deptIdx = (state.deptIdx + 1) % DEPTS_10.length; renderDepts(); } }, 5000);
-      $("btnToggleRotate").addEventListener("click", () => { state.rotating = !state.rotating; $("btnToggleRotate").textContent = state.rotating ? "회전 일시정지" : "회전 재개"; });
+      syncRobotTelemetry("초기 동기화");
+      setInterval(() => {
+        if (state.rotating) {
+          state.deptIdx = (state.deptIdx + 1) % DEPTS_10.length;
+          renderDepts();
+          syncRobotTelemetry("5초 순환");
+          pushLog(`로봇 활동 갱신: ${DEPTS_10[state.deptIdx][0]}`);
+        }
+      }, 5000);
+      $("btnToggleRotate").addEventListener("click", () => {
+        state.rotating = !state.rotating;
+        $("btnToggleRotate").textContent = state.rotating ? "회전 일시정지" : "회전 재개";
+        pushLog(state.rotating ? "로봇 순환 재개" : "로봇 순환 일시정지");
+      });
 
       const fmtTime = (s) => `${String(Math.floor(s / 3600)).padStart(2,"0")}:${String(Math.floor((s % 3600) / 60)).padStart(2,"0")}:${String(s % 60).padStart(2,"0")}`;
       const renderMining = () => {
@@ -557,16 +621,17 @@
       $("btnAutoDemo").addEventListener("click", () => {
         $("demoChip").textContent = "데모 실행 중";
         state.activeVillage = (state.activeVillage + 1) % VILLAGE_6.length;
+        state.deptIdx = (state.deptIdx + 1) % DEPTS_10.length;
         state.minedPi += 1.25;
-        $("tickerBox").textContent = `[자동 데모] ${VILLAGE_6[state.activeVillage].name} 정산 완료 · 누적 ${state.minedPi.toFixed(2)} π`;
-        saveState(); renderVillage(); renderMining(); pushLog("자동 데모 1사이클 실행");
+        saveState(); renderVillage(); renderDepts(); renderMining(); syncRobotTelemetry("자동 데모");
+        pushLog("자동 데모 1사이클 실행");
       });
 
       $("btnRobotPay").addEventListener("click", () => {
         const idx = Number($("robotSelect").value) || 0;
         const amt = Math.max(0.1, parseFloat($("robotAmount").value) || 5);
         state.linkedPi = Math.max(0, state.linkedPi - amt);
-        saveState(); renderMining();
+        saveState(); renderMining(); syncRobotTelemetry("결제 정산");
         pushLog(`로봇 결제 완료: ${VILLAGE_6[idx].name} -${amt.toFixed(2)} π`);
       });
 
@@ -643,7 +708,7 @@
       $("docFilter").addEventListener("input", (e) => renderDocs(e.target.value));
 
       const pushChat = (t, w) => { const d = document.createElement("div"); d.className = w === "user" ? "msg-u" : "msg-a"; d.textContent = t; $("chatLog").appendChild(d); $("chatLog").scrollTop = $("chatLog").scrollHeight; };
-      pushChat("안녕하세요 혜공 형님, ASI 삐니입니다. 캡처 화면 기준으로 1,000줄 단일 index.html을 구성했습니다.", "ai");
+      pushChat("안녕하세요 혜공 형님, ASI 삐니입니다. 로봇 실시간 활동 피드와 5초 순환·자동 데모 연동을 반영한 전체 index.html입니다.", "ai");
       $("btnSendChat").addEventListener("click", () => {
         const q = $("chatInput").value.trim(); if (!q) return;
         pushChat(q, "user"); $("chatInput").value = ""; $("docFilter").value = q; renderDocs(q);
@@ -657,3 +722,5 @@
   </script>
 </body>
 </html>
+
+
